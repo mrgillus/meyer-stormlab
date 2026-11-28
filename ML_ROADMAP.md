@@ -103,3 +103,35 @@ Findings:
 - Nothing promoted. Next: a heavy-storm target that does not shrink (e.g. a forecast-conditioned
   snow-ratio model applied only where forecast cold precip is large, or quantile loss), judged on the
   same storm-weighted ≥4" metric.
+
+## Heavy-snow regime models (2026-11-28)
+
+`scripts/storm_total_heavy.py` → `data/storm_total_heavy/`. Same leave-one-winter-out folds and fixed
+hyperparameters. Regime = forecast cold precip ≥ 0.2" water (2" at 10:1), forecast-only; 733
+station-storms in 72 storms, containing 18 of the 25 storms with a station ≥4". Inside the regime,
+models are fit on regime storms only; outside it the general tree is used. 0.4" shown as sensitivity.
+
+Key correction to the previous section: the 10:1 baseline looked unbiased on heavy storms only because
+it was scored on storms that *turned out* heavy. Among storms the forecast flags as heavy it
+over-forecasts 2.5× (regime mean 5.6" forecast vs 2.3" observed). Heavy-snow skill has to be judged
+on misses and false alarms together.
+
+≥4" detection, storm level (storm forecast heavy if any station ≥4"):
+
+| Model | Hits | Misses | False alarms | POD | FAR | CSI |
+|---|---|---|---|---|---|---|
+| 10:1 | 14 | 11 | 26 | 0.56 | 0.65 | 0.28 |
+| General tree | 6 | 19 | 4 | 0.24 | 0.40 | 0.21 |
+| Regime ratio | 5 | 20 | 4 | 0.20 | 0.44 | 0.17 |
+| Regime tree | 4 | 21 | 2 | 0.16 | 0.33 | 0.15 |
+
+- Fitting on heavy setups does not stop the shrinkage. In the regime the average outcome really is
+  ~2–3", so every squared-error model predicts that and rarely reaches 4".
+- The research ≥4" classifier has little skill: Brier skill 0.06 against regime climatology at 0.2",
+  −0.08 at 0.4", and unreliable bins (10–25% forecasts verify 37%; 25–50% verify 4%).
+- Conclusion: with these predictors (station-point t2m, t850, precip; 5 members) the data cannot tell
+  which heavy-looking setups deliver. The limit is information, not model form. 10:1 remains the
+  best heavy-snow detector here (highest CSI), at the cost of many false alarms.
+- Next, if pursued: add predictors that separate heavy outcomes from busts, i.e. snow-ratio and
+  dynamics fields (850–700 hPa temperature profile, moisture/pwat, z500/mslp pattern), from the core
+  29-point archive or atmospheric profiles, and re-run this same test. Nothing promoted.
