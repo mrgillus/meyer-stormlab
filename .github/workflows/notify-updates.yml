@@ -7,14 +7,19 @@ on:
       - Compile regional weather event intelligence
       - Regional same-cycle fine-grid GEFS inference
     types: [completed]
+  workflow_dispatch:
+    inputs:
+      product:
+        description: 'Send a test notification for: events or ml'
+        default: events
 permissions:
   contents: read
 concurrency:
-  group: stormlab-notify-${{ github.event.workflow_run.name }}
+  group: stormlab-notify-${{ github.event.workflow_run.name || 'manual' }}
   cancel-in-progress: false
 jobs:
   notify:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -33,6 +38,10 @@ jobs:
           RUN_NAME: ${{ github.event.workflow_run.name }}
         run: |
           git fetch -q origin main
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python scripts/notify_update.py "${{ inputs.product }}" --test
+            exit 0
+          fi
           case "$RUN_NAME" in
             "Compile regional weather event intelligence") product=events ;;
             *) product=ml ;;
