@@ -157,3 +157,11 @@ ensemble spread, and mslp/z500 at the 10 synoptic points.
   moisture, 700 hPa lift, 925 hPa temperature) are not in the historical archive; the atmospheric
   profile pilot completed only 4 of 12 tasks. Testing them needs a profile backfill at the station
   points (GEFSv12 reforecast tmp/spfh/vvel pressure files). Nothing promoted.
+
+## Station profile backfill (started 2026-11-28)
+
+`scripts/gefs_station_profiles.py` + `.github/workflows/gefs-station-profiles.yml` →
+`data/gefs_station_profiles/`. At the same 141 points as `data/gefs_stations` (parent fingerprint
+recorded): t925, t800, t700, t600, q700, w850, w700 (omega) and pwat, five members, every 12 h to +72 h
+(two values per storm day). About 25 s per initialization; ~600 per run. When complete: remove the
+schedule, then rerun the heavy-snow test (`storm_total_heavy` metrics) with these predictors added.
