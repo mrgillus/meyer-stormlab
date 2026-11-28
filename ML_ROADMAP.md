@@ -135,3 +135,25 @@ on misses and false alarms together.
 - Next, if pursued: add predictors that separate heavy outcomes from busts, i.e. snow-ratio and
   dynamics fields (850–700 hPa temperature profile, moisture/pwat, z500/mslp pattern), from the core
   29-point archive or atmospheric profiles, and re-run this same test. Nothing promoted.
+
+## Moisture and synoptic-pattern predictors (2026-11-28)
+
+`scripts/storm_total_profiles.py` → `data/storm_total_profiles/`. Paired test on the 29-station labels
+(1,471 station-storms from 28 stations; 325 storms; 21 with a station ≥4"; 221 in the heavy regime).
+Same folds and hyperparameters; only the predictors differ: base vs base + station pwat, mslp, z500,
+ensemble spread, and mslp/z500 at the 10 synoptic points.
+
+| Model | Storm ≥4" hits / misses / false alarms | CSI | ≥4" classifier Brier skill |
+|---|---|---|---|
+| 10:1 | 10 / 11 / 28 | 0.20 | – |
+| Regime tree, base | 8 / 13 / 6 | 0.30 | −0.14 |
+| Regime tree, extended | 3 / 18 / 6 | 0.11 | +0.03 |
+
+- No reliable gain. Extended lowers observed-≥4" storm MAE by 0.35" (interval −0.69..+0.02, borderline)
+  but detects fewer heavy storms; overall MAE unchanged (+0.02", interval −0.02..+0.07).
+- The classifier stays near zero skill with or without the new fields.
+- With 21 heavy storms and ~30 extra predictors this test can only detect a large effect; none is
+  present. The fields that most plausibly separate heavy snow from busts (700 hPa temperature and
+  moisture, 700 hPa lift, 925 hPa temperature) are not in the historical archive; the atmospheric
+  profile pilot completed only 4 of 12 tasks. Testing them needs a profile backfill at the station
+  points (GEFSv12 reforecast tmp/spfh/vvel pressure files). Nothing promoted.
