@@ -1,0 +1,111 @@
+name: Station profile GEFS extension
+# Backfills temperature/moisture/lift profiles at the station-dense points.
+# Remove the schedule once progress.json shows complete >= total (or all remaining exhausted).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3,23,43 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: stormlab-gefs-station-profiles
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - id: plan
+        run: |
+          python -m py_compile scripts/gefs_station_profiles.py
+          python scripts/gefs_station_profiles.py plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gefs-profiles-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gefs-profiles-plan.json
+          retention-days: 2
+  extract:
+    needs: plan
+    if: needs.plan.outputs.has_work == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.base }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'eccodes>=2.40,<3' requests
+      - name: Extract profile checkpoints
+        env:
+          BATCH_DATES: ${{ matrix.dates }}
+        run: python scripts/gefs_station_profiles.py worker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gefs-profiles-worker-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.worker }}
+          path: gefs-profiles-output/
+          retention-days: 2
+          if-no-files-found: warn
+  publish:
+    needs: [plan, extract]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.has_work == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: gefs-profiles-plan-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gefs-profiles-worker-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: gefs-profiles-artifacts
+      - name: Validate and publish checkpoints
+        env:
+          BATCH_BASE: ${{ needs.plan.outputs.base }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            if ! git diff --quiet "$BATCH_BASE" HEAD -- scripts/gefs_station_profiles.py scripts/gefs_stations.py scripts/regional_archive.py scripts/gefs_batch.py data/gefs_station_profiles/manifest.json data/gefs_stations/manifest.json; then exit 1; fi
+            python scripts/gefs_station_profiles.py publish
+            git add data/gefs_station_profiles/
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Checkpoint station profile GEFS extension"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
