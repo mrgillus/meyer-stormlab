@@ -123,11 +123,15 @@ def send(msg, topic, server):
         return r.status
 
 
-def main(product):
+def main(product, test=False):
     base = os.environ.get("BASE_SHA") or "HEAD~1"
     new, old = git_json("origin/main", FILES[product]), git_json(base, FILES[product])
+    if test:
+        old = None  # treat the current published data as new
     today = dt.datetime.now(CT).date()
     msg = events_message(new, old, today) if product == "events" else ml_message(new, old)
+    if msg and test:
+        msg["title"] = "[Test] " + msg["title"]
     if not msg:
         print("No new model data published; no notification.")
         return 0
@@ -141,4 +145,4 @@ def main(product):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(sys.argv[1], "--test" in sys.argv[2:]))
