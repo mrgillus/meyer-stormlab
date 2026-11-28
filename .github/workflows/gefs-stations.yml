@@ -1,13 +1,8 @@
 name: Station-dense GEFS extension
+# Backfill complete (3922/3925 initializations, 2026-11-27); schedule removed.
+# Run manually if the manifest or extraction ever needs to resume.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '13,33,53 * * * *'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/gefs_stations.py'
-      - '.github/workflows/gefs-stations.yml'
 permissions:
   contents: read
 concurrency:

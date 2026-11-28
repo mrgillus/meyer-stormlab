@@ -76,3 +76,30 @@ Implication: train and evaluate on storm totals, and favor physically anchored h
 - **Purpose:** raise the number of storms with complete station reports for clock-independent storm-total labels. Combine with leave-one-winter-out evaluation, since distinct storms, not stations, limit heavy-snow evaluation.
 - **Validated locally:** a real 2011-02-01 extraction reproduced the existing archive's Lambert values exactly. One initialization takes about 11 s for all members.
 - **Next, once complete:** extend `storm_total_labels.py` to read this archive, then train and evaluate storm-total models (physical baseline, hybrid, tree) with leave-one-winter-out splits.
+
+## Storm-total models on station-dense labels (2026-11-28)
+
+`scripts/storm_total_models.py` → `data/storm_total_models/`. Leave-one-winter-out over 19 winters,
+4,431 station-storms, 342 storms (25 with a station ≥4", 8 storms with ≥6" station totals). Features
+from the storm's first-day init only. Hyperparameters fixed in advance. Storm-weighted MAE (each storm
+counts equally); 90% storm-bootstrap intervals for the difference from the 10:1 baseline.
+
+| Observed | Storms | 10:1 physical MAE / ratio | Corrected (NNLS) | Tree (HistGB) |
+|---|---|---|---|---|
+| All | 342 | 0.74" / 2.25 | 0.44" / 0.79 | 0.50" / 1.02 |
+| 1–4" | 61 | 2.06" / 1.49 | 1.47" / 0.51 | 1.26" / 0.72 |
+| ≥4" | 25 | 3.49" / 0.97 | 3.88" / 0.31 | 3.96" / 0.37 |
+| ≥6" | 8 | 4.46" / 0.95 | 6.22" / 0.30 | 6.80" / 0.35 |
+
+Findings:
+- Trained models cut false snow on non-snow and light storms (overall MAE −40%) and beat the
+  baseline on 1–4" storms (tree −0.80", interval −1.32..−0.33).
+- On heavy storms they shrink totals to ~⅓ of observed; the 10:1 baseline is unbiased in total
+  (ratio 0.97) though noisy. Tree vs baseline on ≥4" storms: +0.47" (interval −0.61..+1.40), i.e.
+  not better and plausibly worse. The corrected model learns ~3.7:1 because many forecast-cold storms
+  produce little snow: squared-error fitting trades heavy-storm magnitude for light-storm accuracy.
+- Test winters 2016–2018 hold only 2 heavy storms; every model, the baseline included, under-forecasts
+  them (ratio ≤0.45). No conclusion about heavy-snow skill from the test winters alone.
+- Nothing promoted. Next: a heavy-storm target that does not shrink (e.g. a forecast-conditioned
+  snow-ratio model applied only where forecast cold precip is large, or quantile loss), judged on the
+  same storm-weighted ≥4" metric.
