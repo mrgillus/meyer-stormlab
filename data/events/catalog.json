@@ -868,7 +868,7 @@
         "rain": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -1265,7 +1265,7 @@
         "showers": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -1273,16 +1273,16 @@
             "points": [
               {
                 "time": "2026-11-29",
-                "support_pct": 75,
-                "possible_support_pct": 75,
+                "support_pct": 25,
+                "possible_support_pct": 25,
                 "unknown_models": 0,
-                "supporting_models": 3,
+                "supporting_models": 1,
                 "quantity": 0.083,
                 "quantity_models": 4,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
+                  "GEM": "clear",
                   "ICON": "supports"
                 }
               }
@@ -2250,7 +2250,7 @@
         "rain": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -2258,29 +2258,29 @@
             "points": [
               {
                 "time": "2026-12-03",
-                "support_pct": 75,
-                "possible_support_pct": 75,
+                "support_pct": 25,
+                "possible_support_pct": 25,
                 "unknown_models": 0,
-                "supporting_models": 3,
+                "supporting_models": 1,
                 "quantity": 0.169,
                 "quantity_models": 4,
                 "models": {
                   "GFS": "supports",
                   "ECMWF": "clear",
-                  "GEM": "supports",
-                  "ICON": "supports"
+                  "GEM": "clear",
+                  "ICON": "clear"
                 }
               },
               {
                 "time": "2026-12-04",
-                "support_pct": 100,
-                "possible_support_pct": 100,
+                "support_pct": 75,
+                "possible_support_pct": 75,
                 "unknown_models": 0,
-                "supporting_models": 4,
+                "supporting_models": 3,
                 "quantity": 0.591,
                 "quantity_models": 4,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "supports",
                   "GEM": "supports",
                   "ICON": "supports"
@@ -2288,60 +2288,60 @@
               },
               {
                 "time": "2026-12-05",
-                "support_pct": 25,
-                "possible_support_pct": 25,
+                "support_pct": 0,
+                "possible_support_pct": 0,
                 "unknown_models": 0,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.002,
                 "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
+                  "GEM": "clear",
                   "ICON": "clear"
                 }
               },
               {
                 "time": "2026-12-06",
-                "support_pct": 75,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 25,
                 "unknown_models": 1,
-                "supporting_models": 3,
+                "supporting_models": 0,
                 "quantity": 0.181,
                 "quantity_models": 3,
                 "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "supports",
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
                   "ICON": "unknown"
                 }
               },
               {
                 "time": "2026-12-07",
-                "support_pct": 75,
-                "possible_support_pct": 100,
+                "support_pct": 25,
+                "possible_support_pct": 50,
                 "unknown_models": 1,
-                "supporting_models": 3,
+                "supporting_models": 1,
                 "quantity": 0.047,
                 "quantity_models": 3,
                 "models": {
                   "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
                   "ICON": "unknown"
                 }
               },
               {
                 "time": "2026-12-08",
-                "support_pct": 50,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 50,
                 "unknown_models": 2,
-                "supporting_models": 2,
+                "supporting_models": 0,
                 "quantity": 0.116,
                 "quantity_models": 2,
                 "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
+                  "GFS": "clear",
+                  "ECMWF": "clear",
                   "GEM": "unknown",
                   "ICON": "unknown"
                 }
@@ -2363,14 +2363,14 @@
               },
               {
                 "time": "2026-12-10",
-                "support_pct": 25,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 75,
                 "unknown_models": 3,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.012,
                 "quantity_models": 1,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -2383,7 +2383,7 @@
         "showers": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -2391,32 +2391,32 @@
             "points": [
               {
                 "time": "2026-12-03",
-                "support_pct": 50,
-                "possible_support_pct": 50,
+                "support_pct": 0,
+                "possible_support_pct": 0,
                 "unknown_models": 0,
-                "supporting_models": 2,
+                "supporting_models": 0,
                 "quantity": 0.008,
                 "quantity_models": 4,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
+                  "GEM": "clear",
                   "ICON": "clear"
                 }
               },
               {
                 "time": "2026-12-04",
-                "support_pct": 75,
-                "possible_support_pct": 75,
+                "support_pct": 0,
+                "possible_support_pct": 0,
                 "unknown_models": 0,
-                "supporting_models": 3,
+                "supporting_models": 0,
                 "quantity": 0.037,
                 "quantity_models": 4,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
-                  "ICON": "supports"
+                  "GEM": "clear",
+                  "ICON": "clear"
                 }
               },
               {
@@ -2436,29 +2436,29 @@
               },
               {
                 "time": "2026-12-06",
-                "support_pct": 50,
-                "possible_support_pct": 75,
+                "support_pct": null,
+                "possible_support_pct": 25,
                 "unknown_models": 1,
-                "supporting_models": 2,
+                "supporting_models": 0,
                 "quantity": 0.012,
                 "quantity_models": 3,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
+                  "GEM": "clear",
                   "ICON": "unknown"
                 }
               },
               {
                 "time": "2026-12-07",
-                "support_pct": 25,
-                "possible_support_pct": 50,
+                "support_pct": null,
+                "possible_support_pct": 25,
                 "unknown_models": 1,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.0,
                 "quantity_models": 3,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
                   "GEM": "clear",
                   "ICON": "unknown"
@@ -2466,14 +2466,14 @@
               },
               {
                 "time": "2026-12-08",
-                "support_pct": 25,
-                "possible_support_pct": 75,
+                "support_pct": null,
+                "possible_support_pct": 50,
                 "unknown_models": 2,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.006,
                 "quantity_models": 2,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -2496,14 +2496,14 @@
               },
               {
                 "time": "2026-12-10",
-                "support_pct": 25,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 75,
                 "unknown_models": 3,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.024,
                 "quantity_models": 1,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -2938,7 +2938,7 @@
         "rain": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -2946,14 +2946,14 @@
             "points": [
               {
                 "time": "2026-12-13",
-                "support_pct": 25,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 75,
                 "unknown_models": 3,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.217,
                 "quantity_models": 1,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -2966,7 +2966,7 @@
         "showers": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -2974,14 +2974,14 @@
             "points": [
               {
                 "time": "2026-12-13",
-                "support_pct": 25,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 75,
                 "unknown_models": 3,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.012,
                 "quantity_models": 1,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -2995,7 +2995,7 @@
     }
   ],
   "schema": 1,
-  "updated_at": "2026-11-29T10:58:26.052435+00:00",
+  "updated_at": "2026-11-29T14:29:08.778431+00:00",
   "processed_captures": [
     "2026-11-24T18:57:10.943633+00:00",
     "2026-11-24T22:29:47.747629+00:00",

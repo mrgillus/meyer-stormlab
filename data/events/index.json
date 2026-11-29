@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T10:58:26.052435+00:00",
+  "generated_at": "2026-11-29T14:29:08.778431+00:00",
   "source_latest_capture": "2026-11-29T10:28:12.335124+00:00",
-  "capture_age_hours": 0.5,
+  "capture_age_hours": 4.02,
   "capture_count_processed": 22,
   "climatology": {
     "status": "available",
@@ -59,13 +59,13 @@
     },
     "rain": {
       "field": "rain_sum",
-      "threshold": 0.01,
+      "threshold": 0.25,
       "unit": "in",
       "direction": "gte"
     },
     "showers": {
       "field": "showers_sum",
-      "threshold": 0.01,
+      "threshold": 0.25,
       "unit": "in",
       "direction": "gte"
     },
@@ -987,7 +987,7 @@
         "rain": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -1384,7 +1384,7 @@
         "showers": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -1392,16 +1392,16 @@
             "points": [
               {
                 "time": "2026-11-29",
-                "support_pct": 75,
-                "possible_support_pct": 75,
+                "support_pct": 25,
+                "possible_support_pct": 25,
                 "unknown_models": 0,
-                "supporting_models": 3,
+                "supporting_models": 1,
                 "quantity": 0.083,
                 "quantity_models": 4,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
+                  "GEM": "clear",
                   "ICON": "supports"
                 }
               }
@@ -2369,7 +2369,7 @@
         "rain": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -2377,29 +2377,29 @@
             "points": [
               {
                 "time": "2026-12-03",
-                "support_pct": 75,
-                "possible_support_pct": 75,
+                "support_pct": 25,
+                "possible_support_pct": 25,
                 "unknown_models": 0,
-                "supporting_models": 3,
+                "supporting_models": 1,
                 "quantity": 0.169,
                 "quantity_models": 4,
                 "models": {
                   "GFS": "supports",
                   "ECMWF": "clear",
-                  "GEM": "supports",
-                  "ICON": "supports"
+                  "GEM": "clear",
+                  "ICON": "clear"
                 }
               },
               {
                 "time": "2026-12-04",
-                "support_pct": 100,
-                "possible_support_pct": 100,
+                "support_pct": 75,
+                "possible_support_pct": 75,
                 "unknown_models": 0,
-                "supporting_models": 4,
+                "supporting_models": 3,
                 "quantity": 0.591,
                 "quantity_models": 4,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "supports",
                   "GEM": "supports",
                   "ICON": "supports"
@@ -2407,60 +2407,60 @@
               },
               {
                 "time": "2026-12-05",
-                "support_pct": 25,
-                "possible_support_pct": 25,
+                "support_pct": 0,
+                "possible_support_pct": 0,
                 "unknown_models": 0,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.002,
                 "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
+                  "GEM": "clear",
                   "ICON": "clear"
                 }
               },
               {
                 "time": "2026-12-06",
-                "support_pct": 75,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 25,
                 "unknown_models": 1,
-                "supporting_models": 3,
+                "supporting_models": 0,
                 "quantity": 0.181,
                 "quantity_models": 3,
                 "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "supports",
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
                   "ICON": "unknown"
                 }
               },
               {
                 "time": "2026-12-07",
-                "support_pct": 75,
-                "possible_support_pct": 100,
+                "support_pct": 25,
+                "possible_support_pct": 50,
                 "unknown_models": 1,
-                "supporting_models": 3,
+                "supporting_models": 1,
                 "quantity": 0.047,
                 "quantity_models": 3,
                 "models": {
                   "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
                   "ICON": "unknown"
                 }
               },
               {
                 "time": "2026-12-08",
-                "support_pct": 50,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 50,
                 "unknown_models": 2,
-                "supporting_models": 2,
+                "supporting_models": 0,
                 "quantity": 0.116,
                 "quantity_models": 2,
                 "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
+                  "GFS": "clear",
+                  "ECMWF": "clear",
                   "GEM": "unknown",
                   "ICON": "unknown"
                 }
@@ -2482,14 +2482,14 @@
               },
               {
                 "time": "2026-12-10",
-                "support_pct": 25,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 75,
                 "unknown_models": 3,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.012,
                 "quantity_models": 1,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -2502,7 +2502,7 @@
         "showers": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -2510,32 +2510,32 @@
             "points": [
               {
                 "time": "2026-12-03",
-                "support_pct": 50,
-                "possible_support_pct": 50,
+                "support_pct": 0,
+                "possible_support_pct": 0,
                 "unknown_models": 0,
-                "supporting_models": 2,
+                "supporting_models": 0,
                 "quantity": 0.008,
                 "quantity_models": 4,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
+                  "GEM": "clear",
                   "ICON": "clear"
                 }
               },
               {
                 "time": "2026-12-04",
-                "support_pct": 75,
-                "possible_support_pct": 75,
+                "support_pct": 0,
+                "possible_support_pct": 0,
                 "unknown_models": 0,
-                "supporting_models": 3,
+                "supporting_models": 0,
                 "quantity": 0.037,
                 "quantity_models": 4,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
-                  "ICON": "supports"
+                  "GEM": "clear",
+                  "ICON": "clear"
                 }
               },
               {
@@ -2555,29 +2555,29 @@
               },
               {
                 "time": "2026-12-06",
-                "support_pct": 50,
-                "possible_support_pct": 75,
+                "support_pct": null,
+                "possible_support_pct": 25,
                 "unknown_models": 1,
-                "supporting_models": 2,
+                "supporting_models": 0,
                 "quantity": 0.012,
                 "quantity_models": 3,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "supports",
+                  "GEM": "clear",
                   "ICON": "unknown"
                 }
               },
               {
                 "time": "2026-12-07",
-                "support_pct": 25,
-                "possible_support_pct": 50,
+                "support_pct": null,
+                "possible_support_pct": 25,
                 "unknown_models": 1,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.0,
                 "quantity_models": 3,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
                   "GEM": "clear",
                   "ICON": "unknown"
@@ -2585,14 +2585,14 @@
               },
               {
                 "time": "2026-12-08",
-                "support_pct": 25,
-                "possible_support_pct": 75,
+                "support_pct": null,
+                "possible_support_pct": 50,
                 "unknown_models": 2,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.006,
                 "quantity_models": 2,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "clear",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -2615,14 +2615,14 @@
               },
               {
                 "time": "2026-12-10",
-                "support_pct": 25,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 75,
                 "unknown_models": 3,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.024,
                 "quantity_models": 1,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -3057,7 +3057,7 @@
         "rain": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -3065,14 +3065,14 @@
             "points": [
               {
                 "time": "2026-12-13",
-                "support_pct": 25,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 75,
                 "unknown_models": 3,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.217,
                 "quantity_models": 1,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -3085,7 +3085,7 @@
         "showers": {
           "daily": {
             "resolution": "daily",
-            "threshold": 0.01,
+            "threshold": 0.25,
             "direction": "gte",
             "unit": "in",
             "quantity_stat": "regional model-extrema median",
@@ -3093,14 +3093,14 @@
             "points": [
               {
                 "time": "2026-12-13",
-                "support_pct": 25,
-                "possible_support_pct": 100,
+                "support_pct": null,
+                "possible_support_pct": 75,
                 "unknown_models": 3,
-                "supporting_models": 1,
+                "supporting_models": 0,
                 "quantity": 0.012,
                 "quantity_models": 1,
                 "models": {
-                  "GFS": "supports",
+                  "GFS": "clear",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -3668,16 +3668,16 @@
           "start_date": "2026-11-29",
           "end_date": "2026-11-29",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "clear",
-            "GEM": "supports",
+            "GEM": "clear",
             "ICON": "supports"
           },
-          "supporting_models": 3,
+          "supporting_models": 1,
           "unknown_models": 0,
           "total_models": 4,
-          "support_pct": 75.0,
-          "possible_support_pct": 75.0
+          "support_pct": 25.0,
+          "possible_support_pct": 25.0
         }
       ],
       "start_date": "2026-11-29",
@@ -4371,6 +4371,22 @@
           "models": {
             "GFS": "supports",
             "ECMWF": "clear",
+            "GEM": "clear",
+            "ICON": "clear"
+          },
+          "supporting_models": 1,
+          "unknown_models": 0,
+          "total_models": 4,
+          "support_pct": 25.0,
+          "possible_support_pct": 25.0
+        },
+        {
+          "captured_at": "2026-11-29T10:28:12.335124+00:00",
+          "start_date": "2026-12-04",
+          "end_date": "2026-12-04",
+          "models": {
+            "GFS": "clear",
+            "ECMWF": "supports",
             "GEM": "supports",
             "ICON": "supports"
           },
@@ -4382,51 +4398,35 @@
         },
         {
           "captured_at": "2026-11-29T10:28:12.335124+00:00",
-          "start_date": "2026-12-04",
-          "end_date": "2026-12-04",
-          "models": {
-            "GFS": "supports",
-            "ECMWF": "supports",
-            "GEM": "supports",
-            "ICON": "supports"
-          },
-          "supporting_models": 4,
-          "unknown_models": 0,
-          "total_models": 4,
-          "support_pct": 100.0,
-          "possible_support_pct": 100.0
-        },
-        {
-          "captured_at": "2026-11-29T10:28:12.335124+00:00",
           "start_date": "2026-12-05",
           "end_date": "2026-12-05",
           "models": {
             "GFS": "clear",
             "ECMWF": "clear",
-            "GEM": "supports",
+            "GEM": "clear",
             "ICON": "clear"
           },
-          "supporting_models": 1,
+          "supporting_models": 0,
           "unknown_models": 0,
           "total_models": 4,
-          "support_pct": 25.0,
-          "possible_support_pct": 25.0
+          "support_pct": 0.0,
+          "possible_support_pct": 0.0
         },
         {
           "captured_at": "2026-11-29T10:28:12.335124+00:00",
           "start_date": "2026-12-06",
           "end_date": "2026-12-06",
           "models": {
-            "GFS": "supports",
-            "ECMWF": "supports",
-            "GEM": "supports",
+            "GFS": "clear",
+            "ECMWF": "clear",
+            "GEM": "clear",
             "ICON": "unknown"
           },
-          "supporting_models": 3,
+          "supporting_models": 0,
           "unknown_models": 1,
           "total_models": 4,
-          "support_pct": 75.0,
-          "possible_support_pct": 100.0
+          "support_pct": null,
+          "possible_support_pct": 25.0
         },
         {
           "captured_at": "2026-11-29T10:28:12.335124+00:00",
@@ -4434,31 +4434,31 @@
           "end_date": "2026-12-07",
           "models": {
             "GFS": "supports",
-            "ECMWF": "supports",
-            "GEM": "supports",
+            "ECMWF": "clear",
+            "GEM": "clear",
             "ICON": "unknown"
           },
-          "supporting_models": 3,
+          "supporting_models": 1,
           "unknown_models": 1,
           "total_models": 4,
-          "support_pct": 75.0,
-          "possible_support_pct": 100.0
+          "support_pct": 25.0,
+          "possible_support_pct": 50.0
         },
         {
           "captured_at": "2026-11-29T10:28:12.335124+00:00",
           "start_date": "2026-12-08",
           "end_date": "2026-12-08",
           "models": {
-            "GFS": "supports",
-            "ECMWF": "supports",
+            "GFS": "clear",
+            "ECMWF": "clear",
             "GEM": "unknown",
             "ICON": "unknown"
           },
-          "supporting_models": 2,
+          "supporting_models": 0,
           "unknown_models": 2,
           "total_models": 4,
-          "support_pct": 50.0,
-          "possible_support_pct": 100.0
+          "support_pct": null,
+          "possible_support_pct": 50.0
         },
         {
           "captured_at": "2026-11-29T10:28:12.335124+00:00",
@@ -4481,16 +4481,16 @@
           "start_date": "2026-12-10",
           "end_date": "2026-12-10",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "unknown",
             "GEM": "unknown",
             "ICON": "unknown"
           },
-          "supporting_models": 1,
+          "supporting_models": 0,
           "unknown_models": 3,
           "total_models": 4,
-          "support_pct": 25.0,
-          "possible_support_pct": 100.0
+          "support_pct": null,
+          "possible_support_pct": 75.0
         }
       ],
       "start_date": "2026-12-03",
@@ -5085,32 +5085,32 @@
           "start_date": "2026-12-03",
           "end_date": "2026-12-03",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "clear",
-            "GEM": "supports",
+            "GEM": "clear",
             "ICON": "clear"
           },
-          "supporting_models": 2,
+          "supporting_models": 0,
           "unknown_models": 0,
           "total_models": 4,
-          "support_pct": 50.0,
-          "possible_support_pct": 50.0
+          "support_pct": 0.0,
+          "possible_support_pct": 0.0
         },
         {
           "captured_at": "2026-11-29T10:28:12.335124+00:00",
           "start_date": "2026-12-04",
           "end_date": "2026-12-04",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "clear",
-            "GEM": "supports",
-            "ICON": "supports"
+            "GEM": "clear",
+            "ICON": "clear"
           },
-          "supporting_models": 3,
+          "supporting_models": 0,
           "unknown_models": 0,
           "total_models": 4,
-          "support_pct": 75.0,
-          "possible_support_pct": 75.0
+          "support_pct": 0.0,
+          "possible_support_pct": 0.0
         }
       ],
       "start_date": "2026-12-03",
@@ -5669,48 +5669,48 @@
           "start_date": "2026-12-06",
           "end_date": "2026-12-06",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "clear",
-            "GEM": "supports",
+            "GEM": "clear",
             "ICON": "unknown"
           },
-          "supporting_models": 2,
+          "supporting_models": 0,
           "unknown_models": 1,
           "total_models": 4,
-          "support_pct": 50.0,
-          "possible_support_pct": 75.0
+          "support_pct": null,
+          "possible_support_pct": 25.0
         },
         {
           "captured_at": "2026-11-29T10:28:12.335124+00:00",
           "start_date": "2026-12-07",
           "end_date": "2026-12-07",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "clear",
             "GEM": "clear",
             "ICON": "unknown"
           },
-          "supporting_models": 1,
+          "supporting_models": 0,
           "unknown_models": 1,
           "total_models": 4,
-          "support_pct": 25.0,
-          "possible_support_pct": 50.0
+          "support_pct": null,
+          "possible_support_pct": 25.0
         },
         {
           "captured_at": "2026-11-29T10:28:12.335124+00:00",
           "start_date": "2026-12-08",
           "end_date": "2026-12-08",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "clear",
             "GEM": "unknown",
             "ICON": "unknown"
           },
-          "supporting_models": 1,
+          "supporting_models": 0,
           "unknown_models": 2,
           "total_models": 4,
-          "support_pct": 25.0,
-          "possible_support_pct": 75.0
+          "support_pct": null,
+          "possible_support_pct": 50.0
         }
       ],
       "start_date": "2026-12-06",
@@ -6634,16 +6634,16 @@
           "start_date": "2026-12-10",
           "end_date": "2026-12-10",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "unknown",
             "GEM": "unknown",
             "ICON": "unknown"
           },
-          "supporting_models": 1,
+          "supporting_models": 0,
           "unknown_models": 3,
           "total_models": 4,
-          "support_pct": 25.0,
-          "possible_support_pct": 100.0
+          "support_pct": null,
+          "possible_support_pct": 75.0
         }
       ],
       "start_date": "2026-12-10",
@@ -7009,16 +7009,16 @@
           "start_date": "2026-12-13",
           "end_date": "2026-12-13",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "unknown",
             "GEM": "unknown",
             "ICON": "unknown"
           },
-          "supporting_models": 1,
+          "supporting_models": 0,
           "unknown_models": 3,
           "total_models": 4,
-          "support_pct": 25.0,
-          "possible_support_pct": 100.0
+          "support_pct": null,
+          "possible_support_pct": 75.0
         }
       ],
       "start_date": "2026-12-13",
@@ -7180,16 +7180,16 @@
           "start_date": "2026-12-13",
           "end_date": "2026-12-13",
           "models": {
-            "GFS": "supports",
+            "GFS": "clear",
             "ECMWF": "unknown",
             "GEM": "unknown",
             "ICON": "unknown"
           },
-          "supporting_models": 1,
+          "supporting_models": 0,
           "unknown_models": 3,
           "total_models": 4,
-          "support_pct": 25.0,
-          "possible_support_pct": 100.0
+          "support_pct": null,
+          "possible_support_pct": 75.0
         }
       ],
       "start_date": "2026-12-13",
@@ -8708,15 +8708,15 @@
           "end_date": "2026-12-07",
           "models": {
             "GFS": "supports",
-            "ECMWF": "supports",
-            "GEM": "supports",
+            "ECMWF": "clear",
+            "GEM": "clear",
             "ICON": "unknown"
           },
-          "supporting_models": 3,
+          "supporting_models": 1,
           "unknown_models": 1,
           "total_models": 4,
-          "support_pct": 75.0,
-          "possible_support_pct": 100.0
+          "support_pct": 25.0,
+          "possible_support_pct": 50.0
         }
       ],
       "start_date": "2026-12-07",
@@ -9203,16 +9203,16 @@
           "start_date": "2026-12-08",
           "end_date": "2026-12-08",
           "models": {
-            "GFS": "supports",
-            "ECMWF": "supports",
+            "GFS": "clear",
+            "ECMWF": "clear",
             "GEM": "unknown",
             "ICON": "unknown"
           },
-          "supporting_models": 2,
+          "supporting_models": 0,
           "unknown_models": 2,
           "total_models": 4,
-          "support_pct": 50.0,
-          "possible_support_pct": 100.0
+          "support_pct": null,
+          "possible_support_pct": 50.0
         }
       ],
       "start_date": "2026-12-08",
