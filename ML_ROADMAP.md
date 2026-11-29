@@ -165,3 +165,30 @@ ensemble spread, and mslp/z500 at the 10 synoptic points.
 recorded): t925, t800, t700, t600, q700, w850, w700 (omega) and pwat, five members, every 12 h to +72 h
 (two values per storm day). About 25 s per initialization; ~600 per run. When complete: remove the
 schedule, then rerun the heavy-snow test (`storm_total_heavy` metrics) with these predictors added.
+
+Completed 2026-11-29: 3,919 / 3,925 inits complete; 6 lack one member's source file on NOAA S3 (404)
+and stay incomplete. Schedule removed (manual dispatch only).
+
+## Vertical-profile heavy-snow test (2026-11-29)
+
+`scripts/storm_total_vertical.py` → `data/storm_total_vertical/`. Paired leave-one-winter-out on all 4,431
+station-events (141 stations, 342 storms, 25 with a station ≥ 4"), base 13 features vs base + 10 profile
+features (warm layer aloft, precip-weighted t925/t700/t600, q700, min omega 700/850, pwat), fixed before
+any result was seen. Same folds, hyperparameters, regime (cold precip ≥ 5.08 mm) and station-events.
+
+| model | storm ≥4" hits / misses / false alarms | CSI | regime storm-wtd MAE | all storm-wtd MAE |
+|---|---|---|---|---|
+| 10:1 | 14 / 11 / 26 | 0.28 | 3.39 (2.5× too high) | 0.74 |
+| regime tree, base | 4 / 21 / 2 | 0.15 | 1.55 | 0.50 |
+| regime tree, + profiles | 8 / 17 / 3 | 0.29 | 1.38 | 0.45 |
+| general tree, + profiles | 6 / 19 / 2 | 0.22 | 1.26 | 0.43 |
+
+- Profiles minus base, storm-weighted MAE on observed ≥ 4": tree −0.62" (90% −1.00..−0.25), regime tree
+  −0.59" (−1.02..−0.13); all storms −0.07 / −0.05, both intervals below zero. 1–4" storms: no clear change.
+- In-regime P(≥4") classifier: Brier skill vs climatology 0.06 → 0.36; storm-bootstrap Brier difference
+  −0.051 (90% −0.112..+0.002, just touching zero). Forecasts of 25–75% verified at 60–64%, 75%+ at 89%
+  (n = 18): somewhat under-confident in the middle, so not usable as displayed probability without calibration.
+- First predictor change that clearly helps heavy storms: the profile model matches 10:1's CSI with 3 false
+  alarms instead of 26, but still misses 17 of 25 heavy storms. Sample is 25 heavy storms; research only,
+  nothing promoted. Next candidates: calibrate the classifier on held-out winters; test lead-time robustness
+  (init S−1) before any live use, which would also need profile fields extracted from live GEFS.

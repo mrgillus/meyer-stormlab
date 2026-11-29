@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "generated_at": "2026-11-29T05:58:33.417581+00:00",
+  "source": "data/storm_total_models/predictions.csv.gz",
+  "source_sha256": "d5e3f40156ce27548734d1f32db0203b0b755487066d29a90fff4c573be6bfb9",
+  "profile_snapshot_sha256": "136d5d1bd9cc69028b6496ab9d6f5dc98954bddb4b90db41e43834937b060d12",
+  "profile_inits_complete": 3919,
+  "method": "leave_one_winter_out_paired_feature_sets",
+  "station_events": 4431,
+  "skipped_no_profile_shard": 0,
+  "stations": 141,
+  "storms": 342,
+  "storms_with_a_station_ge4in": 25,
+  "regime_station_events": 733,
+  "feature_sets": {
+    "base": [
+      "days",
+      "precip_mean_mm",
+      "precip_member_max_mm",
+      "precip_member_min_mm",
+      "cold_precip_mm",
+      "marginal_precip_mm",
+      "cold_share",
+      "t2m_min_c",
+      "t850_min_c",
+      "t2m_pw_c",
+      "t850_pw_c",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "vertical": [
+      "days",
+      "precip_mean_mm",
+      "precip_member_max_mm",
+      "precip_member_min_mm",
+      "cold_precip_mm",
+      "marginal_precip_mm",
+      "cold_share",
+      "t2m_min_c",
+      "t850_min_c",
+      "t2m_pw_c",
+      "t850_pw_c",
+      "doy_sin",
+      "doy_cos",
+      "warm_layer_max_c",
+      "warm_layer_pw_c",
+      "warm_member_share",
+      "t925_pw_c",
+      "t700_pw_c",
+      "t600_pw_c",
+      "q700_max_gkg",
+      "w700_min",
+      "w850_min",
+      "pwat_max_mm"
+    ]
+  },
+  "tree_hyperparameters": {
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "random_state": 0
+  },
+  "classifier_hyperparameters": {
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0,
+    "random_state": 0
+  },
+  "ge4_contingency": {
+    "physical_10to1": {
+      "station": {
+        "hits": 123,
+        "misses": 43,
+        "false_alarms": 269,
+        "pod": 0.741,
+        "far": 0.686,
+        "csi": 0.283
+      },
+      "storm": {
+        "hits": 14,
+        "misses": 11,
+        "false_alarms": 26,
+        "pod": 0.56,
+        "far": 0.65,
+        "csi": 0.275
+      }
+    },
+    "tree_base": {
+      "station": {
+        "hits": 35,
+        "misses": 131,
+        "false_alarms": 29,
+        "pod": 0.211,
+        "far": 0.453,
+        "csi": 0.179
+      },
+      "storm": {
+        "hits": 6,
+        "misses": 19,
+        "false_alarms": 4,
+        "pod": 0.24,
+        "far": 0.4,
+        "csi": 0.207
+      }
+    },
+    "regime_tree_base": {
+      "station": {
+        "hits": 21,
+        "misses": 145,
+        "false_alarms": 16,
+        "pod": 0.127,
+        "far": 0.432,
+        "csi": 0.115
+      },
+      "storm": {
+        "hits": 4,
+        "misses": 21,
+        "false_alarms": 2,
+        "pod": 0.16,
+        "far": 0.333,
+        "csi": 0.148
+      }
+    },
+    "tree_vertical": {
+      "station": {
+        "hits": 75,
+        "misses": 91,
+        "false_alarms": 36,
+        "pod": 0.452,
+        "far": 0.324,
+        "csi": 0.371
+      },
+      "storm": {
+        "hits": 6,
+        "misses": 19,
+        "false_alarms": 2,
+        "pod": 0.24,
+        "far": 0.25,
+        "csi": 0.222
+      }
+    },
+    "regime_tree_vertical": {
+      "station": {
+        "hits": 75,
+        "misses": 91,
+        "false_alarms": 26,
+        "pod": 0.452,
+        "far": 0.257,
+        "csi": 0.391
+      },
+      "storm": {
+        "hits": 8,
+        "misses": 17,
+        "false_alarms": 3,
+        "pod": 0.32,
+        "far": 0.273,
+        "csi": 0.286
+      }
+    }
+  },
+  "in_regime": {
+    "physical_10to1": {
+      "n": 733,
+      "storms": 72,
+      "mae_in": 3.82,
+      "bias_in": 3.353,
+      "storm_weighted_mae_in": 3.392,
+      "ratio_pred_to_truth": 2.474
+    },
+    "tree_base": {
+      "n": 733,
+      "storms": 72,
+      "mae_in": 2.054,
+      "bias_in": -0.125,
+      "storm_weighted_mae_in": 1.58,
+      "ratio_pred_to_truth": 0.945
+    },
+    "regime_tree_base": {
+      "n": 733,
+      "storms": 72,
+      "mae_in": 2.006,
+      "bias_in": -0.423,
+      "storm_weighted_mae_in": 1.549,
+      "ratio_pred_to_truth": 0.814
+    },
+    "tree_vertical": {
+      "n": 733,
+      "storms": 72,
+      "mae_in": 1.527,
+      "bias_in": -0.084,
+      "storm_weighted_mae_in": 1.261,
+      "ratio_pred_to_truth": 0.963
+    },
+    "regime_tree_vertical": {
+      "n": 733,
+      "storms": 72,
+      "mae_in": 1.582,
+      "bias_in": -0.22,
+      "storm_weighted_mae_in": 1.381,
+      "ratio_pred_to_truth": 0.903
+    }
+  },
+  "all_storms": {
+    "physical_10to1": {
+      "n": 4431,
+      "storms": 342,
+      "mae_in": 0.85,
+      "bias_in": 0.643,
+      "storm_weighted_mae_in": 0.736,
+      "ratio_pred_to_truth": 2.252
+    },
+    "tree_base": {
+      "n": 4431,
+      "storms": 342,
+      "mae_in": 0.546,
+      "bias_in": 0.011,
+      "storm_weighted_mae_in": 0.498,
+      "ratio_pred_to_truth": 1.022
+    },
+    "regime_tree_base": {
+      "n": 4431,
+      "storms": 342,
+      "mae_in": 0.538,
+      "bias_in": -0.038,
+      "storm_weighted_mae_in": 0.496,
+      "ratio_pred_to_truth": 0.926
+    },
+    "tree_vertical": {
+      "n": 4431,
+      "storms": 342,
+      "mae_in": 0.447,
+      "bias_in": 0.009,
+      "storm_weighted_mae_in": 0.432,
+      "ratio_pred_to_truth": 1.018
+    },
+    "regime_tree_vertical": {
+      "n": 4431,
+      "storms": 342,
+      "mae_in": 0.456,
+      "bias_in": -0.013,
+      "storm_weighted_mae_in": 0.447,
+      "ratio_pred_to_truth": 0.974
+    }
+  },
+  "observed_ge4": {
+    "physical_10to1": {
+      "n": 166,
+      "storms": 25,
+      "mae_in": 3.0,
+      "bias_in": -0.184,
+      "storm_weighted_mae_in": 3.489,
+      "ratio_pred_to_truth": 0.974
+    },
+    "tree_base": {
+      "n": 166,
+      "storms": 25,
+      "mae_in": 4.614,
+      "bias_in": -4.514,
+      "storm_weighted_mae_in": 3.959,
+      "ratio_pred_to_truth": 0.374
+    },
+    "regime_tree_base": {
+      "n": 166,
+      "storms": 25,
+      "mae_in": 4.946,
+      "bias_in": -4.9,
+      "storm_weighted_mae_in": 4.194,
+      "ratio_pred_to_truth": 0.321
+    },
+    "tree_vertical": {
+      "n": 166,
+      "storms": 25,
+      "mae_in": 3.266,
+      "bias_in": -2.984,
+      "storm_weighted_mae_in": 3.342,
+      "ratio_pred_to_truth": 0.587
+    },
+    "regime_tree_vertical": {
+      "n": 166,
+      "storms": 25,
+      "mae_in": 3.495,
+      "bias_in": -3.357,
+      "storm_weighted_mae_in": 3.601,
+      "ratio_pred_to_truth": 0.535
+    }
+  },
+  "vertical_minus_base_storm_weighted_mae": {
+    "tree": {
+      "all": {
+        "storms": 342,
+        "mean_diff_in": -0.066,
+        "p05": -0.102,
+        "p95": -0.032,
+        "share_of_storms_improved": 0.5
+      },
+      "observed_1_4in": {
+        "storms": 61,
+        "mean_diff_in": -0.073,
+        "p05": -0.195,
+        "p95": 0.059,
+        "share_of_storms_improved": 0.623
+      },
+      "observed_ge_4in": {
+        "storms": 25,
+        "mean_diff_in": -0.617,
+        "p05": -1.002,
+        "p95": -0.245,
+        "share_of_storms_improved": 0.68
+      }
+    },
+    "regime_tree": {
+      "all": {
+        "storms": 342,
+        "mean_diff_in": -0.049,
+        "p05": -0.087,
+        "p95": -0.012,
+        "share_of_storms_improved": 0.503
+      },
+      "observed_1_4in": {
+        "storms": 61,
+        "mean_diff_in": 0.046,
+        "p05": -0.094,
+        "p95": 0.19,
+        "share_of_storms_improved": 0.541
+      },
+      "observed_ge_4in": {
+        "storms": 25,
+        "mean_diff_in": -0.593,
+        "p05": -1.024,
+        "p95": -0.134,
+        "share_of_storms_improved": 0.76
+      }
+    }
+  },
+  "p_ge4_reliability_in_regime": {
+    "base": {
+      "n": 733,
+      "event_rate": 0.192,
+      "brier": 0.16,
+      "brier_climatology": 0.17,
+      "brier_skill_score": 0.058,
+      "bins": [
+        {
+          "forecast": "0%-10%",
+          "n": 528,
+          "mean_forecast": 0.034,
+          "observed_freq": 0.134
+        },
+        {
+          "forecast": "10%-25%",
+          "n": 148,
+          "mean_forecast": 0.16,
+          "observed_freq": 0.372
+        },
+        {
+          "forecast": "25%-50%",
+          "n": 28,
+          "mean_forecast": 0.364,
+          "observed_freq": 0.036
+        },
+        {
+          "forecast": "50%-75%",
+          "n": 28,
+          "mean_forecast": 0.603,
+          "observed_freq": 0.464
+        },
+        {
+          "forecast": "75%-100%",
+          "n": 1,
+          "mean_forecast": 0.786,
+          "observed_freq": 1.0
+        }
+      ]
+    },
+    "vertical": {
+      "n": 733,
+      "event_rate": 0.192,
+      "brier": 0.109,
+      "brier_climatology": 0.17,
+      "brier_skill_score": 0.359,
+      "bins": [
+        {
+          "forecast": "0%-10%",
+          "n": 545,
+          "mean_forecast": 0.021,
+          "observed_freq": 0.079
+        },
+        {
+          "forecast": "10%-25%",
+          "n": 54,
+          "mean_forecast": 0.165,
+          "observed_freq": 0.185
+        },
+        {
+          "forecast": "25%-50%",
+          "n": 63,
+          "mean_forecast": 0.385,
+          "observed_freq": 0.603
+        },
+        {
+          "forecast": "50%-75%",
+          "n": 53,
+          "mean_forecast": 0.62,
+          "observed_freq": 0.642
+        },
+        {
+          "forecast": "75%-100%",
+          "n": 18,
+          "mean_forecast": 0.851,
+          "observed_freq": 0.889
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Negative vertical_minus_base = the profile fields help (storm-bootstrap 90% interval).",
+    "Same folds, hyperparameters and station-events for both feature sets; only predictors differ.",
+    "Profile features fixed before evaluation (see script docstring). Research only, nothing promoted."
+  ]
+}
