@@ -220,3 +220,23 @@ live use; live profile extraction not started.**
   ≥4" probability is neither stable nor calibratable, and all trained models still miss most heavy storms
   that 10:1 catches (at the cost of many false alarms). More heavy-storm cases (more stations, or a longer
   label record) matter more now than further model work. Nothing promoted.
+
+## More heavy-storm cases: 75–150 mi station ring (started 2026-11-29)
+
+Where heavy storms are lost (75 mi stations, GHCN): 82 distinct storms have a ≥ 4" daily report, but only
+~25 reach the labels. Per storm, best outcome: labeled 23, forecast dry ring not dry 38, incomplete reports 9,
+forecast dry/missing 5, outside train/validation/test seasons 4 (Jan–Mar 2000, Nov–Dec 2019), longer than
+3 days 2, no init 1. The dry ring is the clock-independence safeguard, so it stays; the season edge is a
+free +2 storms (Nov 11 and Dec 14–15 2019) to include in the next label build.
+
+Distinct storms with a ≥ 4" report by radius (stations with ≥ 400 usable cold-season reports): 75 mi 82,
+100 mi 100, 125 mi 123, 150 mi 147, 200 mi 179. 150 mi chosen: ~1.8× the storms for ~2.6× the points.
+
+`scripts/gefs_stations_wide.py` + `.github/workflows/gefs-stations-wide.yml`: 399 GHCN stations (75–150 mi,
+same quality rules, GHCN-Daily via its AWS mirror) on 224 GEFS grid points (stations sharing a nearest
+gridpoint in all 8 source grids share a point; grouping read from real GRIB messages). Each shard holds the
+core (t2m/t850/precip24 +24/48/72 h) and profile fields, using the existing modules' extract/validate code.
+~41 s and ~100 KB per init (~400 MB total), so shards and progress.json are committed to the data branch
+`archive/gefs-stations-wide`; manifest, station list and observations stay on main. When complete: remove
+the schedule, build labels for the ring (same storm_total_labels rules), and rerun storm_total_vertical and
+the checks on 75 mi + ring.
