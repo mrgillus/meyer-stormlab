@@ -25,6 +25,9 @@ def snapshot(stamp, snow=3.2, date=None, models=("GFS", "ECMWF")):
                         "temperature_2m_min": [34],
                         "temperature_2m_max": [45],
                     },
+                    "hourly": {"time": [day + f"T{h:02d}:00" for h in range(24)],
+                               "snowfall": [0.25] * 24, "temperature_2m": [30] * 24},
+                    "hourly_units": {"snowfall": "inch", "temperature_2m": "°F"},
                     "units": {
                         "snowfall_sum": "inch",
                         "precipitation_sum": "inch",
@@ -55,6 +58,22 @@ class EventWatchTests(unittest.TestCase):
         s["locations"]["Wentzville"]["GFS"]["units"]["snowfall_sum"] = "mystery"
         s["locations"]["Wentzville"]["ECMWF"]["daily"]["snowfall_sum"] = [None]
         self.assertEqual(watch.captured_signals(s), [])
+
+    def test_warm_snow_and_trace_rain_do_not_trigger(self):
+        s = snapshot(dt.datetime.now(watch.UTC).isoformat())
+        for m in s["locations"]["Wentzville"].values():
+            m["hourly"]["temperature_2m"] = [45] * 24
+            m["daily"]["rain_sum"] = [.01]
+            m["units"]["rain_sum"] = "inch"
+        self.assertEqual(watch.captured_signals(s), [])
+
+    def test_missing_hourly_snow_is_unknown(self):
+        s = snapshot(dt.datetime.now(watch.UTC).isoformat())
+        for m in s["locations"]["Wentzville"].values():
+            del m["hourly"]
+        self.assertEqual(watch.captured_signals(s), [])
+        day = s["locations"]["Wentzville"]["GFS"]["daily"]["time"][0]
+        self.assertEqual(watch.assess(s, "snow", day, day)["unknown_models"], 4)
 
     def test_conversion_and_cold_temperature(self):
         self.assertAlmostEqual(watch.normalized(2.54, "cm", "in"), 1)
@@ -127,7 +146,7 @@ class EventWatchTests(unittest.TestCase):
         stamp = dt.datetime.now(watch.UTC).isoformat()
         s = snapshot(stamp, snow=0)
         for m in s["locations"]["Wentzville"].values():
-            m["daily"].update(rain_sum=[.05], showers_sum=[.02], weather_code=[95],
+            m["daily"].update(rain_sum=[.35], showers_sum=[.32], weather_code=[95],
                               apparent_temperature_max=[106], apparent_temperature_min=[-2])
             m["units"].update(rain_sum="inch", showers_sum="inch", weather_code="wmo code",
                               apparent_temperature_max="°F", apparent_temperature_min="°F")
