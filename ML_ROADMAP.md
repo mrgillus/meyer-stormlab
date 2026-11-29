@@ -192,3 +192,31 @@ any result was seen. Same folds, hyperparameters, regime (cold precip ≥ 5.08 m
   alarms instead of 26, but still misses 17 of 25 heavy storms. Sample is 25 heavy storms; research only,
   nothing promoted. Next candidates: calibrate the classifier on held-out winters; test lead-time robustness
   (init S−1) before any live use, which would also need profile fields extracted from live GEFS.
+
+## Vertical-profile checks: calibration and one-day-earlier init (2026-11-29)
+
+`scripts/storm_total_vertical_checks.py` → `data/storm_total_vertical_checks/`. Outcome: **not ready for
+live use; live profile extraction not started.**
+
+- Calibration (Platt scaling fit only on inner leave-one-winter-out predictions from training winters,
+  method chosen in advance): made the P(≥4") classifier worse. Brier skill 0.36 → 0.28; calibrated minus raw
+  Brier +0.014 (90% +0.000..+0.028). Calibrated 50–75% forecasts verified 35%, 75%+ verified 63%. The
+  raw out-of-fold forecasts were already about as reliable as this sample allows; what calibration exposes
+  is that the classifier's behaviour shifts between folds.
+- Instability: refitting on storms of 1–2 days only (89% of station-events, 23 of 25 heavy storms) at the
+  same init cut Brier skill to 0.11 and regime-tree CSI to 0.21. The 0.36 headline leans on a few storms
+  (the 3 multi-day heavy storms score 0.56 alone), so it should not be quoted as a stable skill level.
+- One day earlier (same 3,954 station-events, 307 storms, 23 heavy), init S vs init S−1:
+
+  | model | storm ≥4" CSI, S | CSI, S−1 | obs ≥4" storm-wtd MAE, S | S−1 |
+  |---|---|---|---|---|
+  | 10:1 | 0.27 (12/11/21) | 0.24 (10/13/19) | 3.23 | 2.77 |
+  | regime tree, base | 0.13 | 0.08 | 4.13 | 4.28 |
+  | regime tree, + profiles | 0.21 | 0.12 | 3.92 | 3.90 |
+
+  Profiles still reduce heavy-storm error vs base at both inits (S: −0.21", 90% −0.55..+0.13; S−1:
+  −0.38", −0.74..−0.05), but P(≥4") Brier skill falls to about zero a day out (raw −0.01, calibrated 0.05).
+- Takeaway: the profile fields carry real signal for heavy-storm amounts, but with ~25 heavy storms the
+  ≥4" probability is neither stable nor calibratable, and all trained models still miss most heavy storms
+  that 10:1 catches (at the cost of many false alarms). More heavy-storm cases (more stations, or a longer
+  label record) matter more now than further model work. Nothing promoted.
