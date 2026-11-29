@@ -63,7 +63,9 @@ def calibrated_oof(X, y, seasons, inside):
             continue
         inner = raw_oof(X, y, seasons, inside, seasons != g)
         ok = np.isfinite(inner)
-        lr = LogisticRegression(C=1e6).fit(logit(inner[ok])[:, None], y[ok])
+        if len(set(y[ok])) < 2:      # no heavy case in the inner predictions: no calibrator, winter left unscored
+            continue
+        lr =LogisticRegression(C=1e6).fit(logit(inner[ok])[:, None], y[ok])
         cal[te] = lr.predict_proba(logit(raw[te])[:, None])[:, 1]
     return raw, cal
 
@@ -98,6 +100,7 @@ def brier_boot(a, b, y, storms, rng):
 
 
 def prob_summary(p, y, base):
+    """Reliability on finite forecasts; n says how many were scored."""
     r = H.reliability(p, y.astype(bool), base)
     r["ece"] = ece(p, y)
     return r
@@ -121,6 +124,7 @@ def calibration_check(rows, rng):
         r["p_ge4_raw"] = None if not np.isfinite(a) else round(float(a), 3)
         r["p_ge4_calibrated"] = None if not np.isfinite(b) else round(float(b), 3)
     return dict(raw=prob_summary(raw, y, base), calibrated=prob_summary(cal, y, base),
+                raw_where_calibrated=prob_summary(np.where(np.isfinite(cal), raw, np.nan), y, base),
                 calibrated_minus_raw_brier=brier_boot(cal, raw, y, storms, rng))
 
 

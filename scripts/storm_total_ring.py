@@ -164,7 +164,9 @@ def lead_test(rows0, rows1, rng):
             observed_ge4={m: M.metrics(rows, m, H.HEAVY_IN, math.inf) for m in models},
             all_storms={m: M.metrics(rows, m, 0, math.inf) for m in models},
             vertical_minus_base_obs_ge4=M.bootstrap_diff(rows, "regime_tree_vertical", "regime_tree_base", H.HEAVY_IN, math.inf, rng),
-            p_ge4_raw=C.prob_summary(raw, y, base), p_ge4_calibrated=C.prob_summary(cal, y, base))
+            p_ge4_raw=C.prob_summary(raw, y, base),
+            p_ge4_raw_where_calibrated=C.prob_summary(np.where(np.isfinite(cal), raw, np.nan), y, base),
+            p_ge4_calibrated=C.prob_summary(cal, y, base))
     return out
 
 
