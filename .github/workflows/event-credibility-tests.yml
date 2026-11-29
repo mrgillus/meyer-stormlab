@@ -1,0 +1,19 @@
+name: Event credibility regression tests
+on:
+  pull_request:
+    paths:
+      - 'scripts/event_watch.py'
+      - 'tests/test_event_watch.py'
+      - 'docs/index.html'
+      - '.github/workflows/event-credibility-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_event_watch.py' -v
