@@ -31,8 +31,8 @@ WATCH_NAMES = ("Alder", "Birch", "Cedar", "Dogwood", "Ember", "Flint", "Gale",
 THRESHOLDS = {
     "snow": ("snowfall_sum", 2.0, "gte", "in"),
     "light_snow": ("weather_code", 1, "gte", "signal"),
-    "rain": ("rain_sum", 0.01, "gte", "in"),
-    "showers": ("showers_sum", 0.01, "gte", "in"),
+    "rain": ("rain_sum", 0.25, "gte", "in"),
+    "showers": ("showers_sum", 0.25, "gte", "in"),
     "drizzle": ("weather_code", 1, "gte", "signal"),
     "ice": ("weather_code", 1, "gte", "signal"),
     "thunderstorm": ("weather_code", 1, "gte", "signal"),
@@ -151,6 +151,30 @@ def screen_value(kind, raw, unit, snapshot=None, place=None, date=None):
     return normalized(raw, unit, THRESHOLDS[kind][3])
 
 
+def screened_daily_value(kind, sample, raw, unit, snapshot, place, date):
+    value = screen_value(kind, raw, unit, snapshot, place, date)
+    if kind != "snow" or value is None or value < THRESHOLDS["snow"][1]:
+        return value
+    # Conservative accumulation screen, not a snow-depth prediction.
+    # Require coincident hourly snowfall and temperature; missing evidence is unknown.
+    hourly = sample.get("hourly") or {}
+    units = sample.get("hourly_units") or {}
+    rows = [(t, snow, temp) for t, snow, temp in zip(
+        hourly.get("time") or [], hourly.get("snowfall") or [],
+        hourly.get("temperature_2m") or []) if t[:10] == date]
+    if len(rows) != 24 or len({t for t, _, _ in rows}) != 24:
+        return None
+    supported = 0.0
+    for _, snow, temp in rows:
+        amount = normalized(snow, units.get("snowfall"), "in")
+        temperature = normalized(temp, units.get("temperature_2m"), "F")
+        if amount is None or temperature is None:
+            return None
+        if temperature <= 36:
+            supported += max(0, amount)
+    return min(value, supported)
+
+
 def captured_signals(snapshot):
     """For each kind, cluster consecutive calendar days across the metro."""
     recorded = parse_time(snapshot["retrieved_at"])
@@ -176,7 +200,7 @@ def captured_signals(snapshot):
                         continue
                     series = daily.get(field) or []
                     raw = series[idx] if idx < len(series) else None
-                    value = screen_value(kind, raw, units.get(field), snapshot, place, date)
+                    value = screened_daily_value(kind, sample, raw, units.get(field), snapshot, place, date)
                     if value is None:
                         continue
                     hit = value >= threshold if operation == "gte" else value <= threshold
@@ -319,7 +343,7 @@ def assess(snapshot, kind, start_date, end_date):
             daily, units = sample.get("daily") or {}, sample.get("units") or {}
             by_date = dict(zip(daily.get("time") or [], daily.get(field) or []))
             for date in dates:
-                value = screen_value(kind, by_date.get(date), units.get(field), snapshot, place, date)
+                value = screened_daily_value(kind, sample, by_date.get(date), units.get(field), snapshot, place, date)
                 if value is None:
                     complete = False
                 elif (value >= threshold if operation == "gte" else value <= threshold):
