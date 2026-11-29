@@ -31,3 +31,9 @@ def test_calibration_skips_winter_without_heavy_training_cases():
     X = np.column_stack([y + rng.normal(0, .3, 120), rng.normal(size=120)])
     raw, cal = C.calibrated_oof(X, y, seasons, np.ones(120, bool))
     assert np.isnan(cal[seasons == 2003]).all()
+
+
+def test_summaries_handle_nothing_scored():
+    p, y = np.full(4, np.nan), np.array([0, 1, 0, 0], float)
+    assert C.prob_summary(p, y, np.full(4, .25))["n"] == 0
+    assert C.brier_boot(p, p, y, np.arange(4), np.random.default_rng(0)) is None

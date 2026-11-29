@@ -89,6 +89,8 @@ def ece(p, y):
 def brier_boot(a, b, y, storms, rng):
     """Storm-bootstrap 90% interval of Brier(a) - Brier(b)."""
     ok = np.isfinite(a) & np.isfinite(b)
+    if not ok.any():
+        return None
     a, b, y, storms = a[ok], b[ok], y[ok], storms[ok]
     groups = [np.flatnonzero(storms == s) for s in np.unique(storms)]
     d = []
@@ -101,6 +103,8 @@ def brier_boot(a, b, y, storms, rng):
 
 def prob_summary(p, y, base):
     """Reliability on finite forecasts; n says how many were scored."""
+    if not np.isfinite(p).any():
+        return dict(n=0, brier_skill_score=None, ece=None, bins=[])
     r = H.reliability(p, y.astype(bool), base)
     r["ece"] = ece(p, y)
     return r
