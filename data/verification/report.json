@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T06:15:05.310856+00:00",
-  "source_latest_observation_capture": "2026-11-29T06:15:05.310856+00:00",
+  "generated_at": "2026-11-29T12:06:09.730949+00:00",
+  "source_latest_observation_capture": "2026-11-29T12:06:09.730949+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 82,
-  "reported_station_days": 433,
+  "reported_station_days": 437,
   "cases_reviewed": 10,
   "cases_with_daily_reports": 2,
   "cases_scored": 2,
@@ -1861,7 +1861,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 12,
+        "stations_scored": 13,
         "stations_excluded": [
           {
             "station_id": "ACIS:101974",
@@ -1894,10 +1894,6 @@
           {
             "station_id": "ACIS:11375",
             "reason": "missing_report_2026-11-25"
-          },
-          {
-            "station_id": "ACIS:11385",
-            "reason": "missing_report_2026-11-28"
           },
           {
             "station_id": "ACIS:11398",
@@ -2050,93 +2046,93 @@
         ],
         "scores": {
           "GFS": {
-            "n": 12,
-            "mae_in": 0.255,
-            "bias_in": -0.006,
-            "rmse_in": 0.32
+            "n": 13,
+            "mae_in": 0.24,
+            "bias_in": -0.01,
+            "rmse_in": 0.308
           },
           "ECMWF": {
-            "n": 12,
-            "mae_in": 0.324,
-            "bias_in": -0.022,
-            "rmse_in": 0.446
+            "n": 13,
+            "mae_in": 0.325,
+            "bias_in": 0.006,
+            "rmse_in": 0.438
           },
           "GEM": {
-            "n": 12,
-            "mae_in": 0.613,
-            "bias_in": -0.543,
-            "rmse_in": 0.667
+            "n": 13,
+            "mae_in": 0.595,
+            "bias_in": -0.53,
+            "rmse_in": 0.65
           },
           "ICON": {
-            "n": 12,
-            "mae_in": 0.924,
-            "bias_in": 0.924,
-            "rmse_in": 0.983
+            "n": 13,
+            "mae_in": 0.936,
+            "bias_in": 0.936,
+            "rmse_in": 0.99
           },
           "model_mean": {
-            "n": 12,
+            "n": 13,
             "mae_in": 0.244,
-            "bias_in": 0.088,
-            "rmse_in": 0.353
+            "bias_in": 0.1,
+            "rmse_in": 0.346
           }
         },
         "threshold_contingency": {
           "ECMWF@0.25": {
-            "hits": 12,
+            "hits": 13,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "ECMWF@1.0": {
-            "hits": 11,
+            "hits": 12,
             "misses": 0,
             "false_alarms": 1,
             "correct_nulls": 0
           },
           "GEM@0.25": {
-            "hits": 12,
+            "hits": 13,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "GEM@1.0": {
-            "hits": 10,
+            "hits": 11,
             "misses": 1,
             "false_alarms": 1,
             "correct_nulls": 0
           },
           "GFS@0.25": {
-            "hits": 12,
+            "hits": 13,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "GFS@1.0": {
-            "hits": 11,
+            "hits": 12,
             "misses": 0,
             "false_alarms": 1,
             "correct_nulls": 0
           },
           "ICON@0.25": {
-            "hits": 12,
+            "hits": 13,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "ICON@1.0": {
-            "hits": 11,
+            "hits": 12,
             "misses": 0,
             "false_alarms": 1,
             "correct_nulls": 0
           },
           "model_mean@0.25": {
-            "hits": 12,
+            "hits": 13,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "model_mean@1.0": {
-            "hits": 11,
+            "hits": 12,
             "misses": 0,
             "false_alarms": 1,
             "correct_nulls": 0
@@ -2374,6 +2370,53 @@
                 "forecast_in": 1.993,
                 "clock_ambiguity_in": 0.002,
                 "error_in": -0.067,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:11385",
+            "station_name": "ST LOUIS SPIRIT OF ST LOUIS AP",
+            "town": "Wildwood",
+            "distance_mi": 6.9,
+            "observed_in": 1.75,
+            "observed_upper_in": 1.75,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-11-25",
+              "2026-11-26",
+              "2026-11-27",
+              "2026-11-28"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 1.692,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.058,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 2.087,
+                "clock_ambiguity_in": 0.008,
+                "error_in": 0.337,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 1.37,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.38,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 2.822,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 1.072,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 1.993,
+                "clock_ambiguity_in": 0.002,
+                "error_in": 0.243,
                 "clock_independent": true
               }
             }
@@ -3215,7 +3258,7 @@
         }
       ],
       "station_count": 61,
-      "daily_report_count": 140,
+      "daily_report_count": 144,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-11-26T04:40:09.413279+00:00",
