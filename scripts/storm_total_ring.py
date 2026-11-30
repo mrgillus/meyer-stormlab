@@ -61,7 +61,10 @@ def load_wide():
             a = np.array([[look[(mem, lead, f)] for mem in L.MEMBERS] for f in L.STATION_FIELDS], float)
             if np.isfinite(a).all() and (a[2] > -0.001).all():
                 core.setdefault(init, {})[lead] = a
-        prof[init] = {(r["member"], r["step_hours"], r["field"]): r["values"] for r in s["profile_rows"]}
+        # float64 arrays, not lists: ~3,900 inits x 240 rows x 224 points does not fit in memory as Python floats.
+        # A row with any null is left out, so features needing it are treated as missing.
+        prof[init] = {(r["member"], r["step_hours"], r["field"]): np.asarray(r["values"], float)
+                      for r in s["profile_rows"] if None not in r["values"]}
     return m, core, prof, digest.hexdigest()
 
 
