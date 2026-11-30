@@ -1,11 +1,10 @@
 name: Wide station ring GEFS extension
 # Backfills core + profile GEFS fields at the 75–150 mi station ring (scripts/gefs_stations_wide.py).
 # Shards are large, so they are committed to the data branch archive/gefs-stations-wide, not main.
-# Remove the schedule once progress.json shows complete >= total (or all remaining exhausted).
+# Backfill finished 2026-11-30: 3,916 of 3,925 inits complete, 9 exhausted. Schedule removed;
+# run by hand only if new inits must be added.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '13,33,53 * * * *'
 permissions:
   contents: read
 concurrency:
