@@ -1,17 +1,41 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T06:38:49.584648+00:00",
-  "source_latest_observation_capture": "2026-11-30T06:38:49.584648+00:00",
+  "generated_at": "2026-11-30T12:26:55.623939+00:00",
+  "source_latest_observation_capture": "2026-11-30T12:26:55.623939+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 85,
-  "reported_station_days": 517,
-  "cases_reviewed": 10,
+  "reported_station_days": 521,
+  "cases_reviewed": 11,
   "cases_with_daily_reports": 3,
   "cases_scored": 2,
   "verification_policy": "daily errors fail closed; snow/precipitation events scored only as clock-independent event totals (event_totals.py)",
   "events": [
+    {
+      "event_id": "fog-20261130",
+      "kind": "fog",
+      "title": "Fog signal",
+      "forecast_dates": {
+        "start": "2026-11-30",
+        "end": "2026-11-30"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
     {
       "event_id": "showers-20261129",
       "kind": "showers",
@@ -149,7 +173,7 @@
           },
           {
             "station_id": "ACIS:11385",
-            "reason": "missing_report_2026-11-29"
+            "reason": "missing_report_2026-11-30"
           },
           {
             "station_id": "ACIS:11391",
@@ -157,7 +181,7 @@
           },
           {
             "station_id": "ACIS:11398",
-            "reason": "missing_report_2026-11-29"
+            "reason": "missing_report_2026-11-30"
           },
           {
             "station_id": "ACIS:11400",
@@ -237,7 +261,7 @@
           },
           {
             "station_id": "ACIS:47",
-            "reason": "missing_report_2026-11-29"
+            "reason": "missing_report_2026-11-30"
           },
           {
             "station_id": "ACIS:51821",
@@ -570,6 +594,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:47",
+          "station_name": "CAHOKIA ST LOUIS DOWNTOWN AP",
+          "near_town": "St. Louis",
+          "distance_to_near_town_mi": 5.1,
+          "reported_date": "2026-11-29",
+          "value_in": 0.63,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "24",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:96000",
           "station_name": "MARYLAND HEIGHTS 1.2 ESE",
           "near_town": "St. Charles",
@@ -625,6 +660,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:11385",
+          "station_name": "ST LOUIS SPIRIT OF ST LOUIS AP",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 6.9,
+          "reported_date": "2026-11-29",
+          "value_in": 0.93,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "24",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:115193",
           "station_name": "BETHALTO 0.9 NW",
           "near_town": "Alton",
@@ -633,6 +679,17 @@
           "value_in": 0.43,
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "8",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:11398",
+          "station_name": "ST LOUIS LAMBERT INTL AIRPORT",
+          "near_town": "St. Charles",
+          "distance_to_near_town_mi": 7.1,
+          "reported_date": "2026-11-29",
+          "value_in": 1.0,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "24",
           "measurement_interval_verified": false
         },
         {
@@ -724,6 +781,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:29373",
+          "station_name": "ST CHARLES COUNTY AP",
+          "near_town": "St. Charles",
+          "distance_to_near_town_mi": 10.4,
+          "reported_date": "2026-11-29",
+          "value_in": 0.78,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "24",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:117319",
           "station_name": "LEBANON 1.6 SSE",
           "near_town": "Belleville",
@@ -799,54 +867,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "5",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:109288",
-          "station_name": "ST CLAIR 3W",
-          "near_town": "Washington",
-          "distance_to_near_town_mi": 14.3,
-          "reported_date": "2026-11-29",
-          "value_in": 0.83,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:99360",
-          "station_name": "EDWARDSVILLE 1.2 ENE",
-          "near_town": "Alton",
-          "distance_to_near_town_mi": 14.3,
-          "reported_date": "2026-11-29",
-          "value_in": 0.23,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:76988",
-          "station_name": "CEDAR HILL 2.6 N",
-          "near_town": "Wildwood",
-          "distance_to_near_town_mi": 14.4,
-          "reported_date": "2026-11-29",
-          "value_in": 0.49,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:96180",
-          "station_name": "MARYVILLE 1.4 ENE",
-          "near_town": "Belleville",
-          "distance_to_near_town_mi": 14.8,
-          "reported_date": "2026-11-29",
-          "value_in": 0.44,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
         }
       ],
-      "station_count": 48,
-      "daily_report_count": 48,
+      "station_count": 52,
+      "daily_report_count": 52,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-11-28T16:24:35.301268+00:00",
