@@ -181,13 +181,21 @@ def validate(s, m):
     return s
 
 
+def summary(s):
+    """What plan/publish need from a validated shard, without its values (all shards at once exceed runner memory)."""
+    return dict(attempts=s["attempts"], core_complete=s["core_complete"],
+                core_keys={(r["member"], r["lead_hours"], r["field"]) for r in s["core_rows"]},
+                profile_keys={(r["member"], r["step_hours"], r["field"]) for r in s["profile_rows"]})
+
+
 def load(m):
+    """{date: summary} for every shard, each fully validated and then released."""
     out = {}
     for p in DATA.glob("shards/*/*.json.gz"):
         s = validate(b.read(p), m)
         if p != path(s["date"]):
             raise ValueError("Shard path mismatch")
-        out[s["date"]] = s
+        out[s["date"]] = summary(s)
     return out
 
 
@@ -268,15 +276,14 @@ def publish():
         if prev and prev["attempts"] >= s["attempts"]:
             continue
         if prev:
-            keys = lambda x: ({(r["member"], r["lead_hours"], r["field"]) for r in x["core_rows"]},
-                              {(r["member"], r["step_hours"], r["field"]) for r in x["profile_rows"]})
-            (a1, a2), (b1, b2) = keys(prev), keys(s)
-            if not (a1 <= b1 and a2 <= b2):
+            new = summary(s)
+            if not (prev["core_keys"] <= new["core_keys"] and prev["profile_keys"] <= new["profile_keys"]):
                 raise ValueError("Checkpoint would lose rows")
         b.save(path(date), s)
+        old[date] = summary(s)
     if not received:
         raise ValueError("No checkpoints recovered")
-    shards = load(m)
+    shards = old
     b.atomic_json(DATA / "progress.json", dict(
         generated_at=dt.datetime.now(dt.timezone.utc).isoformat(), fingerprint=m["fingerprint"],
         points=len(m["points"]), stations=len(m["stations"]),
