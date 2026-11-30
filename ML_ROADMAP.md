@@ -288,3 +288,31 @@ Storm ≥4" contingency (hits / misses / false alarms, CSI):
   storms that a plain 10:1 ratio catches. Research only; nothing promoted. Next candidates (not started):
   train on the combined set and score the 75 mi stations, and address heavy-storm under-prediction
   (e.g. quantile or tail-weighted loss), before any live profile extraction.
+
+## Training on all stations, and tail weighting (2026-11-30)
+
+`scripts/storm_total_transfer.py` → `data/storm_total_ring/transfer_report.json`. Design committed before
+running (a1f8bfae): score the 75 mi station-events with the regime tree (base + profile features, same
+folds and hyperparameters) trained on (1) 75 mi rows only, (2) all 540 stations, (3) all stations with
+training weight 1 + observed inches. Arm 1 reproduces the earlier 75 mi result exactly (3.64", 9/18/4).
+
+Scored at the 75 mi stations (360 storms, 27 with a station ≥ 4"):
+
+| model | storm ≥4" hits/misses/false alarms | CSI | storm-wtd MAE all | ≥4" | ≥4" pred/truth |
+|---|---|---|---|---|---|
+| 10:1 | 16/11/28 | 0.29 | 0.73 | 3.41 | 0.97 |
+| trained on 75 mi | 9/18/4 | 0.29 | 0.43 | 3.64 | 0.52 |
+| trained on all stations | 10/17/5 | 0.31 | 0.37 | 3.21 | 0.68 |
+| all stations, weighted | 14/13/5 | 0.44 | 0.45 | 2.68 | 0.72 |
+
+- **More stations help the 75 mi forecasts**: all-stations minus 75-mi-only, heavy storms −0.43" (90%
+  −0.63..−0.24), all storms −0.06" (−0.09..−0.04), 1–4" no change. No downside seen.
+- **Tail weighting trades ordinary-storm accuracy for heavy-storm skill**: weighted minus unweighted,
+  heavy storms −0.53" (−0.72..−0.33) and CSI 0.31 → 0.44, beating 10:1's 0.29 with 5 false alarms instead
+  of 28; but all storms +0.08" (+0.06..+0.10) worse, overall forecast/observed 1.01 → 1.34 (small storms
+  over-forecast). Scored on all 540 stations the pattern is the same: heavy −0.38" (−0.50..−0.26), CSI
+  0.37 → 0.46 vs 10:1 0.40 (11 vs 46 false alarms), all storms +0.10" worse.
+- Takeaway: train on all stations (clear win). Tail weighting is a heavy-storm tool, not a general
+  improvement; it should not replace the unweighted amount forecast. A candidate worth testing next is using
+  the weighted model only for the ≥4" flag while keeping the unweighted model for amounts. Still misses
+  about half of heavy storms. Research only; nothing promoted.
