@@ -169,9 +169,10 @@ class EventWatchTests(unittest.TestCase):
         groups = watch.group_events([snow,rain,wind])
         self.assertEqual(len(groups), 2)
         group = groups[0]
-        self.assertEqual(group["name"], "Dogwood")
+        self.assertEqual(group["name"], watch.EVENT_NAMES[0])
+        self.assertEqual(groups[1]["name"], watch.EVENT_NAMES[1])
         self.assertEqual(group["mode_ids"], ["rain-1","snow-1"])
-        self.assertEqual(group["aliases"], ["Alder"])
+        self.assertEqual(group["former_names"], [])
         rain["status"] = "not_in_latest_capture"
         updated = watch.group_events([snow,rain,wind], groups)
         self.assertEqual(updated[0]["id"], group["id"])
@@ -181,6 +182,29 @@ class EventWatchTests(unittest.TestCase):
         self.assertEqual(len(split), 3)
         self.assertEqual(split[0]["id"], group["id"])
         self.assertEqual(len({g["name"] for g in split}), 3)
+        self.assertEqual(split[0]["name"], group["name"])
+
+    def test_event_names_never_repeat_or_get_numbered(self):
+        names = watch.EVENT_NAMES
+        self.assertEqual(len(set(names)), len(names))
+        self.assertEqual([n[0] for n in names[:3]], ["A", "B", "C"])
+        def mode(id, start):
+            return dict(id=id, name=id, kind="snow", start_date=start, end_date=start,
+                        first_seen="2026-11-24T12:00:00Z", last_seen="2026-11-25T12:00:00Z",
+                        priority="notable", status="in_latest_capture")
+        # A retired name (used by an event that has since aged out) is never handed out again.
+        groups = watch.group_events([mode("a", "2026-12-01")], [], retired={names[0], names[1]})
+        self.assertEqual(groups[0]["name"], names[2])
+        # A legacy numbered repeat is replaced once; established names are kept.
+        prev = [dict(id="event-a", name="Birch 2", primary_mode_id="a", mode_ids=["a"], first_seen="x"),
+                dict(id="event-b", name="Cedar", primary_mode_id="b", mode_ids=["b"], first_seen="x")]
+        out = watch.group_events([mode("a", "2026-12-01"), mode("b", "2026-12-05")], prev, retired={"Birch"})
+        by = {g["id"]: g for g in out}
+        self.assertEqual(by["event-b"]["name"], "Cedar")
+        self.assertEqual(by["event-a"]["name"], names[0])
+        self.assertEqual(by["event-a"]["former_names"], ["Birch 2"])
+        # Past the list, names are unused two-word pairs, still never numbered.
+        self.assertEqual(watch.next_event_name(set(names)), names[0] + " " + names[1])
 
     def test_daily_mode_support_does_not_spread_across_window(self):
         stamp = dt.datetime.now(watch.UTC).isoformat()
