@@ -23,6 +23,7 @@ import json
 import math
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor
+import dual_output as D
 import storm_total_heavy as H
 import storm_total_models as M
 import storm_total_ring as R
@@ -85,6 +86,9 @@ def main():
                   notes=["Negative a_minus_b = a better (storm-weighted MAE, storm-bootstrap 90% interval).",
                          "Regime-tree predictions (outside the regime: general tree), as regime_tree_vertical in storm_total_ring.",
                          "Research only; nothing promoted."])
+    report["dual_output"] = {"scored_75mi": D.summarize(inner_rows),
+                             "scored_all_stations": D.summarize(all_rows),
+                             "design": "Fixed unweighted accumulation and weighted >=4 inch signal; not calibrated probability."}
     OUT.write_text(json.dumps(report, indent=2, allow_nan=False, default=str) + "\n")
     return report
 
