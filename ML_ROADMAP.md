@@ -240,3 +240,51 @@ core (t2m/t850/precip24 +24/48/72 h) and profile fields, using the existing modu
 `archive/gefs-stations-wide`; manifest, station list and observations stay on main. When complete: remove
 the schedule, build labels for the ring (same storm_total_labels rules), and rerun storm_total_vertical and
 the checks on 75 mi + ring.
+
+## More heavy-storm cases: results (2026-11-30)
+
+Backfill finished 2026-11-30: 3,916 of 3,925 inits complete, 9 exhausted (no data after retries, left
+out, not filled); schedule removed. `scripts/storm_total_ring.py` → `data/storm_total_ring/` (labels,
+combined out-of-fold predictions, report.json). Same label rules, features, folds, hyperparameters,
+regime and storm clustering as the vertical test, plus the two edge winters (Jan–Mar 2000, Oct–Dec 2019,
+split "edge"), included by a decision made before any result was seen. 75 mi labels without the edge
+winters reproduce `data/storm_total_labels_stations` exactly (4,431 rows).
+
+| scope | station-events | storms | storms with a station ≥4" |
+|---|---|---|---|
+| 75 mi (141 stations) | 4,736 | 360 | 27 |
+| 75–150 mi ring (399 stations) | 15,337 | 593 | 69 |
+| both (540 stations) | 20,073 | 604 | 78 |
+
+The ring sees mostly the same weather systems as the 75 mi stations (604 storms in both vs 593 in the
+ring), so it is an independent replication on new stations, not on new storms. But 51 of its 69 heavy
+storms had no ≥4" report within 75 mi, so it roughly triples the heavy cases.
+
+Storm ≥4" contingency (hits / misses / false alarms, CSI):
+
+| model | 75 mi | ring | both |
+|---|---|---|---|
+| 10:1 | 16/11/28, 0.29 | 44/25/47, 0.38 | 50/28/46, 0.40 |
+| regime tree, base | 5/22/2, 0.17 | 22/47/10, 0.28 | 22/56/7, 0.26 |
+| regime tree, + profiles | 9/18/4, 0.29 | 29/40/7, 0.38 | 31/47/6, 0.37 |
+
+- **Profile benefit replicates on the ring.** Profiles minus base, storm-weighted MAE on observed ≥4"
+  storms (90% storm bootstrap): regime tree 75 mi −0.42" (−0.81..−0.02), ring −0.33" (−0.51..−0.15),
+  both −0.28" (−0.48..−0.08); general tree ring −0.24" (−0.42..−0.04). Smaller than the 75 mi estimate but
+  with intervals well clear of zero. All storms: about −0.05" in every scope. 1–4" storms: ring −0.11"
+  (−0.19..−0.04), 75 mi and combined not clear.
+- On the ring the profile regime tree matches 10:1's CSI (0.38) with 7 false alarms instead of 47, but
+  still misses 40 of 69 heavy storms that 10:1 catches 44 of.
+- In-regime P(≥4") Brier skill vs climatology, base → profiles: 75 mi 0.03 → 0.39, ring 0.22 → 0.30, both
+  0.26 → 0.33. Platt calibration again hurts at 75 mi (calibrated minus raw Brier +0.008, 90%
+  +0.001..+0.015) and is neutral on the ring and combined (intervals span zero). Calibration is not needed
+  at this sample size; the raw out-of-fold numbers are research output only, never displayed.
+- **One day earlier** (storms of 1–2 days, same station-events at both inits): on the ring, profiles still
+  beat base on heavy storms at S (−0.34", −0.58..−0.10) and S−1 (−0.29", −0.49..−0.06), and P(≥4") Brier
+  skill holds (raw 0.22 at S, 0.24 at S−1). At 75 mi skill a day out was ~0 before and is still weak
+  (0.02 raw). So the earlier "falls to zero a day out" result looks like a small-sample artefact.
+- Takeaway: with ~3× the heavy cases, the profile fields still help heavy-storm amounts, a day ahead
+  too, and the ≥4" classifier is steadier. Trees still under-forecast: they miss more than half of heavy
+  storms that a plain 10:1 ratio catches. Research only; nothing promoted. Next candidates (not started):
+  train on the combined set and score the 75 mi stations, and address heavy-storm under-prediction
+  (e.g. quantile or tail-weighted loss), before any live profile extraction.
