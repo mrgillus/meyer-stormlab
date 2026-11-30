@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import math
 import pathlib
+import re
 import statistics
 from collections import defaultdict
 from zoneinfo import ZoneInfo
@@ -23,10 +24,39 @@ SCHEMA = 1
 MODELS = ("GFS", "ECMWF", "GEM", "ICON")
 PLACES = ("Wentzville", "St. Louis", "St. Charles", "Affton", "Wildwood",
           "Washington", "Belleville", "Alton")
-WATCH_NAMES = ("Alder", "Birch", "Cedar", "Dogwood", "Ember", "Flint", "Gale",
-               "Hawthorn", "Indigo", "Juniper", "Kestrel", "Linden", "Maple",
-               "North", "Onyx", "Pine", "Quartz", "Raven", "Sable", "Thorn",
-               "Umber", "Vale", "Willow", "Xenia", "Yarrow", "Zephyr")
+# Event names: Missouri birds, trees, wildflowers and stones. No weather words
+# (an event called "Gale" that is only drizzle misleads) and no place names
+# (they read as locations). Handed out A-Z in rounds; a name is used once, ever.
+_NAMES_BY_LETTER = {
+    "A": ("Aster", "Avocet", "Agate", "Aspen", "Azalea", "Anise"),
+    "B": ("Bluebell", "Bobwhite", "Basswood", "Bergamot", "Bittern", "Buckeye", "Bunting"),
+    "C": ("Cardinal", "Clover", "Coneflower", "Chickadee", "Cypress", "Catalpa", "Crane"),
+    "D": ("Dahlia", "Dove", "Daisy", "Dunlin", "Damson", "Dewberry", "Dipper"),
+    "E": ("Egret", "Elm", "Elderberry", "Emerald", "Eider"),
+    "F": ("Finch", "Fern", "Foxglove", "Flicker", "Fennel", "Feldspar", "Falcon"),
+    "G": ("Goldenrod", "Grosbeak", "Garnet", "Ginkgo", "Grebe", "Gentian", "Granite"),
+    "H": ("Heron", "Hickory", "Hazel", "Harrier", "Heather", "Hemlock"),
+    "I": ("Iris", "Ibis", "Ivy", "Ironwood", "Iolite"),
+    "J": ("Jasper", "Jay", "Jasmine", "Jonquil", "Jade"),
+    "K": ("Killdeer", "Kingfisher", "Kinglet", "Kyanite"),
+    "L": ("Larkspur", "Lark", "Laurel", "Lupine", "Loon", "Lilac", "Lichen"),
+    "M": ("Magnolia", "Mallard", "Marigold", "Merlin", "Mica", "Mulberry", "Myrtle"),
+    "N": ("Nuthatch", "Nettle", "Nighthawk", "Nutmeg"),
+    "O": ("Oriole", "Osprey", "Oak", "Opal", "Orchid"),
+    "P": ("Pawpaw", "Plover", "Persimmon", "Primrose", "Phoebe", "Pecan", "Pyrite"),
+    "Q": ("Quail", "Quince"),
+    "R": ("Redbud", "Robin", "Ruby", "Redstart", "Rosemary"),
+    "S": ("Sassafras", "Sparrow", "Sycamore", "Sumac", "Swallow", "Sorrel", "Slate"),
+    "T": ("Tanager", "Thistle", "Trillium", "Tern", "Topaz", "Tamarack", "Teal"),
+    "V": ("Violet", "Vireo", "Verbena", "Veery"),
+    "W": ("Wren", "Walnut", "Warbler", "Waxwing", "Wisteria", "Wintergreen"),
+    "Y": ("Yucca", "Yellowthroat", "Yew"),
+    "Z": ("Zinnia", "Zircon"),
+}
+EVENT_NAMES = tuple(names[k] for k in range(max(map(len, _NAMES_BY_LETTER.values())))
+                    for _, names in sorted(_NAMES_BY_LETTER.items()) if k < len(names))
+assert len(set(EVENT_NAMES)) == len(EVENT_NAMES), "duplicate event name"
+REPEAT_NAME = re.compile(r"( \d+| \(split( \d+)?\))$")   # legacy "Birch 2" / "X (split)"
 # Screening criteria, not official warning thresholds or event probabilities.
 THRESHOLDS = {
     "snow": ("snowfall_sum", 2.0, "gte", "in"),
@@ -306,19 +336,22 @@ def upsert(events, item, stamp, used):
 
 
 def assign_names(events):
-    used = {e["name"] for e in events if e.get("name")}
-    number = 0
-    for event in sorted(events, key=lambda e: (e["first_seen"], e["id"])):
-        if event.get("name"):
-            continue
-        while True:
-            cycle, idx = divmod(number, len(WATCH_NAMES))
-            number += 1
-            name = WATCH_NAMES[idx] + (f" {cycle + 1}" if cycle else "")
-            if name not in used:
-                break
-        event["name"] = name
-        used.add(name)
+    """Hazard records get a plain descriptive label; only parent events get names."""
+    for event in events:
+        if not event.get("name"):
+            event["name"] = f"{event['title']} {event['start_date']}"
+
+
+def next_event_name(taken):
+    """First name never used before. After the list, two-word pairs of list names."""
+    for name in EVENT_NAMES:
+        if name not in taken:
+            return name
+    for first in EVENT_NAMES:
+        for second in EVENT_NAMES:
+            if first != second and f"{first} {second}" not in taken:
+                return f"{first} {second}"
+    raise RuntimeError("event names exhausted")
 
 
 def assess(snapshot, kind, start_date, end_date):
@@ -491,13 +524,17 @@ def update_assessments(events, captures):
         event["assessments"] = sorted(old.values(), key=lambda t: parse_time(t["captured_at"]))
 
 
-def group_events(summaries, previous=()):
+def group_events(summaries, previous=(), retired=()):
     """Date-overlap parent events; hazard records remain independent.
 
     Keep the previous parent identity when its members still overlap in time.
     If a window splits, the component containing the original primary mode
     keeps the name. Overlap is a regional association, not proof of a single
     physical weather system.
+
+    Names come from EVENT_NAMES and are never reused: `retired` holds every
+    name handed out before. A legacy repeat name ("Birch 2") is replaced once
+    by a fresh name and kept in former_names.
     """
     components = []
     for item in sorted((m for m in summaries if m["kind"] not in CONTEXT_ONLY_KINDS),
@@ -513,7 +550,8 @@ def group_events(summaries, previous=()):
     components.sort(key=lambda c: (not any(m["id"] in primary_ids for m in c["modes"]),
                                    c["modes"][0]["start_date"]))
     used = set()
-    reserved_names = {g["name"] for g in previous}
+    reserved_names = set(retired) | {g["name"] for g in previous}
+    reserved_names |= {n for g in previous for n in g.get("former_names", [])}
     reserved_ids = {g["id"] for g in previous}
     groups = []
     for comp in components:
@@ -533,15 +571,11 @@ def group_events(summaries, previous=()):
             primary_id = prior["primary_mode_id"]
             if primary_id not in member_ids:
                 primary_id = primary["id"]
+            if REPEAT_NAME.search(name):
+                name = next_event_name(reserved_names)
         else:
-            # A split or new event uses an unused child name and a fresh ID.
-            candidates = sorted(modes, key=lambda m: (m != primary, m["first_seen"], m["id"]))
-            chosen = next((m for m in candidates if m["name"] not in reserved_names), None)
-            name = chosen["name"] if chosen else primary["name"] + " (split)"
-            n = 2
-            while name in reserved_names:
-                name = primary["name"] + " (split " + str(n) + ")"
-                n += 1
+            # A split or new event gets a never-used name and a fresh ID.
+            name = next_event_name(reserved_names)
             gid = "event-" + primary["id"]
             n = 2
             while gid in reserved_ids:
@@ -556,14 +590,15 @@ def group_events(summaries, previous=()):
         status = ("in_latest_capture" if "in_latest_capture" in statuses else
                   "not_in_latest_capture" if "not_in_latest_capture" in statuses else
                   "forecast_window_passed")
-        aliases = {m["name"] for m in modes}
+        former = set()
         for g in matches:
-            aliases.add(g["name"])
-            aliases.update(g.get("aliases", []))
+            former.add(g["name"])
+            former.update(g.get("former_names", []))
+        former.discard(name)
         groups.append({
             "id": gid, "name": name, "primary_mode_id": primary_id,
             "mode_ids": sorted(member_ids),
-            "aliases": sorted(aliases - {name}),
+            "former_names": sorted(former),
             "start_date": min(m["start_date"] for m in modes),
             "end_date": max(m["end_date"] for m in modes),
             "first_seen": min(m["first_seen"] for m in modes),
@@ -652,7 +687,10 @@ def main():
                                    x["status"] == "forecast_window_passed",
                                    max(0, x["lead_days"]), -x["same_place_day_support"],
                                    -x["snapshots_seen"]))
-    groups = group_events(summarized, prior.get("event_groups", []))
+    retired = set(prior.get("retired_names", [])) | {
+        n for g in prior.get("event_groups", []) for n in [g["name"], *g.get("former_names", [])]}
+    groups = group_events(summarized, prior.get("event_groups", []), retired)
+    retired |= {n for g in groups for n in [g["name"], *g["former_names"]]}
     visible_groups = [g for g in groups if g["status"] != "forecast_window_passed"] + sorted(
         (g for g in groups if g["status"] == "forecast_window_passed"),
         key=lambda g: g["end_date"], reverse=True)[:40]
@@ -664,7 +702,7 @@ def main():
                 captures[-1] if captures else None, group,
                 [by_id[mid] for mid in group["mode_ids"]])
     catalog = {
-        "event_groups": groups,
+        "event_groups": groups, "retired_names": sorted(retired),
         "schema": SCHEMA, "updated_at": now.isoformat(),
         "processed_captures": sorted(processed), "anomaly_processed_captures": sorted(anomaly_processed), "events": events,
     }
