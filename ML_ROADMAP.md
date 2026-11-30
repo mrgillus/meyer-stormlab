@@ -316,3 +316,22 @@ Scored at the 75 mi stations (360 storms, 27 with a station ≥ 4"):
   improvement; it should not replace the unweighted amount forecast. A candidate worth testing next is using
   the weighted model only for the ≥4" flag while keeping the unweighted model for amounts. Still misses
   about half of heavy storms. Research only; nothing promoted.
+
+## Where heavy storms are lost (2026-11-30)
+
+`scripts/storm_total_miss_diagnostic.py` (descriptive, no fitting, from the combined ring predictions).
+For each of the 78 storms with a station ≥ 4", the largest forecast cold liquid × 10 over its heavy stations:
+
+| forecast liquid × 10 | storms | caught by regime tree + profiles | median max observed |
+|---|---|---|---|
+| < 2" | 14 | 0 | 4.5" |
+| 2–3" | 8 | 0 | 5.0" |
+| 3–4" | 15 | 3 | 5.2" |
+| ≥ 4" | 41 | 23 | 6.7" |
+
+- 22 of 78 heavy storms (28%) had GEFS ensemble-mean cold liquid below 3" at 10:1 at every heavy station:
+  precipitation-forecast misses that no snow-ratio model on these inputs can catch.
+- The room for model work is the 41 storms where forecast liquid already supported ≥ 4" (the unweighted
+  tree catches 23) and the 15 near-misses at 3–4".
+- PR #34/#35 (ChatGPT): the dual output (unweighted all-station amount + weighted ≥4" flag) reproduced in
+  CI digit for digit; see the review on #35.
