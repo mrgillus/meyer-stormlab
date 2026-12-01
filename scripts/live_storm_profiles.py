@@ -23,7 +23,12 @@ def extract(date, members, points, sources, records, decode):
             for field, (_, var, level, units, bounds) in sources.items():
                 try:
                     for part in ("a", "b"):
-                        url, index = records(date, member, lead, part)
+                        try:
+                            url, index = records(date, member, lead, part)
+                        except Exception:
+                            if part == "a":
+                                continue
+                            raise
                         matches = [r for r in index if r[2][3:6] == [var, level, f"{lead} hour fcst"] or
                                    tuple(r[2][3:6]) == (var, level, f"{lead} hour fcst")]
                         if len(matches) > 1:
