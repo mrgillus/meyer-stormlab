@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-01T07:39:00.517742+00:00",
-  "source_latest_observation_capture": "2026-12-01T07:39:00.517742+00:00",
+  "generated_at": "2026-12-01T13:26:36.836117+00:00",
+  "source_latest_observation_capture": "2026-12-01T13:26:36.836117+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 86,
-  "reported_station_days": 583,
+  "reported_station_days": 588,
   "cases_reviewed": 12,
   "cases_with_daily_reports": 3,
   "cases_scored": 3,
@@ -141,7 +141,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 26,
+        "stations_scored": 29,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -169,14 +169,6 @@
           },
           {
             "station_id": "ACIS:11375",
-            "reason": "missing_report_2026-11-30"
-          },
-          {
-            "station_id": "ACIS:11385",
-            "reason": "missing_report_2026-11-30"
-          },
-          {
-            "station_id": "ACIS:11398",
             "reason": "missing_report_2026-11-30"
           },
           {
@@ -222,10 +214,6 @@
           {
             "station_id": "ACIS:34085",
             "reason": "missing_report_2026-11-29"
-          },
-          {
-            "station_id": "ACIS:47",
-            "reason": "missing_report_2026-11-30"
           },
           {
             "station_id": "ACIS:51822",
@@ -290,96 +278,96 @@
         ],
         "scores": {
           "GFS": {
-            "n": 26,
-            "mae_in": 0.467,
-            "bias_in": -0.39,
-            "rmse_in": 0.534
+            "n": 29,
+            "mae_in": 0.458,
+            "bias_in": -0.37,
+            "rmse_in": 0.521
           },
           "ECMWF": {
-            "n": 26,
-            "mae_in": 0.411,
-            "bias_in": -0.39,
-            "rmse_in": 0.489
+            "n": 29,
+            "mae_in": 0.392,
+            "bias_in": -0.37,
+            "rmse_in": 0.471
           },
           "GEM": {
-            "n": 26,
-            "mae_in": 0.417,
-            "bias_in": -0.223,
-            "rmse_in": 0.48
+            "n": 29,
+            "mae_in": 0.401,
+            "bias_in": -0.214,
+            "rmse_in": 0.465
           },
           "ICON": {
-            "n": 26,
-            "mae_in": 0.344,
-            "bias_in": -0.145,
-            "rmse_in": 0.447
+            "n": 29,
+            "mae_in": 0.322,
+            "bias_in": -0.136,
+            "rmse_in": 0.426
           },
           "model_mean": {
-            "n": 26,
-            "mae_in": 0.409,
-            "bias_in": -0.287,
-            "rmse_in": 0.466
+            "n": 29,
+            "mae_in": 0.392,
+            "bias_in": -0.273,
+            "rmse_in": 0.45
           }
         },
         "threshold_contingency": {
           "ECMWF@0.25": {
-            "hits": 26,
+            "hits": 29,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "ECMWF@1.0": {
             "hits": 0,
-            "misses": 12,
+            "misses": 13,
             "false_alarms": 0,
-            "correct_nulls": 14
+            "correct_nulls": 16
           },
           "GEM@0.25": {
-            "hits": 26,
+            "hits": 29,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "GEM@1.0": {
             "hits": 4,
-            "misses": 8,
+            "misses": 9,
             "false_alarms": 4,
-            "correct_nulls": 10
+            "correct_nulls": 12
           },
           "GFS@0.25": {
-            "hits": 26,
+            "hits": 29,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "GFS@1.0": {
             "hits": 0,
-            "misses": 12,
+            "misses": 13,
             "false_alarms": 0,
-            "correct_nulls": 14
+            "correct_nulls": 16
           },
           "ICON@0.25": {
-            "hits": 26,
+            "hits": 29,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "ICON@1.0": {
             "hits": 0,
-            "misses": 12,
+            "misses": 13,
             "false_alarms": 3,
-            "correct_nulls": 11
+            "correct_nulls": 13
           },
           "model_mean@0.25": {
-            "hits": 26,
+            "hits": 29,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
           },
           "model_mean@1.0": {
             "hits": 0,
-            "misses": 12,
+            "misses": 13,
             "false_alarms": 0,
-            "correct_nulls": 14
+            "correct_nulls": 16
           }
         },
         "station_pairs": [
@@ -699,6 +687,51 @@
             }
           },
           {
+            "station_id": "ACIS:11385",
+            "station_name": "ST LOUIS SPIRIT OF ST LOUIS AP",
+            "town": "Wildwood",
+            "distance_mi": 6.9,
+            "observed_in": 0.93,
+            "observed_upper_in": 0.93,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-11-29",
+              "2026-11-30"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.606,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.324,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.705,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.225,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.803,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.127,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 0.831,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.099,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.736,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.194,
+                "clock_independent": true
+              }
+            }
+          },
+          {
             "station_id": "ACIS:11391",
             "station_name": "WELDON SPRING NWS",
             "town": "Wildwood",
@@ -739,6 +772,51 @@
                 "forecast_in": 0.736,
                 "clock_ambiguity_in": 0.0,
                 "error_in": -0.264,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:11398",
+            "station_name": "ST LOUIS LAMBERT INTL AIRPORT",
+            "town": "St. Charles",
+            "distance_mi": 7.1,
+            "observed_in": 1.0,
+            "observed_upper_in": 1.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-11-29",
+              "2026-11-30"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.465,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.535,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.579,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.421,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.535,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.465,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 0.827,
+                "clock_ambiguity_in": 0.004,
+                "error_in": -0.173,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.602,
+                "clock_ambiguity_in": 0.001,
+                "error_in": -0.398,
                 "clock_independent": true
               }
             }
@@ -1099,6 +1177,51 @@
                 "forecast_in": 0.881,
                 "clock_ambiguity_in": 0.0,
                 "error_in": -0.289,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:47",
+            "station_name": "CAHOKIA ST LOUIS DOWNTOWN AP",
+            "town": "St. Louis",
+            "distance_mi": 5.1,
+            "observed_in": 0.63,
+            "observed_upper_in": 0.63,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-11-29",
+              "2026-11-30"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.898,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.268,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.677,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.047,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.819,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.189,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 0.748,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.118,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.785,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.155,
                 "clock_independent": true
               }
             }
@@ -1796,6 +1919,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:5766",
+          "station_name": "ALTON - MELVIN PRICE L&D",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 2.5,
+          "reported_date": "2026-12-01",
+          "value_in": 0.0,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "5",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:54553",
           "station_name": "WASHINGTON 2.7 ESE",
           "near_town": "Washington",
@@ -2016,6 +2150,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:47",
+          "station_name": "CAHOKIA ST LOUIS DOWNTOWN AP",
+          "near_town": "St. Louis",
+          "distance_to_near_town_mi": 5.1,
+          "reported_date": "2026-11-30",
+          "value_in": 0.0,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "24",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:96000",
           "station_name": "MARYLAND HEIGHTS 1.2 ESE",
           "near_town": "St. Charles",
@@ -2036,32 +2181,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:64075",
-          "station_name": "FAIRVIEW HEIGHTS 2.0 ENE",
-          "near_town": "Belleville",
-          "distance_to_near_town_mi": 5.9,
-          "reported_date": "2026-11-29",
-          "value_in": 0.11,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "6",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:54826",
-          "station_name": "FLORISSANT 2.9 W",
-          "near_town": "St. Charles",
-          "distance_to_near_town_mi": 6.5,
-          "reported_date": "2026-11-29",
-          "value_in": 0.0,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "5",
-          "measurement_interval_verified": false
         }
       ],
-      "station_count": 60,
-      "daily_report_count": 100,
+      "station_count": 61,
+      "daily_report_count": 105,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-11-28T16:24:35.301268+00:00",
