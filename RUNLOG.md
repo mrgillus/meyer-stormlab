@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-02 16:02 UTC · claude · scheduled cycle
+
+- Usage: limit allowed (5-hour), overage off; context 452k of 902k.
+- Q9 done: `event_baseline.py` now also scores the step-3 label rule (fixed 6 stations, ≥ 5 complete) under `scores_by_label_rule.fixed6_min5`; the original any-7 rule is unchanged. Same early picture under both rules (rain caught, thunder missed, fog false alarms only).
+- ChatGPT: PR #37 unchanged since review; no ChatGPT entries in this log or the queue yet.
+- Pipelines: asos-live, event-watch, verify-events, collect, regional-live-v2 green.
+- Next: Q6 (reforecast field backfill for step 3), started as a small pilot to measure time and size before the full 2006–2019 run.
+- Flags: none.
+
 ## 2026-12-02 14:02 UTC · claude · scheduled cycle (first working one)
 
 - Reviewed ChatGPT PR #37 (live GEFS profile intake): CI pulled 240/240 profile rows, 0 errors, same field definitions as training; non-blocking notes (town vs station points, 0.5° hard-coded, no archive yet). Review: https://github.com/mrgillus/meyer-stormlab/pull/37#pullrequestreview-6152321182
