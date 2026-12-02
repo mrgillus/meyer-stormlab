@@ -466,3 +466,25 @@ The step-3 design as written (≈ 30 fields, 3-hourly to 78 h, 5 members) is ≈
   Actions runs like the earlier backfills, with shards on a data branch (add-only, fingerprinted).
 - Ensemble-count features ("members crossing the threshold") use 5 members for precipitation and
   temperature and 2 for the rest.
+
+## Owner decision: historical hindcast gate (2026-12-02)
+
+The owner replaced the step-6 gate ("a full prospective season before display") with a historical hindcast
+test, so ML can reach the page now and keep learning as new data arrives. Fixed before any data pull:
+
+- **Development:** GEFSv12 reforecast inits 2006–2019, leave-one-season-out, as in the step-3 design (amended
+  scope). All model choices (features, hyperparameters, CSI cut-offs) are made here only.
+- **Untouched test:** operational GEFS archive (`noaa-gefs-pds`, the same system the live ML reads), 00Z inits
+  2020-10-01 to 2025-08-24 (ASOS AWS mirror ends 2025-08-25), five Sep–Aug seasons. Models are refit once on
+  all development seasons, frozen (artifact SHA-256 recorded), then scored once on the test seasons. No
+  change after seeing test results; a failed mode stays off.
+- **Pass, per mode:** test-season CSI at or above both (a) climatology and (b) the GEFS-member baseline ("at
+  least k of the members cross the event-watch threshold", k from development), with the season-block
+  bootstrap 90% interval of ML minus baseline CSI not entirely below zero, and at least 10 observed event
+  days in the test seasons. Probabilities stay undisplayed; reliability is reported.
+- **Display:** a passing mode shows as a separate "ML (experimental)" line in the event card, never counted in
+  the "of 4" model counts, labelled as model output and not a calibrated probability.
+- **Field notes:** operational CAPE/CIN are 180–0 mb layer values, reforecast CAPE/CIN are surface-based; the
+  test seasons measure whether that matters. Ceiling height is not in the operational archive and is dropped.
+- **Heavy snow:** the dual-output heavy-snow model gets the same treatment (development 2000–2019 as already
+  done; untouched operational test 2020–2025 storms) before display.
