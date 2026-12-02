@@ -16,6 +16,8 @@ import gzip
 import io
 import json
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -27,6 +29,20 @@ RAW = OUT / "live_metar"
 SOURCE = "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
 DAYS = 21
 KINDS = {"routine": 3, "special": 4}
+AGENT = "meyer-stormlab-research/1.0 (daily batch, GitHub Actions)"
+
+
+def get(url, tries=5):
+    """GET with a plain User-Agent; on 429/5xx wait (Retry-After if given) and retry."""
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=120) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500 or k == tries - 1:
+                raise
+            wait = e.headers.get("Retry-After")
+            time.sleep(int(wait) if wait and wait.isdigit() else 30 * (k + 1))
 
 
 def request_url(start, end, report_type):
@@ -100,9 +116,10 @@ def main(today=None):
     today = today or dt.datetime.now(dt.timezone.utc).date()
     start = today - dt.timedelta(days=DAYS)
     fetched, counts = [], {}
-    for kind, code in KINDS.items():
-        with urllib.request.urlopen(request_url(start, today + dt.timedelta(days=1), code), timeout=120) as r:
-            rows = parse_rows(r.read().decode("utf-8", "replace"), kind)
+    for k, (kind, code) in enumerate(KINDS.items()):
+        if k:
+            time.sleep(10)                     # be gentle with the shared archive
+        rows = parse_rows(get(request_url(start, today + dt.timedelta(days=1), code)), kind)
         counts[kind] = len(rows)
         fetched += rows
     if not counts["routine"]:
