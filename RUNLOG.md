@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-02 18:02 UTC · claude · scheduled cycle
+
+- Usage: limit allowed (5-hour), overage off; context 464k of 902k.
+- Q6 pilot: real reforecast extraction at the six station points works (all fields found). Measured 0.45 MB and ~0.9 s per message; the step-3 design as written would be ~200 h / 3.3 TB, so the scope is amended before any pull: days 1–2, 5 members for precip/temperature and 2 for the rest, two times per day for instantaneous fields → ~37 h / ~590 GB total. See ML_ROADMAP "Q6 pilot".
+- ChatGPT: PR #37 unchanged since review; still no ChatGPT entries in the queue or log.
+- Pipelines: all green.
+- Next: Q6 backfill script + Actions workflow (scheduled, add-only shards on a data branch), tested on a few inits.
+- Flags: none.
+
 ## 2026-12-02 16:02 UTC · claude · scheduled cycle
 
 - Usage: limit allowed (5-hour), overage off; context 452k of 902k.
