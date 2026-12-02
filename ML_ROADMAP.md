@@ -634,3 +634,11 @@ correct dates the GEFS-member baseline is much stronger too, so the margins are 
 
 Nine modes pass; precipitation ≥ 1.25" and heat fail and stay off. Display still needs the owner's explicit
 OK. The live shadow (`event-ml-shadow.yml`, Q13) archives calls for every mode, with `passed_gate` per mode.
+
+### Display (owner OK 2026-12-02)
+
+The nine passing modes appear in each event's "at a glance" timeline as a slim "ML exp." line under the
+matching weather row, for the latest 00Z GEFS run's days 1–2 only (hidden if that run is more than ~2.5 days
+old). Cells show yes (✓) or no (–), with a tap detail naming the run. They are never counted in the "n/4"
+model counts, and are labelled as model output, not a probability. Failed modes (precipitation ≥ 1.25",
+heat) are archived in the shadow but never shown. Source: `data/event_ml/live/latest.json`.

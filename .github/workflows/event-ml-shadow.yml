@@ -1,4 +1,4 @@
-name: Event-watch ML shadow (research, not displayed)
+name: Event-watch ML (research; gate-passing modes shown as ML experimental)
 # WORKQUEUE Q13: frozen step-4 models (data/event_ml/frozen, hashes checked) run on each new 00Z operational
 # GEFS cycle; per-day calls archived add-only in data/event_ml/live and verified against live ASOS labels.
 on:
@@ -46,6 +46,7 @@ jobs:
               [ -e "data/event_ml/live/$rel" ] || cp "$f" "data/event_ml/live/$rel"
             done
             cp "$stage/verification.json" data/event_ml/live/verification.json
+            [ -e "$stage/latest.json" ] && cp "$stage/latest.json" data/event_ml/live/latest.json
             git add data/event_ml/live
             if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
             git commit -m "ML shadow: new GEFS cycle calls (research, not displayed)"

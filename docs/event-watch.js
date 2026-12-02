@@ -10,7 +10,10 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
   const numeric = x => typeof x === "number" && Number.isFinite(x);
-  const state = {index:null,catalog:null,selected:null,loadedAt:0,inFlight:null,catalogInFlight:null};
+  // Event-watch ML (experimental): frozen models' calls for the latest 00Z GEFS run, days 1-2 only.
+  // Only modes that passed the historical hindcast gate are shown; never counted in the "of 4" models.
+  const ML_URL = "https://raw.githubusercontent.com/mrgillus/meyer-stormlab/main/data/event_ml/live/latest.json";
+  const state = {ml:null,index:null,catalog:null,selected:null,loadedAt:0,inFlight:null,catalogInFlight:null};
   const titles = {snow:"Accumulating snowfall",precipitation:"Heavy precipitation",
     wind:"Strong winds",cold:"Unusual cold",heat:"Extreme heat"};
   const kinds = {snow:"❄",light_snow:"❄",precipitation:"◈",rain:"☂",showers:"☂",
@@ -281,6 +284,32 @@
     }catch(e){}
   }
   const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+  const mlNames={rain:"Rain",precipitation:"Heavy precipitation",wind:"Strong winds",thunderstorm:"Thunderstorms",fog:"Fog",
+    drizzle:"Drizzle",ice:"Freezing rain/drizzle",light_snow:"Light snow",freeze:"Freeze",cold:"Cold (10 °F or below)",heat:"Heat (100 °F or above)"};
+  function mlRun(){
+    const ml=state.ml;
+    if(!ml||!/^\d{8}$/.test(ml.init||"")||!Array.isArray(ml.days))return null;
+    const age=Date.now()-Date.parse(ml.init.slice(0,4)+"-"+ml.init.slice(4,6)+"-"+ml.init.slice(6)+"T00:00:00Z");
+    return age>=0&&age<=60*3600000?ml:null;                       // older than ~2.5 days: not shown
+  }
+  function mlRow(f,kindsIn,days,today){
+    const ml=mlRun();if(!ml)return "";
+    const shown=kindsIn.filter(k=>ml.days.some(d=>d.calls?.[k]?.passed_gate===true));
+    if(!shown.length||!days.some(day=>day>=today&&ml.days.some(x=>x.valid===day)))return "";
+    const run="GEFS 00Z run of "+longDate(ml.init.slice(0,4)+"-"+ml.init.slice(4,6)+"-"+ml.init.slice(6));
+    return '<div class="wx-ribbon-row wx-ribbon-ml wx-'+f.id+'"><span class="wx-ribbon-icon wx-ml-label" title="ML (experimental)"><small>ML</small><em>exp.</em></span>'+
+      days.map(day=>{
+        const d=day>=today&&ml.days.find(x=>x.valid===day);
+        if(!d)return '<span class="wx-ribbon-cell ml none"></span>';
+        const calls=shown.map(k=>[k,d.calls[k]]).filter(([,c])=>c&&c.passed_gate===true);
+        if(!calls.length)return '<span class="wx-ribbon-cell ml none"></span>';
+        const yes=calls.filter(([,c])=>c.ml_yes===true).map(([k])=>mlNames[k]||k);
+        const text=longDate(day)+" · "+f.name+" — ML (experimental): "+(yes.length?"yes for "+yes.join(", "):"no")+
+          ". From the "+run+". Separate from the 4 models and not counted in them; model output, not a probability.";
+        const chips=calls.map(([k,c])=>"ML "+(mlNames[k]||k)+":"+(c.ml_yes?"supports":"clear")).join("|");
+        return '<button type="button" class="wx-ribbon-cell ml '+(yes.length?"yes":"no")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'" aria-expanded="false" data-tip="'+safe(text)+'" data-models="'+safe(chips)+'">'+(yes.length?"✓":"–")+'</button>';
+      }).join("")+'</div>';
+  }
   function eventRibbon(group,modes,fs){
     const start=group.start_date,end=group.end_date;
     const days=[];
@@ -319,7 +348,7 @@
           return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
             (d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</button>';
-        }).join("")+'</div>';
+        }).join("")+'</div>'+mlRow(f,[...new Set(records.map(m=>m.kind))],days,today);
     }).join("");
     const changes=changed?'<p class="wx-ribbon-changes"><i></i>'+plural(changed,"day")+' changed since your last visit ('+safe(when(seen.at))+')</p>':"";
     return '<section class="wx-ribbon" data-group="'+safe(group.id)+'"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, by day</span></div>'+changes+
@@ -331,6 +360,7 @@
         '<span><i class="wx-ribbon-cell supported l2 changed">2/4<b class="wx-tr up">↑</b></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
+        (mlRun()?'<span><i class="wx-ribbon-cell ml yes">✓</i><i class="wx-ribbon-cell ml no">–</i>ML (experimental): our machine-learning model’s yes/no for the next 2 days, only for weather types that passed its 2020–2025 test. Separate from the 4 models.</span>':"")+
       '</div><p class="wx-ribbon-note">Counts of models, not probabilities. “Last visit” is remembered on this device only.</p></section>';
   }
   function familyRows(modes,group,featured){
@@ -670,12 +700,18 @@
     q("eventCaseList").querySelectorAll(".case-choice").forEach(button=>
       button.classList.toggle("is-selected",group?.mode_ids.includes(button.dataset.caseId)||button.dataset.caseId===summary.id));
   }
+  async function loadML(){
+    try{
+      const res=await fetch(ML_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});
+      state.ml=res.ok?await res.json():null;
+    }catch(e){state.ml=null}
+  }
   async function reload(force=false){
     if(state.inFlight)return state.inFlight;
     if(!force&&state.index&&Date.now()-state.loadedAt<5*60*1000){
       renderHorizon();renderArchiveList();return;
     }
-    state.inFlight=read("index.json").then(d=>{
+    state.inFlight=Promise.all([read("index.json"),loadML()]).then(([d])=>{
       state.index=d;state.catalog=null;state.loadedAt=Date.now();
       renderHorizon();renderArchiveList();
     }).catch(e=>{

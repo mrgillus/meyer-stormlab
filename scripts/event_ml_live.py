@@ -8,7 +8,7 @@ calls whose valid day now has a fixed6_min5 label in data/asos_observed/live_dai
 
 Add-only: an init whose shard is complete is never refetched or rescored; an incomplete init is retried on
 the next run and never scored. Output: data/event_ml/live/shards/<init>.json.gz, data/event_ml/live/<init>.json,
-data/event_ml/live/verification.json.
+data/event_ml/live/verification.json, data/event_ml/live/latest.json.
 
 Usage: python event_ml_live.py [YYYYMMDD ...]   (default: today's and yesterday's 00Z cycles, UTC)
 Research data only; model output is model support, not a calibrated probability.
@@ -100,7 +100,15 @@ def main(argv):
             run_init(init, man, models, passed)
         except Exception as e:                           # e.g. cycle not published yet
             print(init, "not available:", str(e)[:150], flush=True)
+    write_latest()
     verify()
+
+
+def write_latest():
+    """data/event_ml/live/latest.json: the newest scored init, read by the page (passing modes only shown)."""
+    scored = sorted(LIVE.glob("2*.json"))
+    if scored:
+        (LIVE / "latest.json").write_text(scored[-1].read_text())
 
 
 if __name__ == "__main__":
