@@ -361,3 +361,21 @@ off the page (owner decision 2026-12-02).
 6. **Gate.** Prospective verification on an untouched period (at least one full cool season for winter
    modes, one warm season for thunder/heat): ML must match or beat the four-model consensus on
    contingency skill before it is shown as a fifth, labeled column.
+
+### Step 1 status: observed modes archive (2026-12-02)
+
+`scripts/asos_observed.py` → `data/asos_observed/daily.csv.gz` (49,154 station-days) + `manifest.json`
+(every source file with size and SHA-256; missing station-years recorded, never filled).
+
+- Check against GHCN for KSTL 2024: annual precip 50.84" in both, daily correlation 0.997, ≥ 0.25" days agree
+  on 99.7% of days, daily max/min within ~1 °F (90th percentile).
+- Complete days start 2005 at KSTL/KSUS (earlier ISD files carry no raw METAR text, which the single parser
+  needs), 2005 at KBLV, 2006 at KSET/KALN/KCPS, 2012 at KFYG; all end Aug 2025 (end of the AWS mirror).
+  Overlap with the 2000–2019 GEFS reforecast is therefore 2005–2019.
+- KSTL per year: rain ≥ 0.25" 41 days, ≥ 1.25" 7.5, gust ≥ 45 mph 7.7, thunder 51, fog 13, drizzle 32,
+  freezing precip 5.6, snow reported 32. Counting a day if any of the 7 stations reports it roughly doubles
+  most counts (fog 85, drizzle 119), like the event watch's any-place regional rule; how to define the
+  regional label for training is a step-3 decision, to be fixed before any model is fit.
+- Live: `scripts/asos_live.py` + `.github/workflows/asos-live.yml` (daily) pull raw METARs for the same 7
+  stations from the Iowa Environmental Mesonet, keep them in monthly files (`live_metar/`, add-only) and
+  recompute `live_daily.csv.gz` with the same parser. This is the ground truth for step 2.

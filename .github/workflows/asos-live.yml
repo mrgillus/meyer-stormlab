@@ -1,0 +1,60 @@
+name: Live ASOS observations (research)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 9 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/asos-live.yml'
+      - 'scripts/asos_live.py'
+      - 'scripts/asos_observed.py'
+      - 'tests/test_asos_observed.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stormlab-asos-live
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pytest
+      - name: Unit-test METAR parsing and day rules
+        run: python -m pytest -q tests/test_asos_observed.py
+      - name: Fetch recent hourly reports and recompute daily modes
+        working-directory: scripts
+        run: python asos_live.py
+      - name: Publish (adds reports; never rewrites history)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s data/asos_observed/live_status.json
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          cp -a data/asos_observed/. "$stage/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p data/asos_observed
+            cp -a "$stage/live_metar" "$stage/live_daily.csv.gz" "$stage/live_status.json" data/asos_observed/
+            git add data/asos_observed/live_metar data/asos_observed/live_daily.csv.gz data/asos_observed/live_status.json
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git commit -m "Archive live ASOS observations (research)"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 4))
+          done
+          exit 1
