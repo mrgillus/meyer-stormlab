@@ -1,0 +1,148 @@
+{
+ "frozen_from_commit": "4457998c2e11cf98d75afb3dc26d800d3fa0a2f3",
+ "table_sha256": "ac0ccf5bcf8614a9de0236145efac378b9b1a20601dd0d455855b9109ada9d93",
+ "features": [
+  "lead",
+  "doy_sin",
+  "doy_cos",
+  "apcp_mean_maxpt",
+  "apcp_maxmem",
+  "apcp_minmem",
+  "apcp_n001",
+  "apcp_n025",
+  "apcp_n125",
+  "apcp_prevday",
+  "tmax_mean",
+  "tmax_spread",
+  "tmax_maxmem",
+  "tmin_mean",
+  "tmin_spread",
+  "tmin_minmem",
+  "tmax_n100",
+  "tmin_n32",
+  "tmin_n10",
+  "cape_max_t1",
+  "gust_max_t1",
+  "hlcy_max_t1",
+  "pwat_max_t1",
+  "tcdc_max_t1",
+  "hpbl_max_t1",
+  "t2m_max_t1",
+  "t925_max_t1",
+  "t850_max_t1",
+  "spfh2_max_t1",
+  "wspd10_max_t1",
+  "wspd850_max_t1",
+  "shear_max_t1",
+  "cin_min_t1",
+  "mslp_min_t1",
+  "hpbl_min_t1",
+  "wspd10_min_t1",
+  "dpd_min_t1",
+  "mslp_range_t1",
+  "cape_max_t2",
+  "gust_max_t2",
+  "hlcy_max_t2",
+  "pwat_max_t2",
+  "tcdc_max_t2",
+  "hpbl_max_t2",
+  "t2m_max_t2",
+  "t925_max_t2",
+  "t850_max_t2",
+  "spfh2_max_t2",
+  "wspd10_max_t2",
+  "wspd850_max_t2",
+  "shear_max_t2",
+  "cin_min_t2",
+  "mslp_min_t2",
+  "hpbl_min_t2",
+  "wspd10_min_t2",
+  "dpd_min_t2",
+  "mslp_range_t2",
+  "gust_maxmem",
+  "cape_maxmem"
+ ],
+ "clf": {
+  "max_iter": 200,
+  "learning_rate": 0.05,
+  "max_depth": 3,
+  "min_samples_leaf": 20,
+  "l2_regularization": 1.0,
+  "random_state": 0
+ },
+ "models": {
+  "rain": {
+   "sha256": "058ae04bbd50222b2670d1c4f1107f779bd752682c79347d79450d9b9d0ad155",
+   "cut_ml": 0.28,
+   "cut_climatology": 0.17,
+   "k_members": 1
+  },
+  "precipitation": {
+   "sha256": "af34301aca44af348982949a4800d27529ca3694c373f7b0a1ccc0ffee2ac9fb",
+   "cut_ml": 0.16,
+   "cut_climatology": 0.05,
+   "k_members": 1
+  },
+  "wind": {
+   "sha256": "a0131f7a25b3deccfe5b3def8e8baee148b218516ee9fe7c0054bae3ea2706e6",
+   "cut_ml": 0.15,
+   "cut_climatology": 0.07,
+   "k_members": 1
+  },
+  "thunderstorm": {
+   "sha256": "378463316aa3dcd3a35b019a5fa43da2fb12e8ac131b28e3478c0ec9360db08b",
+   "cut_ml": 0.25,
+   "cut_climatology": 0.22,
+   "k_members": 1
+  },
+  "fog": {
+   "sha256": "b4bcc7d3c40fc4ce1800c093a999372ef32008647fac3c09e5f99e9c90aa46f6",
+   "cut_ml": 0.24,
+   "cut_climatology": 0.14,
+   "k_members": 1
+  },
+  "drizzle": {
+   "sha256": "0f675d0a8b4229426602a946aacc2cf517d0ae2927b469288906320d2c64bad5",
+   "cut_ml": 0.32,
+   "cut_climatology": 0.02,
+   "k_members": 1
+  },
+  "ice": {
+   "sha256": "40e19ec9d6c5aafae3891031a8662ec8b93651b0ad1c7b6c0aa903b7f049bb9a",
+   "cut_ml": 0.2,
+   "cut_climatology": 0.07,
+   "k_members": 1
+  },
+  "light_snow": {
+   "sha256": "24ddd396d30dada569ad4c67f5f8431f8606321a9d4bf63f3f31122b5acc1726",
+   "cut_ml": 0.31,
+   "cut_climatology": 0.19,
+   "k_members": 1
+  },
+  "freeze": {
+   "sha256": "bfd5bbda1742847613913cc0b1351cfcf603471e335e07f0519b12abf357c75c",
+   "cut_ml": 0.49,
+   "cut_climatology": 0.45,
+   "k_members": 1
+  },
+  "cold": {
+   "sha256": "ae6dc10d9336f0f6d750abd2008eb3821f2c2e7d29d28c02ae4a6184896b82c3",
+   "cut_ml": 0.36,
+   "cut_climatology": 0.15,
+   "k_members": 1
+  },
+  "heat": {
+   "sha256": "01361bd3691cd69c6e30024b26028b63fc8551b4eb4045203be6d3cb46fad719",
+   "cut_ml": 0.22,
+   "cut_climatology": 0.08,
+   "k_members": 1
+  }
+ },
+ "sklearn": "1.6.1",
+ "note": "Frozen before the operational test table is built.",
+ "code_sha256": {
+  "scripts/event_ml_fit.py": "97459b19d349ff37fc2f04bf2cfec34319efbbc2397f064a24d3adf715101994",
+  "scripts/event_ml_tables.py": "d1ba6829442e0c59cb1a26b8e9a8bccad189ce92f85f47e3fe2ee159ae1f4585",
+  "scripts/gefs_mode_fields.py": "ac8d66c3977acb52be12a968833cdfad513c48eabd73bff18ca8d09695599897"
+ }
+}
