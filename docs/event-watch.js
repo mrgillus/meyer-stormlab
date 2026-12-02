@@ -255,6 +255,16 @@
       time:supported?forecastTime(supported,hourly):null,amount,
       amountTime:peak?forecastTime(peak,hourly):null,allClear};
   }
+  // One day of one weather family: the record with the most models showing it.
+  function ribbonDay(ps){
+    const total=p=>Object.keys(p.models||{}).length||4;
+    const count=p=>numeric(p.supporting_models)?p.supporting_models:numeric(p.support_pct)?Math.round(p.support_pct*total(p)/100):null;
+    const best=ps.filter(p=>numeric(count(p))).sort((a,b)=>count(b)-count(a)||(a.unknown_models||0)-(b.unknown_models||0))[0];
+    if(!best)return {n:null,total:4,missing:4,names:[]};
+    return {n:count(best),total:total(best),missing:best.unknown_models||0,
+      names:Object.entries(best.models||{}).filter(([,v])=>v==="supports").map(([k])=>k)};
+  }
+  const ribbonLabels={snow:"Snow",rain:"Rain",severe:"Storms",wind:"Wind",temperature:"Temp",fog:"Fog",flood:"Flood",other:"Other"};
   function eventRibbon(group,modes,fs){
     const start=group.start_date,end=group.end_date;
     const days=[];
@@ -264,18 +274,27 @@
     const rows=fs.map(f=>{
       const records=modes.filter(m=>f.kinds.includes(m.kind));
       const points=records.flatMap(m=>seriesFor(group,m.kind,records.filter(r=>r.kind===m.kind)).daily?.points||[]);
-      return '<div class="wx-ribbon-row wx-'+f.id+'"><span class="wx-ribbon-icon" title="'+safe(f.name)+'">'+weatherArt(f.id)+'</span>'+
+      const label=ribbonLabels[f.id]||f.name;
+      return '<div class="wx-ribbon-row wx-'+f.id+'"><span class="wx-ribbon-icon" title="'+safe(f.name)+'">'+weatherArt(f.id)+'<small>'+safe(label)+'</small></span>'+
         days.map(day=>{
-          const ps=points.filter(p=>p.time===day);
-          const hit=ps.some(p=>numeric(p.support_pct)&&p.support_pct>0);
-          const unknown=!ps.length||ps.some(p=>!numeric(p.support_pct)||p.unknown_models);
-          const status=hit?"supported":unknown?"unknown":"clear";
-          return '<span class="wx-ribbon-cell '+status+(day===today?" today":"")+'" title="'+safe(short(day)+" · "+f.name+" · "+(hit?"At least one model supports a mode":unknown?"Incomplete or missing data":"No threshold support"))+'"></span>';
+          const d=ribbonDay(points.filter(p=>p.time===day));
+          const level=d.n>0?Math.min(4,Math.max(1,Math.round(4*d.n/d.total))):0;
+          const status=d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown";
+          const partial=d.n>0&&d.missing?" partial":"";
+          const miss=d.missing?"; "+d.missing+" model"+(d.missing>1?"s":"")+" not forecasting this far ahead or no data":"";
+          const text=short(day)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
+            d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+miss;
+          return '<span class="wx-ribbon-cell '+status+partial+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'">'+
+            (d.n>0?safe(d.n)+"/"+safe(d.total):"")+'</span>';
         }).join("")+'</div>';
     }).join("");
-    return '<section class="wx-ribbon"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Regional forecast timeline</span></div>'+
+    return '<section class="wx-ribbon"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, by day</span></div>'+
       '<div class="wx-ribbon-scroll"><div class="wx-ribbon-grid" style="--days:'+days.length+'"><div class="wx-ribbon-row wx-ribbon-dates"><span></span>'+days.map(day=>'<span class="'+(day===today?"today":"")+'">'+safe(short(day))+'</span>').join("")+'</div>'+rows+'</div></div>'+
-      '<div class="wx-ribbon-legend"><span>● Model signal</span><span>▧ Incomplete coverage</span><span>– No support</span></div></section>';
+      '<div class="wx-ribbon-legend wx-rain">'+
+        '<span><i class="wx-ribbon-cell supported l1">1/4</i><i class="wx-ribbon-cell supported l4">4/4</i>Models showing it — brighter means more agree</span>'+
+        '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
+        '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
+      '</div><p class="wx-ribbon-note">Counts of models, not probabilities.</p></section>';
   }
   function familyRows(modes,group,featured){
     return activeFamilies(modes).map(f=>{
