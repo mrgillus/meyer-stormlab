@@ -335,3 +335,29 @@ For each of the 78 storms with a station ≥ 4", the largest forecast cold liqui
   tree catches 23) and the 15 near-misses at 3–4".
 - PR #34/#35 (ChatGPT): the dual output (unweighted all-station amount + weighted ≥4" flag) reproduced in
   CI digit for digit; see the review on #35.
+
+## ML in the event watch: plan (2026-12-02)
+
+Goal: ML forecasts for every event-watch mode, archived next to the four deterministic models (GFS, ECMWF,
+GEM, ICON) and shown on the page only after they verify on data the models never saw. Until then ML stays
+off the page (owner decision 2026-12-02).
+
+1. **Clock-exact observed modes.** NOAA Integrated Surface Database hourly reports (AWS mirror
+   `noaa-global-hourly-pds`, timestamped UTC) for the 7 ASOS stations in the event-watch box: KSTL, KSUS,
+   KBLV (back to 1973/1938), KSET, KALN, KCPS (2006–), KFYG (2012–). Daily labels per Central-time day using
+   the event-watch definitions (rain ≥ 0.25", precipitation ≥ 1.25", gust ≥ 45 mph, thunder, fog, drizzle,
+   freezing precipitation, snow reported, daily max/min temperature). Hourly timestamps remove the
+   observation-clock problem for these modes. Accumulating snow (≥ 2") stays on GHCN event totals: ISD
+   has no reliable snowfall.
+2. **Baseline.** Score the four models' event-watch calls (`data/history.json` captures) against step 1,
+   per mode and lead. This is what ML has to beat.
+3. **Training data.** GEFS reforecast predictors per mode at the station points, adding fields the current
+   archive lacks (10 m wind and gust, CAPE/lifted index for thunder, near-surface humidity for fog),
+   backfilled like the profile fields. Labels from step 1, 2000–2019.
+4. **Models.** One per mode, leave-one-season-out, fixed before results are seen, scored with the same
+   contingency and storm/event clustering as the snow work, plus a simple-baseline comparison.
+5. **Shadow.** Live inference per mode on each new GEFS cycle; each event day archives ML yes/no next to the
+   four models' votes. Not displayed.
+6. **Gate.** Prospective verification on an untouched period (at least one full cool season for winter
+   modes, one warm season for thunder/heat): ML must match or beat the four-model consensus on
+   contingency skill before it is shown as a fifth, labeled column.
