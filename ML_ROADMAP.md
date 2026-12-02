@@ -379,3 +379,18 @@ off the page (owner decision 2026-12-02).
 - Live: `scripts/asos_live.py` + `.github/workflows/asos-live.yml` (daily) pull raw METARs for the same 7
   stations from the Iowa Environmental Mesonet, keep them in monthly files (`live_metar/`, add-only) and
   recompute `live_daily.csv.gz` with the same parser. This is the ground truth for step 2.
+
+### Step 2 status: four-model baseline (2026-12-02)
+
+`scripts/event_baseline.py` → `data/event_baseline/report.json`, design committed first (9224f3ff), recomputed
+daily by `asos-live.yml` after each fetch. Per mode and lead bucket: each model's calls and "at least k of 4
+models" (the page's counts) against the 7-station observed region-day.
+
+First run: 8 forecast dates (Nov 24 – Dec 1), so these are anecdotes, not skill:
+- Rain ≥ 0.25": every observed rain day caught at 0–3 days, no false alarms.
+- Thunder: observed on 2 days (around Nov 29) at short lead; no model flagged either.
+- Fog: model-flagged days with no fog reported at any station (false alarms only).
+- Freeze: "at least 1 of 4" catches nearly all freezing nights; "4 of 4" misses most (CSI 0.39 at 0–1 days,
+  0.14 at 4–7), because models disagree near 32 °F.
+- No observed gusts ≥ 45 mph, freezing rain, ≤ 10 °F or ≥ 100 °F days yet; those rows are empty.
+Read with the event counts (n per row); samples grow by one forecast date per day.
