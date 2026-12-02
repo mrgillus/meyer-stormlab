@@ -25,7 +25,7 @@
     hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(s));
   const short = date => new Intl.DateTimeFormat("en-US",{timeZone:CT,month:"short",day:"numeric"})
     .format(new Date(/^\d{4}-\d\d-\d\d$/.test(date)?date+"T12:00:00Z":date));
-  const dateRange = item => short(item.start_date)+(item.start_date===item.end_date?"":" – "+short(item.end_date));
+  const dateRange = item => longDate(item.start_date)+(item.start_date===item.end_date?"":" – "+longDate(item.end_date));
   const freshness = index => {
     const age=Date.now()-Date.parse(index?.source_latest_capture||"");
     return Number.isFinite(age)&&age>=0&&age<=12*3600000;
@@ -161,9 +161,9 @@
     return [...merged,...fallback].sort((a,b)=>a.start_date.localeCompare(b.start_date)||a.end_date.localeCompare(b.end_date));
   }
   function forecastTime(p,hourly){
-    if(!hourly)return short(p.time);
+    if(!hourly)return longDate(p.time);
     const [date,time]=p.time.split("T"),hour=Number(time.slice(0,2));
-    return short(date)+" "+(hour%12||12)+(hour<12?"a":"p");
+    return longDate(date)+" "+(hour%12||12)+(hour<12?"a":"p");
   }
   function linePlot(series,quantity=false){
     const points=series.points||[],hourly=series.resolution==="hourly";
@@ -308,7 +308,7 @@
           const status=d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown";
           const partial=d.n>0&&d.missing?" partial":"";
           const miss=d.missing?"; "+plural(d.missing,"model")+" not forecasting this far ahead or no data":"";
-          let text=short(day)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
+          let text=longDate(day)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
             d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+miss+".";
           if(numeric(prior))text+=" A day earlier"+(priorAt?" ("+when(priorAt)+")":"")+": "+prior+" of "+d.total+(delta>0?", up "+delta:delta<0?", down "+(-delta):", no change")+".";
           if(isChanged)text+=" When you last looked ("+when(seen.at)+"): "+was+" of "+d.total+".";
@@ -321,7 +321,7 @@
     }).join("");
     const changes=changed?'<p class="wx-ribbon-changes"><i></i>'+plural(changed,"day")+' changed since your last visit ('+safe(when(seen.at))+')</p>':"";
     return '<section class="wx-ribbon" data-group="'+safe(group.id)+'"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, by day</span></div>'+changes+
-      '<div class="wx-ribbon-scroll"><div class="wx-ribbon-grid" style="--days:'+days.length+'"><div class="wx-ribbon-row wx-ribbon-dates"><span></span>'+days.map(day=>'<span class="'+(day===today?"today":"")+'">'+safe(short(day))+'</span>').join("")+'</div>'+rows+'</div></div>'+
+      '<div class="wx-ribbon-scroll"><div class="wx-ribbon-grid" style="--days:'+days.length+'"><div class="wx-ribbon-row wx-ribbon-dates"><span></span>'+days.map(day=>'<span class="'+(day===today?"today":"")+'"><small>'+safe(weekday(day))+'</small>'+safe(short(day))+'</span>').join("")+'</div>'+rows+'</div></div>'+
       '<div class="wx-ribbon-detail" role="status" aria-live="polite" hidden></div><p class="wx-ribbon-hint">Tap a day for details.</p>'+
       '<div class="wx-ribbon-legend wx-rain">'+
         '<span><i class="wx-ribbon-cell supported l1">1/4</i><i class="wx-ribbon-cell supported l4">4/4</i>Models showing it — brighter means more agree</span>'+
