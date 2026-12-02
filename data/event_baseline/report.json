@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-02T03:30:20.949990+00:00",
+ "generated_at": "2026-12-02T11:53:44.427615+00:00",
  "design": "Baseline: how well the four deterministic models' event-watch calls verify.\n\nPlan step 2 (ML_ROADMAP.md, \"ML in the event watch: plan\"). Descriptive only;\nthis is the bar any ML model must later beat. Design fixed before running:\n\nForecasts\n  The archived forecast captures in data/snapshots/YYYY-MM/*.json (add-only).\n  One capture per Central-time capture date: the latest of that date.\n  For each mode and each valid day D on or after the capture date, the\n  per-model call is event_watch.assess(snapshot, kind, D, D): exactly the rule\n  behind the page's daily model counts (a model \"supports\" if it crosses the\n  mode's threshold at any of the eight places). Lead = D - capture date, in\n  days, bucketed 0-1, 2-3, 4-7, 8-15.\n\nObservations\n  data/asos_observed/live_daily.csv.gz (7 ASOS stations, Central-time days),\n  plus the historical daily.csv.gz where dates overlap. A region-day is scored\n  only if at least MIN_STATIONS stations have complete records; it is \"observed\"\n  if any complete station observed the mode (the analogue of the any-place rule).\n  Region-days with too few complete stations are missing, never \"no\".\n\nModes scored (model rule -> observed rule)\n  rain, precipitation, wind, thunderstorm, fog, drizzle, ice, light_snow  -> same-named ASOS mode\n  freeze -> min temp <= 32 F; cold -> min temp <= 10 F; heat -> max temp >= 100 F (any station)\n  Not scored: snow >= 2 in (no hourly snowfall; GHCN event totals cover it), showers\n  (no distinct observed analogue), temperature anomalies and apparent-temperature\n  modes (need normals / humidity work first).\n\nScores per mode x lead bucket, for each model (unknown calls excluded) and for\nconsensus \"at least k of 4 models support\" (k = 1..4; only when all four models\nhave a call): hits, misses, false alarms, correct negatives, POD, FAR, CSI,\nfrequency bias, observed base rate. Counts are tiny at first and grow daily;\nnothing here is displayed or used to tune anything.",
  "captures_used": [
   {
@@ -40,8 +40,13 @@
   },
   {
    "capture_date": "2026-12-01",
-   "source": "data/snapshots/2026-12/20261201T231512Z.json",
-   "retrieved_at": "2026-12-01T23:15:12.541964+00:00"
+   "source": "data/snapshots/2026-12/20261202T054441Z.json",
+   "retrieved_at": "2026-12-02T05:44:41.105817+00:00"
+  },
+  {
+   "capture_date": "2026-12-02",
+   "source": "data/snapshots/2026-12/20261202T115006Z.json",
+   "retrieved_at": "2026-12-02T11:50:06.906315+00:00"
   }
  ],
  "observed_region_days": 7195,
