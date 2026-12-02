@@ -44,9 +44,9 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 | id | item | owner | status | depends on |
 |---|---|---|---|---|
 | Q5 | Plan step 3 design: regional label rule (any-station vs majority) and predictor list per mode, written down before any fit | claude | done (ML_ROADMAP "Step 3 design") | Q2 |
-| Q6 | Plan step 3 data: backfill the fields listed in ML_ROADMAP "Step 3 design" at the six ASOS stations' GEFS points, 3-hourly to 78 h, 2006–2019 inits, add-only on a data branch | claude | backfill running (gefs-mode-fields.yml run 46966246525; 8/20 jobs done at 22:10 UTC, 3 incomplete inits to redo) | Q5 (done) |
-| Q10 | Operational GEFS (noaa-gefs-pds) extraction for the untouched test seasons 2020-10 to 2025-08, same fields/points/steps as Q6 | claude | backfill running (same workflow, operational 2020–2025) | owner decision 2026-12-02 |
-| Q12 | Plan step 4: build label/feature tables, train on 2006–2019 reforecast, freeze, score once on 2020–2025 operational GEFS | claude | design committed (ML_ROADMAP "Step 4 design"); waits on Q6/Q10 | Q6, Q10 |
+| Q6 | Plan step 3 data: backfill the fields listed in ML_ROADMAP "Step 3 design" at the six ASOS stations' GEFS points, 3-hourly to 78 h, 2006–2019 inits, add-only on a data branch | claude | done: 4,860/4,870 reforecast inits complete (10 missing upstream, excluded) | Q5 (done) |
+| Q10 | Operational GEFS (noaa-gefs-pds) extraction for the untouched test seasons 2020-10 to 2025-08, same fields/points/steps as Q6 | claude | done: 1,787/1,789 operational inits complete (2 missing upstream, excluded); test table not built until models are frozen | owner decision 2026-12-02 |
+| Q12 | Plan step 4: build label/feature tables, train on 2006–2019 reforecast, freeze, score once on 2020–2025 operational GEFS | claude | in progress: development table built (data/event_ml/tables/reforecast.csv.gz); next the leave-one-season-out fit | Q6, Q10 |
 | Q11 | Heavy snow: untouched operational test 2020–2025 for the dual-output model, then shadow + display if it passes | unclaimed | unclaimed | Q10 |
 | Q9 | Add the step-3 label rule (fixed 6 stations, ≥ 5 complete) as a variant in `event_baseline.py` | claude | done (scores_by_label_rule.fixed6_min5) | Q5 (done) |
 | Q7 | Heavy snow: live shadow run of the dual-output model (unweighted amount + weighted ≥4" flag) once live profiles validate | chatgpt | in progress | Q3 |
