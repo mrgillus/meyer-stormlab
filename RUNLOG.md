@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-02 20:02 UTC · claude · scheduled cycle (light)
+
+- Usage: limit status not reported by the session record → light cycle per the standing rule (reviews and checks only); overage off; context 482k of 902k.
+- ChatGPT: PR #37 unchanged since review; no ChatGPT entries in the queue or log.
+- Pipelines: asos-live, event-watch, verify-events, collect, regional-live-v2 green; no failed workflow runs in the repo since 12:00 UTC.
+- Next: Q6 backfill script + workflow when the limit status reads "allowed".
+- Flags: usage status not reported (no work skipped beyond deferring Q6 build).
+
 ## 2026-12-02 18:02 UTC · claude · scheduled cycle
 
 - Usage: limit allowed (5-hour), overage off; context 464k of 902k.
