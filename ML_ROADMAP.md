@@ -442,3 +442,27 @@ four is only measured prospectively (step 5–6).
 
 **Not in step 3:** accumulating snow (GHCN totals; the heavy-snow work covers it), temperature anomalies and
 apparent-temperature modes (need normals/humidity work), showers (no observed analogue).
+
+### Q6 pilot: measured cost and scope amendment (2026-12-02, before any data pull or fit)
+
+Pilot (init 2010-07-01, member c00, 16 GRIB messages at the six station points, via the existing
+`regional_archive.index/decode` byte-range path): all records found; 0.45 MB and 0.87 s per message
+sequential (≈ 0.1 s with the 10 workers the profile backfill used). Every message is a full global field, so
+size scales with message count, not with the number of points.
+
+The step-3 design as written (≈ 30 fields, 3-hourly to 78 h, 5 members) is ≈ 1,430 messages per init:
+≈ 640 MB and ≈ 2.5 min per init, ≈ 200 h and 3.3 TB for the 2006–2019 inits. Not workable.
+
+**Amended scope (supersedes the step-3 design where they differ):**
+- Days 1–2 only (lead 06–54 h). Day 3 can be added later as a separate, pre-registered extension.
+- Members c00 and p01–p04 for the core fields (precipitation and temperature: apcp 6-hour windows, tmax_2m,
+  tmin_2m, 8 messages each per member); c00 and p01 only for the other 17 fields, at two times per Central
+  day (18Z ≈ afternoon, 06Z next day ≈ night): cape, cin, gust, spfh_2m, tmp_2m, ugrd/vgrd 10 m, pres_msl,
+  hlcy, tcdc, hgt_ceiling, pbl_hgt, pwat, tmp 850 and 925 mb, ugrd/vgrd 500 mb.
+- Two times per day for instantaneous fields means CAPE, gust and similar are sampled, not daily maxima;
+  recorded as a limitation. Precipitation and max/min temperature still cover the full Central day exactly.
+- Per init: 5 × 24 + 2 × 68 = 256 messages ≈ 115 MB, ≈ 26 s with 10 workers. All 2006–2019 inits
+  (≈ 5,100): ≈ 37 h of runtime and ≈ 590 GB of transfer from the public AWS bucket, spread over scheduled
+  Actions runs like the earlier backfills, with shards on a data branch (add-only, fingerprinted).
+- Ensemble-count features ("members crossing the threshold") use 5 members for precipitation and
+  temperature and 2 for the rest.
