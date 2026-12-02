@@ -585,3 +585,29 @@ Caveats for every mode: the low CSIs for precipitation and wind mean most "yes" 
 Display remains subject to the owner's explicit OK (separate "ML (experimental)" line, never counted in
 "of 4", labelled as model support, not a probability). Live inference needs the operational GEFS extraction
 running per cycle (shadow first).
+
+## Valid-day bug: step-4 results withdrawn and rerun (2026-12-02)
+
+The step-4 tables labelled the 06–30 h window of a 00Z init on date D as Central day D+1. By the design's own
+definition (Central day D = 06Z D to 06Z D+1), that window is day D. The step-4 design's line "Day 1 = valid
+day after the init date (lead 06–30 h)" was itself wrong, and the code followed it. Every row's label was
+therefore one day late.
+
+It was found during the live shadow check: the rain model ignored a 1" forecast. In the development table,
+forecast precipitation and KSTL observed precipitation had a rank correlation of only ~0.27 in every year
+of both archives. A diagnostic at offsets −2..+2 days (operational 2021–2025, KSTL) gave rank correlations
+0.20 / **0.71** / 0.27 / 0.05 / 0.01 for precipitation, and 0.91 / **0.98** / 0.91 / 0.83 / 0.80 for daily max
+temperature, at offset −1, the clock-correct mapping. The fix comes from the clock definition. The offsets
+only revealed the error, and no mapping was chosen by score.
+
+**Consequences.** The dev results (PR #56), the frozen models and the "Step 4 result" test (PR #57) are
+withdrawn; they stay in git history. With the one-line fix (`valid = init + (lead − 1)`) and nothing else
+changed (same features, folds, model settings, cut-off rule, baselines, pass rule and code), the
+development table is rebuilt, the models are refit and refrozen, and the test is rerun once.
+
+Disclosure: the test seasons' scores were seen once, with misaligned labels, before this rerun. No design
+choice is changed in response; the rerun's results replace the earlier ones as the gate result.
+
+Also found: one station-day in `daily.csv.gz` has an implausible precipitation total (312"). It is a label
+error affecting at most the "precipitation" mode that day, and it is queued for the observed-archive QC
+(not changed here, so the rerun's labels are identical to the first run apart from the date fix).

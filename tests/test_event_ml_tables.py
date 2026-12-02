@@ -20,9 +20,9 @@ def shard(over=None):
 
 
 def test_two_rows_and_label_lookup():
-    rows = T.day_rows(shard(), {("rain", "2010-01-11"): True})
+    rows = T.day_rows(shard(), {("rain", "2010-01-10"): True})
     assert [r["lead"] for r in rows] == [1, 2]
-    assert rows[0]["valid"] == "2010-01-11" and rows[0]["season"] == 2009
+    assert rows[0]["valid"] == "2010-01-10" and rows[0]["season"] == 2009
     assert rows[0]["y_rain"] == 1 and math.isnan(rows[1]["y_rain"])        # missing label stays missing
     assert math.isnan(rows[0]["apcp_prevday"]) and rows[1]["apcp_prevday"] == 0
 
@@ -50,3 +50,9 @@ def test_temperature_counts_and_proxy_same_time_and_point():
 
 def test_dewpoint_depression_reasonable():
     assert abs(T.dewpoint_c(0.008, 295.0, 101500.0) - 10.7) < 0.5
+
+
+def test_day1_is_the_central_day_of_the_init_date():
+    # 00Z on 2010-01-10 = 18:00 CST on Jan 9; hours 06-30 = 00:00-24:00 CST on Jan 10
+    d1, d2 = T.day_rows(shard(), {})
+    assert (d1["valid"], d2["valid"]) == ("2010-01-10", "2010-01-11")
