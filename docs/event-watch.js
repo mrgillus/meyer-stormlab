@@ -312,7 +312,9 @@
             d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+miss+".";
           if(numeric(prior))text+=" A day earlier"+(priorAt?" ("+when(priorAt)+")":"")+": "+prior+" of "+d.total+(delta>0?", up "+delta:delta<0?", down "+(-delta):", no change")+".";
           if(isChanged)text+=" When you last looked ("+when(seen.at)+"): "+was+" of "+d.total+".";
-          const arrow=delta>0?'<b class="wx-tr up" aria-hidden="true">↑</b>':delta<0?'<b class="wx-tr down" aria-hidden="true">↓</b>':"";
+          // Ringed cells: arrow = change since this viewer's last visit; otherwise change vs a day earlier.
+          const shown=isChanged?d.n-was:delta;
+          const arrow=shown>0?'<b class="wx-tr up" aria-hidden="true">↑</b>':shown<0?'<b class="wx-tr down" aria-hidden="true">↓</b>':"";
           const models=Object.entries(d.models).map(([k,v])=>k+":"+v).join("|");
           return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
@@ -325,8 +327,8 @@
       '<div class="wx-ribbon-detail" role="status" aria-live="polite" hidden></div><p class="wx-ribbon-hint">Tap a day for details.</p>'+
       '<div class="wx-ribbon-legend wx-rain">'+
         '<span><i class="wx-ribbon-cell supported l1">1/4</i><i class="wx-ribbon-cell supported l4">4/4</i>Models showing it — brighter means more agree</span>'+
-        '<span><i class="wx-ribbon-cell supported l2">2/4<b class="wx-tr up">↑</b></i><i class="wx-ribbon-cell supported l2">2/4<b class="wx-tr down">↓</b></i>More / fewer models than a day earlier (no arrow: same)</span>'+
-        '<span><i class="wx-ribbon-cell supported l2 changed">2/4</i>Bright ring: changed since your last visit</span>'+
+        '<span><i class="wx-ribbon-cell supported l2">2/4<b class="wx-tr up">↑</b></i><i class="wx-ribbon-cell supported l2">2/4<b class="wx-tr down">↓</b></i>No ring: arrow compares with the forecast a day earlier (no arrow: same)</span>'+
+        '<span><i class="wx-ribbon-cell supported l2 changed">2/4<b class="wx-tr up">↑</b></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
       '</div><p class="wx-ribbon-note">Counts of models, not probabilities. “Last visit” is remembered on this device only.</p></section>';
