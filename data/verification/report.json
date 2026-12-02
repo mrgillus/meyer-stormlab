@@ -1,17 +1,309 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T00:59:06.996386+00:00",
-  "source_latest_observation_capture": "2026-12-02T00:59:06.996386+00:00",
+  "generated_at": "2026-12-02T07:38:34.341697+00:00",
+  "source_latest_observation_capture": "2026-12-02T07:38:34.341697+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 86,
-  "reported_station_days": 629,
-  "cases_reviewed": 13,
+  "reported_station_days": 636,
+  "cases_reviewed": 17,
   "cases_with_daily_reports": 3,
   "cases_scored": 3,
   "verification_policy": "daily errors fail closed; snow/precipitation events scored only as clock-independent event totals (event_totals.py)",
   "events": [
+    {
+      "event_id": "thunderstorm-20261203",
+      "kind": "thunderstorm",
+      "title": "Thunderstorm signal",
+      "forecast_dates": {
+        "start": "2026-12-03",
+        "end": "2026-12-03"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
+    {
+      "event_id": "rain-20261203",
+      "kind": "rain",
+      "title": "Rainfall",
+      "forecast_dates": {
+        "start": "2026-12-03",
+        "end": "2026-12-04"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
+    {
+      "event_id": "precipitation-20261204",
+      "kind": "precipitation",
+      "title": "Heavy precipitation signal",
+      "forecast_dates": {
+        "start": "2026-12-03",
+        "end": "2026-12-03"
+      },
+      "observation_status": "event_window_not_complete",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No compatible measured daily station reports are available yet.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "pre_event_capture",
+        "captured_at": "2026-12-01T17:21:34.537522+00:00",
+        "snapshot_path": "data/snapshots/2026-12/20261201T172134Z.json",
+        "daily_forecasts": [
+          {
+            "town": "Wentzville",
+            "model": "GFS",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Wentzville",
+            "model": "ECMWF",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Wentzville",
+            "model": "GEM",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Wentzville",
+            "model": "ICON",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Louis",
+            "model": "GFS",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Louis",
+            "model": "ECMWF",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Louis",
+            "model": "GEM",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Louis",
+            "model": "ICON",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Charles",
+            "model": "GFS",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Charles",
+            "model": "ECMWF",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Charles",
+            "model": "GEM",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Charles",
+            "model": "ICON",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Affton",
+            "model": "GFS",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Affton",
+            "model": "ECMWF",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Affton",
+            "model": "GEM",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Affton",
+            "model": "ICON",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Wildwood",
+            "model": "GFS",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Wildwood",
+            "model": "ECMWF",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Wildwood",
+            "model": "GEM",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Wildwood",
+            "model": "ICON",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Washington",
+            "model": "GFS",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Washington",
+            "model": "ECMWF",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Washington",
+            "model": "GEM",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Washington",
+            "model": "ICON",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Belleville",
+            "model": "GFS",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Belleville",
+            "model": "ECMWF",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Belleville",
+            "model": "GEM",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Belleville",
+            "model": "ICON",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Alton",
+            "model": "GFS",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Alton",
+            "model": "ECMWF",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Alton",
+            "model": "GEM",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Alton",
+            "model": "ICON",
+            "calendar_date": "2026-12-03",
+            "modeled_daily_snow_in": 0.0
+          }
+        ],
+        "note": "Model daily calendar windows have NOT been matched to station observation-day windows. Do not calculate an error score."
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
+    {
+      "event_id": "drizzle-20261204",
+      "kind": "drizzle",
+      "title": "Drizzle",
+      "forecast_dates": {
+        "start": "2026-12-03",
+        "end": "2026-12-05"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
     {
       "event_id": "fog-20261205",
       "kind": "fog",
@@ -165,7 +457,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 31,
+        "stations_scored": 32,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -198,10 +490,6 @@
           {
             "station_id": "ACIS:11593",
             "reason": "missing_2026-11-29"
-          },
-          {
-            "station_id": "ACIS:116537",
-            "reason": "missing_report_2026-11-30"
           },
           {
             "station_id": "ACIS:116860",
@@ -294,39 +582,39 @@
         ],
         "scores": {
           "GFS": {
-            "n": 31,
-            "mae_in": 0.438,
-            "bias_in": -0.355,
-            "rmse_in": 0.506
+            "n": 32,
+            "mae_in": 0.429,
+            "bias_in": -0.34,
+            "rmse_in": 0.499
           },
           "ECMWF": {
-            "n": 31,
-            "mae_in": 0.376,
-            "bias_in": -0.352,
-            "rmse_in": 0.458
+            "n": 32,
+            "mae_in": 0.368,
+            "bias_in": -0.345,
+            "rmse_in": 0.451
           },
           "GEM": {
-            "n": 31,
-            "mae_in": 0.396,
-            "bias_in": -0.199,
-            "rmse_in": 0.457
+            "n": 32,
+            "mae_in": 0.401,
+            "bias_in": -0.176,
+            "rmse_in": 0.46
           },
           "ICON": {
-            "n": 31,
-            "mae_in": 0.308,
-            "bias_in": -0.121,
-            "rmse_in": 0.413
+            "n": 32,
+            "mae_in": 0.316,
+            "bias_in": -0.099,
+            "rmse_in": 0.419
           },
           "model_mean": {
-            "n": 31,
-            "mae_in": 0.379,
-            "bias_in": -0.257,
-            "rmse_in": 0.437
+            "n": 32,
+            "mae_in": 0.376,
+            "bias_in": -0.24,
+            "rmse_in": 0.433
           }
         },
         "threshold_contingency": {
           "ECMWF@0.25": {
-            "hits": 31,
+            "hits": 32,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
@@ -335,10 +623,10 @@
             "hits": 0,
             "misses": 13,
             "false_alarms": 0,
-            "correct_nulls": 18
+            "correct_nulls": 19
           },
           "GEM@0.25": {
-            "hits": 31,
+            "hits": 32,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
@@ -346,11 +634,11 @@
           "GEM@1.0": {
             "hits": 4,
             "misses": 9,
-            "false_alarms": 5,
+            "false_alarms": 6,
             "correct_nulls": 13
           },
           "GFS@0.25": {
-            "hits": 31,
+            "hits": 32,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
@@ -359,10 +647,10 @@
             "hits": 0,
             "misses": 13,
             "false_alarms": 0,
-            "correct_nulls": 18
+            "correct_nulls": 19
           },
           "ICON@0.25": {
-            "hits": 31,
+            "hits": 32,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
@@ -370,11 +658,11 @@
           "ICON@1.0": {
             "hits": 0,
             "misses": 13,
-            "false_alarms": 3,
+            "false_alarms": 4,
             "correct_nulls": 15
           },
           "model_mean@0.25": {
-            "hits": 31,
+            "hits": 32,
             "misses": 0,
             "false_alarms": 0,
             "correct_nulls": 0
@@ -383,7 +671,7 @@
             "hits": 0,
             "misses": 13,
             "false_alarms": 0,
-            "correct_nulls": 18
+            "correct_nulls": 19
           }
         },
         "station_pairs": [
@@ -1013,6 +1301,51 @@
                 "forecast_in": 0.549,
                 "clock_ambiguity_in": 0.004,
                 "error_in": -0.431,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:116537",
+            "station_name": "O'FALLON 1.8 N",
+            "town": "Belleville",
+            "distance_mi": 7.7,
+            "observed_in": 0.69,
+            "observed_upper_in": 0.69,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-11-29",
+              "2026-11-30"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.819,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.129,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.567,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.123,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 1.22,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.53,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 1.272,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.582,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.97,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.28,
                 "clock_independent": true
               }
             }
@@ -1794,6 +2127,28 @@
       "model_skill": null,
       "station_daily_reports": [
         {
+          "station_id": "ACIS:70972",
+          "station_name": "WENTZVILLE 2.0 NNW",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 2.4,
+          "reported_date": "2026-11-30",
+          "value_in": 0.56,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:70972",
+          "station_name": "WENTZVILLE 2.0 NNW",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 2.4,
+          "reported_date": "2026-12-01",
+          "value_in": 0.0,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:96384",
           "station_name": "O'FALLON 3.9 NNW",
           "near_town": "Wentzville",
@@ -2265,32 +2620,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:103045",
-          "station_name": "WASHINGTON 3.3 ESE",
-          "near_town": "Washington",
-          "distance_to_near_town_mi": 3.4,
-          "reported_date": "2026-11-29",
-          "value_in": 0.52,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:54822",
-          "station_name": "MANCHESTER 1.4 SE",
-          "near_town": "Wildwood",
-          "distance_to_near_town_mi": 3.4,
-          "reported_date": "2026-11-29",
-          "value_in": 0.85,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
-          "measurement_interval_verified": false
         }
       ],
-      "station_count": 67,
-      "daily_report_count": 146,
+      "station_count": 68,
+      "daily_report_count": 152,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-11-28T16:24:35.301268+00:00",
