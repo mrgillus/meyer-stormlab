@@ -48,7 +48,7 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 | Q10 | Operational GEFS (noaa-gefs-pds) extraction for the untouched test seasons 2020-10 to 2025-08, same fields/points/steps as Q6 | claude | backfill running (same workflow, operational 2020–2025) | owner decision 2026-12-02 |
 | Q11 | Heavy snow: untouched operational test 2020–2025 for the dual-output model, then shadow + display if it passes | unclaimed | unclaimed | Q10 |
 | Q9 | Add the step-3 label rule (fixed 6 stations, ≥ 5 complete) as a variant in `event_baseline.py` | claude | done (scores_by_label_rule.fixed6_min5) | Q5 (done) |
-| Q7 | Heavy snow: live shadow run of the dual-output model (unweighted amount + weighted ≥4" flag) once live profiles validate | unclaimed | unclaimed | Q3 |
+| Q7 | Heavy snow: live shadow run of the dual-output model (unweighted amount + weighted ≥4" flag) once live profiles validate | chatgpt | in progress | Q3 |
 | Q8 | Heavy snow: precipitation-forecast misses (28% of heavy storms had too little forecast liquid); explore whether any GEFS member or field signals them | unclaimed | unclaimed | — |
 
 ### Done recently
