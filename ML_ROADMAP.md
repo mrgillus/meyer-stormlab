@@ -611,3 +611,26 @@ choice is changed in response; the rerun's results replace the earlier ones as t
 Also found: one station-day in `daily.csv.gz` has an implausible precipitation total (312"). It is a label
 error affecting at most the "precipitation" mode that day, and it is queued for the observed-archive QC
 (not changed here, so the rerun's labels are identical to the first run apart from the date fix).
+
+### Step 4 result, rerun after the valid-day fix (2026-12-02) — replaces "Step 4 result"
+
+Refrozen models (hashes in `data/event_ml/frozen/manifest.json`, committed before the test table was
+rebuilt), scored once on the same 3,574 operational test rows (`data/event_ml/test_report.json`). With
+correct dates the GEFS-member baseline is much stronger too, so the margins are tighter.
+
+| mode | test event days | CSI ML / climatology / GEFS members | ML − members 90% | result |
+|---|---|---|---|---|
+| rain ≥ 0.25" | 303 | .56 / .19 / .55 | −.003 … .036 | pass (narrowly over members) |
+| precipitation ≥ 1.25" | 93 | .23 / .08 / .24 | −.043 … .019 | **fail** — stays off |
+| wind gust ≥ 45 mph | 96 | .26 / .06 / .09 | .098 … .249 | pass |
+| thunderstorm | 308 | .50 / .27 / .45 | .019 … .087 | pass |
+| fog | 421 | .33 / .24 / .19 | .113 … .175 | pass (FAR .58) |
+| drizzle | 636 | .60 / .36 / .05 | .531 … .564 | pass |
+| ice (freezing precip) | 29 | .35 / .06 / .24 | −.021 … .281 | pass (29 event days; FAR .60) |
+| light snow | 153 | .58 / .23 / .48 | .076 … .132 | pass |
+| freeze ≤ 32 °F | 549 | .83 / .66 / .70 | .096 … .176 | pass |
+| cold ≤ 10 °F | 51 | .75 / .14 / .69 | −.040 … .152 | pass |
+| heat ≥ 100 °F | 18 | .17 / .04 / .25 | −.125 … −.046 | **fail** — stays off |
+
+Nine modes pass; precipitation ≥ 1.25" and heat fail and stay off. Display still needs the owner's explicit
+OK. The live shadow (`event-ml-shadow.yml`, Q13) archives calls for every mode, with `passed_gate` per mode.

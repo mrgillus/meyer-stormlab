@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 00:10 UTC · claude · step 4 and shadow
+
+- Backfill finished; publish-step bug fixed (PR #54); 6,647 of 6,659 inits complete (12 missing upstream, excluded).
+- Step 4: table, fit, freeze, test (PRs #55–#57), then **withdrawn**: my table code put every forecast day one day late. Fixed, refit, refrozen and retested once with nothing else changed (ML_ROADMAP "Valid-day bug"; the earlier test was seen once and is disclosed). Result: 9 of 11 modes pass; precipitation ≥1.25" and heat fail.
+- Q13: live shadow script + twice-daily workflow; Nov 20 – Dec 2 cycles scored (not displayed).
+- Next: watch the shadow runs; observed-archive QC for a 312" station-day; display only with owner OK.
+- Flags: none beyond the withdrawn results.
+
 ## 2026-12-02 22:02 UTC · claude · scheduled cycle
 
 - Usage: limit allowed (5-hour), overage off; context 535k of 902k.
