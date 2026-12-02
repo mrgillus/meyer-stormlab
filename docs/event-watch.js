@@ -260,8 +260,8 @@
     const total=p=>Object.keys(p.models||{}).length||4;
     const count=p=>numeric(p.supporting_models)?p.supporting_models:numeric(p.support_pct)?Math.round(p.support_pct*total(p)/100):null;
     const best=ps.filter(p=>numeric(count(p))).sort((a,b)=>count(b)-count(a)||(a.unknown_models||0)-(b.unknown_models||0))[0];
-    if(!best)return {n:null,total:4,missing:4,names:[]};
-    return {n:count(best),total:total(best),missing:best.unknown_models||0,
+    if(!best)return {n:null,total:4,missing:4,names:[],models:{}};
+    return {n:count(best),total:total(best),missing:best.unknown_models||0,models:best.models||{},
       names:Object.entries(best.models||{}).filter(([,v])=>v==="supports").map(([k])=>k)};
   }
   const ribbonLabels={snow:"Snow",rain:"Rain",severe:"Storms",wind:"Wind",temperature:"Temp",fog:"Fog",flood:"Flood",other:"Other"};
@@ -284,12 +284,14 @@
           const miss=d.missing?"; "+d.missing+" model"+(d.missing>1?"s":"")+" not forecasting this far ahead or no data":"";
           const text=short(day)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
             d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+miss;
-          return '<span class="wx-ribbon-cell '+status+partial+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'">'+
-            (d.n>0?safe(d.n)+"/"+safe(d.total):"")+'</span>';
+          const models=Object.entries(d.models).map(([k,v])=>k+":"+v).join("|");
+          return '<button type="button" class="wx-ribbon-cell '+status+partial+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
+            ' aria-expanded="false" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+'</button>';
         }).join("")+'</div>';
     }).join("");
     return '<section class="wx-ribbon"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, by day</span></div>'+
       '<div class="wx-ribbon-scroll"><div class="wx-ribbon-grid" style="--days:'+days.length+'"><div class="wx-ribbon-row wx-ribbon-dates"><span></span>'+days.map(day=>'<span class="'+(day===today?"today":"")+'">'+safe(short(day))+'</span>').join("")+'</div>'+rows+'</div></div>'+
+      '<div class="wx-ribbon-detail" role="status" aria-live="polite" hidden></div><p class="wx-ribbon-hint">Tap a day for details.</p>'+
       '<div class="wx-ribbon-legend wx-rain">'+
         '<span><i class="wx-ribbon-cell supported l1">1/4</i><i class="wx-ribbon-cell supported l4">4/4</i>Models showing it — brighter means more agree</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
@@ -657,6 +659,22 @@
       renderArchiveList();
       q("trackedCasesTitle")?.scrollIntoView({behavior:"smooth",block:"start"});
     };
+    // Timeline day taps: show that day's model-by-model detail under the grid (works without hover).
+    document.addEventListener("click",ev=>{
+      const cell=ev.target.closest?.(".wx-ribbon button.wx-ribbon-cell[data-tip]");
+      if(!cell)return;
+      ev.stopPropagation();
+      const box=cell.closest(".wx-ribbon"),detail=box?.querySelector(".wx-ribbon-detail");
+      if(!detail)return;
+      const open=cell.classList.contains("selected");
+      box.querySelectorAll(".wx-ribbon-cell.selected").forEach(c=>{c.classList.remove("selected");c.setAttribute("aria-expanded","false")});
+      if(open){detail.hidden=true;detail.innerHTML="";return}
+      cell.classList.add("selected");cell.setAttribute("aria-expanded","true");
+      const chips=(cell.dataset.models||"").split("|").filter(Boolean).map(x=>{const [m,v]=x.split(":");
+        return '<span class="watch-model '+safe(v)+'">'+safe(m)+' · '+safe(v==="supports"?"YES":v==="clear"?"NO":"no data")+'</span>'}).join("");
+      detail.innerHTML='<p>'+safe(cell.dataset.tip)+'</p>'+(chips?'<div class="watch-models">'+chips+'</div>':"");
+      detail.hidden=false;
+    },true);
     q("eventWatchList")?.addEventListener("click",openEvent);
     q("currentEventList")?.addEventListener("click",openEvent);
     q("eventCaseDetail")?.addEventListener("click",ev=>{
