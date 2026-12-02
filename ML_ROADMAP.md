@@ -585,3 +585,52 @@ Caveats for every mode: the low CSIs for precipitation and wind mean most "yes" 
 Display remains subject to the owner's explicit OK (separate "ML (experimental)" line, never counted in
 "of 4", labelled as model support, not a probability). Live inference needs the operational GEFS extraction
 running per cycle (shadow first).
+
+## Valid-day bug: step-4 results withdrawn and rerun (2026-12-02)
+
+The step-4 tables labelled the 06–30 h window of a 00Z init on date D as Central day D+1. By the design's own
+definition (Central day D = 06Z D to 06Z D+1), that window is day D. The step-4 design's line "Day 1 = valid
+day after the init date (lead 06–30 h)" was itself wrong, and the code followed it. Every row's label was
+therefore one day late.
+
+It was found during the live shadow check: the rain model ignored a 1" forecast. In the development table,
+forecast precipitation and KSTL observed precipitation had a rank correlation of only ~0.27 in every year
+of both archives. A diagnostic at offsets −2..+2 days (operational 2021–2025, KSTL) gave rank correlations
+0.20 / **0.71** / 0.27 / 0.05 / 0.01 for precipitation, and 0.91 / **0.98** / 0.91 / 0.83 / 0.80 for daily max
+temperature, at offset −1, the clock-correct mapping. The fix comes from the clock definition. The offsets
+only revealed the error, and no mapping was chosen by score.
+
+**Consequences.** The dev results (PR #56), the frozen models and the "Step 4 result" test (PR #57) are
+withdrawn; they stay in git history. With the one-line fix (`valid = init + (lead − 1)`) and nothing else
+changed (same features, folds, model settings, cut-off rule, baselines, pass rule and code), the
+development table is rebuilt, the models are refit and refrozen, and the test is rerun once.
+
+Disclosure: the test seasons' scores were seen once, with misaligned labels, before this rerun. No design
+choice is changed in response; the rerun's results replace the earlier ones as the gate result.
+
+Also found: one station-day in `daily.csv.gz` has an implausible precipitation total (312"). It is a label
+error affecting at most the "precipitation" mode that day, and it is queued for the observed-archive QC
+(not changed here, so the rerun's labels are identical to the first run apart from the date fix).
+
+### Step 4 result, rerun after the valid-day fix (2026-12-02) — replaces "Step 4 result"
+
+Refrozen models (hashes in `data/event_ml/frozen/manifest.json`, committed before the test table was
+rebuilt), scored once on the same 3,574 operational test rows (`data/event_ml/test_report.json`). With
+correct dates the GEFS-member baseline is much stronger too, so the margins are tighter.
+
+| mode | test event days | CSI ML / climatology / GEFS members | ML − members 90% | result |
+|---|---|---|---|---|
+| rain ≥ 0.25" | 303 | .56 / .19 / .55 | −.003 … .036 | pass (narrowly over members) |
+| precipitation ≥ 1.25" | 93 | .23 / .08 / .24 | −.043 … .019 | **fail** — stays off |
+| wind gust ≥ 45 mph | 96 | .26 / .06 / .09 | .098 … .249 | pass |
+| thunderstorm | 308 | .50 / .27 / .45 | .019 … .087 | pass |
+| fog | 421 | .33 / .24 / .19 | .113 … .175 | pass (FAR .58) |
+| drizzle | 636 | .60 / .36 / .05 | .531 … .564 | pass |
+| ice (freezing precip) | 29 | .35 / .06 / .24 | −.021 … .281 | pass (29 event days; FAR .60) |
+| light snow | 153 | .58 / .23 / .48 | .076 … .132 | pass |
+| freeze ≤ 32 °F | 549 | .83 / .66 / .70 | .096 … .176 | pass |
+| cold ≤ 10 °F | 51 | .75 / .14 / .69 | −.040 … .152 | pass |
+| heat ≥ 100 °F | 18 | .17 / .04 / .25 | −.125 … −.046 | **fail** — stays off |
+
+Nine modes pass; precipitation ≥ 1.25" and heat fail and stay off. Display still needs the owner's explicit
+OK. The live shadow (`event-ml-shadow.yml`, Q13) archives calls for every mode, with `passed_gate` per mode.

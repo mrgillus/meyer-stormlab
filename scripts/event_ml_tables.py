@@ -67,7 +67,9 @@ def day_rows(shard, labels):
     npts = len(shard["points"])
     out, totals = [], {}
     for lead, (ends, times) in DAYS.items():
-        valid = init + dt.timedelta(days=lead)
+        # 00Z init on date D: hours 06-30 are 06Z D .. 06Z D+1 = Central day D (the design's own day definition).
+        # Fixed 2026-12-02: the first build used D + lead, one day late (ML_ROADMAP "Valid-day bug").
+        valid = init + dt.timedelta(days=lead - 1)
         r = {"init": shard["init"], "archive": shard["archive"], "valid": valid.isoformat(), "lead": lead,
              "season": valid.year if valid.month >= 9 else valid.year - 1}
         doy = valid.timetuple().tm_yday
