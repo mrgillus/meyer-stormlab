@@ -36,7 +36,7 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 |---|---|---|---|---|
 | Q1 | Review PR #37, live GEFS profile intake (needed to run the heavy-snow profile models live) | claude | done (review posted 2026-12-02) | — |
 | Q2 | Plan step 2: score the four models' event-watch calls (`data/history.json`) against `data/asos_observed/live_daily.csv.gz`, per mode and lead. Descriptive baseline; design committed first | claude | done (baseline recomputes daily in asos-live.yml; see ML_ROADMAP step 2 status) | — |
-| Q3 | PR #37: live GEFS profile intake pilot | chatgpt | pilot validated (240 rows, 0 errors); reviewed 2026-12-02, awaiting merge (PR #37) | — |
+| Q3 | PR #37: live GEFS profile intake pilot | chatgpt | done (PR #37) | — |
 | Q4 | Monitor `asos-live.yml` daily runs; fix parser/format issues if reports change | claude | claimed | — |
 
 ### Next
