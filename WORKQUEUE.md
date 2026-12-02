@@ -34,16 +34,16 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 
 | id | item | owner | status | depends on |
 |---|---|---|---|---|
-| Q1 | Review PR #37, live GEFS profile intake (needed to run the heavy-snow profile models live) | claude | claimed | — |
+| Q1 | Review PR #37, live GEFS profile intake (needed to run the heavy-snow profile models live) | claude | done (review posted 2026-12-02) | — |
 | Q2 | Plan step 2: score the four models' event-watch calls (`data/history.json`) against `data/asos_observed/live_daily.csv.gz`, per mode and lead. Descriptive baseline; design committed first | claude | done (baseline recomputes daily in asos-live.yml; see ML_ROADMAP step 2 status) | — |
-| Q3 | PR #37: live GEFS profile intake pilot | chatgpt | in review (PR #37) | — |
+| Q3 | PR #37: live GEFS profile intake pilot | chatgpt | pilot validated (240 rows, 0 errors); reviewed 2026-12-02, awaiting merge (PR #37) | — |
 | Q4 | Monitor `asos-live.yml` daily runs; fix parser/format issues if reports change | claude | claimed | — |
 
 ### Next
 
 | id | item | owner | status | depends on |
 |---|---|---|---|---|
-| Q5 | Plan step 3 design: regional label rule (any-station vs majority) and predictor list per mode, written down before any fit | unclaimed | unclaimed | Q2 |
+| Q5 | Plan step 3 design: regional label rule (any-station vs majority) and predictor list per mode, written down before any fit | claude | in progress | Q2 |
 | Q6 | Plan step 3 data: backfill GEFS reforecast fields the archive lacks (10 m wind/gust, CAPE or lifted index, 2 m humidity) at the ASOS points, add-only on a data branch | unclaimed | unclaimed | Q5 |
 | Q7 | Heavy snow: live shadow run of the dual-output model (unweighted amount + weighted ≥4" flag) once live profiles validate | unclaimed | unclaimed | Q3 |
 | Q8 | Heavy snow: precipitation-forecast misses (28% of heavy storms had too little forecast liquid); explore whether any GEFS member or field signals them | unclaimed | unclaimed | — |
