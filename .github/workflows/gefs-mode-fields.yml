@@ -4,13 +4,20 @@ name: GEFS mode-field backfill (research)
 # add-only on the data branch archive/gefs-mode-fields; complete shards are never refetched.
 on:
   workflow_dispatch:
+    inputs:
+      from_run:
+        description: "Publish only: add the shards uploaded by this earlier run id (no extraction)"
+        required: false
+        default: ""
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: stormlab-gefs-mode-fields
   cancel-in-progress: false
 jobs:
   extract:
+    if: inputs.from_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -75,6 +82,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: incoming
+          pattern: shards-*
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Add new shards to the data branch (never overwrite a complete shard)
         shell: bash
         run: |
@@ -83,14 +93,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code origin refs/heads/archive/gefs-mode-fields >/dev/null; then
             git fetch origin archive/gefs-mode-fields
-            git worktree add data FETCH_HEAD
-            git -C data checkout -B archive/gefs-mode-fields
+            git worktree add branch-data FETCH_HEAD
+            git -C branch-data checkout -B archive/gefs-mode-fields
           else
-            git worktree add --orphan -b archive/gefs-mode-fields data
+            git worktree add --orphan -b archive/gefs-mode-fields branch-data
           fi
           python - <<'PY'
           import gzip, json, pathlib, shutil
-          inc, data = pathlib.Path("incoming"), pathlib.Path("data")
+          inc, data = pathlib.Path("incoming"), pathlib.Path("branch-data")
           added = kept = 0
           for src in sorted(inc.glob("shards-*/*.json.gz")):
               archive = src.parent.name.split("-")[1]
@@ -110,7 +120,7 @@ jobs:
           (data / "progress.json").write_text(json.dumps(dict(added=added, kept=kept, archives=prog), indent=1) + "\n")
           print(added, "added", kept, "kept", prog)
           PY
-          cd data
+          cd branch-data
           git add -A
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Add GEFS mode-field shards (research)"
