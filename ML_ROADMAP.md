@@ -394,3 +394,51 @@ First run: 8 forecast dates (Nov 24 – Dec 1), so these are anecdotes, not skil
   0.14 at 4–7), because models disagree near 32 °F.
 - No observed gusts ≥ 45 mph, freezing rain, ≤ 10 °F or ≥ 100 °F days yet; those rows are empty.
 Read with the event counts (n per row); samples grow by one forecast date per day.
+
+### Step 3 design (fixed 2026-12-02, before any fit or label/feature tabulation)
+
+**Label (all modes).** One regional label per Central-time day, over a fixed station set so the base rate
+does not drift as stations are added: KSTL, KSUS, KBLV, KSET, KALN, KCPS (KFYG starts 2012 and is left out).
+A day is used only if at least 5 of the 6 have complete records; the label is "observed at any complete
+station" (the analogue of the event watch's any-place rule). Training seasons 2006–2019 (Sep–Aug seasons,
+all six stations exist; GEFSv12 reforecast ends 2019). Per-station labels are kept for diagnostics only.
+The step-2 baseline gets this same 6-station ≥ 5 rule as an added variant, so the step-6 gate compares ML
+and the four models on one label definition.
+
+**Forecast window.** GEFSv12 reforecast 00Z inits, 5 members (c00, p01–p04, as the existing archive). A
+Central-time day D is 06Z D to 06Z D+1 (CST; the CDT hour offset is ignored and recorded as a limitation),
+built from 3-hourly accumulations and 3/6-hourly instantaneous fields, so forecast and observed days align
+exactly. Day 1 = valid day after the init date (lead 06–30 h), day 2, day 3 (to 78 h). One model per mode with
+lead day as a feature.
+
+**Points.** The GEFS grid points nearest the six stations (0.25° where the field exists, else 0.5°,
+recorded per field). Regional features are the max (or min, for "low" fields) over the six points of the
+ensemble mean, plus ensemble spread and the count of members crossing the event-watch threshold where one
+exists.
+
+**Fields to backfill (Q6; all confirmed present in the reforecast listing):** apcp_sfc, tmp_2m, tmax_2m,
+tmin_2m, spfh_2m, ugrd_hgt/vgrd_hgt (10 m), gust_sfc, pres_msl, cape_sfc, cin_sfc, hlcy_hgt, tcdc_eatm,
+hgt_ceiling, pbl_hgt, pwat_eatm, plus tmp_pres / ugrd_pres / vgrd_pres at 925/850/500 mb. No precipitation-
+type or visibility fields exist; freezing rain and snow use the temperature profile with precipitation (as
+the heavy-snow work), fog uses humidity, wind, ceiling and boundary-layer depth.
+
+**Predictors per mode** (every mode also gets day-of-year sin/cos and lead day):
+- rain, precipitation, drizzle: precip mean/max-member/members ≥ threshold, pwat, 2 m and 850 mb temperature,
+  min MSLP, cloud cover.
+- thunderstorm: max CAPE, min CIN, helicity, precip, pwat, 10 m–500 mb wind difference (shear).
+- wind: max gust, max 10 m and 850 mb wind, MSLP range across the points.
+- fog: min dew-point depression (from spfh_2m and tmp_2m), min 10 m wind, min ceiling, min PBL height,
+  previous-day precip, cloud cover.
+- ice, light snow: 2 m / 925 / 850 mb temperature (min, max, warm-layer flag), precip.
+- freeze, cold, heat: tmin_2m / tmax_2m mean, spread, member extremes.
+
+**Model and scoring.** HistGradientBoostingClassifier, the heavy-snow hyperparameters, leave-one-season-out.
+Probabilities are scored (Brier skill vs climatology, reliability) but never displayed. The yes/no cut-off
+is chosen per mode to maximize CSI on inner leave-one-season-out folds of the training seasons only. Scores:
+hits/misses/false alarms, CSI, POD, FAR, bias, with season-block bootstrap 90% intervals. Baselines fitted
+on the same folds: climatology, and "at least k of 5 GEFS members cross the event-watch threshold" with k
+chosen the same inner-fold way. The four Open-Meteo models have no history before Nov 2026, so ML vs those
+four is only measured prospectively (step 5–6).
+
+**Not in step 3:** accumulating snow (GHCN totals; the heavy-snow work covers it), temperature anomalies and
+apparent-temperature modes (need normals/humidity work), showers (no observed analogue).
