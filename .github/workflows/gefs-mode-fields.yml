@@ -1,0 +1,117 @@
+name: GEFS mode-field backfill (research)
+# Event-watch ML predictors (scripts/gefs_mode_fields.py): reforecast 2006-2019 (development) and
+# operational GEFS 2020-10..2025-08 (untouched test). One job per archive-year, in parallel. Shards are
+# add-only on the data branch archive/gefs-mode-fields; complete shards are never refetched.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stormlab-gefs-mode-fields
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {archive: reforecast, year: 2006}
+          - {archive: reforecast, year: 2007}
+          - {archive: reforecast, year: 2008}
+          - {archive: reforecast, year: 2009}
+          - {archive: reforecast, year: 2010}
+          - {archive: reforecast, year: 2011}
+          - {archive: reforecast, year: 2012}
+          - {archive: reforecast, year: 2013}
+          - {archive: reforecast, year: 2014}
+          - {archive: reforecast, year: 2015}
+          - {archive: reforecast, year: 2016}
+          - {archive: reforecast, year: 2017}
+          - {archive: reforecast, year: 2018}
+          - {archive: reforecast, year: 2019}
+          - {archive: operational, year: 2020}
+          - {archive: operational, year: 2021}
+          - {archive: operational, year: 2022}
+          - {archive: operational, year: 2023}
+          - {archive: operational, year: 2024}
+          - {archive: operational, year: 2025}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Existing shards (add-only resume)
+        run: |
+          if git ls-remote --exit-code origin refs/heads/archive/gefs-mode-fields >/dev/null; then
+            git fetch --depth 1 origin archive/gefs-mode-fields
+            git worktree add mode-fields FETCH_HEAD
+          else
+            mkdir -p mode-fields
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'eccodes>=2.40,<3' requests pytest
+      - run: python -m pytest -q tests/test_gefs_mode_fields.py
+      - name: Extract ${{ matrix.archive }} ${{ matrix.year }}
+        working-directory: scripts
+        run: python gefs_mode_fields.py ${{ matrix.archive }} ${{ matrix.year }} ../mode-fields
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shards-${{ matrix.archive }}-${{ matrix.year }}
+          path: mode-fields/${{ matrix.archive }}/${{ matrix.year }}
+          if-no-files-found: ignore
+  publish:
+    needs: extract
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: incoming
+      - name: Add new shards to the data branch (never overwrite a complete shard)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/archive/gefs-mode-fields >/dev/null; then
+            git fetch origin archive/gefs-mode-fields
+            git worktree add data FETCH_HEAD
+            git -C data checkout -B archive/gefs-mode-fields
+          else
+            git worktree add --orphan -b archive/gefs-mode-fields data
+          fi
+          python - <<'PY'
+          import gzip, json, pathlib, shutil
+          inc, data = pathlib.Path("incoming"), pathlib.Path("data")
+          added = kept = 0
+          for src in sorted(inc.glob("shards-*/*.json.gz")):
+              archive = src.parent.name.split("-")[1]
+              dst = data / archive / src.name[:4] / src.name
+              if dst.exists() and json.loads(gzip.open(dst, "rt").read()).get("complete"):
+                  kept += 1
+                  continue
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+              added += 1
+          prog = {}
+          for p in sorted(data.glob("*/*/*.json.gz")):
+              s = json.loads(gzip.open(p, "rt").read())
+              a = prog.setdefault(s["archive"], dict(shards=0, complete=0))
+              a["shards"] += 1
+              a["complete"] += bool(s["complete"])
+          (data / "progress.json").write_text(json.dumps(dict(added=added, kept=kept, archives=prog), indent=1) + "\n")
+          print(added, "added", kept, "kept", prog)
+          PY
+          cd data
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Add GEFS mode-field shards (research)"
+          git push origin HEAD:archive/gefs-mode-fields
