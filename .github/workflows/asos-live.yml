@@ -11,6 +11,8 @@ on:
       - 'scripts/asos_live.py'
       - 'scripts/asos_observed.py'
       - 'tests/test_asos_observed.py'
+      - 'scripts/event_baseline.py'
+      - 'tests/test_event_baseline.py'
 
 permissions:
   contents: write
@@ -36,14 +38,19 @@ jobs:
       - name: Fetch recent hourly reports and recompute daily modes
         working-directory: scripts
         run: python asos_live.py
+      - name: Recompute four-model baseline against observations (descriptive)
+        working-directory: scripts
+        run: python -m pytest -q ../tests/test_event_baseline.py && python event_baseline.py
       - name: Publish (adds reports; never rewrites history)
         shell: bash
         run: |
           set -euo pipefail
           test -s data/asos_observed/live_status.json
+          test -s data/event_baseline/report.json
           stage=$(mktemp -d)
           trap 'rm -rf "$stage"' EXIT
           cp -a data/asos_observed/. "$stage/"
+          cp data/event_baseline/report.json "$stage/baseline_report.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
@@ -51,9 +58,11 @@ jobs:
             git reset --hard origin/main
             mkdir -p data/asos_observed
             cp -a "$stage/live_metar" "$stage/live_daily.csv.gz" "$stage/live_status.json" data/asos_observed/
-            git add data/asos_observed/live_metar data/asos_observed/live_daily.csv.gz data/asos_observed/live_status.json
+            mkdir -p data/event_baseline
+            cp "$stage/baseline_report.json" data/event_baseline/report.json
+            git add data/asos_observed/live_metar data/asos_observed/live_daily.csv.gz data/asos_observed/live_status.json data/event_baseline/report.json
             if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-            git commit -m "Archive live ASOS observations (research)"
+            git commit -m "Archive live ASOS observations and baseline scores (research)"
             if git push origin HEAD:main; then exit 0; fi
             sleep $((attempt * 4))
           done
