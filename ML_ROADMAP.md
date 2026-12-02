@@ -488,3 +488,74 @@ test, so ML can reach the page now and keep learning as new data arrives. Fixed 
   test seasons measure whether that matters. Ceiling height is not in the operational archive and is dropped.
 - **Heavy snow:** the dual-output heavy-snow model gets the same treatment (development 2000–2019 as already
   done; untouched operational test 2020–2025 storms) before display.
+
+## Step 4 design: tables, models, test (fixed 2026-12-02, before any table is built or model fit)
+
+Written while the Q6/Q10 backfill (`gefs-mode-fields.yml`, run 46966246525) was still running; no shard was
+opened for anything but completeness counts. This supersedes earlier sections where they differ.
+
+**Corrections to earlier notes.** Surface-based CAPE/CIN exist in both archives with identical names
+(checked against the real `.idx` files in PR #52), so the "180–0 mb layer" note in the gate section is wrong
+and the test does not depend on it. Ceiling height was not extracted (absent operationally) and is dropped.
+
+**Modes (11).** rain, precipitation, wind, thunderstorm, fog, drizzle, ice, light_snow (from
+`data/asos_observed/daily.csv.gz`), and freeze (tmin ≤ 32 °F), cold (tmin ≤ 10 °F), heat (tmax ≥ 100 °F) from
+the same file's station tmin/tmax. A mode with fewer than 10 observed event days in either the development or
+the test seasons is reported as "too few events" and cannot pass.
+
+**Label.** `fixed6_min5` exactly as in `event_baseline.py`: event if observed at any complete station among
+KSTL, KSUS, KBLV, KSET, KALN, KCPS; the day is used only if ≥ 5 of the 6 are complete; otherwise no label
+and the row is dropped (never filled).
+
+**Rows.** One row per (init, lead day): day 1 = Central day starting 06Z on the day after init (06–30 h),
+day 2 = 30–54 h. An init is used only if its shard is `complete` with the current fingerprint; incomplete
+inits are excluded whole and listed in the report (none are filled or partly used).
+
+**Seasons.** Sep–Aug by the valid day. Development: reforecast inits 2006-09-01 .. 2019-12-31, i.e. 13 full
+seasons 2006/07–2018/19 plus a partial 2019/20 fold (Sep–Dec). Test: operational inits 2020-10-01 ..
+2025-08-24 (partial 2020/21 from October, then four full seasons). Valid days after 2025-08-24 have no
+labels and drop out.
+
+**Features (identical code for both archives).** Per member and point, day totals/extremes first, then
+regional and ensemble summaries:
+- apcp: day total (sum of the four 6-hour windows). Features: ensemble mean of the max over points; max and
+  min member of that; members (of 5) with max-over-points ≥ 0.01", ≥ 0.25", ≥ 1.25"; day-1 total for day-2
+  rows ("previous day"; missing for day-1 rows, left as NaN, which the model handles natively).
+- tmax/tmin: day max of tmax windows / day min of tmin windows. Features: ensemble mean of the regional max
+  (tmax) or min (tmin), member spread (max − min), extreme member, members crossing 32 °F, 10 °F (tmin) and
+  100 °F (tmax).
+- Two-member fields at the day's two times (day 1: 18 and 30 h; day 2: 42 and 54 h), member mean at each
+  time: max over points of cape, gust, hlcy, pwat, tcdc, hpbl, t2m, t925, t850, spfh2, 10 m wind speed,
+  850 mb wind speed; min over points of cin, mslp, hpbl, 10 m wind speed, 2 m dew-point depression (from
+  spfh2, t2m and mslp); MSLP range across points; 10 m–500 mb vector wind difference (max over points).
+  Plus the larger of the two members' max gust, and of their max CAPE.
+- Every row: day-of-year sin/cos (of the valid day), lead day (1 or 2).
+All modes use the same feature set (no per-mode selection to tune on), so the step-3 per-mode lists are
+superseded by this single list.
+
+**Model.** HistGradientBoostingClassifier with the heavy-snow settings (`storm_total_heavy.CLF`: max_iter 200,
+learning_rate 0.05, max_depth 3, min_samples_leaf 20, l2_regularization 1.0, random_state 0), one per mode,
+unweighted. Development scoring: leave-one-season-out over the 14 development folds. Yes/no cut-off: the
+probability maximizing CSI on inner leave-one-season-out predictions within the training seasons of each
+outer fold (grid 0.02–0.98 step 0.01). Final model: refit on all development rows; cut-off from leave-one-
+season-out over all development seasons; artifact SHA-256 and the feature list recorded before the test
+shards are opened.
+
+**Baselines (fitted the same way, same rows).**
+- Climatology: the training seasons' event rate in a ±15-day window around the valid day-of-year, with its
+  cut-off chosen by the same inner-fold CSI rule.
+- GEFS members: "at least k members cross the threshold", k (1..members) chosen by the same inner-fold rule.
+  Member thresholds: rain day total ≥ 0.25"; precipitation ≥ 1.25"; freeze/cold/heat as the labels; wind
+  max gust ≥ 45 mph (2 members, sampled times). Modes without a forecast threshold get fixed physical
+  proxies, written here before any look: thunderstorm CAPE ≥ 500 J/kg at either time and day total ≥ 0.04";
+  fog 2 m dew-point depression ≤ 1 °C and 10 m wind ≤ 3 m/s at the same time; drizzle day total 0.01–0.10"
+  with cloud ≥ 90% at both times; ice day total ≥ 0.01" with t2m ≤ 0 °C and t850 > 0 °C at the same time;
+  light_snow day total ≥ 0.01" with t2m ≤ 2 °C, t925 ≤ 0 °C and t850 ≤ 0 °C at the same time. For 2-member
+  conditions the members are c00 and p01, with their apcp.
+
+**Test (once).** Score the frozen models, frozen cut-offs and frozen baselines on the test rows. Report per
+mode and lead day: hits, misses, false alarms, CSI, POD, FAR, bias, Brier skill vs climatology, reliability
+(10 bins), and the season-block bootstrap (2,000 resamples of test seasons, seed 0) 90% interval of ML minus
+each baseline's CSI. Pass rule as in the gate section, on both lead days pooled. Results are written to
+`data/event_ml/test_report.json` with the code commit and the input fingerprints; no change after reading
+them, and a failing mode stays off the page.

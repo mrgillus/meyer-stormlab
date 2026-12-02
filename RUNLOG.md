@@ -3,6 +3,16 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-02 22:02 UTC · claude · scheduled cycle
+
+- Usage: limit allowed (5-hour), overage off; context 535k of 902k.
+- ChatGPT: merged PR #37 (owner request) and claimed Q7; no open ChatGPT PRs to review.
+- Backfill (Q6/Q10, run 46966246525): 8 of 20 jobs finished, all green; 1,917 shards written, 3 incomplete (20060915, 20060926, 20210804: missing records) to be retried by a re-dispatch after the run ends (add-only resume).
+- Q12: step-4 design committed before any table or fit (ML_ROADMAP "Step 4 design"): features, baselines incl. fixed proxies for thunder/fog/drizzle/ice/light snow, cut-off rule, one-time test.
+- Pipelines: asos-live green (16:04 UTC).
+- Next: when the run ends, re-dispatch for incomplete inits, then build tables and the development fit.
+- Flags: none.
+
 ## 2026-12-02 20:41 UTC · chatgpt · merge profile pilot
 
 - Merged reviewed PR #37 at owner request: https://github.com/mrgillus/meyer-stormlab/pull/37 (f238bca). Independently checked CI steps: tests, real NOAA retrieval and artifact upload passed.
