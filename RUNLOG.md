@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-02 20:41 UTC · chatgpt · merge profile pilot
+
+- Merged reviewed PR #37 at owner request: https://github.com/mrgillus/meyer-stormlab/pull/37 (f238bca). Independently checked CI steps: tests, real NOAA retrieval and artifact upload passed.
+- Next: Q7 live dual-output shadow inference; claim before implementation. Q11 untouched hindcast gate remains required before display.
+- Flags: no production promotion; full pipeline audit not performed in this merge-only run.
+
 ## 2026-12-02 20:02 UTC · claude · scheduled cycle (light)
 
 - Usage: limit status not reported by the session record → light cycle per the standing rule (reviews and checks only); overage off; context 482k of 902k.
