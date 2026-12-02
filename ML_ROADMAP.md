@@ -559,3 +559,29 @@ mode and lead day: hits, misses, false alarms, CSI, POD, FAR, bias, Brier skill 
 each baseline's CSI. Pass rule as in the gate section, on both lead days pooled. Results are written to
 `data/event_ml/test_report.json` with the code commit and the input fingerprints; no change after reading
 them, and a failing mode stays off the page.
+
+## Step 4 result: one-time untouched test (2026-12-02)
+
+Frozen models (PR #56, hashes in `data/event_ml/frozen/manifest.json`) scored once on operational GEFS 00Z
+inits 2020-10-01 .. 2025-08-24 (1,787 complete inits, 3,574 rows; `data/event_ml/test_report.json`). The
+scorer was committed before the test table was built (cf2c3742). Nothing was changed after the results.
+
+| mode | test event days | CSI ML / climatology / GEFS members | result |
+|---|---|---|---|
+| rain ≥ 0.25" | 303 | .34 / .19 / .23 | pass |
+| precipitation ≥ 1.25" | 93 | .17 / .08 / .09 | pass |
+| wind gust ≥ 45 mph | 96 | .18 / .06 / .05 | pass |
+| thunderstorm | 308 | .39 / .27 / .27 | pass |
+| fog | 421 | .34 / .24 / .22 | pass |
+| drizzle | 636 | .51 / .36 / .06 | pass |
+| ice (freezing precip) | 29 | .16 / .06 / .16 | **fail** (below the member baseline by .001) — stays off |
+| light snow | 153 | .39 / .23 / .33 | pass |
+| freeze ≤ 32 °F | 549 | .79 / .66 / .65 | pass |
+| cold ≤ 10 °F | 51 | .71 / .14 / .56 | pass |
+| heat ≥ 100 °F | 18 | .16 / .04 / .14 | pass, with caveats: 18 event days, false-alarm ratio .84, Brier skill vs climatology −0.70 (probabilities poorly calibrated) |
+
+Caveats for every mode: the low CSIs for precipitation and wind mean most "yes" calls are false alarms (FAR
+~.72); the label is "observed at any of six stations", like the page's any-place rule; days 1–2 only.
+Display remains subject to the owner's explicit OK (separate "ML (experimental)" line, never counted in
+"of 4", labelled as model support, not a probability). Live inference needs the operational GEFS extraction
+running per cycle (shadow first).
