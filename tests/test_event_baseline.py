@@ -32,3 +32,18 @@ def test_region_day_needs_enough_complete_stations(tmp_path, monkeypatch):
     obs = B.observed_region()
     assert obs[("rain", "2026-12-01")] is True and obs[("freeze", "2026-12-01")] is True
     assert ("rain", "2026-12-02") not in obs                     # missing, not "no"
+
+
+def test_fixed_station_rule_ignores_other_stations(tmp_path, monkeypatch):
+    import csv, gzip
+    p = tmp_path / "live.csv.gz"
+    keys = ["station", "date", "complete", *B.DIRECT, "tmax_f", "tmin_f", "precip_in", "peak_gust_mph"]
+    base = dict(date="2026-12-01", complete="True", tmax_f="50", tmin_f="40", precip_in="0", peak_gust_mph="")
+    base.update({m: "False" for m in B.DIRECT})
+    rows = [dict(base, station=s) for s in B.STEP3_STATIONS[:5]] + [dict(base, station="KFYG", fog="True")]
+    with gzip.open(p, "wt", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
+    monkeypatch.setattr(B, "OBS", [p])
+    assert B.observed_region()[("fog", "2026-12-01")] is True                       # any of 7 sees KFYG fog
+    assert B.observed_region(B.STEP3_STATIONS, 5)[("fog", "2026-12-01")] is False   # fixed 6 ignores KFYG
+    assert ("fog", "2026-12-01") not in B.observed_region(B.STEP3_STATIONS, 6)       # too few complete

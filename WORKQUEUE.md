@@ -45,7 +45,7 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 |---|---|---|---|---|
 | Q5 | Plan step 3 design: regional label rule (any-station vs majority) and predictor list per mode, written down before any fit | claude | done (ML_ROADMAP "Step 3 design") | Q2 |
 | Q6 | Plan step 3 data: backfill the fields listed in ML_ROADMAP "Step 3 design" at the six ASOS stations' GEFS points, 3-hourly to 78 h, 2006–2019 inits, add-only on a data branch | unclaimed | unclaimed | Q5 (done) |
-| Q9 | Add the step-3 label rule (fixed 6 stations, ≥ 5 complete) as a variant in `event_baseline.py` | claude | in progress | Q5 (done) |
+| Q9 | Add the step-3 label rule (fixed 6 stations, ≥ 5 complete) as a variant in `event_baseline.py` | claude | done (scores_by_label_rule.fixed6_min5) | Q5 (done) |
 | Q7 | Heavy snow: live shadow run of the dual-output model (unweighted amount + weighted ≥4" flag) once live profiles validate | unclaimed | unclaimed | Q3 |
 | Q8 | Heavy snow: precipitation-forecast misses (28% of heavy storms had too little forecast liquid); explore whether any GEFS member or field signals them | unclaimed | unclaimed | — |
 

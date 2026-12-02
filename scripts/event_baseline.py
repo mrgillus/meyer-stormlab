@@ -26,6 +26,12 @@ Modes scored (model rule -> observed rule)
   (no distinct observed analogue), temperature anomalies and apparent-temperature
   modes (need normals / humidity work first).
 
+Label-rule variant (added 2026-12-02 with the step-3 design, before any ML result):
+  "fixed6_min5" uses only KSTL, KSUS, KBLV, KSET, KALN, KCPS and needs at least
+  5 of them complete, the label rule ML will be trained and judged on. The
+  original rule (any of 7 stations, at least 4 complete) stays as "scores" and
+  as "any7_min4".
+
 Scores per mode x lead bucket, for each model (unknown calls excluded) and for
 consensus "at least k of 4 models support" (k = 1..4; only when all four models
 have a call): hits, misses, false alarms, correct negatives, POD, FAR, CSI,
@@ -46,6 +52,8 @@ SNAPSHOTS = ROOT / "data/snapshots"
 OBS = [ROOT / "data/asos_observed/daily.csv.gz", ROOT / "data/asos_observed/live_daily.csv.gz"]
 OUT = ROOT / "data/event_baseline"
 MIN_STATIONS = 4
+STEP3_STATIONS = ("KSTL", "KSUS", "KBLV", "KSET", "KALN", "KCPS")
+LABEL_RULES = {"any7_min4": (None, MIN_STATIONS), "fixed6_min5": (STEP3_STATIONS, 5)}
 MODELS = W.MODELS
 BUCKETS = ((0, 1), (2, 3), (4, 7), (8, 15))
 DIRECT = ("rain", "precipitation", "wind", "thunderstorm", "fog", "drizzle", "ice", "light_snow")
@@ -58,26 +66,26 @@ def truthy(v):
     return {"True": True, "False": False}.get(v, v)
 
 
-def observed_region():
-    """{(mode, date): bool} for region-days with enough complete stations."""
+def observed_region(stations=None, min_stations=MIN_STATIONS):
+    """{(mode, date): bool} for region-days with enough complete stations (optionally a fixed set)."""
     by_day = defaultdict(dict)
     for path in OBS:
         if not path.exists():
             continue
         with gzip.open(path, "rt") as f:
             for r in csv.DictReader(f):
-                if truthy(r["complete"]) is True:
+                if truthy(r["complete"]) is True and (stations is None or r["station"] in stations):
                     by_day[r["date"]][r["station"]] = r      # live file read last: it wins on overlap
     out = {}
     for day, stations in by_day.items():
-        if len(stations) < MIN_STATIONS:
+        if len(stations) < min_stations:
             continue
         rows = stations.values()
         for m in DIRECT:
             out[(m, day)] = any(truthy(r[m]) is True for r in rows)
         for m, (field, rule) in TEMP.items():
             vals = [float(r[field]) for r in rows if r[field] not in ("", None)]
-            if len(vals) >= MIN_STATIONS:
+            if len(vals) >= min_stations:
                 out[(m, day)] = any(rule(v) for v in vals)
     return out
 
@@ -129,10 +137,7 @@ def scores(pairs):
                 base_rate=r(h + m, len(pairs)))
 
 
-def main():
-    obs = observed_region()
-    caps = captures()
-    rows = calls(caps)
+def score_report(rows, obs):
     scored = [dict(r, observed=obs[(r["mode"], r["valid"])]) for r in rows if (r["mode"], r["valid"]) in obs]
     report = {}
     for mode in MODES:
@@ -149,13 +154,27 @@ def main():
                 entry[f"at_least_{k}_of_4"] = scores([(sum(r["models"][m] == "supports" for m in MODELS) >= k,
                                                        r["observed"]) for r in full])
             report[mode][key] = entry
+    return scored, report
+
+
+def main():
+    caps = captures()
+    rows = calls(caps)
+    by_rule = {}
+    for rule, (stations, need) in LABEL_RULES.items():
+        o = observed_region(stations, need)
+        sc, rep = score_report(rows, o)
+        by_rule[rule] = dict(stations=list(stations) if stations else "all 7", min_complete=need,
+                             observed_region_days=len({d for _, d in o}), scored_calls=len(sc), scores=rep)
+    obs = observed_region()
+    scored, report = score_report(rows, obs)
     OUT.mkdir(parents=True, exist_ok=True)
     out = dict(schema=1, generated_at=dt.datetime.now(dt.timezone.utc).isoformat(), design=__doc__.strip(),
                captures_used=[dict(capture_date=k.isoformat(), source=v[1], retrieved_at=v[0]["retrieved_at"])
                               for k, v in sorted(caps.items())],
                observed_region_days=len({d for _, d in obs}), scored_calls=len(scored),
                valid_dates_scored=sorted({r["valid"] for r in scored}), min_stations=MIN_STATIONS,
-               scores=report, notes=["Descriptive baseline; not displayed; samples are small and grow daily.",
+               scores=report, scores_by_label_rule=by_rule, notes=["Descriptive baseline; not displayed; samples are small and grow daily.",
                                      "Models use eight town grid points; observations use seven ASOS stations."])
     (OUT / "report.json").write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
     return out
