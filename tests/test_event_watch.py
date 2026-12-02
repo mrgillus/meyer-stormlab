@@ -184,6 +184,17 @@ class EventWatchTests(unittest.TestCase):
         self.assertEqual(len({g["name"] for g in split}), 3)
         self.assertEqual(split[0]["name"], group["name"])
 
+    def test_prior_capture_and_day_counts(self):
+        caps = [{"retrieved_at": f"2026-12-0{d}T{h:02d}:00:00+00:00"} for d, h in ((1, 0), (1, 12), (1, 20), (2, 0))]
+        self.assertEqual(watch.prior_capture(caps)["retrieved_at"], "2026-12-01T00:00:00+00:00")
+        self.assertIsNone(watch.prior_capture(caps[-1:]))
+        daily = {"points": [{"time": "2026-12-03", "supporting_models": 3}, {"time": "2026-12-04", "supporting_models": 1}]}
+        prior = {"captured_at": "x", "points": [{"time": "2026-12-03", "supporting_models": 1, "unknown_models": 0}]}
+        watch.add_prior(daily, prior)
+        self.assertEqual(daily["points"][0]["prior_supporting_models"], 1)
+        self.assertIsNone(daily["points"][1]["prior_supporting_models"])
+        self.assertEqual(daily["prior_captured_at"], "x")
+
     def test_event_names_never_repeat_or_get_numbered(self):
         names = watch.EVENT_NAMES
         self.assertEqual(len(set(names)), len(names))

@@ -265,38 +265,71 @@
       names:Object.entries(best.models||{}).filter(([,v])=>v==="supports").map(([k])=>k)};
   }
   const ribbonLabels={snow:"Snow",rain:"Rain",severe:"Storms",wind:"Wind",temperature:"Temp",fog:"Fog",flood:"Flood",other:"Other"};
+  // What each cell showed when this viewer last left the page (this browser only).
+  const SEEN_KEY="stormlab-ribbon-seen-v1";
+  function seenLoad(){try{return JSON.parse(localStorage.getItem(SEEN_KEY)||"{}")||{}}catch(e){return {}}}
+  function seenSave(){
+    try{
+      const store=seenLoad(),groups=store.groups||{},at=new Date().toISOString();
+      document.querySelectorAll(".wx-ribbon[data-group]").forEach(box=>{
+        const cells={};
+        box.querySelectorAll(".wx-ribbon-cell[data-key]").forEach(c=>{if(c.dataset.n!=="")cells[c.dataset.key]=Number(c.dataset.n)});
+        groups[box.dataset.group]={at,cells};
+      });
+      const keep=Object.entries(groups).sort((x,y)=>y[1].at.localeCompare(x[1].at)).slice(0,40);
+      localStorage.setItem(SEEN_KEY,JSON.stringify({groups:Object.fromEntries(keep)}));
+    }catch(e){}
+  }
+  const plural=(n,w)=>n+" "+w+(n===1?"":"s");
   function eventRibbon(group,modes,fs){
     const start=group.start_date,end=group.end_date;
     const days=[];
     for(let day=start;day<=end&&days.length<32;day=nextDay(day))days.push(day);
     if(!days.length)return "";
     const today=regionalToday();
+    const seen=seenLoad().groups?.[group.id];
+    let changed=0,priorAt=null;
     const rows=fs.map(f=>{
       const records=modes.filter(m=>f.kinds.includes(m.kind));
-      const points=records.flatMap(m=>seriesFor(group,m.kind,records.filter(r=>r.kind===m.kind)).daily?.points||[]);
+      const series=records.map(m=>seriesFor(group,m.kind,records.filter(r=>r.kind===m.kind)).daily).filter(Boolean);
+      series.forEach(x=>{if(x.prior_captured_at)priorAt=x.prior_captured_at});
+      const points=series.flatMap(x=>x.points||[]);
       const label=ribbonLabels[f.id]||f.name;
       return '<div class="wx-ribbon-row wx-'+f.id+'"><span class="wx-ribbon-icon" title="'+safe(f.name)+'">'+weatherArt(f.id)+'<small>'+safe(label)+'</small></span>'+
         days.map(day=>{
-          const d=ribbonDay(points.filter(p=>p.time===day));
+          const ps=points.filter(p=>p.time===day),d=ribbonDay(ps);
+          const priors=ps.map(p=>p.prior_supporting_models).filter(numeric);
+          const prior=priors.length?Math.max(...priors):null;
+          const delta=numeric(d.n)&&numeric(prior)?d.n-prior:null;
+          const key=f.id+"|"+day,was=seen&&numeric(seen.cells?.[key])?seen.cells[key]:null;
+          const isChanged=numeric(was)&&numeric(d.n)&&was!==d.n;
+          changed+=isChanged;
           const level=d.n>0?Math.min(4,Math.max(1,Math.round(4*d.n/d.total))):0;
           const status=d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown";
           const partial=d.n>0&&d.missing?" partial":"";
-          const miss=d.missing?"; "+d.missing+" model"+(d.missing>1?"s":"")+" not forecasting this far ahead or no data":"";
-          const text=short(day)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
-            d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+miss;
+          const miss=d.missing?"; "+plural(d.missing,"model")+" not forecasting this far ahead or no data":"";
+          let text=short(day)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
+            d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+miss+".";
+          if(numeric(prior))text+=" A day earlier"+(priorAt?" ("+when(priorAt)+")":"")+": "+prior+" of "+d.total+(delta>0?", up "+delta:delta<0?", down "+(-delta):", no change")+".";
+          if(isChanged)text+=" When you last looked ("+when(seen.at)+"): "+was+" of "+d.total+".";
+          const arrow=delta>0?'<b class="wx-tr up" aria-hidden="true">↑</b>':delta<0?'<b class="wx-tr down" aria-hidden="true">↓</b>':"";
           const models=Object.entries(d.models).map(([k,v])=>k+":"+v).join("|");
-          return '<button type="button" class="wx-ribbon-cell '+status+partial+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
-            ' aria-expanded="false" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+'</button>';
+          return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
+            ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
+            (d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</button>';
         }).join("")+'</div>';
     }).join("");
-    return '<section class="wx-ribbon"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, by day</span></div>'+
+    const changes=changed?'<p class="wx-ribbon-changes"><i></i>'+plural(changed,"day")+' changed since your last visit ('+safe(when(seen.at))+')</p>':"";
+    return '<section class="wx-ribbon" data-group="'+safe(group.id)+'"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, by day</span></div>'+changes+
       '<div class="wx-ribbon-scroll"><div class="wx-ribbon-grid" style="--days:'+days.length+'"><div class="wx-ribbon-row wx-ribbon-dates"><span></span>'+days.map(day=>'<span class="'+(day===today?"today":"")+'">'+safe(short(day))+'</span>').join("")+'</div>'+rows+'</div></div>'+
       '<div class="wx-ribbon-detail" role="status" aria-live="polite" hidden></div><p class="wx-ribbon-hint">Tap a day for details.</p>'+
       '<div class="wx-ribbon-legend wx-rain">'+
         '<span><i class="wx-ribbon-cell supported l1">1/4</i><i class="wx-ribbon-cell supported l4">4/4</i>Models showing it — brighter means more agree</span>'+
+        '<span><i class="wx-ribbon-cell supported l2">2/4<b class="wx-tr up">↑</b></i><i class="wx-ribbon-cell supported l2">2/4<b class="wx-tr down">↓</b></i>More / fewer models than a day earlier (no arrow: same)</span>'+
+        '<span><i class="wx-ribbon-cell supported l2 changed">2/4</i>Bright ring: changed since your last visit</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
-      '</div><p class="wx-ribbon-note">Counts of models, not probabilities.</p></section>';
+      '</div><p class="wx-ribbon-note">Counts of models, not probabilities. “Last visit” is remembered on this device only.</p></section>';
   }
   function familyRows(modes,group,featured){
     return activeFamilies(modes).map(f=>{
@@ -675,6 +708,9 @@
       detail.innerHTML='<p>'+safe(cell.dataset.tip)+'</p>'+(chips?'<div class="watch-models">'+chips+'</div>':"");
       detail.hidden=false;
     },true);
+    // Remember what the timeline showed when the viewer leaves, so the next visit can ring what changed.
+    window.addEventListener("pagehide",seenSave);
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")seenSave()});
     q("eventWatchList")?.addEventListener("click",openEvent);
     q("currentEventList")?.addEventListener("click",openEvent);
     q("eventCaseDetail")?.addEventListener("click",ev=>{

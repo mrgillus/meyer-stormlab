@@ -483,7 +483,29 @@ def forecast_series(snapshot, kind, start_date, end_date, hourly=False):
             "captured_at": snapshot["retrieved_at"], "points": points}
 
 
-def group_forecast(snapshot, group, modes):
+def prior_capture(captures):
+    """Capture nearest 24 h before the latest and at least 6 h older (as the chip trend in the page)."""
+    if not captures:
+        return None
+    t = parse_time(captures[-1]["retrieved_at"])
+    older = [c for c in captures[:-1] if parse_time(c["retrieved_at"]) <= t - dt.timedelta(hours=6)]
+    return min(older, key=lambda c: abs(parse_time(c["retrieved_at"]) - (t - dt.timedelta(hours=24))), default=None)
+
+
+def add_prior(daily, prior):
+    """Attach each day's model count from the earlier capture; None where it had no data."""
+    if not daily or not prior:
+        return daily
+    old = {p["time"]: p for p in prior["points"]}
+    for p in daily["points"]:
+        q = old.get(p["time"])
+        p["prior_supporting_models"] = q["supporting_models"] if q else None
+        p["prior_unknown_models"] = q["unknown_models"] if q else None
+    daily["prior_captured_at"] = prior.get("captured_at")
+    return daily
+
+
+def group_forecast(snapshot, group, modes, prior_snapshot=None):
     if not snapshot:
         return {}
     today = parse_time(snapshot["retrieved_at"]).astimezone(CT).date()
@@ -493,6 +515,8 @@ def group_forecast(snapshot, group, modes):
     result = {}
     for kind, items in by_kind.items():
         daily = forecast_series(snapshot, kind, group["start_date"], group["end_date"])
+        if prior_snapshot:
+            add_prior(daily, forecast_series(prior_snapshot, kind, group["start_date"], group["end_date"]))
         mode_start = max(today, min(dt.date.fromisoformat(m["start_date"]) for m in items))
         mode_end = max(dt.date.fromisoformat(m["end_date"]) for m in items)
         hourly = None
@@ -696,11 +720,12 @@ def main():
         key=lambda g: g["end_date"], reverse=True)[:40]
     visible_modes = {mid for g in visible_groups for mid in g["mode_ids"]}
     by_id = {m["id"]: m for m in summarized}
+    earlier = prior_capture(captures)
     for group in visible_groups:
         if group["status"] != "forecast_window_passed":
             group["forecast_modes"] = group_forecast(
                 captures[-1] if captures else None, group,
-                [by_id[mid] for mid in group["mode_ids"]])
+                [by_id[mid] for mid in group["mode_ids"]], earlier)
     catalog = {
         "event_groups": groups, "retired_names": sorted(retired),
         "schema": SCHEMA, "updated_at": now.isoformat(),
