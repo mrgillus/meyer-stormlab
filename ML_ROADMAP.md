@@ -769,3 +769,33 @@ It passes all five checks, narrowly. This was the third look at the test seasons
 - ML's edge over the GEFS-member count is small and not significant. On day 1 the members do better; ML's advantage is all on day 2.
 - This is a third look, and development showed no edge over the members. So this is the weakest pass of the 10 and should not be read as clear skill.
 - It is off the page until the owner decides. If the owner approves, the live shadow would load `data/event_ml/q14/frozen/precipitation.pkl` for this mode only.
+
+## Q8 design: do single GEFS members signal the precipitation-miss storms? (written 2026-12-03 12:10 UTC, before any member-level look)
+
+**Question.** In 22 of 78 heavy storms (28%), the ensemble-mean cold liquid × 10 was below 3" at every heavy station ("Where heavy storms are lost"). Did any of the five archived GEFS members carry enough liquid? And how often does the same signal fire in storms that stayed below 4"? The analysis is descriptive: no fitting and no tuning.
+
+**Storms and stations.**
+- Every storm in `data/storm_total_ring/predictions.csv.gz`, using all of its stations (75 mi plus the 75–150 mi ring).
+- Heavy means a station observed at least 4". Non-heavy means the storm's maximum observed was below 4".
+- For both groups, the signal is taken over all of a storm's stations, not just the heavy ones, so the two groups are treated alike.
+
+**Member signal.**
+- For each member, compute cold liquid × 10 with exactly the code behind `physical_10to1`, applied to that member instead of the ensemble mean.
+- The storm's member signal is the maximum over its stations and over the five members.
+- The ensemble-mean signal is computed the same way and serves as the baseline.
+
+**Fixed thresholds.** 3" and 4", for both signals. No other thresholds are tried.
+
+**Report.** For each signal and threshold:
+- how many of the 22 miss storms it flags;
+- how many of all 78 heavy storms it flags;
+- how many non-heavy storms it flags, which is the false-alarm cost;
+- CSI at the storm level.
+
+As secondary context only, the report also gives the medians of the storm maxima of PWAT, q700 and w700 for the 22 miss storms, the other heavy storms and the non-heavy storms.
+
+**Data.**
+- Member-level `precip24`, `t2m` and `t850` from the existing station shards: data branches `archive/gefs-stations` and `archive/gefs-stations-wide`, read-only.
+- A storm missing a member or field stays out of that row and is listed; no values are filled.
+
+**Use.** If max-member ≥ 4" catches a large share of the misses without many more false alarms than the mean, it becomes a candidate input for the heavy-snow ≥4" flag. Any such model would need its own pre-registered test; nothing from this report goes on the page.
