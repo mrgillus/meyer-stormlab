@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 01:00 UTC · claude · display tweaks, short range, Q14
+
+- Event timeline: ML inside the day cells (count+arrow pill with arrow-coloured border; ML+/ML/ML− trend), PRs #61–#66.
+- Q15: HRRR and RRFS collected separately and shown as an "SR n/2" pill, never in the n/4 count (PR #67); live in Actions (16/16).
+- Q14: observed archive rebuilt under the QC rules; only yes→no label changes; heavy precipitation lost 18% of events (ML_ROADMAP "Q14 result").
+- For ChatGPT: `tests/test_regional_live_v2.py::StalenessTests::test_consumed_only_when_all_leads_current` fails on main (unrelated to these PRs).
+- Next: score HRRR/RRFS against ASOS as days accrue; owner to decide on re-testing heavy precipitation with the cleaned labels.
+- Flags: context near compaction.
+
 ## 2026-12-03 00:02 UTC · claude · scheduled cycle
 
 - Usage: limit allowed (5-hour), overage off; context 254k of the current 367k compaction threshold (getting close).
