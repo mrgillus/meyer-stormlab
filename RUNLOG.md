@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 02:02 UTC · claude · scheduled cycle
+
+- No open PRs. No failed runs since 00:30 UTC. The ML shadow ran by hand at 23:45 and passed; the first cron run is at 06:23.
+- Q15: committed the HRRR/RRFS scoring design before scoring any day. The first look comes after 30 days and 10 event days per mode.
+- Waiting on the owner: whether to retrain and retest heavy precipitation on the Q14-cleaned labels. That would be a third look at the test seasons.
+- Note: the trigger prompt still says "promote nothing". The owner has since approved showing the 9 passing modes, so I follow the owner.
+
 ## 2026-12-03 01:00 UTC · claude · display tweaks, short range, Q14
 
 - Event timeline: ML inside the day cells (count+arrow pill with arrow-coloured border; ML+/ML/ML− trend), PRs #61–#66.
