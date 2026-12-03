@@ -293,15 +293,22 @@
     return age>=0&&age<=60*3600000?ml:null;                       // older than ~2.5 days: not shown
   }
   // ML call for one weather row and day: null when ML has no forecast for it (or no gate-passing mode applies).
+  // ML call for one weather row and day (null when ML has no forecast or no gate-passing mode applies),
+  // with its trend vs the previous day's run for the same valid day: "joined", "dropped", "same" or null.
   function mlCall(f,kindsIn,day,today){
     const ml=mlRun();if(!ml||day<today)return null;
     const d=ml.days.find(x=>x.valid===day);if(!d)return null;
     const calls=kindsIn.map(k=>[k,d.calls?.[k]]).filter(([,c])=>c&&c.passed_gate===true);
     if(!calls.length)return null;
-    const yes=calls.filter(([,c])=>c.ml_yes===true).map(([k])=>mlNames[k]||k);
+    const yesK=calls.filter(([,c])=>c.ml_yes===true).map(([k])=>k),yes=yesK.length>0;
+    const pd=state.mlPrev?.days?.find(x=>x.valid===day);
+    const pcalls=pd?calls.map(([k])=>pd.calls?.[k]).filter(c=>c&&c.passed_gate===true):[];
+    const pyes=pcalls.length===calls.length?pcalls.some(c=>c.ml_yes===true):null;
+    const trend=pyes===null?null:yes&&!pyes?"joined":!yes&&pyes?"dropped":"same";
     const run="GEFS 00Z run of "+longDate(ml.init.slice(0,4)+"-"+ml.init.slice(4,6)+"-"+ml.init.slice(6));
-    return {yes:yes.length>0,
-      text:" ML (experimental, separate from the 4 models and not in the count): "+(yes.length?"yes for "+yes.join(", "):"no")+", from the "+run+"; model output, not a probability.",
+    const tt=trend==="joined"?" (new since the previous day's run)":trend==="dropped"?" (it said yes in the previous day's run)":trend==="same"?" (same as the previous day's run)":"";
+    return {yes,trend,
+      text:" ML (experimental, separate from the 4 models and not in the count): "+(yes?"yes for "+yesK.map(k=>mlNames[k]||k).join(", "):"no")+tt+", from the "+run+"; model output, not a probability.",
       chips:calls.map(([k,c])=>"ML "+(mlNames[k]||k)+":"+(c.ml_yes?"supports":"clear"))};
   }
   function eventRibbon(group,modes,fs){
@@ -342,7 +349,8 @@
           const mc=mlCall(f,kindsIn,day,today);
           if(mc)text+=mc.text;
           const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(mc?mc.chips:[])].join("|");
-          const dot=mc&&mc.yes?'<small class="wx-ml-in yes" aria-hidden="true">ML</small>':"";
+          const dot=!mc?"":mc.yes?'<small class="wx-ml-in yes" aria-hidden="true">ML'+(mc.trend==="joined"?"+":"")+'</small>':
+            mc.trend==="dropped"?'<small class="wx-ml-in dropped" aria-hidden="true">ML−</small>':"";
           return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
             (d.n>0||arrow?'<span class="wx-cell-main">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+dot+'</button>';
@@ -358,7 +366,7 @@
         '<span><i class="wx-ribbon-cell supported l2 changed">2/4<b class="wx-tr up">↑</b></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
-        (mlRun()?'<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-ml-in yes">ML</small></i>Purple ML: our machine-learning model (experimental) says yes, for the next 2 days only (tap a day to see its yes/no). Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
+        (mlRun()?'<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-ml-in yes">ML+</small></i>Purple ML: our machine-learning model (experimental) says yes for the next 2 days. ML+ = new since its previous run; ML− (faint) = it dropped off; plain ML = unchanged. Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
       '</div><p class="wx-ribbon-note">Counts of models, not probabilities. “Last visit” is remembered on this device only.</p></section>';
   }
   function familyRows(modes,group,featured){
@@ -702,7 +710,14 @@
     try{
       const res=await fetch(ML_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});
       state.ml=res.ok?await res.json():null;
-    }catch(e){state.ml=null}
+      state.mlPrev=null;
+      const i=state.ml?.init;
+      if(/^\d{8}$/.test(i||"")){
+        const t=new Date(Date.UTC(+i.slice(0,4),+i.slice(4,6)-1,+i.slice(6)-1)).toISOString().slice(0,10).replace(/-/g,"");
+        const pr=await fetch(ML_URL.replace("latest.json",t+".json")+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});
+        state.mlPrev=pr.ok?await pr.json():null;
+      }
+    }catch(e){state.ml=state.ml||null;state.mlPrev=null}
   }
   async function reload(force=false){
     if(state.inFlight)return state.inFlight;
