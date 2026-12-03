@@ -16,7 +16,9 @@ Research data only; model output is model support, not a calibrated probability.
 from __future__ import annotations
 import datetime as dt
 import gzip
+import hashlib
 import json
+import pickle
 import sys
 from pathlib import Path
 import numpy as np
@@ -30,11 +32,29 @@ ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "data/event_ml/live"
 
 
+Q14 = ROOT / "data/event_ml/q14/frozen"
+
+
+def load_shadow_extra():
+    """Shadow-only models (never displayed: passed_gate is always False). Currently the Q14-label heavy-precip
+    retest model (ML_ROADMAP "Heavy-precipitation retest on Q14 labels: result"), archived as precipitation_q14."""
+    extra, hashes = {}, {}
+    if (Q14 / "manifest.json").exists():
+        man = json.loads((Q14 / "manifest.json").read_text())
+        for mode, info in man["models"].items():
+            blob = (Q14 / f"{mode}.pkl").read_bytes()
+            if hashlib.sha256(blob).hexdigest() != info["sha256"]:
+                raise SystemExit(f"q14 {mode}: frozen artifact hash mismatch")
+            extra[f"{mode}_q14"] = (mode, pickle.loads(blob))
+            hashes[f"{mode}_q14"] = info["sha256"]
+    return extra, hashes
+
+
 def passed_modes():
     return set(json.loads((ROOT / "data/event_ml/test_report.json").read_text())["passed"])
 
 
-def run_init(init, man, models, passed):
+def run_init(init, man, models, passed, extra=None, extra_hashes=None):
     shard_path, out_path = LIVE / "shards" / f"{init}.json.gz", LIVE / f"{init}.json"
     if out_path.exists():
         return "kept"
@@ -54,9 +74,15 @@ def run_init(init, man, models, passed):
             calls[mode] = dict(model_output=round(p, 4), ml_yes=p >= fz["cut_ml"],
                                members_yes=r[f"base_{mode}"] >= fz["k_members"], members=r[f"base_{mode}"],
                                passed_gate=mode in passed)
+        for key, (mode, fz) in (extra or {}).items():
+            x = np.array([[r[c] for c in fz["features"]]], float)
+            p = float(fz["model"].predict_proba(x)[0, 1])
+            calls[key] = dict(model_output=round(p, 4), ml_yes=p >= fz["cut_ml"],
+                              members_yes=r[f"base_{mode}"] >= fz["k_members"], members=r[f"base_{mode}"],
+                              passed_gate=False, label_mode=mode, shadow_only=True)
         days.append(dict(valid=r["valid"], lead=r["lead"], calls=calls))
     out = dict(init=init, archive="operational", shard_fingerprint=G.FINGERPRINT,
-               frozen_models={m: v["sha256"] for m, v in man["models"].items()},
+               frozen_models={**{m: v["sha256"] for m, v in man["models"].items()}, **(extra_hashes or {})},
                note="Shadow run, not displayed. model_output is model support, not a calibrated probability.",
                days=days)
     out_path.write_text(json.dumps(out, indent=1) + "\n")
@@ -73,7 +99,7 @@ def verify():
     for p in sorted(LIVE.glob("2*.json")):
         for d in json.loads(p.read_text())["days"]:
             for mode, c in d["calls"].items():
-                y = obs.get((mode, d["valid"]))
+                y = obs.get((c.get("label_mode", mode), d["valid"]))
                 if y is None:
                     continue
                 t = tallies.setdefault(mode, {k: dict(hits=0, misses=0, false_alarms=0, correct_negatives=0)
@@ -95,9 +121,10 @@ def main(argv):
     inits = argv or [(today - dt.timedelta(days=k)).strftime("%Y%m%d") for k in (1, 0)]
     man, models = X.load_frozen()
     passed = passed_modes()
+    extra, extra_hashes = load_shadow_extra()
     for init in inits:
         try:
-            run_init(init, man, models, passed)
+            run_init(init, man, models, passed, extra, extra_hashes)
         except Exception as e:                           # e.g. cycle not published yet
             print(init, "not available:", str(e)[:150], flush=True)
     write_latest()
