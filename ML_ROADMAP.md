@@ -642,3 +642,33 @@ matching weather row, for the latest 00Z GEFS run's days 1–2 only (hidden if t
 old). Cells show yes (✓) or no (–), with a tap detail naming the run. They are never counted in the "n/4"
 model counts, and are labelled as model output, not a probability. Failed modes (precipitation ≥ 1.25",
 heat) are archived in the shadow but never shown. Source: `data/event_ml/live/latest.json`.
+
+## Observed-archive QC (Q14): precipitation at KBLV and KALN (design fixed 2026-12-03, before any rebuild)
+
+Found while tracing the 312" station-day. Evidence from the raw ISD files for 2007, 2014 and 2023:
+
+- **Several "routine" (FM-15) reports in one hour.** This happens at KBLV (1,100–2,300 hours a year) and
+  KALN (2,900–3,400 hours a year); the other four stations have fewer than 10 such hours a year. The parser
+  counts every FM-15 as routine, so it sums their P groups (double counting) and inflates the 20-report
+  completeness check.
+- **Bogus hourly P groups at KBLV.** "P2400" (24.00") appears 67 times in 2007 and 10 in 2014. 22 KBLV
+  station-days total more than 6", up to 336".
+- **Undercounting.** KALN annual totals are 4" (2007), 15" (2014) and 24" (2023) against about 30–42" at
+  KSTL; KSET has 17" in 2019. This is consistent with sensor outages where a missing precipitation group is
+  read as zero.
+
+**Rules (applied to all stations, historical and live; written before any rebuild):**
+1. One routine report per clock hour: the FM-15 with the latest minute in :45–:59 of that hour. Other
+   reports count only for weather codes, gusts and temperatures. Completeness counts hours that have a
+   routine report.
+2. An hourly P group above 4.00" is invalid. That station-day's precipitation, rain and precipitation
+   modes become missing (not zero); other modes are unaffected.
+3. A routine report with a `PNO` remark (precipitation sensor not operating) makes that day's
+   precipitation-based modes missing.
+4. Station-years whose rebuilt annual total is under 50% of the median of the other complete stations are
+   listed in the manifest. They are not changed or dropped automatically.
+
+**Then:** rebuild `daily.csv.gz` and `live_daily.csv.gz`, and report how many fixed6_min5 region-day labels
+change per mode. Labels for non-precipitation modes should not change except through rule 1's completeness
+count. The frozen models are not retrained in this step. Whether to relabel, refit and re-test the affected
+modes (another look at the test seasons) is the owner's decision, made with the label-change counts.
