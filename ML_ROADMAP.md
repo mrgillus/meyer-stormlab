@@ -699,3 +699,15 @@ The frozen ML models were trained and tested on the old labels and are **not** r
 modes' labels changed by 3% or less. Heavy precipitation, which failed the gate, lost 18% of its events (false
 KBLV/KALN totals). Whether to relabel, refit and re-test it (a further look at the test seasons) is the owner's
 decision.
+
+## Q15 short-range scoring design (written 2026-12-03 02:10 UTC, before any HRRR/RRFS day is scored)
+
+- **Days and labels.** Central day D, region level, `fixed6_min5` labels from the live ASOS file (`data/asos_observed/live_daily.csv.gz`). A day without a label is skipped, never counted as "no".
+- **Which forecast counts.** For each model and day D: the newest event-watch snapshot taken before 00:00 Central on D whose `short_range` point for D is complete (at least 23 hourly values). If none qualifies, that model has no call for D. HRRR and RRFS are scored separately, with the same yes rule each mode already uses for the global models.
+- **Comparison, on the same days only.** Per mode: CSI of HRRR, of RRFS, and of the global n/4 count at each k = 1..4. Then the combined rule "n/4 + SR supporting ≥ k" for k = 1..6, against n/4 ≥ k alone.
+- **Decision rule.** Add SR into the count, or weight it, only for a mode where both of these hold:
+  - the combined rule's best CSI beats the best n/4-alone CSI;
+  - the season-block bootstrap is replaced by a day-block bootstrap (one season only), and its 90% interval of the difference is not entirely below zero.
+  Otherwise SR stays a separate pill. The owner decides before anything changes on the page.
+- **When we look.** Not before 30 scored days and at least 10 observed event days for that mode. We look once per mode and record the result here, whatever it shows.
+- **Limitations.** This is one cool season, from the snapshot cadence, at day 1 only (HRRR runs to 48 h, RRFS to 60 h). It is not a gate for the global models.
