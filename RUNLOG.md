@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 06:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No open PRs; no failed runs.
+- The collector cron ran late (05:53). GitHub skipped the 04:17 event-watch cron, so I dispatched it by hand.
+- Q15: added `scripts/short_range_score.py` and tests. It follows the committed design and writes HRRR/RRFS and global n/4 calls per day and mode to `data/short_range_score/calls.csv.gz`. `report.json` scores a mode only once it has 30 labelled days and 10 event days. Today: 0 labelled days, since the first full short-range day is Dec 3.
+- Still waiting on the owner: whether heavy precipitation (narrow pass) goes on the page.
+
 ## 2026-12-03 04:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No open PRs. No failed runs since 02:00.
