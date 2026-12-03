@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 15:10 UTC · claude · owner: hourly cells for an event in progress
+
+- With Iris in progress, the event ribbon now shows the next 24 h by the hour (Central time) in place of today's day cell, then day cells from tomorrow on.
+- Each hour shows the n/4 count and an SR pill when HRRR or RRFS show it. Tapping an hour gives per-model detail.
+- Daily-only types (temperature anomalies) keep today's day cell, stretched across the hour columns. ML stays daily, so it is not shown per hour.
+- Backend: `event_watch.next24()` adds a `next24` hourly series per weather type while the event window includes the capture day. It uses the same model rule as the hourly panels, with short range attached separately. Two tests added.
+- Checked with a headless render, serving the repo files through request interception: no page errors.
+
 ## 2026-12-03 14:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs.

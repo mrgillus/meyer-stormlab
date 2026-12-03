@@ -547,7 +547,38 @@ def group_forecast(snapshot, group, modes, prior_snapshot=None):
                     p["short_range"] = {"models": q["models"], "supporting": q["supporting_models"],
                                         "unknown": q["unknown_models"], "total": len(SHORT_MODELS)}
         result[kind] = {"daily": daily, "hourly": hourly}
+        nxt = next24(snapshot, kind, group)
+        if nxt:
+            result[kind]["next24"] = nxt
     return result
+
+
+def next24(snapshot, kind, group, hours=24):
+    """Hourly support for the next `hours` hours from the capture (Central wall-clock), only while the event
+    window includes the capture day. Same model rule as the hourly panels; short-range models attached per hour
+    as on the daily points (never in the n/4 count). None for daily-only kinds (temperature anomalies)."""
+    if kind in ANOMALY_KINDS or kind not in HOURLY_RULES:
+        return None
+    now = parse_time(snapshot["retrieved_at"]).astimezone(CT)
+    today = now.date()
+    if not (dt.date.fromisoformat(group["start_date"]) <= today <= dt.date.fromisoformat(group["end_date"])):
+        return None
+    first = now.replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    last = first + dt.timedelta(hours=hours - 1)
+    span = (today.isoformat(), last.date().isoformat())
+    series = forecast_series(snapshot, kind, *span, hourly=True)
+    keep = {(first + dt.timedelta(hours=h)).strftime("%Y-%m-%dT%H:00") for h in range(hours)}
+    series["points"] = [p for p in series["points"] if p["time"] in keep]
+    if snapshot.get("short_range"):
+        short = forecast_series(snapshot, kind, *span, hourly=True, models=SHORT_MODELS, source="short_range")
+        by_hour = {p["time"]: p for p in short["points"]}
+        for p in series["points"]:
+            q = by_hour.get(p["time"])
+            if q and q["unknown_models"] < len(SHORT_MODELS):
+                p["short_range"] = {"models": q["models"], "supporting": q["supporting_models"],
+                                    "unknown": q["unknown_models"], "total": len(SHORT_MODELS)}
+    series["window"] = {"first": first.strftime("%Y-%m-%dT%H:00"), "hours": hours}
+    return series if series["points"] else None
 
 
 def update_assessments(events, captures):

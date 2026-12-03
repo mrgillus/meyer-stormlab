@@ -358,3 +358,29 @@ class ShortRangeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Next24Tests(unittest.TestCase):
+    def snap(self):
+        # capture 2026-12-03 18:00 UTC = 12:00 CST; two days of hourly data, rain only at 15:00 CST on Dec 3
+        s = {"retrieved_at": "2026-12-03T18:00:00+00:00", "locations": {}, "short_range": {}}
+        times = [f"2026-12-0{d}T{h:02d}:00" for d in (3, 4) for h in range(24)]
+        rain = [0.2 if t == "2026-12-03T15:00" else 0.0 for t in times]
+        sample = {"daily": {"time": ["2026-12-03", "2026-12-04"], "rain_sum": [0.2, 0.0]}, "units": {"rain_sum": "inch"},
+                  "hourly": {"time": times, "rain": rain, "temperature_2m": [40] * 48}, "hourly_units": {"rain": "inch"}}
+        for place in watch.PLACES:
+            s["locations"][place] = {m: sample for m in watch.MODELS}
+            s["short_range"][place] = {m: sample for m in watch.SHORT_MODELS}
+        return s
+
+    def test_window_is_next_24_hours_central(self):
+        nxt = watch.next24(self.snap(), "rain", {"start_date": "2026-12-03", "end_date": "2026-12-05"})
+        times = [p["time"] for p in nxt["points"]]
+        self.assertEqual((times[0], times[-1], len(times)), ("2026-12-03T12:00", "2026-12-04T11:00", 24))
+        hit = next(p for p in nxt["points"] if p["time"] == "2026-12-03T15:00")
+        self.assertEqual(hit["supporting_models"], 4)
+        self.assertEqual(hit["short_range"]["supporting"], 2)                  # separate, not in the n/4 count
+
+    def test_only_while_event_covers_today_and_not_for_anomaly_kinds(self):
+        self.assertIsNone(watch.next24(self.snap(), "rain", {"start_date": "2026-12-05", "end_date": "2026-12-07"}))
+        self.assertIsNone(watch.next24(self.snap(), "warm_night", {"start_date": "2026-12-03", "end_date": "2026-12-05"}))
