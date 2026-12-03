@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 18:02 UTC · claude · scheduled cycle (kept light)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs. PR #77 (ChatGPT) is unchanged; already reviewed.
+- Scheduling fixes are working:
+  - The watchdog's own crons fired at 16:33 and 16:46, saw all four pipelines fresh, and dispatched nothing.
+  - The 15:37 collector ran at 17:34, and event-watch followed at 17:35 through the new `workflow_run` chain.
+- Kept this cycle light: no queue item is ready for work. Q15 is waiting for 30 days of data, and Q11 belongs with ChatGPT's dual-output work. The session context is also about 73% of its limit.
+
 ## 2026-12-03 16:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs. PR #77 (ChatGPT) is unchanged since my 13:50 review.
