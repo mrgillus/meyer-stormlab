@@ -743,3 +743,29 @@ A pass here should therefore count for less than a first-look pass, and the repo
 **Afterwards.**
 - If it passes, nothing goes on the page until the owner says so. The live shadow would then run the Q14 model for this mode.
 - If it fails, heavy precipitation stays off the page and the test seasons are not used for this mode again.
+
+## Heavy-precipitation retest on Q14 labels: result (2026-12-03)
+
+It passes all five checks, narrowly. This was the third look at the test seasons. Script: `scripts/event_ml_q14_precip.py`. Outputs: `data/event_ml/q14/` and `data/event_ml/tables/*_q14.csv.gz`.
+
+**Label changes.**
+- Reforecast table: 100 yes→no and 114 to missing.
+- Operational table: 28 yes→no and 5 to missing.
+- No label went no→yes. Feature columns were checked identical to the original tables.
+
+**Development (leave-one-season-out).** CSI: ML .259, climatology .058, GEFS members .268. ML was slightly below the members here.
+
+**Test (operational GEFS, 2020–2025; 158 events, 79 event days).**
+
+| | ML | climatology | members | ML−clim 90% | ML−members 90% |
+|---|---|---|---|---|---|
+| both days | .229 | .062 | .216 | +.10 to +.23 | −.05 to +.08 |
+| day 1 | .243 | .062 | .270 | | |
+| day 2 | .215 | .062 | .168 | | |
+
+- ML hit rate .31, false-alarm ratio .53, bias .66 (it under-calls). Brier skill against climatology is .18.
+
+**Reading it.**
+- ML's edge over the GEFS-member count is small and not significant. On day 1 the members do better; ML's advantage is all on day 2.
+- This is a third look, and development showed no edge over the members. So this is the weakest pass of the 10 and should not be read as clear skill.
+- It is off the page until the owner decides. If the owner approves, the live shadow would load `data/event_ml/q14/frozen/precipitation.pkl` for this mode only.
