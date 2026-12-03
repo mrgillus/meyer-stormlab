@@ -292,23 +292,17 @@
     const age=Date.now()-Date.parse(ml.init.slice(0,4)+"-"+ml.init.slice(4,6)+"-"+ml.init.slice(6)+"T00:00:00Z");
     return age>=0&&age<=60*3600000?ml:null;                       // older than ~2.5 days: not shown
   }
-  function mlRow(f,kindsIn,days,today){
-    const ml=mlRun();if(!ml)return "";
-    const shown=kindsIn.filter(k=>ml.days.some(d=>d.calls?.[k]?.passed_gate===true));
-    if(!shown.length||!days.some(day=>day>=today&&ml.days.some(x=>x.valid===day)))return "";
+  // ML call for one weather row and day: null when ML has no forecast for it (or no gate-passing mode applies).
+  function mlCall(f,kindsIn,day,today){
+    const ml=mlRun();if(!ml||day<today)return null;
+    const d=ml.days.find(x=>x.valid===day);if(!d)return null;
+    const calls=kindsIn.map(k=>[k,d.calls?.[k]]).filter(([,c])=>c&&c.passed_gate===true);
+    if(!calls.length)return null;
+    const yes=calls.filter(([,c])=>c.ml_yes===true).map(([k])=>mlNames[k]||k);
     const run="GEFS 00Z run of "+longDate(ml.init.slice(0,4)+"-"+ml.init.slice(4,6)+"-"+ml.init.slice(6));
-    return '<div class="wx-ribbon-row wx-ribbon-ml wx-'+f.id+'"><span class="wx-ribbon-icon wx-ml-label" title="ML (experimental)"><small>ML</small><em>exp.</em></span>'+
-      days.map(day=>{
-        const d=day>=today&&ml.days.find(x=>x.valid===day);
-        if(!d)return '<span class="wx-ribbon-cell ml none"></span>';
-        const calls=shown.map(k=>[k,d.calls[k]]).filter(([,c])=>c&&c.passed_gate===true);
-        if(!calls.length)return '<span class="wx-ribbon-cell ml none"></span>';
-        const yes=calls.filter(([,c])=>c.ml_yes===true).map(([k])=>mlNames[k]||k);
-        const text=longDate(day)+" · "+f.name+" — ML (experimental): "+(yes.length?"yes for "+yes.join(", "):"no")+
-          ". From the "+run+". Separate from the 4 models and not counted in them; model output, not a probability.";
-        const chips=calls.map(([k,c])=>"ML "+(mlNames[k]||k)+":"+(c.ml_yes?"supports":"clear")).join("|");
-        return '<button type="button" class="wx-ribbon-cell ml '+(yes.length?"yes":"no")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'" aria-expanded="false" data-tip="'+safe(text)+'" data-models="'+safe(chips)+'">'+(yes.length?"✓":"–")+'</button>';
-      }).join("")+'</div>';
+    return {yes:yes.length>0,
+      text:" ML (experimental, separate from the 4 models and not in the count): "+(yes.length?"yes for "+yes.join(", "):"no")+", from the "+run+"; model output, not a probability.",
+      chips:calls.map(([k,c])=>"ML "+(mlNames[k]||k)+":"+(c.ml_yes?"supports":"clear"))};
   }
   function eventRibbon(group,modes,fs){
     const start=group.start_date,end=group.end_date;
@@ -324,6 +318,7 @@
       series.forEach(x=>{if(x.prior_captured_at)priorAt=x.prior_captured_at});
       const points=series.flatMap(x=>x.points||[]);
       const label=ribbonLabels[f.id]||f.name;
+      const kindsIn=[...new Set(records.map(m=>m.kind))];
       return '<div class="wx-ribbon-row wx-'+f.id+'"><span class="wx-ribbon-icon" title="'+safe(f.name)+'">'+weatherArt(f.id)+'<small>'+safe(label)+'</small></span>'+
         days.map(day=>{
           const ps=points.filter(p=>p.time===day),d=ribbonDay(ps);
@@ -344,11 +339,14 @@
           // Ringed cells: arrow = change since this viewer's last visit; otherwise change vs a day earlier.
           const shown=isChanged?d.n-was:delta;
           const arrow=shown>0?'<b class="wx-tr up" aria-hidden="true">↑</b>':shown<0?'<b class="wx-tr down" aria-hidden="true">↓</b>':"";
-          const models=Object.entries(d.models).map(([k,v])=>k+":"+v).join("|");
+          const mc=mlCall(f,kindsIn,day,today);
+          if(mc)text+=mc.text;
+          const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(mc?mc.chips:[])].join("|");
+          const dot=mc?'<i class="wx-ml-dot '+(mc.yes?"yes":"no")+'" aria-hidden="true"></i>':"";
           return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
-            (d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</button>';
-        }).join("")+'</div>'+mlRow(f,[...new Set(records.map(m=>m.kind))],days,today);
+            (d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+dot+'</button>';
+        }).join("")+'</div>';
     }).join("");
     const changes=changed?'<p class="wx-ribbon-changes"><i></i>'+plural(changed,"day")+' changed since your last visit ('+safe(when(seen.at))+')</p>':"";
     return '<section class="wx-ribbon" data-group="'+safe(group.id)+'"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, by day</span></div>'+changes+
@@ -360,7 +358,7 @@
         '<span><i class="wx-ribbon-cell supported l2 changed">2/4<b class="wx-tr up">↑</b></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
-        (mlRun()?'<span><i class="wx-ribbon-cell ml yes">✓</i><i class="wx-ribbon-cell ml no">–</i>ML (experimental): our machine-learning model’s yes/no for the next 2 days, only for weather types that passed its 2020–2025 test. Separate from the 4 models.</span>':"")+
+        (mlRun()?'<span><i class="wx-ribbon-cell supported l2">2/4<i class="wx-ml-dot yes"></i></i><i class="wx-ribbon-cell clear"><i class="wx-ml-dot no"></i></i>Purple dot: our machine-learning model (experimental) for the next 2 days — filled = yes, hollow = no. Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
       '</div><p class="wx-ribbon-note">Counts of models, not probabilities. “Last visit” is remembered on this device only.</p></section>';
   }
   function familyRows(modes,group,featured){
