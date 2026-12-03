@@ -1,0 +1,297 @@
+{
+ "gate": "ML_ROADMAP.md 'Owner decision: historical hindcast gate' (third look at the test seasons)",
+ "code_commit": "151b11e9c90c15175f57909e583a6aaafe36533d",
+ "table": "data/event_ml/tables/operational_q14.csv.gz",
+ "table_sha256": "f8fe17859a2e46063485b3f1f7ce6bd8ecdf662c741a988098b1930b2d4063eb",
+ "frozen_manifest_sha256": "deb6f14063488e5d2a33cd67300d65170f02a21226b79008e2f1994f721664df",
+ "label_changes": {
+  "rain": {
+   "yes_to_no": 14,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "precipitation": {
+   "yes_to_no": 28,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "wind": {
+   "yes_to_no": 0,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "thunderstorm": {
+   "yes_to_no": 0,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "fog": {
+   "yes_to_no": 0,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "drizzle": {
+   "yes_to_no": 2,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "ice": {
+   "yes_to_no": 0,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "light_snow": {
+   "yes_to_no": 0,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "freeze": {
+   "yes_to_no": 0,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "cold": {
+   "yes_to_no": 0,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  },
+  "heat": {
+   "yes_to_no": 0,
+   "no_to_yes": 0,
+   "to_missing": 5,
+   "from_missing": 0
+  }
+ },
+ "modes": {
+  "precipitation": {
+   "events": 158,
+   "event_days": 79,
+   "rows": 3559,
+   "seasons": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "lead_all": {
+    "ml": {
+     "hits": 49,
+     "misses": 109,
+     "false_alarms": 56,
+     "correct_negatives": 3345,
+     "csi": 0.22897196261682243,
+     "pod": 0.310126582278481,
+     "far": 0.5333333333333333,
+     "bias": 0.6645569620253164,
+     "events": 158,
+     "n": 3559
+    },
+    "climatology": {
+     "hits": 116,
+     "misses": 42,
+     "false_alarms": 1702,
+     "correct_negatives": 1699,
+     "csi": 0.06236559139784946,
+     "pod": 0.7341772151898734,
+     "far": 0.9361936193619362,
+     "bias": 11.50632911392405,
+     "events": 158,
+     "n": 3559
+    },
+    "members": {
+     "hits": 46,
+     "misses": 112,
+     "false_alarms": 55,
+     "correct_negatives": 3346,
+     "csi": 0.215962441314554,
+     "pod": 0.2911392405063291,
+     "far": 0.5445544554455446,
+     "bias": 0.6392405063291139,
+     "events": 158,
+     "n": 3559
+    },
+    "brier_skill_vs_climatology": 0.1844,
+    "ml_minus_climatology_csi_90": [
+     0.1009,
+     0.2299
+    ],
+    "ml_minus_members_csi_90": [
+     -0.0465,
+     0.0802
+    ],
+    "reliability": [
+     {
+      "bin": "0.0-0.1",
+      "n": 3290,
+      "mean_p": 0.0073,
+      "observed": 0.024
+     },
+     {
+      "bin": "0.1-0.2",
+      "n": 145,
+      "mean_p": 0.1425,
+      "observed": 0.1586
+     },
+     {
+      "bin": "0.2-0.3",
+      "n": 43,
+      "mean_p": 0.2463,
+      "observed": 0.2791
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 25,
+      "mean_p": 0.3408,
+      "observed": 0.52
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 19,
+      "mean_p": 0.4358,
+      "observed": 0.4737
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 14,
+      "mean_p": 0.5513,
+      "observed": 0.5
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 7,
+      "mean_p": 0.6561,
+      "observed": 0.5714
+     },
+     {
+      "bin": "0.7-0.8",
+      "n": 9,
+      "mean_p": 0.7572,
+      "observed": 0.5556
+     },
+     {
+      "bin": "0.8-0.9",
+      "n": 7,
+      "mean_p": 0.8583,
+      "observed": 0.8571
+     }
+    ]
+   },
+   "lead_1": {
+    "ml": {
+     "hits": 26,
+     "misses": 53,
+     "false_alarms": 28,
+     "correct_negatives": 1673,
+     "csi": 0.24299065420560748,
+     "pod": 0.3291139240506329,
+     "far": 0.5185185185185185,
+     "bias": 0.6835443037974683,
+     "events": 79,
+     "n": 1780
+    },
+    "climatology": {
+     "hits": 58,
+     "misses": 21,
+     "false_alarms": 851,
+     "correct_negatives": 850,
+     "csi": 0.06236559139784946,
+     "pod": 0.7341772151898734,
+     "far": 0.9361936193619362,
+     "bias": 11.50632911392405,
+     "events": 79,
+     "n": 1780
+    },
+    "members": {
+     "hits": 27,
+     "misses": 52,
+     "false_alarms": 21,
+     "correct_negatives": 1680,
+     "csi": 0.27,
+     "pod": 0.34177215189873417,
+     "far": 0.4375,
+     "bias": 0.6075949367088608,
+     "events": 79,
+     "n": 1780
+    },
+    "brier_skill_vs_climatology": 0.2066,
+    "ml_minus_climatology_csi_90": [
+     0.0817,
+     0.2686
+    ],
+    "ml_minus_members_csi_90": [
+     -0.0915,
+     0.0344
+    ]
+   },
+   "lead_2": {
+    "ml": {
+     "hits": 23,
+     "misses": 56,
+     "false_alarms": 28,
+     "correct_negatives": 1672,
+     "csi": 0.21495327102803738,
+     "pod": 0.2911392405063291,
+     "far": 0.5490196078431373,
+     "bias": 0.6455696202531646,
+     "events": 79,
+     "n": 1779
+    },
+    "climatology": {
+     "hits": 58,
+     "misses": 21,
+     "false_alarms": 851,
+     "correct_negatives": 849,
+     "csi": 0.06236559139784946,
+     "pod": 0.7341772151898734,
+     "far": 0.9361936193619362,
+     "bias": 11.50632911392405,
+     "events": 79,
+     "n": 1779
+    },
+    "members": {
+     "hits": 19,
+     "misses": 60,
+     "false_alarms": 34,
+     "correct_negatives": 1666,
+     "csi": 0.168141592920354,
+     "pod": 0.24050632911392406,
+     "far": 0.6415094339622641,
+     "bias": 0.6708860759493671,
+     "events": 79,
+     "n": 1779
+    },
+    "brier_skill_vs_climatology": 0.1622,
+    "ml_minus_climatology_csi_90": [
+     0.0944,
+     0.2103
+    ],
+    "ml_minus_members_csi_90": [
+     -0.01,
+     0.1327
+    ]
+   },
+   "checks": {
+    "enough_events": true,
+    "csi_vs_climatology": true,
+    "csi_vs_members": true,
+    "interval_vs_climatology": true,
+    "interval_vs_members": true
+   },
+   "pass": true
+  }
+ },
+ "passed": [
+  "precipitation"
+ ]
+}
