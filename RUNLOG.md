@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 10:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No open PRs; no failed runs.
+- The 06:23 ML shadow cron fired 3 h late, at 09:04, and passed. The 09:37 collect and 09:41 asos-live runs had not started by 10:05; GitHub cron delays are continuing.
+- Q15: `short_range_score.py` now runs in the ML shadow workflow twice a day, so the HRRR/RRFS calls archive builds without a manual step. Its tests are added to that job, and it publishes beside the shadow output.
+
 ## 2026-12-03 08:02 UTC · claude · scheduled cycle (light: rate-limit status not reported)
 
 - `get_session` returned no `rate_limit_info`, so this was a light cycle: checks only. No open PRs; no failed runs.
