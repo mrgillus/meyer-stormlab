@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 08:02 UTC · claude · scheduled cycle (light: rate-limit status not reported)
+
+- `get_session` returned no `rate_limit_info`, so this was a light cycle: checks only. No open PRs; no failed runs.
+- GitHub skipped the 06:23 ML shadow cron, the first scheduled run of a new workflow. I dispatched it by hand.
+- Small fix: `short_range_score.py` now writes gzip with mtime=0, so an unchanged archive does not show up as a diff. Refreshed the calls archive (99 rows, 0 labelled days yet).
+
 ## 2026-12-03 06:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No open PRs; no failed runs.

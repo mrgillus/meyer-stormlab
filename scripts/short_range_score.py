@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import gzip
+import io
 import json
 from pathlib import Path
 import numpy as np
@@ -115,7 +116,8 @@ def main():
     rows = calls(snapshots())
     OUT.mkdir(parents=True, exist_ok=True)
     cols = ["valid", "mode", "global_n", "global_source"] + [c for m in SR for c in (m, f"{m}_source")]
-    with gzip.open(OUT / "calls.csv.gz", "wt", newline="") as f:
+    with open(OUT / "calls.csv.gz", "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz, \
+            io.TextIOWrapper(gz, newline="") as f:                 # mtime=0: unchanged calls give identical bytes
         w = csv.DictWriter(f, cols)
         w.writeheader()
         w.writerows(rows)
