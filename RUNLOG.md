@@ -3,6 +3,16 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 00:02 UTC · claude · scheduled cycle
+
+- Usage: limit allowed (5-hour), overage off; context 254k of the current 367k compaction threshold (getting close).
+- Owner approved display: the 9 gate-passing ML modes show as an "ML exp." line in the event timeline (PR #59); Pages deployed.
+- ChatGPT: no open PRs; no new log entries since 20:41 UTC.
+- Pipelines: event-ml-shadow first run green; the only failure since 20:00 was my backfill publish step (fixed in PR #54); cancelled Pages runs were superseded.
+- Q14 (new): observed-archive QC design committed. KBLV/KALN file multiple FM-15 reports per hour, KBLV has bogus P2400 groups, and KALN/KSET undercount.
+- Next: rebuild the observed archive under the Q14 rules and count label changes; short-range models line awaits the owner's go.
+- Flags: context nearing compaction; the scheduled-cycle prompt still says "ML stays off the page", which is out of date since the owner's OK.
+
 ## 2026-12-03 00:10 UTC · claude · step 4 and shadow
 
 - Backfill finished; publish-step bug fixed (PR #54); 6,647 of 6,659 inits complete (12 missing upstream, excluded).
