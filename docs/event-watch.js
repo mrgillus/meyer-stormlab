@@ -353,7 +353,7 @@
             mc.trend==="dropped"?'<small class="wx-ml-in dropped" aria-hidden="true">ML−</small>':"";
           return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
-            (d.n>0||arrow?'<span class="wx-cell-main">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+dot+'</button>';
+            (d.n>0||arrow?'<span class="wx-cell-main'+(shown>0?" up":shown<0?" down":"")+'">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+dot+'</button>';
         }).join("")+'</div>';
     }).join("");
     const changes=changed?'<p class="wx-ribbon-changes"><i></i>'+plural(changed,"day")+' changed since your last visit ('+safe(when(seen.at))+')</p>':"";
@@ -362,8 +362,8 @@
       '<div class="wx-ribbon-detail" role="status" aria-live="polite" hidden></div><p class="wx-ribbon-hint">Tap a day for details.</p>'+
       '<div class="wx-ribbon-legend wx-rain">'+
         '<span><i class="wx-ribbon-cell supported l1">1/4</i><i class="wx-ribbon-cell supported l4">4/4</i>Models showing it — brighter means more agree</span>'+
-        '<span><i class="wx-ribbon-cell supported l2">2/4<b class="wx-tr up">↑</b></i><i class="wx-ribbon-cell supported l2">2/4<b class="wx-tr down">↓</b></i>No ring: arrow compares with the forecast a day earlier (no arrow: same)</span>'+
-        '<span><i class="wx-ribbon-cell supported l2 changed">2/4<b class="wx-tr up">↑</b></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
+        '<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main up">2/4<b class="wx-tr up">↑</b></span></i><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main down">2/4<b class="wx-tr down">↓</b></span></i>No ring: arrow compares with the forecast a day earlier (no arrow: same)</span>'+
+        '<span><i class="wx-ribbon-cell supported l2 changed"><span class="wx-cell-main up">2/4<b class="wx-tr up">↑</b></span></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
         (mlRun()?'<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-ml-in yes">ML+</small></i>Purple ML: our machine-learning model (experimental) says yes for the next 2 days. ML+ = new since its previous run; ML− (faint) = it dropped off; plain ML = unchanged. Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
