@@ -342,7 +342,7 @@
           const mc=mlCall(f,kindsIn,day,today);
           if(mc)text+=mc.text;
           const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(mc?mc.chips:[])].join("|");
-          const dot=mc?'<small class="wx-ml-in '+(mc.yes?"yes":"no")+'" aria-hidden="true">ML '+(mc.yes?"✓":"–")+'</small>':"";
+          const dot=mc&&mc.yes?'<small class="wx-ml-in yes" aria-hidden="true">ML</small>':"";
           return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
             (d.n>0||arrow?'<span class="wx-cell-main">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+dot+'</button>';
@@ -358,7 +358,7 @@
         '<span><i class="wx-ribbon-cell supported l2 changed">2/4<b class="wx-tr up">↑</b></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
-        (mlRun()?'<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-ml-in yes">ML ✓</small></i><i class="wx-ribbon-cell clear"><small class="wx-ml-in no">ML –</small></i>ML ✓ / ML –: our machine-learning model (experimental) says yes / no, for the next 2 days only. Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
+        (mlRun()?'<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-ml-in yes">ML</small></i>Purple ML: our machine-learning model (experimental) says yes, for the next 2 days only (tap a day to see its yes/no). Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
       '</div><p class="wx-ribbon-note">Counts of models, not probabilities. “Last visit” is remembered on this device only.</p></section>';
   }
   function familyRows(modes,group,featured){
