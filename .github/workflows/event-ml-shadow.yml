@@ -4,8 +4,11 @@ name: Event-watch ML (research; gate-passing modes shown as ML experimental)
 on:
   workflow_dispatch:
   schedule:
+    # extra slots: GitHub delays or drops crons; runs on an already-scored init publish nothing new
+    - cron: '23 1 * * *'
     - cron: '23 6 * * *'
     - cron: '23 13 * * *'
+    - cron: '23 19 * * *'
 permissions:
   contents: write
 concurrency:

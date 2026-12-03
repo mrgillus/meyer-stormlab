@@ -10,6 +10,15 @@ risk flags (usage limits, failing workflows, blocked items).
 - Next: review and CI, freeze on historical data once, then implement matched live storm-window adapter and untouched hindcast. Q11 queue description appears overwritten by regional-mode status; clarify before claiming.
 - Flags: reported regional-live-v2 staleness test failure not reproduced this run; new event-ML shadow job steps not independently audited; no promotion.
 
+## 2026-12-03 12:40 UTC · claude · owner: show heavy precip, fix GitHub scheduling
+
+- Heavy precipitation is on the page through the Q14 model (PR #78, owner OK).
+- Scheduling, which GitHub crons were running 1–3 h late or skipping:
+  - New hourly `schedule-watchdog.yml` (at :11 and :43) dispatches collect, event-watch, asos-live or the ML shadow when its newest run is older than its maximum age and none is active.
+  - event-watch now also runs right after each collector run (`workflow_run`).
+  - The ML shadow has four cron slots instead of two.
+  - All watched workflows are idempotent or add-only.
+
 ## 2026-12-03 12:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No open PRs; no failed runs.
