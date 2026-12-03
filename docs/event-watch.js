@@ -318,6 +318,14 @@
       text:" ML (experimental, separate from the 4 models and not in the count): "+(yes?"yes for "+yesK.map(k=>mlNames[k]||k).join(", "):"no")+tt+", from the "+run+"; model output, not a probability.",
       chips:calls.map(([k,c])=>"ML "+(mlNames[k]||k)+":"+(c.ml_yes?"supports":"clear"))};
   }
+  // Current hour on Central wall-clock, as "YYYY-MM-DDTHH:00" (the forecast hourly time format).
+  function nowHourCT(){
+    const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:CT,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"})
+      .formatToParts(new Date()).map(x=>[x.type,x.value]));
+    return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":00";
+  }
+  const hourShort=h=>{const n=Number(h.slice(11,13));return (n%12||12)+(n<12?"a":"p")};
+  const hourLabelLong=h=>weekday(h.slice(0,10))+" "+(Number(h.slice(11,13))%12||12)+" "+(Number(h.slice(11,13))<12?"AM":"PM");
   function eventRibbon(group,modes,fs){
     const start=group.start_date,end=group.end_date;
     const days=[];
@@ -326,6 +334,12 @@
     const today=regionalToday();
     const seen=seenLoad().groups?.[group.id];
     let changed=0,priorAt=null;
+    // Event in progress: the next ~24 h as hourly cells (Central time) in place of today's day cell.
+    const nowH=nowHourCT();
+    const hourSet=new Set();
+    if(days.includes(today))Object.values(group.forecast_modes||{}).forEach(fm=>(fm?.next24?.points||[]).forEach(p=>{if(p.time>=nowH)hourSet.add(p.time)}));
+    const hours=[...hourSet].sort();
+    const dayCols=hours.length?days.filter(d=>d>today):days;
     const rows=fs.map(f=>{
       const records=modes.filter(m=>f.kinds.includes(m.kind));
       const series=records.map(m=>seriesFor(group,m.kind,records.filter(r=>r.kind===m.kind)).daily).filter(Boolean);
@@ -333,8 +347,22 @@
       const points=series.flatMap(x=>x.points||[]);
       const label=ribbonLabels[f.id]||f.name;
       const kindsIn=[...new Set(records.map(m=>m.kind))];
-      return '<div class="wx-ribbon-row wx-'+f.id+'"><span class="wx-ribbon-icon" title="'+safe(f.name)+'">'+weatherArt(f.id)+'<small>'+safe(label)+'</small></span>'+
-        days.map(day=>{
+      const hpts=kindsIn.flatMap(k=>group.forecast_modes?.[k]?.next24?.points||[]);
+      const hourCell=h=>{
+        const ps=hpts.filter(p=>p.time===h),d=ribbonDay(ps);
+        const level=d.n>0?Math.min(4,Math.max(1,Math.round(4*d.n/d.total))):0;
+        const status=d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown";
+        const srp=ps.map(p=>p.short_range).filter(x=>x&&numeric(x.supporting)).sort((a,b)=>b.supporting-a.supporting)[0];
+        let text=hourLabelLong(h)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
+          d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+(d.missing?"; "+plural(d.missing,"model")+" with no data for this hour":"")+".";
+        if(srp){const yesM=Object.entries(srp.models||{}).filter(([,v])=>v==="supports").map(([k])=>k);
+          text+=" Short-range models (HRRR, RRFS; not in the n/4 count): "+(srp.supporting?srp.supporting+" of "+srp.total+" show it ("+yesM.join(", ")+")":"neither shows it")+".";}
+        const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(srp?Object.entries(srp.models).map(([k,v])=>k+":"+v):[])].join("|");
+        const srPill=srp&&srp.supporting>0?'<small class="wx-sr-in" aria-hidden="true">SR'+srp.supporting+'</small>':"";
+        return '<button type="button" class="wx-ribbon-cell hour '+status+(d.n>0&&d.missing?" partial":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'" aria-expanded="false" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
+          (d.n>0?'<span class="wx-cell-main">'+safe(d.n)+"/"+safe(d.total)+'</span>':"")+srPill+'</button>';
+      };
+      const dayCell=(day,span)=>{
           const ps=points.filter(p=>p.time===day),d=ribbonDay(ps);
           const priors=ps.map(p=>p.prior_supporting_models).filter(numeric);
           const prior=priors.length?Math.max(...priors):null;
@@ -366,15 +394,21 @@
           const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(srp?Object.entries(srp.models).map(([k,v])=>k+":"+v):[]),...(mc?mc.chips:[])].join("|");
           const dot=!mc?"":mc.yes?'<small class="wx-ml-in yes" aria-hidden="true">ML'+(mc.trend==="joined"?"+":"")+'</small>':
             mc.trend==="dropped"?'<small class="wx-ml-in dropped" aria-hidden="true">ML−</small>':"";
-          return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
+          return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'"'+(span?' style="grid-column:span '+span+'"':"")+' title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
             (d.n>0||arrow?'<span class="wx-cell-main'+(shown>0?" up":shown<0?" down":"")+'">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+srPill+dot+'</button>';
-        }).join("")+'</div>';
+      };
+      // Daily-only weather types (e.g. warm nights) keep today's day cell, stretched across the hourly columns.
+      const hourPart=!hours.length?"":hpts.length?hours.map(hourCell).join(""):dayCell(today,hours.length);
+      return '<div class="wx-ribbon-row wx-'+f.id+'"><span class="wx-ribbon-icon" title="'+safe(f.name)+'">'+weatherArt(f.id)+'<small>'+safe(label)+'</small></span>'+
+        hourPart+dayCols.map(day=>dayCell(day)).join("")+'</div>';
     }).join("");
     const changes=changed?'<p class="wx-ribbon-changes"><i></i>'+plural(changed,"day")+' changed since your last visit ('+safe(when(seen.at))+')</p>':"";
-    return '<section class="wx-ribbon" data-group="'+safe(group.id)+'"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, by day</span></div>'+changes+
-      '<div class="wx-ribbon-scroll"><div class="wx-ribbon-grid" style="--days:'+days.length+'"><div class="wx-ribbon-row wx-ribbon-dates"><span></span>'+days.map(day=>'<span class="'+(day===today?"today":"")+'"><small>'+safe(weekday(day))+'</small>'+safe(short(day))+'</span>').join("")+'</div>'+rows+'</div></div>'+
-      '<div class="wx-ribbon-detail" role="status" aria-live="polite" hidden></div><p class="wx-ribbon-hint">Tap a day for details.</p>'+
+    return '<section class="wx-ribbon" data-group="'+safe(group.id)+'"><div class="wx-ribbon-head"><b>Event at a glance</b><span>Models showing it, '+(hours.length?"by hour, then by day":"by day")+'</span></div>'+changes+
+      '<div class="wx-ribbon-scroll"><div class="wx-ribbon-grid'+(hours.length?" with-hours":"")+'" style="--days:'+dayCols.length+';--hours:'+hours.length+'"><div class="wx-ribbon-row wx-ribbon-dates"><span></span>'+
+        hours.map((h,i)=>'<span class="hour'+(i===0||h.endsWith("T00:00")?" mark":"")+'"><small>'+(i===0?"Now":h.endsWith("T00:00")?safe(weekday(h.slice(0,10))):"&nbsp;")+'</small>'+safe(hourShort(h))+'</span>').join("")+
+        dayCols.map(day=>'<span class="'+(day===today?"today":"")+'"><small>'+safe(weekday(day))+'</small>'+safe(short(day))+'</span>').join("")+'</div>'+rows+'</div></div>'+
+      '<div class="wx-ribbon-detail" role="status" aria-live="polite" hidden></div><p class="wx-ribbon-hint">'+(hours.length?"Next 24 hours by the hour (Central time), then by day. ":"")+'Tap a cell for details.</p>'+
       '<div class="wx-ribbon-legend wx-rain">'+
         '<span><i class="wx-ribbon-cell supported l1">1/4</i><i class="wx-ribbon-cell supported l4">4/4</i>Models showing it — brighter means more agree</span>'+
         '<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main up">2/4<b class="wx-tr up">↑</b></span></i><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main down">2/4<b class="wx-tr down">↓</b></span></i>No ring: arrow compares with the forecast a day earlier (no arrow: same)</span>'+
