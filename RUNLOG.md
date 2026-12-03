@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 12:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No open PRs; no failed runs.
+- Collect (11:57) and asos-live (11:58) ran about 2 h late. GitHub skipped the 10:17 event-watch cron, so I dispatched it after the collector finished.
+- Claimed Q8 (heavy-snow precipitation misses) and committed its design before any member-level look: max-member against ensemble-mean cold liquid × 10 at fixed 3" and 4", with false-alarm cost on non-heavy storms. The script is next.
+
 ## 2026-12-03 10:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No open PRs; no failed runs.
