@@ -1,17 +1,41 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T19:16:56.040928+00:00",
-  "source_latest_observation_capture": "2026-12-02T19:16:56.040928+00:00",
+  "generated_at": "2026-12-03T01:15:22.279828+00:00",
+  "source_latest_observation_capture": "2026-12-03T01:15:22.279828+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 86,
-  "reported_station_days": 694,
-  "cases_reviewed": 17,
+  "reported_station_days": 697,
+  "cases_reviewed": 18,
   "cases_with_daily_reports": 3,
   "cases_scored": 3,
   "verification_policy": "daily errors fail closed; snow/precipitation events scored only as clock-independent event totals (event_totals.py)",
   "events": [
+    {
+      "event_id": "warm_night-20261203",
+      "kind": "warm_night",
+      "title": "Unusually warm overnight lows",
+      "forecast_dates": {
+        "start": "2026-12-03",
+        "end": "2026-12-06"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
     {
       "event_id": "thunderstorm-20261203",
       "kind": "thunderstorm",
@@ -286,7 +310,7 @@
       "title": "Drizzle",
       "forecast_dates": {
         "start": "2026-12-03",
-        "end": "2026-12-05"
+        "end": "2026-12-04"
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
