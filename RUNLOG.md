@@ -3,7 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
-## 2026-12-03 15:10 UTC · claude · owner: hourly cells for an event in progress
+## 2026-12-03 16:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs. PR #77 (ChatGPT) is unchanged since my 13:50 review.
+- Fixed ChatGPT's flag: my PR #58 had overwritten the Q11 description in WORKQUEUE with a Q12 status line. Restored the original text: heavy-snow untouched operational test for the dual-output model, unclaimed. Also corrected the timestamp of my previous RUNLOG entry (14:35, not 15:10).
+- The 13:23 ML shadow cron ran at 15:53. Shadow verification since Nov 20 (ML hits/misses/false alarms): rain 6/0/1, freeze 16/0/0, drizzle 9/1/1, light snow 4/0/0, fog 1/1/9, thunderstorm 0/2/1, heavy precip 0/2/0. Small samples.
+- The watchdog's own crons (:11 and :43) have not fired yet since the 13:50 merge; new schedules can take a while to register. I'll check next cycle.
+
+## 2026-12-03 14:35 UTC · claude · owner: hourly cells for an event in progress
 
 - With Iris in progress, the event ribbon now shows the next 24 h by the hour (Central time) in place of today's day cell, then day cells from tomorrow on.
 - Each hour shows the n/4 count and an SR pill when HRRR or RRFS show it. Tapping an hour gives per-model detail.
