@@ -7,7 +7,7 @@ import asos_observed as A
 
 
 def rep(hour_utc, metar, routine=True, day=dt.date(2025, 1, 10)):
-    t = dt.datetime.combine(day, dt.time(hour_utc), tzinfo=dt.timezone.utc)
+    t = dt.datetime.combine(day, dt.time(hour_utc, 51), tzinfo=dt.timezone.utc)
     return (t, routine, A.parse_metar(metar))
 
 
@@ -23,7 +23,8 @@ def test_vicinity_and_blowing_snow_and_mist_do_not_count():
 
 
 def test_daily_modes_and_rain_split():
-    reports = [rep(h, "18010KT 10SM CLR 10/05 A3000 RMK AO2 P0000") for h in range(12, 24)]
+    # one routine report per hour (Q14 rule 1): hours 14 and 15 carry the rain and snow reports below
+    reports = [rep(h, "18010KT 10SM CLR 10/05 A3000 RMK AO2 P0000") for h in range(6, 24) if h not in (14, 15)]
     reports += [rep(h, "18010KT 10SM CLR 10/05 A3000 RMK AO2 P0000", day=dt.date(2025, 1, 11)) for h in range(0, 6)]
     reports += [rep(14, "18012G42KT 2SM -RA BR OVC010 08/07 A2990 RMK AO2 P0020"),
                 rep(15, "18012KT 2SM -SN OVC010 00/M01 A2990 RMK AO2 P0010")]
@@ -55,3 +56,20 @@ def test_live_rows_merge_and_daily(tmp_path, monkeypatch):
     assert d["complete"] is False and d["rain"] is None
     d = days[("KSTL", "2026-12-01")]
     assert d["complete"] and d["precip_in"] == 0.48 and d["rain"]   # 06 UTC Dec 1 .. 05 UTC Dec 2
+
+
+def test_q14_one_routine_per_hour_and_invalid_precip():
+    base = [rep(h, "18010KT 10SM CLR 10/05 A3000 RMK AO2") for h in range(6, 24)]
+    base += [rep(h, "18010KT 10SM CLR 10/05 A3000 RMK AO2", day=dt.date(2025, 1, 11)) for h in range(0, 6)]
+    t0 = base[8][0]
+    dup = [(t0.replace(minute=26), True, A.parse_metar("18010KT 2SM -RA OVC010 08/07 A2990 RMK AO2 P0040")),
+           (t0.replace(minute=39), True, A.parse_metar("18010KT 2SM -RA OVC010 08/07 A2990 RMK AO2 P0040"))]
+    d = A.daily(base + dup)[dt.date(2025, 1, 10)]
+    assert d["complete"] and d["precip_in"] == 0.0    # :26/:39 are not the hour's routine report
+    bad = [(t0.replace(minute=55), True, A.parse_metar("18010KT 2SM -RA OVC010 08/07 A2990 RMK AO2 P2400"))]
+    d = A.daily([r for r in base if r[0] != t0] + bad)[dt.date(2025, 1, 10)]
+    assert d["complete"] and d["precip_in"] is None and d["rain"] is None and d["precipitation"] is None
+    assert d["thunderstorm"] is False                  # other modes unaffected
+    pno = [(t0.replace(minute=55), True, A.parse_metar("18010KT 10SM CLR 10/05 A3000 RMK AO2 PNO"))]
+    d = A.daily([r for r in base if r[0] != t0] + pno)[dt.date(2025, 1, 10)]
+    assert d["precip_in"] is None

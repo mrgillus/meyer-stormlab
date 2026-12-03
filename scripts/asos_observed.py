@@ -51,6 +51,7 @@ STATIONS = {  # ISD id: (ICAO, name)
     "72016900116": ("KFYG", "Washington Regional"),
 }
 MIN_ROUTINE = 20
+MAX_HOURLY_IN = 4.0      # Q14: an hourly P group above this is invalid (ML_ROADMAP "Observed-archive QC")
 KT_TO_MPH = 1.150779
 THRESH = dict(rain=0.25, precipitation=1.25, wind_mph=45.0)
 MODES = ("rain", "precipitation", "wind", "thunderstorm", "fog", "drizzle", "ice", "light_snow")
@@ -67,7 +68,8 @@ def parse_metar(text):
     """Fields from one METAR/SPECI string; missing fields are None."""
     body, _, rmk = text.partition(" RMK ")
     toks = body.split()
-    out = dict(gust_kt=None, temp_c=None, wx=set(), precip_in=None, max6_c=None, min6_c=None)
+    out = dict(gust_kt=None, temp_c=None, wx=set(), precip_in=None, max6_c=None, min6_c=None,
+               precip_invalid=False, pno=False)
     for t in toks:
         m = re.fullmatch(r"(?:\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT", t)
         if m:
@@ -84,6 +86,10 @@ def parse_metar(text):
             out["temp_c"] = temp_group(t[1:5])
         elif re.fullmatch(r"P\d{4}", t):
             out["precip_in"] = int(t[1:]) / 100
+            if out["precip_in"] > MAX_HOURLY_IN:            # Q14 rule 2: impossible hourly amount
+                out["precip_invalid"] = True
+        elif t == "PNO":                                     # Q14 rule 3: precipitation sensor not operating
+            out["pno"] = True
         elif re.fullmatch(r"1[01]\d{3}", t):
             out["max6_c"] = temp_group(t[1:])
         elif re.fullmatch(r"2[01]\d{3}", t):
@@ -120,11 +126,24 @@ def reports_from_isd(rows):
     return out
 
 
+def one_routine_per_hour(reports):
+    """Q14 rule 1: keep as routine only the report flagged routine with the latest minute in :45-:59 of each
+    clock hour; every other report counts only for weather, gusts and temperatures."""
+    best = {}
+    for i, (t, routine, p) in enumerate(reports):
+        if routine and 45 <= t.minute <= 59:
+            key = t.astimezone(dt.timezone.utc).strftime("%Y%m%d%H")
+            if key not in best or t > reports[best[key]][0]:
+                best[key] = i
+    keep = set(best.values())
+    return [(t, i in keep, p) for i, (t, routine, p) in enumerate(reports)]
+
+
 def daily(reports):
     """{local date: day record} from parsed reports."""
     days = {}
-    for t, routine, p in reports:
-        d = days.setdefault(t.astimezone(CT).date(), dict(routine=0, precip=0.0, rain=0.0, gust=None, temps=[], wx=set()))
+    for t, routine, p in one_routine_per_hour(reports):
+        d = days.setdefault(t.astimezone(CT).date(), dict(routine=0, precip=0.0, rain=0.0, gust=None, temps=[], wx=set(), bad_precip=False))
         d["wx"] |= p["wx"]
         if p["gust_kt"] is not None:
             d["gust"] = max(d["gust"] or 0, p["gust_kt"])
@@ -133,7 +152,9 @@ def daily(reports):
                 d["temps"].append(p[k])
         if routine:
             d["routine"] += 1
-            if p["precip_in"] is not None:
+            if p["precip_invalid"] or p["pno"]:
+                d["bad_precip"] = True
+            if p["precip_in"] is not None and not p["precip_invalid"]:
                 d["precip"] += p["precip_in"]
                 if has(p["wx"], "RA", "DZ") and not falling_snow(p["wx"]) and not has(p["wx"], "PL"):
                     d["rain"] += p["precip_in"]
@@ -151,6 +172,8 @@ def daily(reports):
                         ice=has(d["wx"], "FZRA", "FZDZ"), light_snow=falling_snow(d["wx"]),
                         tmax_f=f(max(d["temps"])) if d["temps"] else None, tmin_f=f(min(d["temps"])) if d["temps"] else None,
                         precip_in=round(d["precip"], 2), peak_gust_mph=gust)
+        if d["bad_precip"]:                                  # missing, not zero (Q14 rules 2-3)
+            out[day].update(rain=None, precipitation=None, precip_in=None)
     return out
 
 
@@ -185,7 +208,21 @@ def main(years):
         w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
         w.writerows(rows)
+    # Q14 rule 4: list station-years whose total is under half the median of the other stations (not changed).
+    tot = {}
+    for r in rows:
+        if r["complete"] and r["precip_in"] is not None:
+            tot.setdefault((r["station"], r["date"][:4]), [0.0, 0])
+            tot[(r["station"], r["date"][:4])][0] += r["precip_in"]
+            tot[(r["station"], r["date"][:4])][1] += 1
+    low = []
+    for (st, yr), (t, n) in sorted(tot.items()):
+        others = sorted(v[0] for (s2, y2), v in tot.items() if y2 == yr and s2 != st and v[1] >= 300)
+        if n >= 300 and others and t < 0.5 * others[len(others) // 2]:
+            low.append(dict(station=st, year=yr, total_in=round(t, 1), others_median_in=round(others[len(others) // 2], 1)))
     (OUT / "manifest.json").write_text(json.dumps(dict(
+        qc=dict(rules='ML_ROADMAP.md "Observed-archive QC (Q14)"', max_hourly_in=MAX_HOURLY_IN,
+                low_station_years=low),
         schema=1, generated_at=dt.datetime.now(dt.timezone.utc).isoformat(), source=SOURCE,
         stations={icao: dict(isd=k, name=n) for k, (icao, n) in STATIONS.items()},
         day="America/Chicago calendar day", min_routine_reports=MIN_ROUTINE, thresholds=THRESH,
