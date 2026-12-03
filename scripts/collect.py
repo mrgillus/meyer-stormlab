@@ -10,6 +10,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 MODELS = {"GFS": ("ncep_gfs_global", 15), "ECMWF": ("ecmwf_ifs025", 10),
           "GEM": ("cmc_gem_gdps", 10), "ICON": ("icon_global", 7)}
+# Short-range models (event-watch "short-range" pill, WORKQUEUE Q15): stored under snapshot["short_range"], never
+# under "locations", so they are not counted with the four models. Failures are recorded, never fatal.
+SHORT_MODELS = {"HRRR": ("ncep_hrrr_conus", 3), "RRFS": ("ncep_rrfs_conus", 4)}
 PLACES = {"Wentzville": (38.8114,-90.8529), "St. Louis": (38.6270,-90.1994),
           "St. Charles": (38.7881,-90.4974), "Affton": (38.5581,-90.3366),
           "Wildwood": (38.5920,-90.5587), "Washington": (38.5584,-91.0121),
@@ -71,6 +74,15 @@ def main():
                 snap["locations"][place][label] = request(model,days,lat,lon)
             except Exception as exc:
                 snap["errors"].append({"place":place,"model":label,"error":str(exc)})
+    snap["short_range"], snap["short_range_errors"] = {}, []
+    for place, (lat, lon) in PLACES.items():
+        snap["short_range"][place] = {}
+        for label, (model, days) in SHORT_MODELS.items():
+            try:
+                snap["short_range"][place][label] = request(model, days, lat, lon)
+            except Exception as exc:
+                snap["short_range_errors"].append({"place": place, "model": label, "error": str(exc)[:200]})
+    print(f"Short-range: {sum(len(v) for v in snap['short_range'].values())}/{len(PLACES)*len(SHORT_MODELS)}")
     count = sum(len(v) for v in snap["locations"].values())
     print(f"Retrieved {count}/{len(PLACES)*len(MODELS)} location-model combinations")
     if not count:

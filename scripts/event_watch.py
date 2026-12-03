@@ -22,6 +22,8 @@ UTC = dt.timezone.utc
 CT = ZoneInfo("America/Chicago")
 SCHEMA = 1
 MODELS = ("GFS", "ECMWF", "GEM", "ICON")
+# Short-range models (snapshot["short_range"]); shown separately and never counted with MODELS.
+SHORT_MODELS = ("HRRR", "RRFS")
 PLACES = ("Wentzville", "St. Louis", "St. Charles", "Affton", "Wildwood",
           "Washington", "Belleville", "Alton")
 # Event names: Missouri birds, trees, wildflowers and stones. No weather words
@@ -420,7 +422,7 @@ HOURLY_RULES = {
 }
 
 
-def forecast_series(snapshot, kind, start_date, end_date, hourly=False):
+def forecast_series(snapshot, kind, start_date, end_date, hourly=False, models=MODELS, source="locations"):
     """Forecast-time series, not capture-time history or observations.
 
     Quantity: median of per-model regional extrema, using all eight places
@@ -437,10 +439,10 @@ def forecast_series(snapshot, kind, start_date, end_date, hourly=False):
     end = dt.date.fromisoformat(end_date)
     today = parse_time(snapshot["retrieved_at"]).astimezone(CT).date()
     start = max(start, today)
-    lookups = {}
-    for model in MODELS:
+    lookups, covered = {}, {}
+    for model in models:
         for place in PLACES:
-            sample = (snapshot.get("locations", {}).get(place, {}) or {}).get(model) or {}
+            sample = (snapshot.get(source, {}).get(place, {}) or {}).get(model) or {}
             series = sample.get(section) or {}
             times = series.get("time") or []
             raw = series.get(field) or []
@@ -452,6 +454,14 @@ def forecast_series(snapshot, kind, start_date, end_date, hourly=False):
                 t: screen_value(kind, v, (sample.get(units_key) or {}).get(field), snapshot, place, t)
                 for t, v in zip(times, raw) if counts[t] == 1
             }
+            if source != "locations":
+                # Short-range runs end mid-day: a daily value only counts as a full day if its hours are all there.
+                h = sample.get("hourly") or {}
+                n = defaultdict(int)
+                for t, v in zip(h.get("time") or [], h.get("temperature_2m") or []):
+                    if v is not None:
+                        n[t[:10]] += 1
+                covered[(model, place)] = {d for d, c in n.items() if c >= 23}
     points = []
     day = start
     while day <= end:
@@ -463,18 +473,20 @@ def forecast_series(snapshot, kind, start_date, end_date, hourly=False):
                 if local.replace(tzinfo=CT, fold=0).utcoffset() != local.replace(tzinfo=CT, fold=1).utcoffset():
                     continue  # ambiguous/nonexistent DST wall-clock hour
             states, extremes = {}, []
-            for model in MODELS:
+            for model in models:
                 values = [lookups[(model, place)].get(slot) for place in PLACES]
                 valid = [v for v in values if v is not None]
                 hit = any(v >= threshold if direction == "gte" else v <= threshold for v in valid)
                 complete = len(valid) == len(PLACES)
+                if source != "locations" and not hourly:
+                    complete = complete and all(slot in covered[(model, place)] for place in PLACES)
                 states[model] = "supports" if hit else "clear" if complete else "unknown"
                 if complete and unit != "signal":
                     extremes.append(max(valid) if direction == "gte" else min(valid))
             n = sum(s == "supports" for s in states.values())
             u = sum(s == "unknown" for s in states.values())
-            points.append({"time": slot, "support_pct": 25*n if n or not u else None,
-                           "possible_support_pct": 25*(n+u), "unknown_models": u,
+            points.append({"time": slot, "support_pct": round(100*n/len(models), 1) if n or not u else None,
+                           "possible_support_pct": round(100*(n+u)/len(models), 1), "unknown_models": u,
                            "supporting_models": n, "quantity": round(statistics.median(extremes), 3) if extremes else None,
                            "quantity_models": len(extremes), "models": states})
         day += dt.timedelta(days=1)
@@ -525,6 +537,15 @@ def group_forecast(snapshot, group, modes, prior_snapshot=None):
             candidate = forecast_series(snapshot, kind, mode_start.isoformat(), mode_end.isoformat(), hourly=True)
             if any(p["unknown_models"] < len(MODELS) or p["supporting_models"] for p in candidate["points"]):
                 hourly = candidate
+        if snapshot.get("short_range"):
+            short = forecast_series(snapshot, kind, group["start_date"], group["end_date"],
+                                    models=SHORT_MODELS, source="short_range")
+            by_day = {p["time"]: p for p in short["points"]}
+            for p in daily["points"]:
+                q = by_day.get(p["time"])
+                if q and q["unknown_models"] < len(SHORT_MODELS):
+                    p["short_range"] = {"models": q["models"], "supporting": q["supporting_models"],
+                                        "unknown": q["unknown_models"], "total": len(SHORT_MODELS)}
         result[kind] = {"daily": daily, "hourly": hourly}
     return result
 
