@@ -53,7 +53,7 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 | Q11 | done: rerun after valid-day fix, 9 of 11 pass; precipitation ≥1.25" and heat fail (ML_ROADMAP "Step 4 result, rerun") | unclaimed | unclaimed | Q10 |
 | Q9 | Add the step-3 label rule (fixed 6 stations, ≥ 5 complete) as a variant in `event_baseline.py` | claude | done (scores_by_label_rule.fixed6_min5) | Q5 (done) |
 | Q7 | Heavy snow: live shadow run of the dual-output model (unweighted amount + weighted ≥4" flag) once live profiles validate | chatgpt | in review (PR #77) | Q3 |
-| Q8 | Heavy snow: precipitation-forecast misses (28% of heavy storms had too little forecast liquid); explore whether any GEFS member or field signals them | claude | in progress: design committed (ML_ROADMAP "Q8 design"); member-level script next | — |
+| Q8 | Heavy snow: precipitation-forecast misses (28% of heavy storms had too little forecast liquid); explore whether any GEFS member or field signals them | claude | done: max member does not help (same CSI, twice the false alarms); misses look like dry high-ratio storms (ML_ROADMAP "Q8 result") | — |
 
 ### Done recently
 

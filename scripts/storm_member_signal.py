@@ -68,17 +68,24 @@ def main():
                                member10=("member_max10", "max"), pwat=("pwat_max_mm", "max"),
                                q700=("q700_max_gkg", "max"), w700=("w700_min", "min"))
     heavy = (g.obs >= HEAVY).to_numpy()
-    miss22 = heavy & (g.mean10 < 3).to_numpy()
+    # The miss set is defined as in "Where heavy storms are lost" (storm_total_miss_diagnostic.py): mean liquid x 10
+    # at the storm's >= 4" stations only. A first run used all stations here (12 storms); corrected 2026-12-03 to
+    # match the design, both reported.
+    hv = d[d.observed_in >= HEAVY].groupby("storm")["physical_10to1"].max().reindex(g.index)
+    miss22 = heavy & (hv < 3).fillna(False).to_numpy()
+    miss_all_stations = heavy & (g.mean10 < 3).to_numpy()
     rep = dict(design="ML_ROADMAP.md 'Q8 design'", source=str(SRC.relative_to(ROOT)),
                wide_data_commit=subprocess.run(["git", "-C", str(R.WIDE_DATA), "rev-parse", "HEAD"],
                                                capture_output=True, text=True).stdout.strip(),
                rows=len(d), rows_without_member_data=len(missing), storms=len(g), heavy_storms=int(heavy.sum()),
-               precip_miss_storms=int(miss22.sum()), member_mean_check_max_abs_diff_mm=err, signals={})
+               precip_miss_storms=int(miss22.sum()), precip_miss_storms_all_station_mean=int(miss_all_stations.sum()),
+               member_mean_check_max_abs_diff_mm=err, signals={})
     for name, col in (("ensemble_mean", "mean10"), ("max_member", "member10")):
         for t in THRESHOLDS:
             flag = (g[col] >= t).to_numpy()
             rep["signals"][f"{name}>={t:g}in"] = dict(
-                precip_miss_storms_flagged=int((flag & miss22).sum()), heavy_storms_flagged=int((flag & heavy).sum()),
+                precip_miss_storms_flagged=int((flag & miss22).sum()),
+                all_station_miss_storms_flagged=int((flag & miss_all_stations).sum()), heavy_storms_flagged=int((flag & heavy).sum()),
                 non_heavy_storms_flagged=int((flag & ~heavy).sum()), **scores(flag, heavy))
     groups = {"precip_miss": miss22, "other_heavy": heavy & ~miss22, "non_heavy": ~heavy}
     rep["context_medians"] = {k: {c: round(float(g.loc[m, c].median()), 3) for c in ("member10", "pwat", "q700", "w700")}
