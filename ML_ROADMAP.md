@@ -672,3 +672,30 @@ Found while tracing the 312" station-day. Evidence from the raw ISD files for 20
 change per mode. Labels for non-precipitation modes should not change except through rule 1's completeness
 count. The frozen models are not retrained in this step. Whether to relabel, refit and re-test the affected
 modes (another look at the test seasons) is the owner's decision, made with the label-change counts.
+
+### Q14 result: rebuilt observed archive (2026-12-03)
+
+`daily.csv.gz` was rebuilt from the same ISD files under the four rules. The KSTL 2024 total is 50.80" (GHCN
+50.84"), and the largest station-day is now 9.05" (KSTL, 2022-07-26, a real record). fixed6_min5 region-day
+labels, compared on days labelled in both versions:
+
+| mode | events before | yes → no | no → yes |
+|---|---|---|---|
+| rain | 1,260 | 36 (3%) | 0 |
+| precipitation ≥ 1.25" | 361 | **64 (18%)** | 0 |
+| wind | 341 | 7 | 0 |
+| thunderstorm | 1,332 | 9 | 0 |
+| fog | 1,662 | 6 | 0 |
+| drizzle | 2,469 | 47 (2%) | 0 |
+| ice | 184 | 1 | 0 |
+| light snow | 745 | 5 | 0 |
+| freeze / cold / heat | 2,206 / 236 / 106 | 2 / 0 / 0 | 0 |
+
+62 region-days drop out (fewer complete stations once duplicate routine reports stop counting). Rule 4
+lists 17 low station-years, mostly KALN 2014–2024, plus KBLV 2006 and KFYG 2014. They are recorded, not
+changed.
+
+The frozen ML models were trained and tested on the old labels and are **not** retrained here. The passing
+modes' labels changed by 3% or less. Heavy precipitation, which failed the gate, lost 18% of its events (false
+KBLV/KALN totals). Whether to relabel, refit and re-test it (a further look at the test seasons) is the owner's
+decision.
