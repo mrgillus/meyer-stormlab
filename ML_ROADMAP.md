@@ -806,3 +806,29 @@ The owner approved showing heavy precipitation ("Yes"). The page shows the Q14-l
 - From the next init on, the shadow archive sets `passed_gate` on `precipitation_q14` from `data/event_ml/q14/test_report.json`.
 - The 20261203 init, archived before the approval, keeps `passed_gate: false` and is not rewritten. The page reads the approved alias anyway.
 - Caveats shown in the report stay true: it was a narrow pass on a third look, and the member count is better on day 1.
+
+## Q8 result (2026-12-03)
+
+`scripts/storm_member_signal.py` → `data/storm_member_signal/report.json`.
+- Scope: 604 storms, 78 heavy, 22 precipitation-miss storms.
+- Wide archive pinned at 3df286fe.
+- The member mean reproduces `cold_precip_mm` exactly (max difference 7e-15 mm).
+- Every row had member data.
+
+**A coding slip, corrected and disclosed.** The first run defined the miss set using all of a storm's stations, which gave 12 storms. The design defines the 22 as in "Where heavy storms are lost", using only the ≥4" stations. I corrected the code to match the design. Both counts are in the report. The signals were always computed over all stations, as designed.
+
+| signal (all stations) | flags of the 22 misses | heavy flagged (of 78) | non-heavy flagged | storm CSI |
+|---|---|---|---|---|
+| ensemble mean ≥ 3" | 10 | 66 | 66 | .458 |
+| ensemble mean ≥ 4" | 3 | 50 | 46 | .403 |
+| max member ≥ 3" | 14 | 70 | 111 | .370 |
+| max member ≥ 4" | 12 | 68 | 91 | .402 |
+
+**Reading it.**
+- The wettest single member catches more of the misses: 12 of 22 at 4", against 3 for the mean. But it fires on about twice as many storms that stayed below 4" (91 against 46). Storm CSI is unchanged at 4" (.402 against .403) and worse at 3".
+- So max-member liquid is not a usable ≥4" signal on its own. It trades misses for false alarms one for one.
+- 10 of the 22 already had enough mean liquid at another station of the same storm. Those are partly placement misses (the precipitation fell at a different station), not amount misses.
+- The storms that are short of liquid at every station (12 by the all-station rule) are mostly not rescued by any member: only 3 or 4 are flagged.
+- Context: the miss storms are drier than the other heavy storms. Median PWAT is 14.7 mm against 19.6, and q700 is 3.0 g/kg against 4.0. That fits high-ratio, low-liquid snow better than missed precipitation. One example is storm 561: 9" observed from 0.58" of mean liquid × 10.
+
+**Next.** No new candidate input for the ≥4" flag comes out of this. A snow-ratio signal for dry, cold storms is the better lead, but it would need its own design. Nothing here is displayed.

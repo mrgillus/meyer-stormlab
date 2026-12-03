@@ -1,0 +1,208 @@
+{
+ "design": "ML_ROADMAP.md 'Q8 design'",
+ "source": "data/storm_total_ring/predictions.csv.gz",
+ "wide_data_commit": "3df286fe5eb992fa57f0fb37deacf9d1174bbcd3",
+ "rows": 20073,
+ "rows_without_member_data": 0,
+ "storms": 604,
+ "heavy_storms": 78,
+ "precip_miss_storms": 22,
+ "precip_miss_storms_all_station_mean": 12,
+ "member_mean_check_max_abs_diff_mm": 7.105427357601002e-15,
+ "signals": {
+  "ensemble_mean>=3in": {
+   "precip_miss_storms_flagged": 10,
+   "all_station_miss_storms_flagged": 0,
+   "heavy_storms_flagged": 66,
+   "non_heavy_storms_flagged": 66,
+   "hits": 66,
+   "false_alarms": 66,
+   "misses": 12,
+   "csi": 0.458
+  },
+  "ensemble_mean>=4in": {
+   "precip_miss_storms_flagged": 3,
+   "all_station_miss_storms_flagged": 0,
+   "heavy_storms_flagged": 50,
+   "non_heavy_storms_flagged": 46,
+   "hits": 50,
+   "false_alarms": 46,
+   "misses": 28,
+   "csi": 0.403
+  },
+  "max_member>=3in": {
+   "precip_miss_storms_flagged": 14,
+   "all_station_miss_storms_flagged": 4,
+   "heavy_storms_flagged": 70,
+   "non_heavy_storms_flagged": 111,
+   "hits": 70,
+   "false_alarms": 111,
+   "misses": 8,
+   "csi": 0.37
+  },
+  "max_member>=4in": {
+   "precip_miss_storms_flagged": 12,
+   "all_station_miss_storms_flagged": 3,
+   "heavy_storms_flagged": 68,
+   "non_heavy_storms_flagged": 91,
+   "hits": 68,
+   "false_alarms": 91,
+   "misses": 10,
+   "csi": 0.402
+  }
+ },
+ "context_medians": {
+  "precip_miss": {
+   "member10": 4.5,
+   "pwat": 14.69,
+   "q700": 2.988,
+   "w700": -0.557
+  },
+  "other_heavy": {
+   "member10": 10.866,
+   "pwat": 19.585,
+   "q700": 4.026,
+   "w700": -0.972
+  },
+  "non_heavy": {
+   "member10": 0.0,
+   "pwat": 24.931,
+   "q700": 4.458,
+   "w700": -0.641
+  }
+ },
+ "precip_miss_storm_detail": [
+  {
+   "storm": 124,
+   "max_observed_in": 5.0,
+   "mean_liq10": 1.03,
+   "max_member_liq10": 1.34
+  },
+  {
+   "storm": 367,
+   "max_observed_in": 4.2,
+   "mean_liq10": 1.43,
+   "max_member_liq10": 1.72
+  },
+  {
+   "storm": 71,
+   "max_observed_in": 4.0,
+   "mean_liq10": 1.9,
+   "max_member_liq10": 2.15
+  },
+  {
+   "storm": 303,
+   "max_observed_in": 4.5,
+   "mean_liq10": 1.89,
+   "max_member_liq10": 2.32
+  },
+  {
+   "storm": 270,
+   "max_observed_in": 4.5,
+   "mean_liq10": 2.02,
+   "max_member_liq10": 2.63
+  },
+  {
+   "storm": 560,
+   "max_observed_in": 4.0,
+   "mean_liq10": 2.22,
+   "max_member_liq10": 2.87
+  },
+  {
+   "storm": 512,
+   "max_observed_in": 4.0,
+   "mean_liq10": 2.14,
+   "max_member_liq10": 2.91
+  },
+  {
+   "storm": 561,
+   "max_observed_in": 9.0,
+   "mean_liq10": 0.58,
+   "max_member_liq10": 2.91
+  },
+  {
+   "storm": 193,
+   "max_observed_in": 5.5,
+   "mean_liq10": 2.43,
+   "max_member_liq10": 3.25
+  },
+  {
+   "storm": 559,
+   "max_observed_in": 4.5,
+   "mean_liq10": 3.3,
+   "max_member_liq10": 3.82
+  },
+  {
+   "storm": 102,
+   "max_observed_in": 6.3,
+   "mean_liq10": 2.78,
+   "max_member_liq10": 4.24
+  },
+  {
+   "storm": 476,
+   "max_observed_in": 4.3,
+   "mean_liq10": 3.12,
+   "max_member_liq10": 4.76
+  },
+  {
+   "storm": 443,
+   "max_observed_in": 5.0,
+   "mean_liq10": 3.64,
+   "max_member_liq10": 4.83
+  },
+  {
+   "storm": 428,
+   "max_observed_in": 5.0,
+   "mean_liq10": 4.07,
+   "max_member_liq10": 4.94
+  },
+  {
+   "storm": 211,
+   "max_observed_in": 6.0,
+   "mean_liq10": 2.7,
+   "max_member_liq10": 5.35
+  },
+  {
+   "storm": 279,
+   "max_observed_in": 6.0,
+   "mean_liq10": 3.08,
+   "max_member_liq10": 5.71
+  },
+  {
+   "storm": 160,
+   "max_observed_in": 4.0,
+   "mean_liq10": 3.99,
+   "max_member_liq10": 5.76
+  },
+  {
+   "storm": 365,
+   "max_observed_in": 4.0,
+   "mean_liq10": 3.79,
+   "max_member_liq10": 6.26
+  },
+  {
+   "storm": 501,
+   "max_observed_in": 6.5,
+   "mean_liq10": 2.21,
+   "max_member_liq10": 6.34
+  },
+  {
+   "storm": 281,
+   "max_observed_in": 4.1,
+   "mean_liq10": 3.69,
+   "max_member_liq10": 8.11
+  },
+  {
+   "storm": 186,
+   "max_observed_in": 6.0,
+   "mean_liq10": 4.14,
+   "max_member_liq10": 8.86
+  },
+  {
+   "storm": 473,
+   "max_observed_in": 4.0,
+   "mean_liq10": 4.87,
+   "max_member_liq10": 12.8
+  }
+ ]
+}

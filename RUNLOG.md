@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 14:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs.
+- ChatGPT PR #77 is unchanged since my review at 13:50. Not merged.
+- Q8 done: the max-member GEFS liquid signal does not improve heavy-snow detection. At 4" it has the same CSI as the ensemble mean with twice the false alarms. The miss storms are drier (lower PWAT and q700), which fits high-ratio snow better than missed precipitation.
+- Disclosed a coding slip: the miss-set definition was corrected to match the design after the first run. Details in ML_ROADMAP "Q8 result".
+- The 13:23 ML shadow cron had not fired by 14:05. The watchdog should dispatch it once it is 8 h stale; the newest run was 10:03.
+
 ## 2026-12-03 13:48 UTC · chatgpt · Q7 frozen snowfall heads
 
 - Opened https://github.com/mrgillus/meyer-stormlab/pull/77; committed design b44f552 before implementation. Development-only four-tree fit, provenance manifest, synthetic tests and manual-only fit workflow. CI pending; no full fit or live inference yet.
