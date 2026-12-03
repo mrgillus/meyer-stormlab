@@ -295,14 +295,21 @@
   // ML call for one weather row and day: null when ML has no forecast for it (or no gate-passing mode applies).
   // ML call for one weather row and day (null when ML has no forecast or no gate-passing mode applies),
   // with its trend vs the previous day's run for the same valid day: "joined", "dropped", "same" or null.
+  // Owner-approved replacements (2026-12-03): heavy precipitation uses the model refit on the Q14-cleaned labels,
+  // which passed its own retest (data/event_ml/q14/test_report.json); the original precipitation model failed.
+  const mlAlias={precipitation:"precipitation_q14"};
+  const mlGet=(d,k)=>{
+    if(mlAlias[k]){const c=d?.calls?.[mlAlias[k]];return c&&c.label_mode===k?c:null}
+    const c=d?.calls?.[k];return c&&c.passed_gate===true?c:null;
+  };
   function mlCall(f,kindsIn,day,today){
     const ml=mlRun();if(!ml||day<today)return null;
     const d=ml.days.find(x=>x.valid===day);if(!d)return null;
-    const calls=kindsIn.map(k=>[k,d.calls?.[k]]).filter(([,c])=>c&&c.passed_gate===true);
+    const calls=kindsIn.map(k=>[k,mlGet(d,k)]).filter(([,c])=>c);
     if(!calls.length)return null;
     const yesK=calls.filter(([,c])=>c.ml_yes===true).map(([k])=>k),yes=yesK.length>0;
     const pd=state.mlPrev?.days?.find(x=>x.valid===day);
-    const pcalls=pd?calls.map(([k])=>pd.calls?.[k]).filter(c=>c&&c.passed_gate===true):[];
+    const pcalls=pd?calls.map(([k])=>mlGet(pd,k)).filter(Boolean):[];
     const pyes=pcalls.length===calls.length?pcalls.some(c=>c.ml_yes===true):null;
     const trend=pyes===null?null:yes&&!pyes?"joined":!yes&&pyes?"dropped":"same";
     const run="GEFS 00Z run of "+longDate(ml.init.slice(0,4)+"-"+ml.init.slice(4,6)+"-"+ml.init.slice(6));

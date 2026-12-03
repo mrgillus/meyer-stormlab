@@ -36,16 +36,19 @@ Q14 = ROOT / "data/event_ml/q14/frozen"
 
 
 def load_shadow_extra():
-    """Shadow-only models (never displayed: passed_gate is always False). Currently the Q14-label heavy-precip
-    retest model (ML_ROADMAP "Heavy-precipitation retest on Q14 labels: result"), archived as precipitation_q14."""
+    """Extra frozen models archived under their own key. Currently the Q14-label heavy-precip retest model
+    (ML_ROADMAP "Heavy-precipitation retest on Q14 labels: result") as precipitation_q14; passed_gate comes from its
+    own retest report. The page shows it in place of the original precipitation model (owner OK 2026-12-03)."""
     extra, hashes = {}, {}
+    rep = Q14.parent / "test_report.json"
+    q14_passed = set(json.loads(rep.read_text())["passed"]) if rep.exists() else set()
     if (Q14 / "manifest.json").exists():
         man = json.loads((Q14 / "manifest.json").read_text())
         for mode, info in man["models"].items():
             blob = (Q14 / f"{mode}.pkl").read_bytes()
             if hashlib.sha256(blob).hexdigest() != info["sha256"]:
                 raise SystemExit(f"q14 {mode}: frozen artifact hash mismatch")
-            extra[f"{mode}_q14"] = (mode, pickle.loads(blob))
+            extra[f"{mode}_q14"] = (mode, pickle.loads(blob), mode in q14_passed)
             hashes[f"{mode}_q14"] = info["sha256"]
     return extra, hashes
 
@@ -74,12 +77,12 @@ def run_init(init, man, models, passed, extra=None, extra_hashes=None):
             calls[mode] = dict(model_output=round(p, 4), ml_yes=p >= fz["cut_ml"],
                                members_yes=r[f"base_{mode}"] >= fz["k_members"], members=r[f"base_{mode}"],
                                passed_gate=mode in passed)
-        for key, (mode, fz) in (extra or {}).items():
+        for key, (mode, fz, q14_pass) in (extra or {}).items():
             x = np.array([[r[c] for c in fz["features"]]], float)
             p = float(fz["model"].predict_proba(x)[0, 1])
             calls[key] = dict(model_output=round(p, 4), ml_yes=p >= fz["cut_ml"],
                               members_yes=r[f"base_{mode}"] >= fz["k_members"], members=r[f"base_{mode}"],
-                              passed_gate=False, label_mode=mode, shadow_only=True)
+                              passed_gate=q14_pass, label_mode=mode, gate="data/event_ml/q14/test_report.json")
         days.append(dict(valid=r["valid"], lead=r["lead"], calls=calls))
     out = dict(init=init, archive="operational", shard_fingerprint=G.FINGERPRINT,
                frozen_models={**{m: v["sha256"] for m, v in man["models"].items()}, **(extra_hashes or {})},

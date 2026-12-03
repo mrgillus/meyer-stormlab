@@ -799,3 +799,10 @@ As secondary context only, the report also gives the medians of the storm maxima
 - A storm missing a member or field stays out of that row and is listed; no values are filled.
 
 **Use.** If max-member ≥ 4" catches a large share of the misses without many more false alarms than the mean, it becomes a candidate input for the heavy-snow ≥4" flag. Any such model would need its own pre-registered test; nothing from this report goes on the page.
+
+## Display: heavy precipitation added (owner OK 2026-12-03)
+
+The owner approved showing heavy precipitation ("Yes"). The page shows the Q14-label model (`precipitation_q14`, which passed its own retest) for this mode, in place of the original precipitation model, which failed.
+- From the next init on, the shadow archive sets `passed_gate` on `precipitation_q14` from `data/event_ml/q14/test_report.json`.
+- The 20261203 init, archived before the approval, keeps `passed_gate: false` and is not rewritten. The page reads the approved alias anyway.
+- Caveats shown in the report stay true: it was a narrow pass on a third look, and the member count is better on day 1.
