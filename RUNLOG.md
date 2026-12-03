@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-03 04:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No open PRs. No failed runs since 02:00.
+- The 03:37 collect cron had not started by 04:05, which is ordinary GitHub cron delay; I'll check next cycle.
+- Since the last cycle, at the owner's word: retested heavy precipitation on the Q14 labels. It passed narrowly on a third look (PR #70). It stays off the page pending the owner.
+- Shadow: the Q14 heavy-precip model is now scored each new cycle as `precipitation_q14`, with `passed_gate` false and `shadow_only`. It is verified against the same live labels and is never displayed. Already-archived inits are not rescored.
+
 ## 2026-12-03 02:02 UTC · claude · scheduled cycle
 
 - No open PRs. No failed runs since 00:30 UTC. The ML shadow ran by hand at 23:45 and passed; the first cron run is at 06:23.
