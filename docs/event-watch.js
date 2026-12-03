@@ -346,14 +346,22 @@
           // Ringed cells: arrow = change since this viewer's last visit; otherwise change vs a day earlier.
           const shown=isChanged?d.n-was:delta;
           const arrow=shown>0?'<b class="wx-tr up" aria-hidden="true">↑</b>':shown<0?'<b class="wx-tr down" aria-hidden="true">↓</b>':"";
+          // Short-range models (HRRR, RRFS): separate pill, never part of the n/4 count.
+          const srp=ps.map(p=>p.short_range).filter(x=>x&&numeric(x.supporting)).sort((a,b)=>b.supporting-a.supporting)[0];
+          if(srp){
+            const yesM=Object.entries(srp.models||{}).filter(([,v])=>v==="supports").map(([k])=>k);
+            text+=" Short-range models (HRRR, RRFS; not in the n/4 count): "+(srp.supporting?srp.supporting+" of "+srp.total+" show it ("+yesM.join(", ")+")":
+              srp.unknown?"none show it yet (one doesn’t reach this whole day)":"neither shows it")+".";
+          }
+          const srPill=srp&&srp.supporting>0?'<small class="wx-sr-in" aria-hidden="true">SR '+srp.supporting+'/'+srp.total+'</small>':"";
           const mc=mlCall(f,kindsIn,day,today);
           if(mc)text+=mc.text;
-          const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(mc?mc.chips:[])].join("|");
+          const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(srp?Object.entries(srp.models).map(([k,v])=>k+":"+v):[]),...(mc?mc.chips:[])].join("|");
           const dot=!mc?"":mc.yes?'<small class="wx-ml-in yes" aria-hidden="true">ML'+(mc.trend==="joined"?"+":"")+'</small>':
             mc.trend==="dropped"?'<small class="wx-ml-in dropped" aria-hidden="true">ML−</small>':"";
           return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
-            (d.n>0||arrow?'<span class="wx-cell-main'+(shown>0?" up":shown<0?" down":"")+'">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+dot+'</button>';
+            (d.n>0||arrow?'<span class="wx-cell-main'+(shown>0?" up":shown<0?" down":"")+'">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+srPill+dot+'</button>';
         }).join("")+'</div>';
     }).join("");
     const changes=changed?'<p class="wx-ribbon-changes"><i></i>'+plural(changed,"day")+' changed since your last visit ('+safe(when(seen.at))+')</p>':"";
@@ -366,6 +374,7 @@
         '<span><i class="wx-ribbon-cell supported l2 changed"><span class="wx-cell-main up">2/4<b class="wx-tr up">↑</b></span></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
+        '<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-sr-in">SR 1/2</small></i>SR: short-range models (HRRR, RRFS) showing it, once a day is within their 2–3 day reach. Not part of the n/4 count.</span>'+
         (mlRun()?'<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-ml-in yes">ML+</small></i>Purple ML: our machine-learning model (experimental) says yes for the next 2 days. ML+ = new since its previous run; ML− (faint) = it dropped off; plain ML = unchanged. Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
       '</div><p class="wx-ribbon-note">Counts of models, not probabilities. “Last visit” is remembered on this device only.</p></section>';
   }

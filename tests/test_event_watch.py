@@ -314,5 +314,47 @@ class EventWatchTests(unittest.TestCase):
         self.assertEqual(out[0]["same_place_day_support"], 1)
 
 
+class ShortRangeTests(unittest.TestCase):
+    def sample(self, day, rain, hours=24):
+        return {"daily": {"time": [day], "rain_sum": [rain]}, "units": {"rain_sum": "inch"},
+                "hourly": {"time": [day + f"T{h:02d}:00" for h in range(24)],
+                           "temperature_2m": [40] * hours + [None] * (24 - hours)}}
+
+    def snap(self, day, hrrr, rrfs, rrfs_hours=24):
+        s = {"retrieved_at": "2026-12-03T12:00:00+00:00", "locations": {}, "short_range": {}}
+        for place in watch.PLACES:
+            s["locations"][place] = {m: self.sample(day, 0.0) for m in watch.MODELS}
+            s["short_range"][place] = {"HRRR": self.sample(day, hrrr), "RRFS": self.sample(day, rrfs, rrfs_hours)}
+        return s
+
+    def group(self, day):
+        return {"start_date": day, "end_date": day}, [{"kind": "rain", "start_date": day, "end_date": day}]
+
+    def test_short_range_kept_out_of_the_four_model_count(self):
+        day = "2026-12-04"
+        g, modes = self.group(day)
+        p = watch.group_forecast(self.snap(day, 0.5, 0.0), g, modes)["rain"]["daily"]["points"][0]
+        self.assertEqual(p["supporting_models"], 0)
+        self.assertEqual(set(p["models"]), set(watch.MODELS))
+        self.assertEqual(p["short_range"]["models"], {"HRRR": "supports", "RRFS": "clear"})
+        self.assertEqual((p["short_range"]["supporting"], p["short_range"]["total"]), (1, 2))
+
+    def test_partial_day_is_unknown_unless_it_already_hits(self):
+        day = "2026-12-04"
+        g, modes = self.group(day)
+        p = watch.group_forecast(self.snap(day, 0.5, 0.0, rrfs_hours=10), g, modes)["rain"]["daily"]["points"][0]
+        self.assertEqual(p["short_range"]["models"]["RRFS"], "unknown")
+        p = watch.group_forecast(self.snap(day, 0.0, 0.4, rrfs_hours=10), g, modes)["rain"]["daily"]["points"][0]
+        self.assertEqual(p["short_range"]["models"]["RRFS"], "supports")
+
+    def test_no_short_range_data_adds_nothing(self):
+        day = "2026-12-04"
+        g, modes = self.group(day)
+        s = self.snap(day, 0.5, 0.5)
+        del s["short_range"]
+        p = watch.group_forecast(s, g, modes)["rain"]["daily"]["points"][0]
+        self.assertNotIn("short_range", p)
+
+
 if __name__ == "__main__":
     unittest.main()
