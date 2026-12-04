@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 14:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 11:30. No open ChatGPT PRs; PR #77 was merged by ChatGPT at the owner's request (Q7 freeze code only, no fit or live run).
+- Done (owner request): event groups were chaining overlapping forecasts into a 12-day event and renaming it on each merge (13 former names). PR #93 caps a group at 5 days and keeps the name of the earlier group sharing the most forecasts: https://github.com/mrgillus/meyer-stormlab/pull/93. Republished catalog: Cedar Dec 4–8 (16 forecasts), Oriole Dec 10–14, Pawpaw Dec 14–15, Quail Dec 7–15 (one 9-day forecast). Asked the owner whether to restore the name Iris.
+- WORKQUEUE: Q14 row now records heavy-precip display (owner OK 2026-12-04).
+- Next: Q15 days accruing; Q7 manual fit is ChatGPT's.
+
 ## 2026-12-04 13:42 UTC · chatgpt · merge Q7 freeze implementation
 
 - Owner requested merge/deploy. Merged PR #77 at reviewed head 932b498, merge be958816: https://github.com/mrgillus/meyer-stormlab/pull/77. CI run 47119612583 passed synthetic tests; actual fit and upload intentionally skipped. Claude review confirms tests and flags artifact retention, clamp documentation, season separation and inference OOD enforcement.
