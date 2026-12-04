@@ -823,20 +823,20 @@
     catch(e){state.ai=state.ai||null}
   }
   // Animated sky for the weather the analysis features (CSS only; still frames under reduced motion).
-  function weatherScene(types){
-    const T=[...new Set(types||[])].slice(0,3);if(!T.length)return "";
-    const r=(i,k)=>((i*9301+k*49297)%233280)/233280;   // fixed pseudo-random spread, same every render
-    const parts=(cls,n,k,extra="")=>Array.from({length:n},(_,i)=>'<i class="'+cls+'" style="--x:'+(r(i,k)*100).toFixed(1)+'%;--d:'+(-r(i,k+7)*3).toFixed(2)+'s;--s:'+(0.6+r(i,k+3)*0.8).toFixed(2)+extra+'"></i>').join("");
-    const L={
-      rain:()=>parts("sx-rain",34,1),drizzle:()=>parts("sx-drizzle",22,2),
-      thunderstorm:()=>'<b class="sx-cloud"></b><b class="sx-bolt"></b><b class="sx-flash"></b>'+parts("sx-rain",18,3),
-      snow:()=>parts("sx-snow",30,4),ice:()=>parts("sx-ice",26,5)+parts("sx-glint",8,6),
-      fog:()=>'<b class="sx-fog f1"></b><b class="sx-fog f2"></b><b class="sx-fog f3"></b>',
-      wind:()=>parts("sx-wind",9,7),heat:()=>'<b class="sx-sun"></b><b class="sx-haze"></b>',cold:()=>parts("sx-frost",14,8)};
+  // Animated scene (docs/weather-scene.js draws it on a canvas). Level = the most intense wet level called on
+  // any day of the event (level_rank), so a heavy-rain Sunday looks heavier than a drizzly one. Decorative only.
+  function weatherScene(types,group){
+    let T=[...new Set(types||[])].slice(0,3);if(!T.length)return "";
+    const lv=Math.max(0,...(group?.forecast_modes?.wet?.daily?.points||[]).map(p=>+p.level_rank||0));
+    // One wet layer, drawn at the peak level the data call (lightning only when storms are called).
+    if(lv)T=[...new Set(T.map(t=>["rain","drizzle","thunderstorm"].includes(t)?(lv>=4?"thunderstorm":lv==1?"drizzle":"rain"):t))];
     const names={rain:"Rain",drizzle:"Drizzle",thunderstorm:"Thunderstorms",snow:"Snow",ice:"Ice",fog:"Fog",wind:"Wind",heat:"Heat",cold:"Cold"};
-    return '<div class="wx-scene" role="img" aria-label="'+safe("Expected: "+T.map(t=>names[t]||t).join(", "))+'">'+
-      T.map(t=>'<div class="sx-layer sx-'+safe(t)+'">'+(L[t]?L[t]():"")+'</div>').join("")+
-      '<div class="sx-tags">'+T.map(t=>'<span>'+safe(names[t]||t)+'</span>').join("")+'</div></div>';
+    const wetName=["","Drizzle","Rain","Heavy rain","Thunderstorms"];
+    const wetT=new Set(["rain","drizzle","thunderstorm"]);
+    let wetDone=false;
+    const tags=T.flatMap(t=>{if(!wetT.has(t))return[names[t]||t];if(wetDone)return[];wetDone=true;return[lv?wetName[lv]:names[t]]});
+    return '<div class="wx-scene" data-wx="'+safe(T.join(","))+'" data-level="'+lv+'" role="img" aria-label="'+safe("Expected: "+tags.join(", "))+'">'+
+      '<div class="sx-tags">'+tags.map(t=>'<span>'+safe(t)+'</span>').join("")+'</div></div>';
   }
   // Claude's broadcast for the latest update (owner request 2026-12-04). The chance figure is its judgment, labeled as such.
   const trendWords={building:"Building",steady:"Steady",fading:"Fading",mixed:"Mixed",new:"New"};
@@ -847,7 +847,7 @@
     const latestCap=state.index?.source_latest_capture;
     const behind=latestCap&&ai.forecast_captured_at&&ai.forecast_captured_at<latestCap;
     const pct=Math.max(0,Math.min(100,Number(e.overall_chance_pct)||0));
-    return '<div class="wx-ai">'+weatherScene(e.featured_weather)+
+    return '<div class="wx-ai">'+weatherScene(e.featured_weather,group)+
       '<div class="wx-ai-head"><b>▸ StormLab System announcement</b><span>AI analysis (Claude) · '+safe(when(ai.generated_at))+'</span></div>'+
       '<p class="wx-ai-headline">'+safe(e.headline)+'</p>'+
       (e.announcement?'<p class="wx-ai-text">'+safe(e.announcement)+'</p>':"")+
