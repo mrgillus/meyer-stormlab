@@ -115,13 +115,39 @@
   function modeItems(group){
     return (group?.mode_ids||[]).map(id=>state.index?.events.find(m=>m.id===id)).filter(Boolean);
   }
+  // Wet-weather ladder (owner 2026-12-04): drizzle < rain < heavy rain < thunderstorms are one mode at a glance.
+  // The backend sends group.forecast_modes.wet (one level per model; the level called is the most intense one at
+  // least half the wet-leaning models reach). The glance views use it in place of the separate wet kinds.
+  const WET_KINDS=["drizzle","rain","showers","precipitation","thunderstorm"];
+  const wetNames={drizzle:"Drizzle",rain:"Rain",heavy_rain:"Heavy rain",thunderstorm:"Thunderstorms"};
+  function glanceModes(group,modes){
+    if(!group.forecast_modes?.wet)return modes;
+    const ws=modes.filter(m=>WET_KINDS.includes(m.kind));if(!ws.length)return modes;
+    const st=ws.some(m=>m.status==="in_latest_capture")?"in_latest_capture":ws.some(m=>m.status==="not_in_latest_capture")?"not_in_latest_capture":"forecast_window_passed";
+    const wet={id:group.id+"-wet",kind:"wet",title:"Wet weather",status:st,priority:ws.some(m=>m.priority==="notable")?"notable":"routine",
+      start_date:ws.map(m=>m.start_date).sort()[0],end_date:ws.map(m=>m.end_date).sort().at(-1),first_seen:ws.map(m=>m.first_seen).sort()[0],assessments:[]};
+    return [...modes.filter(m=>!WET_KINDS.includes(m.kind)),wet];
+  }
+  function wetInfo(ps){
+    const p=ps.find(x=>x.level_rank)||null;if(!p)return {cls:"",text:""};
+    const each=Object.entries(p.model_levels||{}).map(([m,l])=>m+" "+(l?wetNames[l].toLowerCase():"dry")).join(", ");
+    return {cls:" lv"+p.level_rank,text:" Level: "+wetNames[p.level]+" (each model: "+each+")."};
+  }
+  function wetTrend(group){
+    const pts=group.forecast_modes?.wet?.daily?.points||[];
+    const best=pts.reduce((a,p)=>!a||p.level_rank>a.level_rank||(p.level_rank===a.level_rank&&p.supporting_models>a.supporting_models)?p:a,null);
+    if(!best||!best.level_rank)return null;
+    const total=Object.keys(best.models||{}).length||4;
+    return {t:{pct:best.support_pct,upper:null,prior:numeric(best.prior_supporting_models)?Math.round(100*best.prior_supporting_models/total):null,
+      priorAt:group.forecast_modes.wet.daily.prior_captured_at||null,models:best.supporting_models,total,unknown:best.unknown_models||0},level:best.level};
+  }
   function groupFor(id){
     return groups(state.index).find(g=>g.id===id||g.mode_ids.includes(id));
   }
   function modeLabel(item){return titles[item.kind]||item.title}
   const families=[
     {id:"snow",name:"Snow and ice",icon:"❄",kinds:["snow","light_snow","ice"]},
-    {id:"rain",name:"Rain and precipitation",icon:"☂",kinds:["rain","drizzle","showers","precipitation"]},
+    {id:"rain",name:"Rain and precipitation",icon:"☂",kinds:["wet","rain","drizzle","showers","precipitation"]},
     {id:"severe",name:"Thunderstorms and severe weather",icon:"ϟ",kinds:["thunderstorm","tornado","hail","damaging_wind","severe"]},
     {id:"wind",name:"Wind",icon:"〰",kinds:["wind"]},
     {id:"temperature",name:"Temperature",icon:"◇",kinds:["warm_day","cold_day","warm_night","cold_night","cold","cold_stress","heat","heat_stress"]},
@@ -306,9 +332,13 @@
   function mlCall(f,kindsIn,day,today){
     const ml=mlRun();if(!ml||day<today)return null;
     const d=ml.days.find(x=>x.valid===day);if(!d)return null;
-    const calls=kindsIn.map(k=>[k,mlGet(d,k)]).filter(([,c])=>c);
+    const isWet=kindsIn.includes("wet");
+    const rank={drizzle:1,rain:2,precipitation:3,thunderstorm:4};
+    const calls=(isWet?Object.keys(rank):kindsIn).map(k=>[k,mlGet(d,k)]).filter(([,c])=>c);
     if(!calls.length)return null;
-    const yesK=calls.filter(([,c])=>c.ml_yes===true).map(([k])=>k),yes=yesK.length>0;
+    let yesK=calls.filter(([,c])=>c.ml_yes===true).map(([k])=>k);
+    if(isWet&&yesK.length)yesK=[yesK.sort((a,b)=>rank[b]-rank[a])[0]];   // one level: the most intense ML yes
+    const yes=yesK.length>0;
     const pd=state.mlPrev?.days?.find(x=>x.valid===day);
     const pcalls=pd?calls.map(([k])=>mlGet(pd,k)).filter(Boolean):[];
     const pyes=pcalls.length===calls.length?pcalls.some(c=>c.ml_yes===true):null;
@@ -350,12 +380,12 @@
       const kindsIn=[...new Set(records.map(m=>m.kind))];
       const hpts=kindsIn.flatMap(k=>group.forecast_modes?.[k]?.next24?.points||[]);
       const hourCell=(h,i)=>{
-        const ps=hpts.filter(p=>p.time===h),d=ribbonDay(ps);
+        const ps=hpts.filter(p=>p.time===h),d=ribbonDay(ps),wi=wetInfo(ps);
         const level=d.n>0?Math.min(4,Math.max(1,Math.round(4*d.n/d.total))):0;
-        const status=d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown";
+        const status=(d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown")+wi.cls;
         const srp=ps.map(p=>p.short_range).filter(x=>x&&numeric(x.supporting)).sort((a,b)=>b.supporting-a.supporting)[0];
         let text=hourLabelLong(h)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
-          d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+(d.missing?"; "+plural(d.missing,"model")+" with no data for this hour":"")+".";
+          d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+(d.missing?"; "+plural(d.missing,"model")+" with no data for this hour":"")+"."+wi.text;
         if(srp){const yesM=Object.entries(srp.models||{}).filter(([,v])=>v==="supports").map(([k])=>k);
           text+=" Short-range models (HRRR, RRFS; not in the n/4 count): "+(srp.supporting?srp.supporting+" of "+srp.total+" show it ("+yesM.join(", ")+")":"neither shows it")+".";}
         const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(srp?Object.entries(srp.models).map(([k,v])=>k+":"+v):[])].join("|");
@@ -371,7 +401,7 @@
           (d.n>0?'<span class="wx-cell-main">'+safe(d.n)+"/"+safe(d.total)+'</span>':"")+srPill+dot+'</button>';
       };
       const dayCell=(day,span)=>{
-          const ps=points.filter(p=>p.time===day),d=ribbonDay(ps);
+          const ps=points.filter(p=>p.time===day),d=ribbonDay(ps),wi=wetInfo(ps);
           const priors=ps.map(p=>p.prior_supporting_models).filter(numeric);
           const prior=priors.length?Math.max(...priors):null;
           const delta=numeric(d.n)&&numeric(prior)?d.n-prior:null;
@@ -379,11 +409,11 @@
           const isChanged=numeric(was)&&numeric(d.n)&&was!==d.n;
           changed+=isChanged;
           const level=d.n>0?Math.min(4,Math.max(1,Math.round(4*d.n/d.total))):0;
-          const status=d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown";
+          const status=(d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown")+wi.cls;
           const partial=d.n>0&&d.missing?" partial":"";
           const miss=d.missing?"; "+plural(d.missing,"model")+" not forecasting this far ahead or no data":"";
           let text=longDate(day)+" · "+f.name+": "+(d.n===null?"no model data":d.n===0?"none of the "+d.total+" models show it":
-            d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+miss+".";
+            d.n+" of "+d.total+" models show it ("+d.names.join(", ")+")")+miss+"."+wi.text;
           if(numeric(prior))text+=" A day earlier"+(priorAt?" ("+when(priorAt)+")":"")+": "+prior+" of "+d.total+(delta>0?", up "+delta:delta<0?", down "+(-delta):", no change")+".";
           if(isChanged)text+=" When you last looked ("+when(seen.at)+"): "+was+" of "+d.total+".";
           // Ringed cells: arrow = change since this viewer's last visit; otherwise change vs a day earlier.
@@ -427,6 +457,7 @@
         '<span><i class="wx-ribbon-cell supported l2 changed"><span class="wx-cell-main up">2/4<b class="wx-tr up">↑</b></span></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
         '<span><i class="wx-ribbon-cell clear"></i>Dark: none of the 4 models show it</span>'+
+        '<span class="wx-lv-key"><i class="wx-ribbon-cell supported l3 lv1"></i><i class="wx-ribbon-cell supported l3 lv2"></i><i class="wx-ribbon-cell supported l3 lv3"></i><i class="wx-ribbon-cell supported l3 lv4"></i>Rain row color = intensity: drizzle, rain, heavy rain, thunderstorms. One level per model; the row shows the most intense level at least half of the wet-leaning models reach.</span>'+
         '<span><i class="wx-ribbon-cell clear side"><small class="wx-sr-in">SR 1/2</small></i>Dashed outline: none of the 4 show it, but the short-range models or ML do</span>'+
         '<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-sr-in">SR 1/2</small></i>SR: short-range models (HRRR, RRFS) showing it, once a day is within their 2–3 day reach. Not part of the n/4 count.</span>'+
         (mlRun()?'<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-ml-in yes">ML+</small></i>Purple ML: our machine-learning model (experimental) says yes for the next 2 days. ML+ = new since its previous run; ML− (faint) = it dropped off; plain ML = unchanged. Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
@@ -484,7 +515,7 @@
   function remainingShare(group,f,modes){
     const now=nowHourKey();let best=null;
     [...new Set(modes.filter(m=>f.kinds.includes(m.kind)).map(m=>m.kind))].forEach(kind=>{
-      (group.forecast_modes?.[kind]?.hourly?.points||[]).forEach(p=>{
+      [...(group.forecast_modes?.[kind]?.next24?.points||[]),...(group.forecast_modes?.[kind]?.hourly?.points||[])].forEach(p=>{
         if(p.time>=now&&numeric(p.support_pct))best=Math.max(best??0,p.support_pct);
       });
     });
@@ -494,11 +525,12 @@
     return activeFamilies(modes).map(f=>{
       let best=null;
       modes.filter(m=>f.kinds.includes(m.kind)).forEach(m=>{
+        if(m.kind==="wet"){const w=wetTrend(group);if(w&&(!best||w.t.pct>best.t.pct))best={kind:"wet",m,t:w.t,level:w.level};return}
         const t=supportTrend(m);
         if(t&&(!best||t.pct>best.t.pct||(t.pct===best.t.pct&&m.kind==="snow")))best={kind:m.kind,m,t};
       });
       if(!best||(best.t.pct<=0&&!(best.t.prior>0)))return null;
-      const name=["snow","temperature"].includes(f.id)?(chipNames[best.kind]||modeLabel(best.m)):(chipNames[f.id]||f.name);
+      const name=best.kind==="wet"?wetNames[best.level]:["snow","temperature"].includes(f.id)?(chipNames[best.kind]||modeLabel(best.m)):(chipNames[f.id]||f.name);
       const rest=isCurrent?remainingShare(group,f,modes):null;
       return {f,name,pct:rest??best.t.pct,t:best.t,trend:trendMark(best.t),rest};
     }).filter(Boolean).sort((a,b)=>b.pct-a.pct);
@@ -530,6 +562,7 @@
           if(p.time<now)return;
           const c=byTime.get(p.time)||{pct:null,unknown:false,qty:null};
           if(numeric(p.support_pct))c.pct=Math.max(c.pct??0,p.support_pct);
+          if(p.level_rank)c.lv=Math.max(c.lv||0,p.level_rank);
           if(!numeric(p.support_pct)||p.unknown_models)c.unknown=true;
           if(h.unit==="in"&&numeric(p.quantity))c.qty=Math.max(c.qty??0,p.quantity);
           byTime.set(p.time,c);
@@ -559,7 +592,7 @@
         if(!c)return '<span class="wx-hr-cell none" title="'+safe(day(t)+" "+hourLabel(t)+" · "+name+": no hourly forecast")+'"></span>';
         const lvl=c.pct===null?"unk":"l"+Math.min(4,Math.round(c.pct/25));
         const amt=r.unit==="in"&&numeric(c.qty)&&c.qty>0?" · up to "+c.qty.toFixed(2)+" in/hr (regional)":"";
-        return '<span class="wx-hr-cell '+lvl+(c.unknown&&c.pct!==null?" partial":"")+'" title="'+safe(day(t)+" "+hourLabel(t)+" · "+name+": "+(c.pct===null?"no model data":c.pct+"% of models")+amt)+'"></span>';
+        return '<span class="wx-hr-cell '+lvl+(c.lv?" lv"+c.lv:"")+(c.unknown&&c.pct!==null?" partial":"")+'" title="'+safe(day(t)+" "+hourLabel(t)+" · "+(c.lv?wetNames[["","drizzle","rain","heavy_rain","thunderstorm"][c.lv]]:name)+": "+(c.pct===null?"no model data":c.pct+"% of models")+amt)+'"></span>';
       }).join("")+'</div>';
     }).join("");
     const quiet=rows.every(r=>hours.every(t=>{const c=r.byTime.get(t);return !c||(c.pct===0&&!c.unknown)}));
@@ -569,11 +602,14 @@
       '<div class="wx-hr-scroll"><div class="wx-hr-grid" style="--hours:'+hours.length+'">'+head+body+'</div></div>'+
       // Key in each row's own weather color (the card's color can belong to another weather type).
       rows.map(r=>'<div class="wx-hr-legend wx-'+r.f.id+'">'+(rows.length>1?'<b>'+safe(chipNames[r.f.id]||r.f.name)+'</b>':"")+
-        '<span class="wx-hr-cell l1"></span>25%<span class="wx-hr-cell l2"></span>50%<span class="wx-hr-cell l3"></span>75%<span class="wx-hr-cell l4"></span>100%</div>').join("")+'</div>';
+        (r.f.kinds.includes("wet")&&[...r.byTime.values()].some(c=>c.lv)?
+          '<span class="wx-hr-cell l4 lv1"></span>Drizzle<span class="wx-hr-cell l4 lv2"></span>Rain<span class="wx-hr-cell l4 lv3"></span>Heavy<span class="wx-hr-cell l4 lv4"></span>Storms <i class="wx-hr-note">brighter = more models</i>':
+          '<span class="wx-hr-cell l1"></span>25%<span class="wx-hr-cell l2"></span>50%<span class="wx-hr-cell l3"></span>75%<span class="wx-hr-cell l4"></span>100%')+'</div>').join("")+'</div>';
   }
   function groupCard(group,isCurrent=false){
     const modes=modeItems(group),fs=activeFamilies(modes),primary=modes.find(m=>m.id===group.primary_mode_id)||modes[0];
-    const chips=glanceChips(group,modes,isCurrent);
+    const gm=glanceModes(group,modes);
+    const chips=glanceChips(group,gm,isCurrent);
     const pf=chips.find(c=>c.pct>0)?.f||fs.find(f=>f.kinds.includes(primary?.kind))||{id:"other"};
     const tone=marker(group.status),faded=group.status!=="in_latest_capture";
     const shown=chips.slice(0,4),extra=chips.length-shown.length;
@@ -591,11 +627,11 @@
         return '<span class="wx-chip wx-'+c.f.id+(c.pct<50?" low":"")+'" title="'+safe(tip)+'">'+weatherArt(c.f.id)+safe(c.name)+' <b>'+safe(c.t.upper?c.pct+"–"+c.t.upper:c.pct)+'%</b><i class="wx-trend '+c.trend.cls+'" aria-label="'+safe(c.trend.text)+'">'+safe(c.trend.sym)+'</i></span>';
       }).join("")+(extra>0?'<span class="wx-chip more">+'+extra+'</span>':"")+'</div>':
         '<p class="wx-glance-note">'+(faded?"Faded: no model shows it in the latest guidance.":"No model currently shows this weather.")+'</p>')+
-      (isCurrent?hourlyStrip(group,modes.filter(m=>m.status==="in_latest_capture")):"")+
+      (isCurrent?hourlyStrip(group,gm.filter(m=>m.status==="in_latest_capture")):"")+
       analysisBlock(group)+
       (faded&&shown.length?'<p class="wx-glance-note">'+safe(isCurrent?"Signal has faded in the latest guidance.":"Faded from the latest model guidance.")+'</p>':"")+
       '</div>';
-    const contents=eventRibbon(group,modes,fs)+'<div class="wx-families">'+familyRows(modes,group,false)+'</div><p class="watch-muted wx-source">Regional forecast guidance. Model support is not a calibrated probability. Hourly and daily thresholds differ.</p>'+
+    const contents=eventRibbon(group,gm,activeFamilies(gm))+'<div class="wx-families">'+familyRows(modes,group,false)+'</div><p class="watch-muted wx-source">Regional forecast guidance. Model support is not a calibrated probability. Hourly and daily thresholds differ.</p>'+
       '<div class="wx-event-footer"><small>First seen '+safe(short(group.first_seen))+'</small><button type="button" class="event-case-button" data-event-id="'+safe(primary?.id||group.primary_mode_id)+'">Storm files →</button></div>';
     return '<article class="event-signal wx-event '+(isCurrent?"wx-featured":"wx-upcoming")+(isCurrent&&routine(group)?" wx-routine":"")+' '+safe(tone)+'">'+header+
       '<details class="wx-upcoming-detail"><summary>Forecast details <span aria-hidden="true">⌄</span></summary>'+contents+'</details></article>';

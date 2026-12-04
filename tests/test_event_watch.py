@@ -421,3 +421,30 @@ class OwnerRenameTests(unittest.TestCase):
         self.assertEqual(g["name"], watch.OWNER_RENAMES[gid])
         self.assertIn("Cedar", g["former_names"])
         self.assertNotIn(g["name"], g["former_names"])
+
+
+class WetLadderTests(unittest.TestCase):
+    def pts(self, **kinds):
+        return {k: {"models": dict(zip(watch.MODELS, v))} for k, v in kinds.items()}
+
+    def test_one_level_per_model_and_half_rule(self):
+        S, C = "supports", "clear"
+        # GFS drizzle+rain -> rain; ECMWF rain; GEM storms; ICON nothing. 3 wet, need 2: rain (3 reach it).
+        p = watch.wet_point("2026-12-05", self.pts(drizzle=[S, C, C, C], rain=[S, S, C, C],
+                                                   thunderstorm=[C, C, S, C]), watch.MODELS)
+        self.assertEqual(p["level"], "rain")
+        self.assertEqual(p["supporting_models"], 3)
+        self.assertEqual(p["model_levels"]["GFS"], "rain")
+        self.assertEqual(p["model_levels"]["GEM"], "thunderstorm")
+
+    def test_storms_called_when_half_agree(self):
+        S, C = "supports", "clear"
+        p = watch.wet_point("t", self.pts(rain=[S, S, S, S], thunderstorm=[S, S, C, C]), watch.MODELS)
+        self.assertEqual((p["level"], p["supporting_models"]), ("thunderstorm", 2))
+
+    def test_drizzle_only_and_dry(self):
+        S, C = "supports", "clear"
+        p = watch.wet_point("t", self.pts(drizzle=[S, C, C, C], rain=[C, C, C, C]), watch.MODELS)
+        self.assertEqual((p["level"], p["supporting_models"]), ("drizzle", 1))
+        d = watch.wet_point("t", self.pts(drizzle=[C] * 4, rain=[C] * 4), watch.MODELS)
+        self.assertEqual((d["level"], d["supporting_models"]), (None, 0))

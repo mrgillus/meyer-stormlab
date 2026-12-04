@@ -517,6 +517,118 @@ def add_prior(daily, prior):
     return daily
 
 
+# Wet-weather intensity ladder (owner 2026-12-04): drizzle, rain, heavy rain and thunderstorms are one mode;
+# each model gets the single most intense level it shows, so a model can't show drizzle and rain at once.
+WET_KINDS = {"drizzle": 1, "rain": 2, "showers": 2, "precipitation": 3, "thunderstorm": 4}
+WET_LEVELS = {1: "drizzle", 2: "rain", 3: "heavy_rain", 4: "thunderstorm"}
+
+
+def model_levels(points_by_kind, models):
+    """Per model: (level rank 0-4, unknown) from same-time points of the wet kinds."""
+    out = {}
+    for model in models:
+        rank, known = 0, False
+        for kind, p in points_by_kind.items():
+            state = (p.get("models") or {}).get(model)
+            if state in ("supports", "clear"):
+                known = True
+            if state == "supports":
+                rank = max(rank, WET_KINDS[kind])
+        out[model] = (rank, not known)
+    return out
+
+
+def called_level(levels):
+    """The most intense level reached by at least half of the models that show any wet weather."""
+    wet = sum(r >= 1 for r, _ in levels.values())
+    if not wet:
+        return 0
+    need = (wet + 1) // 2
+    return max(r for r in range(1, 5) if sum(lv >= r for lv, _ in levels.values()) >= need)
+
+
+def wet_point(time, points_by_kind, models, prior_by_kind=None):
+    levels = model_levels(points_by_kind, models)
+    rank = called_level(levels)
+    if rank:
+        states = {m: "supports" if r >= rank else "unknown" if unk and r == 0 else "clear" for m, (r, unk) in levels.items()}
+    else:
+        states = {m: "unknown" if unk else "clear" for m, (r, unk) in levels.items()}
+    n = sum(v == "supports" for v in states.values())
+    u = sum(v == "unknown" for v in states.values())
+    qty = [p["quantity"] for k, p in points_by_kind.items() if k == "precipitation" and p.get("quantity") is not None]
+    point = {"time": time, "level": WET_LEVELS.get(rank), "level_rank": rank,
+             "support_pct": round(100 * n / len(models), 1), "possible_support_pct": round(100 * (n + u) / len(models), 1),
+             "unknown_models": u, "supporting_models": n, "models": states,
+             "model_levels": {m: WET_LEVELS.get(r) for m, (r, _) in levels.items()},
+             "quantity": qty[0] if qty else None, "quantity_models": len(models) if qty else 0}
+    srk = {k: q["short_range"] for k, q in points_by_kind.items() if q.get("short_range", {}).get("models")}
+    if srk:  # hourly points carry short-range model states; same ladder, never in the n/4 count
+        sl = model_levels(srk, SHORT_MODELS)
+        sr_rank = rank or called_level(sl)
+        sm = {m: "supports" if sr_rank and r >= sr_rank else "unknown" if unk and r == 0 else "clear"
+              for m, (r, unk) in sl.items()}
+        point["short_range"] = {"models": sm, "supporting": sum(v == "supports" for v in sm.values()),
+                                "unknown": sum(v == "unknown" for v in sm.values()), "total": len(SHORT_MODELS),
+                                "level": WET_LEVELS.get(called_level(sl))}
+    if prior_by_kind is not None:
+        if prior_by_kind:
+            old = model_levels(prior_by_kind, models)
+            ref = rank or called_level(old) or 1
+            point["prior_supporting_models"] = sum(r >= ref for r, _ in old.values())
+            point["prior_unknown_models"] = sum(unk and r == 0 for r, unk in old.values())
+        else:
+            point["prior_supporting_models"] = point["prior_unknown_models"] = None
+    return point
+
+
+def wet_series(series_by_kind, models, prior_by_kind=None, template=None):
+    """Combine same-resolution series of the wet kinds into one ladder series."""
+    by_time = defaultdict(dict)
+    for kind, series in series_by_kind.items():
+        for p in (series or {}).get("points", []):
+            by_time[p["time"]][kind] = p
+    prior_time = defaultdict(dict)
+    for kind, series in (prior_by_kind or {}).items():
+        for p in (series or {}).get("points", []):
+            prior_time[p["time"]][kind] = p
+    points = [wet_point(t, by_time[t], models, prior_time.get(t, {}) if prior_by_kind is not None else None)
+              for t in sorted(by_time)]
+    base = dict(template or {})
+    base.update({"unit": "level", "threshold": 1, "direction": "gte", "levels": WET_LEVELS,
+                 "quantity_stat": "heavy-rain amount (regional model-extrema median)", "points": points})
+    return base
+
+
+def wet_forecast(snapshot, group, result, prior_snapshot=None):
+    start, end = group["start_date"], group["end_date"]
+    daily = {k: forecast_series(snapshot, k, start, end) for k in WET_KINDS}
+    prior = {k: forecast_series(prior_snapshot, k, start, end) for k in WET_KINDS} if prior_snapshot else None
+    out = {"daily": wet_series(daily, MODELS, prior, next(iter(daily.values())))}
+    if prior_snapshot:
+        out["daily"]["prior_captured_at"] = next(iter(prior.values())).get("captured_at")
+    if snapshot.get("short_range"):
+        short = {k: forecast_series(snapshot, k, start, end, models=SHORT_MODELS, source="short_range") for k in WET_KINDS}
+        sr = {p["time"]: p for p in wet_series(short, SHORT_MODELS)["points"]}
+        for p in out["daily"]["points"]:
+            q = sr.get(p["time"])
+            if q and q["unknown_models"] < len(SHORT_MODELS):
+                p["short_range"] = {"models": q["models"], "supporting": q["supporting_models"],
+                                    "unknown": q["unknown_models"], "total": len(SHORT_MODELS), "level": q["level"]}
+    hourly_ref = next((result[k]["hourly"] for k in WET_KINDS if result.get(k, {}).get("hourly")), None)
+    if hourly_ref and hourly_ref.get("points"):
+        days = sorted({p["time"][:10] for p in hourly_ref["points"]})
+        hs = {k: forecast_series(snapshot, k, days[0], days[-1], hourly=True) for k in WET_KINDS}
+        out["hourly"] = wet_series(hs, MODELS, template=hourly_ref)
+    else:
+        out["hourly"] = None
+    nxt = {k: next24(snapshot, k, group) for k in WET_KINDS}
+    nxt = {k: v for k, v in nxt.items() if v}
+    if nxt:
+        out["next24"] = wet_series(nxt, MODELS, template=next(iter(nxt.values())))
+    return out
+
+
 def group_forecast(snapshot, group, modes, prior_snapshot=None):
     if not snapshot:
         return {}
@@ -550,6 +662,8 @@ def group_forecast(snapshot, group, modes, prior_snapshot=None):
         nxt = next24(snapshot, kind, group)
         if nxt:
             result[kind]["next24"] = nxt
+    if any(k in WET_KINDS for k in by_kind):
+        result["wet"] = wet_forecast(snapshot, group, result, prior_snapshot)
     return result
 
 
