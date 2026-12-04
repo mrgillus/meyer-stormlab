@@ -539,7 +539,8 @@
     const day=t=>weekday(t.slice(0,10));
     const head='<div class="wx-hr-row wx-hr-head"><span></span>'+hours.map((t,i)=>{
       const h=Number(t.slice(11,13)),show=i===0||h%3===0;
-      return '<span>'+(i===0?"Now":show?(h===0?day(t):hourLabel(t)):"")+'</span>';
+      // Leave room after "Now" so the next label does not overlap it.
+      return '<span>'+(i===0?"Now":show&&i>2?(h===0?day(t):hourLabel(t)):"")+'</span>';
     }).join("")+'</div>';
     const body=rows.map(r=>{
       const name=chipNames[r.f.id]||r.f.name;
@@ -556,7 +557,9 @@
     return '<div class="wx-hourly"><div class="wx-hourly-title"><b>Hour by hour</b><span>Share of models showing it each hour · Central time</span></div>'+
       (quiet?'<p class="wx-hr-quiet">No model shows more of this weather from now through '+safe(day(last)+" "+hourLabel(last))+'.</p>':"")+
       '<div class="wx-hr-scroll"><div class="wx-hr-grid" style="--hours:'+hours.length+'">'+head+body+'</div></div>'+
-      '<div class="wx-hr-legend"><span class="wx-hr-cell l1"></span>25%<span class="wx-hr-cell l2"></span>50%<span class="wx-hr-cell l3"></span>75%<span class="wx-hr-cell l4"></span>100%</div></div>';
+      // Key in each row's own weather color (the card's color can belong to another weather type).
+      rows.map(r=>'<div class="wx-hr-legend wx-'+r.f.id+'">'+(rows.length>1?'<b>'+safe(chipNames[r.f.id]||r.f.name)+'</b>':"")+
+        '<span class="wx-hr-cell l1"></span>25%<span class="wx-hr-cell l2"></span>50%<span class="wx-hr-cell l3"></span>75%<span class="wx-hr-cell l4"></span>100%</div>').join("")+'</div>';
   }
   function groupCard(group,isCurrent=false){
     const modes=modeItems(group),fs=activeFamilies(modes),primary=modes.find(m=>m.id===group.primary_mode_id)||modes[0];
