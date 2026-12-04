@@ -1,0 +1,258 @@
+"""AI-written analysis of each forecast / ML update (owner request 2026-12-04).
+
+After each event-watch or ML shadow update, Claude reads a compact digest of the active event
+groups (4-model daily support with the day-earlier counts, short-range models, the next-24-h hourly
+support, the ML calls with the previous run's calls, and ML's tested 2020-2025 hit rates) plus the
+previous analysis, and writes per event: what the data say now, what changed, whether ML and the
+models agree, the trend, and one overall chance figure. The chance figure is Claude's judgment,
+labeled as such on the page; it is not a calibrated or measured probability (owner choice
+2026-12-04: "One overall %").
+
+Provenance: each analysis stores the model, prompt version, input hash, and the digest it read.
+Archive is add-only: data/event_analysis/<capture stamp>-<hash8>.json, plus latest.json.
+No new call when the digest is unchanged since the latest analysis. No key: exits 0 with a notice.
+"""
+import datetime as dt
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EVENTS = ROOT / "data" / "events" / "index.json"
+ML_DIR = ROOT / "data" / "event_ml"
+OUT = ROOT / "data" / "event_analysis"
+MODEL = "claude-opus-5-5"
+PROMPT_VERSION = 1
+MAX_GROUPS = 3
+
+SYSTEM = """You write a short analysis of a regional weather event for one person who follows it on
+their phone (eastern Missouri, around Wentzville / St. Louis). You are given a digest of the current
+forecast data and your own previous analysis of the same event, if any.
+
+The data:
+- Four global models (GFS, ECMWF, GEM, ICON): for each weather type and day, how many show it
+  ("supporting of 4"), and the count about a day earlier. These are model counts, not probabilities.
+- Short-range models (HRRR, RRFS): same idea, only within 2-3 days, not part of the 4-model count.
+- next24: hourly 4-model counts for the next 24 hours.
+- ML: an experimental machine-learning model run on the GEFS ensemble, yes/no per day for days 1-2,
+  with its previous run's call. `tested` gives how ML did on untouched 2020-2025 data:
+  when_yes_happened = share of ML-yes days on which the weather occurred; when_no_missed = share of
+  ML-no days on which it occurred anyway; base_rate = how often it occurs at all. Only weather types
+  that passed that test are shown to the user.
+
+Write plainly, no hype, no hedging boilerplate. Say what the data say, what moved since the
+previous analysis or the day-earlier counts, and whether ML and the models agree. Never invent
+numbers that are not in the digest. The overall chance is your judgment of how likely the event's
+main weather is to actually happen in the region on at least one of its days; base it on the counts,
+the trend, the short-range models and ML's tested rates, and say in one sentence what it rests on.
+Keep each text field to one or two sentences."""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "events": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "group_id": {"type": "string"},
+                    "headline": {"type": "string"},
+                    "current_picture": {"type": "string"},
+                    "changes": {"type": "string"},
+                    "alignment": {"type": "string", "enum": ["aligned", "mixed", "diverging", "no_ml"]},
+                    "alignment_text": {"type": "string"},
+                    "trend": {"type": "string", "enum": ["building", "steady", "fading", "mixed", "new"]},
+                    "main_weather": {"type": "string"},
+                    "overall_chance_pct": {"type": "integer"},
+                    "chance_basis": {"type": "string"},
+                    "watch_next": {"type": "string"},
+                },
+                "required": ["group_id", "headline", "current_picture", "changes", "alignment",
+                             "alignment_text", "trend", "main_weather", "overall_chance_pct",
+                             "chance_basis", "watch_next"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["events"],
+    "additionalProperties": False,
+}
+
+
+def read_json(path, default=None):
+    try:
+        return json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def tested_rates():
+    """ML's untouched 2020-2025 test, per gate-passing weather type (lead_all), from the committed reports."""
+    out = {}
+    reports = [(read_json(ML_DIR / "test_report.json", {}), lambda k: k),
+               (read_json(ML_DIR / "q14" / "test_report.json", {}), lambda k: k + "_q14")]
+    for report, name in reports:
+        passed = report.get("passed") or []
+        for kind, r in (report.get("modes") or {}).items():
+            ml = (r.get("lead_all") or {}).get("ml")
+            if kind not in passed or not ml:
+                continue
+            yes, no = ml["hits"] + ml["false_alarms"], ml["misses"] + ml["correct_negatives"]
+            out[name(kind)] = {
+                "when_yes_happened": round(ml["hits"] / yes, 3) if yes else None,
+                "when_no_missed": round(ml["misses"] / no, 3) if no else None,
+                "base_rate": round(ml["events"] / ml["n"], 3) if ml.get("n") else None,
+                "days_tested": ml.get("n"),
+            }
+    return out
+
+
+def ml_calls():
+    latest = read_json(ML_DIR / "live" / "latest.json")
+    if not latest:
+        return None, {}
+    prev = read_json(ML_DIR / "live" / (prev_init(latest["init"]) + ".json"), {}) or {}
+    prev_days = {d["valid"]: d.get("calls", {}) for d in prev.get("days", [])}
+    calls = {}
+    for d in latest.get("days", []):
+        for kind, c in d.get("calls", {}).items():
+            if not c.get("passed_gate"):
+                continue
+            p = prev_days.get(d["valid"], {}).get(kind)
+            calls.setdefault(d["valid"], {})[kind] = {
+                "ml_yes": c.get("ml_yes"), "previous_run_yes": p.get("ml_yes") if p else None}
+    return latest["init"], calls
+
+
+def prev_init(init):
+    return (dt.date(int(init[:4]), int(init[4:6]), int(init[6:])) - dt.timedelta(days=1)).strftime("%Y%m%d")
+
+
+def digest_group(g, ml_by_day):
+    kinds = {}
+    for kind, fm in (g.get("forecast_modes") or {}).items():
+        daily = []
+        for p in (fm.get("daily") or {}).get("points", []):
+            total = len(p.get("models") or {}) or 4
+            row = {"day": p["time"], "supporting": p.get("supporting_models"), "of": total,
+                   "unknown": p.get("unknown_models") or 0,
+                   "day_earlier": p.get("prior_supporting_models")}
+            sr = p.get("short_range")
+            if sr:
+                row["short_range"] = f'{sr.get("supporting")} of {sr.get("total")}'
+            daily.append(row)
+        hours = [p for p in (fm.get("next24") or {}).get("points", [])]
+        if hours:
+            sup = [p for p in hours if (p.get("supporting_models") or 0) > 0]
+            daily_note = {"hours": len(hours), "hours_with_any_support": len(sup),
+                          "max_supporting": max((p.get("supporting_models") or 0) for p in hours),
+                          "first_supported_hour": sup[0]["time"] if sup else None,
+                          "last_supported_hour": sup[-1]["time"] if sup else None}
+        else:
+            daily_note = None
+        if any((r["supporting"] or 0) > 0 or (r["day_earlier"] or 0) > 0 for r in daily) or daily_note and daily_note["hours_with_any_support"]:
+            kinds[kind] = {"daily": daily, "next24": daily_note}
+    days = set()
+    d = dt.date.fromisoformat(g["start_date"])
+    while d <= dt.date.fromisoformat(g["end_date"]):
+        days.add(d.isoformat())
+        d += dt.timedelta(days=1)
+    ml = {day: calls for day, calls in ml_by_day.items() if day in days}
+    return {"group_id": g["id"], "name": g["name"], "start_date": g["start_date"], "end_date": g["end_date"],
+            "status": g["status"], "first_seen": g.get("first_seen"), "weather": kinds, "ml": ml}
+
+
+def build_digest():
+    index = read_json(EVENTS, {})
+    init, ml_by_day = ml_calls()
+    groups = [g for g in index.get("event_groups", []) if g.get("status") == "in_latest_capture"]
+    groups.sort(key=lambda g: (g["start_date"], g["end_date"]))
+    digest = {"forecast_captured_at": index.get("source_latest_capture"), "ml_init": init,
+              "groups": [digest_group(g, ml_by_day) for g in groups[:MAX_GROUPS]]}
+    digest["groups"] = [x for x in digest["groups"] if x["weather"] or x["ml"]]
+    digest["ml_tested"] = tested_rates()
+    return digest
+
+
+def input_hash(digest):
+    return hashlib.sha256(json.dumps(digest, sort_keys=True).encode()).hexdigest()
+
+
+def call_claude(digest, previous):
+    import anthropic
+    client = anthropic.Anthropic()
+    prev = {e["group_id"]: {k: e[k] for k in ("headline", "trend", "alignment", "overall_chance_pct")}
+            for e in (previous or {}).get("events", [])}
+    user = ("Previous analysis (written " + str((previous or {}).get("generated_at")) + "):\n"
+            + json.dumps(prev, indent=1) + "\n\nCurrent digest:\n" + json.dumps(digest, indent=1)
+            + "\n\nWrite one entry per group in the digest, using its group_id.")
+    response = client.beta.messages.create(
+        model=MODEL,
+        max_tokens=16000,
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+        system=SYSTEM,
+        output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}},
+        messages=[{"role": "user", "content": user}],
+    )
+    if response.stop_reason != "end_turn":
+        raise RuntimeError(f"analysis stopped: {response.stop_reason}")
+    text = next(b.text for b in response.content if b.type == "text")
+    return json.loads(text), response.model, response.usage
+
+
+def main():
+    digest = build_digest()
+    if not digest["groups"]:
+        print("No active event groups; nothing to analyze")
+        return 0
+    h = input_hash(digest)
+    latest = read_json(OUT / "latest.json")
+    if latest and latest.get("input_sha256") == h and latest.get("prompt_version") == PROMPT_VERSION:
+        print("Inputs unchanged since the latest analysis; no new call")
+        return 0
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("::notice::ANTHROPIC_API_KEY is not set; skipping the AI analysis")
+        return 0
+    import anthropic
+    try:
+        result, served_by, usage = call_claude(digest, latest)
+    except anthropic.RateLimitError:
+        print("::warning::Rate limited after retries; analysis skipped this update")
+        return 0
+    except anthropic.APIStatusError as e:
+        print(f"::error::Claude API error {e.status_code}: {e.message}")
+        return 1
+    except anthropic.APIConnectionError:
+        print("::warning::Could not reach the Claude API; analysis skipped this update")
+        return 0
+    ids = {g["group_id"] for g in digest["groups"]}
+    events = [e for e in result["events"] if e["group_id"] in ids]
+    for e in events:
+        e["overall_chance_pct"] = max(0, min(100, int(e["overall_chance_pct"])))
+    stamp = dt.datetime.now(dt.timezone.utc)
+    record = {
+        "schema": 1, "generated_at": stamp.isoformat(), "model": MODEL, "served_by": served_by,
+        "prompt_version": PROMPT_VERSION, "input_sha256": h,
+        "forecast_captured_at": digest["forecast_captured_at"], "ml_init": digest["ml_init"],
+        "chance_note": "Overall chance is Claude's judgment from the data shown; not a calibrated or measured probability.",
+        "events": events, "digest": digest,
+        "usage": {"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens},
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f'{stamp.strftime("%Y%m%dT%H%M%SZ")}-{h[:8]}.json'
+    if path.exists():  # add-only archive
+        print(f"{path.name} already exists; not overwriting")
+        return 1
+    path.write_text(json.dumps(record, indent=1) + "\n")
+    page = {k: v for k, v in record.items() if k != "digest"}
+    page["archive"] = path.name
+    (OUT / "latest.json").write_text(json.dumps(page, indent=1) + "\n")
+    print(f"Wrote {path.name}: " + "; ".join(f'{e["group_id"]} {e["overall_chance_pct"]}%' for e in events))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
