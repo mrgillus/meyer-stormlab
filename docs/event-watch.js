@@ -13,6 +13,7 @@
   // Event-watch ML (experimental): frozen models' calls for the latest 00Z GEFS run, days 1-2 only.
   // Only modes that passed the historical hindcast gate are shown; never counted in the "of 4" models.
   const ML_URL = "https://raw.githubusercontent.com/mrgillus/meyer-stormlab/main/data/event_ml/live/latest.json";
+  const AI_URL = "https://raw.githubusercontent.com/mrgillus/meyer-stormlab/main/data/event_analysis/latest.json";
   const state = {ml:null,index:null,catalog:null,selected:null,loadedAt:0,inFlight:null,catalogInFlight:null};
   const titles = {snow:"Accumulating snowfall",precipitation:"Heavy precipitation",
     wind:"Strong winds",cold:"Unusual cold",heat:"Extreme heat"};
@@ -582,6 +583,7 @@
       }).join("")+(extra>0?'<span class="wx-chip more">+'+extra+'</span>':"")+'</div>':
         '<p class="wx-glance-note">'+(faded?"Faded: no model shows it in the latest guidance.":"No model currently shows this weather.")+'</p>')+
       (isCurrent?hourlyStrip(group,modes.filter(m=>m.status==="in_latest_capture")):"")+
+      analysisBlock(group)+
       (faded&&shown.length?'<p class="wx-glance-note">'+safe(isCurrent?"Signal has faded in the latest guidance.":"Faded from the latest model guidance.")+'</p>':"")+
       '</div>';
     const contents=eventRibbon(group,modes,fs)+'<div class="wx-families">'+familyRows(modes,group,false)+'</div><p class="watch-muted wx-source">Regional forecast guidance. Model support is not a calibrated probability. Hourly and daily thresholds differ.</p>'+
@@ -771,6 +773,30 @@
     q("eventCaseList").querySelectorAll(".case-choice").forEach(button=>
       button.classList.toggle("is-selected",group?.mode_ids.includes(button.dataset.caseId)||button.dataset.caseId===summary.id));
   }
+  async function loadAnalysis(){
+    try{const res=await fetch(AI_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});state.ai=res.ok?await res.json():null}
+    catch(e){state.ai=state.ai||null}
+  }
+  // Claude's write-up of the latest update (owner request 2026-12-04). The chance figure is its judgment, labeled as such.
+  const trendWords={building:"Building",steady:"Steady",fading:"Fading",mixed:"Mixed",new:"New"};
+  const alignWords={aligned:"ML and models agree",mixed:"ML and models partly agree",diverging:"ML and models disagree",no_ml:"No ML call for these days"};
+  function analysisBlock(group){
+    const ai=state.ai,e=ai?.events?.find(x=>x.group_id===group.id);
+    if(!e)return "";
+    const latestCap=state.index?.source_latest_capture;
+    const behind=latestCap&&ai.forecast_captured_at&&ai.forecast_captured_at<latestCap;
+    const pct=Math.max(0,Math.min(100,Number(e.overall_chance_pct)||0));
+    return '<div class="wx-ai">'+
+      '<div class="wx-ai-head"><b>What the latest update says</b><span>AI analysis (Claude) · '+safe(when(ai.generated_at))+'</span></div>'+
+      '<p class="wx-ai-headline">'+safe(e.headline)+'</p>'+
+      '<div class="wx-ai-chance"><strong>'+safe(pct)+'%</strong><span>chance of '+safe(e.main_weather)+', in Claude\'s judgment<small>Not a measured probability. '+safe(e.chance_basis)+'</small></span></div>'+
+      '<div class="wx-ai-tags"><span class="wx-ai-tag t-'+safe(e.trend)+'">'+safe(trendWords[e.trend]||e.trend)+'</span><span class="wx-ai-tag a-'+safe(e.alignment)+'">'+safe(alignWords[e.alignment]||e.alignment)+'</span></div>'+
+      '<details class="wx-ai-more"><summary>Read the analysis</summary>'+
+        '<p><b>Now.</b> '+safe(e.current_picture)+'</p><p><b>What changed.</b> '+safe(e.changes)+'</p>'+
+        '<p><b>ML vs the models.</b> '+safe(e.alignment_text)+'</p><p><b>Watch next.</b> '+safe(e.watch_next)+'</p></details>'+
+      (behind?'<p class="wx-ai-note">Written for the previous update; a new one is on the way.</p>':"")+
+      '</div>';
+  }
   async function loadML(){
     try{
       const res=await fetch(ML_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});
@@ -789,7 +815,7 @@
     if(!force&&state.index&&Date.now()-state.loadedAt<5*60*1000){
       renderHorizon();renderArchiveList();return;
     }
-    state.inFlight=Promise.all([read("index.json"),loadML()]).then(([d])=>{
+    state.inFlight=Promise.all([read("index.json"),loadML(),loadAnalysis()]).then(([d])=>{
       state.index=d;state.catalog=null;state.loadedAt=Date.now();
       renderHorizon();renderArchiveList();
     }).catch(e=>{
