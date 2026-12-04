@@ -117,6 +117,9 @@ ROUTINE_KINDS = {"rain", "showers", "drizzle", "light_snow", "fog"}
 # Keep the legacy freeze rule for archival compatibility, but do not flag
 # routine freezing temperatures or let them join/extend named events.
 CONTEXT_ONLY_KINDS = {"freeze"}
+# Owner 2026-12-04: drizzle alone is not an event. Drizzle is still detected and archived, and still shows as
+# the drizzle level of the wet ladder inside an event, but it does not start or extend an event group.
+NO_GROUP_KINDS = {"drizzle"}
 ANOMALY_KINDS = {"warm_day", "cold_day", "warm_night", "cold_night"}
 UNIT_ALIASES = {
     "in": {"inch": 1., "in": 1., "cm": 1/2.54, "mm": 1/25.4},
@@ -739,7 +742,7 @@ def group_events(summaries, previous=(), retired=()):
     by a fresh name and kept in former_names.
     """
     components = []
-    for item in sorted((m for m in summaries if m["kind"] not in CONTEXT_ONLY_KINDS),
+    for item in sorted((m for m in summaries if m["kind"] not in CONTEXT_ONLY_KINDS | NO_GROUP_KINDS),
                        key=lambda x: (x["start_date"], x["end_date"], x["id"])):
         # New group on a gap, or when joining would stretch the group past MAX_GROUP_DAYS (owner 2026-12-04:
         # chained overlaps had grown one "event" to nearly two weeks).
