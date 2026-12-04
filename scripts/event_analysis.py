@@ -16,6 +16,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -180,14 +181,42 @@ def input_hash(digest):
     return hashlib.sha256(json.dumps(digest, sort_keys=True).encode()).hexdigest()
 
 
+def user_message(digest, previous):
+    prev = {e["group_id"]: {k: e[k] for k in ("headline", "trend", "alignment", "overall_chance_pct")}
+            for e in (previous or {}).get("events", [])}
+    return ("Previous analysis (written " + str((previous or {}).get("generated_at")) + "):\n"
+            + json.dumps(prev, indent=1) + "\n\nCurrent digest:\n" + json.dumps(digest, indent=1)
+            + "\n\nWrite one entry per group in the digest, using its group_id.")
+
+
+class Usage:
+    def __init__(self, input_tokens, output_tokens):
+        self.input_tokens, self.output_tokens = input_tokens, output_tokens
+
+
+def call_claude_cli(digest, previous):
+    """Owner's Claude subscription via the Claude Code CLI (CLAUDE_CODE_OAUTH_TOKEN); no API billing.
+    No tools: Claude only reads the digest and returns JSON validated against SCHEMA."""
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    cmd = ["claude", "-p", "--output-format", "json", "--tools", "", "--no-session-persistence",
+           "--model", MODEL, "--effort", "high", "--system-prompt", SYSTEM, "--json-schema", json.dumps(SCHEMA)]
+    proc = subprocess.run(cmd, input=user_message(digest, previous), capture_output=True, text=True,
+                          env=env, timeout=480)
+    try:
+        out = json.loads(proc.stdout)
+    except ValueError:
+        raise RuntimeError(f"Claude Code returned no JSON (exit {proc.returncode}): {proc.stderr[-400:]}")
+    if out.get("is_error") or out.get("subtype") != "success" or not isinstance(out.get("structured_output"), dict):
+        raise RuntimeError(f"Claude Code run failed: {out.get('subtype')} {str(out.get('result'))[:300]}")
+    u = out.get("usage") or {}
+    served = next(iter(out.get("modelUsage") or {}), MODEL)
+    return out["structured_output"], served, Usage(u.get("input_tokens"), u.get("output_tokens"))
+
+
 def call_claude(digest, previous):
     import anthropic
     client = anthropic.Anthropic()
-    prev = {e["group_id"]: {k: e[k] for k in ("headline", "trend", "alignment", "overall_chance_pct")}
-            for e in (previous or {}).get("events", [])}
-    user = ("Previous analysis (written " + str((previous or {}).get("generated_at")) + "):\n"
-            + json.dumps(prev, indent=1) + "\n\nCurrent digest:\n" + json.dumps(digest, indent=1)
-            + "\n\nWrite one entry per group in the digest, using its group_id.")
+    user = user_message(digest, previous)
     response = client.beta.messages.create(
         model=MODEL,
         max_tokens=16000,
@@ -213,8 +242,16 @@ def main():
     if latest and latest.get("input_sha256") == h and latest.get("prompt_version") == PROMPT_VERSION:
         print("Inputs unchanged since the latest analysis; no new call")
         return 0
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        auth = "subscription"
+        try:
+            result, served_by, usage = call_claude_cli(digest, latest)
+        except (RuntimeError, subprocess.TimeoutExpired, OSError) as e:
+            print(f"::warning::Analysis skipped this update: {e}")
+            return 0
+        return write(digest, h, result, served_by, usage, auth)
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("::notice::ANTHROPIC_API_KEY is not set; skipping the AI analysis")
+        print("::notice::No CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY secret; skipping the AI analysis")
         return 0
     import anthropic
     try:
@@ -228,6 +265,10 @@ def main():
     except anthropic.APIConnectionError:
         print("::warning::Could not reach the Claude API; analysis skipped this update")
         return 0
+    return write(digest, h, result, served_by, usage, "api_key")
+
+
+def write(digest, h, result, served_by, usage, auth):
     ids = {g["group_id"] for g in digest["groups"]}
     events = [e for e in result["events"] if e["group_id"] in ids]
     for e in events:
@@ -235,7 +276,7 @@ def main():
     stamp = dt.datetime.now(dt.timezone.utc)
     record = {
         "schema": 1, "generated_at": stamp.isoformat(), "model": MODEL, "served_by": served_by,
-        "prompt_version": PROMPT_VERSION, "input_sha256": h,
+        "prompt_version": PROMPT_VERSION, "input_sha256": h, "auth": auth,
         "forecast_captured_at": digest["forecast_captured_at"], "ml_init": digest["ml_init"],
         "chance_note": "Overall chance is Claude's judgment from the data shown; not a calibrated or measured probability.",
         "events": events, "digest": digest,
