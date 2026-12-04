@@ -3,6 +3,17 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 22:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed workflow runs in the last 40; asos-live latest run success.
+- ChatGPT: reviewed PR #109 (Q7 durable snowfall freeze publication): CI green, guard test reproduced; comment posted with non-blocking suggestions (job-level write permissions, Actions PR-creation setting, manifest hash). Not merged.
+- Done (owner requests since 20:02):
+  - PR #108: drizzle-only modes no longer start or extend event groups (still detected, archived, and shown as the drizzle level inside wet events); Tanager (Dec 10-15) and Violet (Dec 11) dropped. Analysis prompt v6: condescending, original announcer voice; confidence via quips about intensity and timing, model talk only in alignment_text.
+  - PR #110: canvas weather scene in the AI panel (parallax clouds, intensity-scaled rain, lightning only when storms are called, snow accumulation, sleet/glaze, fog, wind, heat, frost; sky follows Central time; pauses off-screen; still frame under reduced motion).
+- Open question to owner: drop an event when its rain fades to drizzle even if another mode (e.g. warm night on Sassafras, Dec 13) remains.
+- Next: Q15 accrual continues; owner direction on the drizzle-fade rule.
+- Flags: none.
+
 ## 2026-12-04 21:44 UTC · chatgpt · durable snowfall freeze
 
 - Opened https://github.com/mrgillus/meyer-stormlab/pull/109; design 9cc6057 committed first. Add-only versioned bundle publication with hash guard, manual fit duplicate guard and synthetic CI test. No training or operational test executed.
