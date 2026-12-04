@@ -391,6 +391,12 @@ class GroupSpanAndNameTests(unittest.TestCase):
         return {"id": mid, "kind": "rain", "start_date": start, "end_date": end, "first_seen": seen,
                 "last_seen": seen, "status": "in_latest_capture", "priority": "routine"}
 
+    def test_drizzle_alone_makes_no_event(self):
+        drizzle = dict(self.mode("dz", "2026-12-10", "2026-12-12"), kind="drizzle")
+        self.assertEqual(watch.group_events([drizzle]), [])
+        gs = watch.group_events([drizzle, self.mode("r", "2026-12-12", "2026-12-13")])
+        self.assertEqual([g["start_date"] for g in gs], ["2026-12-12"])
+
     def test_chained_overlaps_split_at_max_span(self):
         ms = [self.mode("a", "2026-12-03", "2026-12-04"), self.mode("b", "2026-12-04", "2026-12-06"),
               self.mode("c", "2026-12-06", "2026-12-09"), self.mode("d", "2026-12-09", "2026-12-12")]
