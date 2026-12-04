@@ -407,3 +407,17 @@ class GroupSpanAndNameTests(unittest.TestCase):
               self.mode("a", "2026-12-04", "2026-12-05"), self.mode("b", "2026-12-05", "2026-12-06")]
         gs = watch.group_events(ms, prev, {"Aster", "Iris"})
         self.assertEqual([g["name"] for g in gs], ["Iris"])
+
+
+class OwnerRenameTests(unittest.TestCase):
+    def test_restores_own_former_name(self):
+        seen = "2026-11-25T00:00:00+00:00"
+        m = {"id": "a", "kind": "rain", "start_date": "2026-12-04", "end_date": "2026-12-05", "first_seen": seen,
+             "last_seen": seen, "status": "in_latest_capture", "priority": "routine"}
+        gid = next(iter(watch.OWNER_RENAMES))
+        prev = [{"id": gid, "name": "Cedar", "primary_mode_id": "a", "mode_ids": ["a"],
+                 "former_names": [watch.OWNER_RENAMES[gid]], "first_seen": seen}]
+        g, = watch.group_events([m], prev, {"Cedar", watch.OWNER_RENAMES[gid]})
+        self.assertEqual(g["name"], watch.OWNER_RENAMES[gid])
+        self.assertIn("Cedar", g["former_names"])
+        self.assertNotIn(g["name"], g["former_names"])
