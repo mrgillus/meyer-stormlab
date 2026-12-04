@@ -25,7 +25,7 @@ EVENTS = ROOT / "data" / "events" / "index.json"
 ML_DIR = ROOT / "data" / "event_ml"
 OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 4
+PROMPT_VERSION = 5
 MAX_GROUPS = 3
 
 SYSTEM = """You are the StormLab System: the dramatic, dry-witted AI that runs the weather broadcast
@@ -49,8 +49,7 @@ The data:
   (drizzle < rain < heavy_rain < thunderstorm). Each model has one level per day or hour; `level` is the
   most intense level at least half of the wet-leaning models reach, and `supporting` counts models at
   that level or above. Never describe drizzle and rain (or rain and storms) as happening at the same
-  time: name the level. For ML, use only its most intense yes among drizzle, rain, precipitation and
-  thunderstorm for a day.
+  time: name the level. ML's wet calls are already collapsed to one `ml_level` per day the same way.
 - Short-range models (HRRR, RRFS): same idea, only within 2-3 days, not part of the 4-model count.
 - next24: hourly 4-model counts for the next 24 hours. All hour times in the digest are US Central
   wall-clock (not UTC); write times as Central, like "1 PM" or "Saturday morning".
@@ -155,6 +154,22 @@ def prev_init(init):
     return (dt.date(int(init[:4]), int(init[4:6]), int(init[6:])) - dt.timedelta(days=1)).strftime("%Y%m%d")
 
 
+ML_WET = {"drizzle": "drizzle", "rain": "rain", "precipitation_q14": "heavy_rain", "thunderstorm": "thunderstorm"}
+ML_RANK = ["drizzle", "rain", "heavy_rain", "thunderstorm"]
+
+
+def collapse_wet(calls):
+    """ML's separate wet calls become one level: its most intense yes (same ladder as the models)."""
+    out = {k: v for k, v in calls.items() if k not in ML_WET and k != "precipitation"}
+    wet = [k for k in ML_WET if k in calls]
+    if wet:
+        def top(field):
+            yes = [ML_WET[k] for k in wet if calls[k].get(field)]
+            return max(yes, key=ML_RANK.index) if yes else None
+        out["wet"] = {"ml_level": top("ml_yes"), "previous_run_level": top("previous_run_yes")}
+    return out
+
+
 def digest_group(g, ml_by_day):
     kinds = {}
     fms = dict(g.get("forecast_modes") or {})
@@ -192,7 +207,7 @@ def digest_group(g, ml_by_day):
     while d <= dt.date.fromisoformat(g["end_date"]):
         days.add(d.isoformat())
         d += dt.timedelta(days=1)
-    ml = {day: calls for day, calls in ml_by_day.items() if day in days}
+    ml = {day: collapse_wet(calls) for day, calls in ml_by_day.items() if day in days}
     return {"group_id": g["id"], "name": g["name"], "start_date": g["start_date"], "end_date": g["end_date"],
             "status": g["status"], "first_seen": g.get("first_seen"), "weather": kinds, "ml": ml}
 
