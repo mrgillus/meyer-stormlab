@@ -3,6 +3,17 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 16:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 14:00. No open ChatGPT PRs.
+- Done (owner requests since 14:02):
+  - Current event renamed back to Iris (PR #95).
+  - Event ribbon: stretched today cell keeps its count in view; dashed outline where SR/ML say yes on a 0/4 cell; today's ML call in the hourly view (PR #96).
+  - Hour-by-hour strip on the card: key in the row's own weather color; "Now" label no longer overlaps (PR #97).
+  - AI analysis per update (PR #98, #99): workflow event-analysis.yml after each event-watch / ML run; Claude reads a digest (4-model counts with day-earlier counts, SR, next-24-h, ML calls and tested 2020-2025 rates) and writes headline, changes, ML-vs-models alignment, trend and one overall % shown as "in Claude's judgment, not a measured probability" (owner choice). Runs on the owner's subscription via `CLAUDE_CODE_OAUTH_TOKEN`; skips cleanly until that secret exists. One real test run from this session on current data (not committed): Iris 90% rain, mainly Sunday; ML/models mixed (ML thunder today vs 1/4 models).
+- Next: first live analysis once the owner adds the secret; Q15 days accruing.
+- Flags: none.
+
 ## 2026-12-04 14:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 11:30. No open ChatGPT PRs; PR #77 was merged by ChatGPT at the owner's request (Q7 freeze code only, no fit or live run).
