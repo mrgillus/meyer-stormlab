@@ -600,6 +600,13 @@ def update_assessments(events, captures):
         event["assessments"] = sorted(old.values(), key=lambda t: parse_time(t["captured_at"]))
 
 
+MAX_GROUP_DAYS = 5
+
+
+def span_days(start, end):
+    return (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days + 1
+
+
 def group_events(summaries, previous=(), retired=()):
     """Date-overlap parent events; hazard records remain independent.
 
@@ -615,16 +622,22 @@ def group_events(summaries, previous=(), retired=()):
     components = []
     for item in sorted((m for m in summaries if m["kind"] not in CONTEXT_ONLY_KINDS),
                        key=lambda x: (x["start_date"], x["end_date"], x["id"])):
-        if not components or item["start_date"] > components[-1]["end_date"]:
-            components.append({"end_date": item["end_date"], "modes": []})
+        # New group on a gap, or when joining would stretch the group past MAX_GROUP_DAYS (owner 2026-12-04:
+        # chained overlaps had grown one "event" to nearly two weeks).
+        if (not components or item["start_date"] > components[-1]["end_date"]
+                or span_days(components[-1]["start_date"], max(components[-1]["end_date"], item["end_date"]))
+                > MAX_GROUP_DAYS):
+            components.append({"start_date": item["start_date"], "end_date": item["end_date"], "modes": []})
         comp = components[-1]
         comp["modes"].append(item)
         comp["end_date"] = max(comp["end_date"], item["end_date"])
 
-    # Give original-primary components first claim on previous identities.
-    primary_ids = {g["primary_mode_id"] for g in previous}
-    components.sort(key=lambda c: (not any(m["id"] in primary_ids for m in c["modes"]),
-                                   c["modes"][0]["start_date"]))
+    # Name stability (owner 2026-12-04): a previous identity goes to the component sharing the most forecast
+    # modes with it (ties: earlier start), not to whichever merged group was first seen.
+    def overlap(c):
+        ids = {m["id"] for m in c["modes"]}
+        return max((len(ids.intersection(g["mode_ids"])) for g in previous), default=0)
+    components.sort(key=lambda c: (-overlap(c), c["modes"][0]["start_date"]))
     used = set()
     reserved_names = set(retired) | {g["name"] for g in previous}
     reserved_names |= {n for g in previous for n in g.get("former_names", [])}
@@ -635,13 +648,11 @@ def group_events(summaries, previous=(), retired=()):
         member_ids = {m["id"] for m in modes}
         matches = [g for g in previous if g["id"] not in used
                    and member_ids.intersection(g["mode_ids"])]
-        # Do not steal a primary identity from another split component.
-        matches = [g for g in matches if g["primary_mode_id"] in member_ids
-                   or not any(g["primary_mode_id"] == m["id"] for c in components
-                              for m in c["modes"])]
         primary = min(modes, key=lambda m: (m["first_seen"],
                       m["priority"] == "routine", m["kind"] != "snow", m["id"]))
-        prior = min(matches, key=lambda g: (g["first_seen"], g["id"])) if matches else None
+        prior = min(matches, key=lambda g: (-len(member_ids.intersection(g["mode_ids"])),
+                                            g["first_seen"], g["id"])) if matches else None
+        matches = [prior] if prior else []          # other overlapping groups keep their own identity
         if prior:
             gid, name = prior["id"], prior["name"]
             primary_id = prior["primary_mode_id"]

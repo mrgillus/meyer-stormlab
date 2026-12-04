@@ -384,3 +384,26 @@ class Next24Tests(unittest.TestCase):
     def test_only_while_event_covers_today_and_not_for_anomaly_kinds(self):
         self.assertIsNone(watch.next24(self.snap(), "rain", {"start_date": "2026-12-05", "end_date": "2026-12-07"}))
         self.assertIsNone(watch.next24(self.snap(), "warm_night", {"start_date": "2026-12-03", "end_date": "2026-12-05"}))
+
+
+class GroupSpanAndNameTests(unittest.TestCase):
+    def mode(self, mid, start, end, seen="2026-11-25T00:00:00+00:00"):
+        return {"id": mid, "kind": "rain", "start_date": start, "end_date": end, "first_seen": seen,
+                "last_seen": seen, "status": "in_latest_capture", "priority": "routine"}
+
+    def test_chained_overlaps_split_at_max_span(self):
+        ms = [self.mode("a", "2026-12-03", "2026-12-04"), self.mode("b", "2026-12-04", "2026-12-06"),
+              self.mode("c", "2026-12-06", "2026-12-09"), self.mode("d", "2026-12-09", "2026-12-12")]
+        gs = watch.group_events(ms)
+        self.assertTrue(all(watch.span_days(g["start_date"], g["end_date"]) <= watch.MAX_GROUP_DAYS for g in gs))
+        self.assertGreater(len(gs), 1)
+
+    def test_name_follows_most_shared_modes_not_oldest(self):
+        prev = [{"id": "event-old", "name": "Aster", "primary_mode_id": "x", "mode_ids": ["x"], "former_names": [],
+                 "first_seen": "2026-11-20T00:00:00+00:00"},
+                {"id": "event-cur", "name": "Iris", "primary_mode_id": "a", "mode_ids": ["a", "b"], "former_names": [],
+                 "first_seen": "2026-11-25T00:00:00+00:00"}]
+        ms = [self.mode("x", "2026-12-03", "2026-12-04", "2026-11-20T00:00:00+00:00"),
+              self.mode("a", "2026-12-04", "2026-12-05"), self.mode("b", "2026-12-05", "2026-12-06")]
+        gs = watch.group_events(ms, prev, {"Aster", "Iris"})
+        self.assertEqual([g["name"] for g in gs], ["Iris"])
