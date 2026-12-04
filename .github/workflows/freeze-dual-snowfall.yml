@@ -1,0 +1,39 @@
+name: Freeze dual snowfall development models
+on:
+  pull_request:
+    paths:
+      - 'scripts/freeze_dual_snowfall.py'
+      - 'tests/test_freeze_dual_snowfall.py'
+      - '.github/workflows/freeze-dual-snowfall.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      WIDE_DATA: ${{ github.workspace }}/wide-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1 joblib==1.4.2
+      - run: python -m unittest discover -s tests -p test_freeze_dual_snowfall.py -v
+      - uses: actions/checkout@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          ref: 3df286fe5eb992fa57f0fb37deacf9d1174bbcd3
+          path: wide-data
+      - name: Fit development heads once (manual only)
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/freeze_dual_snowfall.py --out frozen-snowfall
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: frozen-snowfall-${{ github.sha }}
+          path: frozen-snowfall/
+          if-no-files-found: error
