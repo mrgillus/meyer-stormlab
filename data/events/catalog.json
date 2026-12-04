@@ -101,40 +101,24 @@
     {
       "id": "event-precipitation-20261207",
       "name": "Cedar",
-      "primary_mode_id": "precipitation-20261207",
+      "primary_mode_id": "wind-20261207",
       "mode_ids": [
         "drizzle-20261204",
-        "drizzle-20261208",
-        "drizzle-20261211",
-        "drizzle-20261213",
         "fog-20261205-2",
-        "fog-20261209",
-        "fog-20261214",
         "light_snow-20261207",
-        "light_snow-20261210",
-        "light_snow-20261211",
         "precipitation-20261206",
         "precipitation-20261206-2",
-        "precipitation-20261207",
-        "precipitation-20261211",
         "rain-20261203",
         "rain-20261207",
-        "rain-20261210",
         "rain-20261211",
-        "rain-20261211-2",
         "showers-20261203",
-        "showers-20261207",
         "showers-20261207-2",
-        "showers-20261213",
-        "snow-20261210",
         "thunderstorm-20261203",
         "thunderstorm-20261204",
         "warm_day-20261206",
         "warm_night-20261203",
         "warm_night-20261206",
-        "warm_night-20261212",
-        "wind-20261207",
-        "wind-20261210"
+        "wind-20261207"
       ],
       "former_names": [
         "Aster",
@@ -152,8 +136,8 @@
         "Zephyr"
       ],
       "start_date": "2026-12-04",
-      "end_date": "2026-12-15",
-      "first_seen": "2026-11-24T18:57:10.943633+00:00",
+      "end_date": "2026-12-08",
+      "first_seen": "2026-11-25T04:42:00.447753+00:00",
       "last_seen": "2026-12-04T10:33:03.304990+00:00",
       "status": "in_latest_capture",
       "priority": "notable",
@@ -278,26 +262,35 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": {
+            "resolution": "hourly",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
               {
-                "time": "2026-12-09",
-                "support_pct": 25.0,
-                "possible_support_pct": 25.0,
+                "time": "2026-12-04T00:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
                 "unknown_models": 0,
-                "supporting_models": 1,
+                "supporting_models": 2,
                 "quantity": null,
                 "quantity_models": 0,
                 "models": {
-                  "GFS": "clear",
+                  "GFS": "supports",
                   "ECMWF": "supports",
                   "GEM": "clear",
                   "ICON": "clear"
-                },
-                "prior_supporting_models": 2,
-                "prior_unknown_models": 0
+                }
               },
               {
-                "time": "2026-12-10",
+                "time": "2026-12-04T01:00",
                 "support_pct": 50.0,
                 "possible_support_pct": 50.0,
                 "unknown_models": 0,
@@ -309,99 +302,700 @@
                   "ECMWF": "supports",
                   "GEM": "supports",
                   "ICON": "clear"
-                },
-                "prior_supporting_models": 2,
-                "prior_unknown_models": 1
+                }
               },
               {
-                "time": "2026-12-11",
-                "support_pct": 25.0,
-                "possible_support_pct": 50.0,
-                "unknown_models": 1,
-                "supporting_models": 1,
+                "time": "2026-12-04T02:00",
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
                 "quantity": null,
                 "quantity_models": 0,
                 "models": {
-                  "GFS": "clear",
+                  "GFS": "supports",
                   "ECMWF": "supports",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
               },
               {
-                "time": "2026-12-12",
-                "support_pct": 25.0,
-                "possible_support_pct": 50.0,
-                "unknown_models": 1,
-                "supporting_models": 1,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "supports",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
+                "time": "2026-12-04T03:00",
                 "support_pct": 50.0,
-                "possible_support_pct": 100.0,
-                "unknown_models": 2,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T04:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T05:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T06:00",
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T07:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T08:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T09:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T10:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T11:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T12:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T13:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T14:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T15:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T16:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T17:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T18:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T19:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T20:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T21:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T22:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-04T23:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T00:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T01:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T02:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T03:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T04:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T05:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T06:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T07:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T08:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T09:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T10:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T11:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T12:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T13:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T14:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T15:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T16:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T17:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T18:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T19:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T20:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
                 "supporting_models": 2,
                 "quantity": null,
                 "quantity_models": 0,
                 "models": {
                   "GFS": "supports",
                   "ECMWF": "supports",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
               },
               {
-                "time": "2026-12-14",
-                "support_pct": 25.0,
-                "possible_support_pct": 100.0,
-                "unknown_models": 3,
-                "supporting_models": 1,
+                "time": "2026-12-05T21:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
                 "quantity": null,
                 "quantity_models": 0,
                 "models": {
                   "GFS": "supports",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 3
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
               },
               {
-                "time": "2026-12-15",
-                "support_pct": 25.0,
-                "possible_support_pct": 100.0,
-                "unknown_models": 3,
-                "supporting_models": 1,
+                "time": "2026-12-05T22:00",
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
                 "quantity": null,
                 "quantity_models": 0,
                 "models": {
                   "GFS": "supports",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 3
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T23:00",
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
               }
-            ],
-            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+            ]
           },
-          "hourly": null,
           "next24": {
             "resolution": "hourly",
             "threshold": 1,
@@ -1113,130 +1707,380 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
               }
             ],
             "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
           },
-          "hourly": null,
+          "hourly": {
+            "resolution": "hourly",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-05T00:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T01:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T02:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T03:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T04:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T05:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T06:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T07:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T08:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T09:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T10:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T11:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T12:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T13:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T14:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T15:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T16:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T17:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T18:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T19:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T20:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T21:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T22:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-05T23:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              }
+            ]
+          },
           "next24": {
             "resolution": "hourly",
             "threshold": 1,
@@ -1948,125 +2792,6 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": 25.0,
-                "possible_support_pct": 100.0,
-                "unknown_models": 3,
-                "supporting_models": 1,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": 25.0,
-                "possible_support_pct": 100.0,
-                "unknown_models": 3,
-                "supporting_models": 1,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
               }
             ],
             "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
@@ -2783,130 +3508,380 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.006,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
-                "supporting_models": 0,
-                "quantity": 0.223,
-                "quantity_models": 2,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.028,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.008,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
               }
             ],
             "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
           },
-          "hourly": null,
+          "hourly": {
+            "resolution": "hourly",
+            "threshold": 0.25,
+            "direction": "gte",
+            "unit": "in",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-06T00:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.166,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T01:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": 0.274,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T02:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": 0.341,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T03:00",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": 0.262,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T04:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": 0.226,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T05:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": 0.197,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T06:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": 0.209,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "supports"
+                }
+              },
+              {
+                "time": "2026-12-06T07:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.16,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T08:00",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": 0.127,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T09:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.095,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T10:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.021,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T11:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.032,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T12:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.018,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T13:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.014,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T14:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.016,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T15:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.071,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T16:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.138,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T17:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.067,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T18:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.016,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T19:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.051,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T20:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.024,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T21:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.01,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T22:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.004,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T23:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              }
+            ]
+          },
           "next24": {
             "resolution": "hourly",
             "threshold": 0.25,
@@ -3618,125 +4593,6 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.006,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": 25.0,
-                "possible_support_pct": 75.0,
-                "unknown_models": 2,
-                "supporting_models": 1,
-                "quantity": 0.204,
-                "quantity_models": 2,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.016,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.008,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
               }
             ],
             "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
@@ -4453,125 +5309,6 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
-                "supporting_models": 0,
-                "quantity": 0.029,
-                "quantity_models": 2,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
               }
             ],
             "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
@@ -4640,841 +5377,6 @@
                 "unknown_models": 0,
                 "supporting_models": 0,
                 "quantity": 0.002,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T07:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T08:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T09:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T10:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T11:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T12:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T13:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T14:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T15:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T16:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T17:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T18:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T19:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T20:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T21:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T22:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T23:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-05T00:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-05T01:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-05T02:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-05T03:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              }
-            ],
-            "window": {
-              "first": "2026-12-04T04:00",
-              "hours": 24
-            }
-          }
-        },
-        "snow": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 2.0,
-            "direction": "gte",
-            "unit": "in",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-04T10:33:03.304990+00:00",
-            "points": [
-              {
-                "time": "2026-12-04",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0,
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-05",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0,
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-06",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0,
-                "short_range": {
-                  "models": {
-                    "HRRR": "unknown",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 1,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-07",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-08",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 2,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.11,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.055,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              }
-            ],
-            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
-          },
-          "hourly": null,
-          "next24": {
-            "resolution": "hourly",
-            "threshold": 0.01,
-            "direction": "gte",
-            "unit": "in",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-04T10:33:03.304990+00:00",
-            "points": [
-              {
-                "time": "2026-12-04T04:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T05:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "short_range": {
-                  "models": {
-                    "HRRR": "clear",
-                    "RRFS": "clear"
-                  },
-                  "supporting": 0,
-                  "unknown": 0,
-                  "total": 2
-                }
-              },
-              {
-                "time": "2026-12-04T06:00",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.0,
                 "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
@@ -6123,125 +6025,6 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
               }
             ],
             "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
@@ -6958,125 +6741,6 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.313,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.43,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.612,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 1.078,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
-                "supporting_models": 0,
-                "quantity": 0.651,
-                "quantity_models": 2,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": -0.25,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": -0.111,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
               }
             ],
             "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
@@ -7203,125 +6867,6 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-09",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.25,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
-              },
-              {
-                "time": "2026-12-10",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.5,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.724,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              },
-              {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
-                "supporting_models": 0,
-                "quantity": 0.776,
-                "quantity_models": 3,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 2
-              },
-              {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
-                "supporting_models": 0,
-                "quantity": 0.838,
-                "quantity_models": 2,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.639,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 3
-              },
-              {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
-                "supporting_models": 0,
-                "quantity": 0.577,
-                "quantity_models": 1,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
               }
             ],
             "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
@@ -7448,26 +6993,125 @@
                 },
                 "prior_supporting_models": 0,
                 "prior_unknown_models": 0
-              },
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": {
+            "resolution": "hourly",
+            "threshold": 45,
+            "direction": "gte",
+            "unit": "mph",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
               {
-                "time": "2026-12-09",
+                "time": "2026-12-06T00:00",
                 "support_pct": 0.0,
                 "possible_support_pct": 0.0,
                 "unknown_models": 0,
                 "supporting_models": 0,
-                "quantity": 11.65,
+                "quantity": 14.65,
                 "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
                   "ECMWF": "clear",
                   "GEM": "clear",
                   "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 0
+                }
               },
               {
-                "time": "2026-12-10",
+                "time": "2026-12-06T01:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 17.7,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T02:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 21.15,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T03:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 21.7,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T04:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 26.05,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T05:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 28.4,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T06:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 28.85,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T07:00",
                 "support_pct": 0.0,
                 "possible_support_pct": 0.0,
                 "unknown_models": 0,
@@ -7479,99 +7123,250 @@
                   "ECMWF": "clear",
                   "GEM": "clear",
                   "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
+                }
               },
               {
-                "time": "2026-12-11",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
+                "time": "2026-12-06T08:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 29.2,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T09:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 29.1,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T10:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 26.65,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T11:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 27.5,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T12:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
                 "supporting_models": 0,
                 "quantity": 30.6,
-                "quantity_models": 3,
+                "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
                   "ECMWF": "clear",
                   "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
+                  "ICON": "clear"
+                }
               },
               {
-                "time": "2026-12-12",
-                "support_pct": null,
-                "possible_support_pct": 25.0,
-                "unknown_models": 1,
+                "time": "2026-12-06T13:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
                 "supporting_models": 0,
-                "quantity": 39.6,
-                "quantity_models": 3,
+                "quantity": 32.2,
+                "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
                   "ECMWF": "clear",
                   "GEM": "clear",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 2
+                  "ICON": "clear"
+                }
               },
               {
-                "time": "2026-12-13",
-                "support_pct": null,
-                "possible_support_pct": 50.0,
-                "unknown_models": 2,
+                "time": "2026-12-06T14:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
                 "supporting_models": 0,
-                "quantity": 38.25,
-                "quantity_models": 2,
+                "quantity": 32.3,
+                "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
                   "ECMWF": "clear",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
               },
               {
-                "time": "2026-12-14",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
+                "time": "2026-12-06T15:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
                 "supporting_models": 0,
-                "quantity": 17.2,
-                "quantity_models": 1,
+                "quantity": 31.5,
+                "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
               },
               {
-                "time": "2026-12-15",
-                "support_pct": null,
-                "possible_support_pct": 75.0,
-                "unknown_models": 3,
+                "time": "2026-12-06T16:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
                 "supporting_models": 0,
-                "quantity": 10.1,
-                "quantity_models": 1,
+                "quantity": 29.2,
+                "quantity_models": 4,
                 "models": {
                   "GFS": "clear",
-                  "ECMWF": "unknown",
-                  "GEM": "unknown",
-                  "ICON": "unknown"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 3
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T17:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 27.65,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T18:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 29.05,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T19:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 27.5,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T20:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 31.0,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T21:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 32.7,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T22:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 33.55,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
+              },
+              {
+                "time": "2026-12-06T23:00",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 32.5,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                }
               }
-            ],
-            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+            ]
           },
-          "hourly": null,
           "next24": {
             "resolution": "hourly",
             "threshold": 45,
@@ -8166,6 +7961,1265 @@
       }
     },
     {
+      "id": "event-drizzle-20261208",
+      "name": "Quail",
+      "primary_mode_id": "drizzle-20261208",
+      "mode_ids": [
+        "drizzle-20261208"
+      ],
+      "former_names": [],
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-15",
+      "first_seen": "2026-11-26T19:20:55.996274+00:00",
+      "last_seen": "2026-12-04T10:33:03.304990+00:00",
+      "status": "in_latest_capture",
+      "priority": "routine",
+      "forecast_modes": {
+        "drizzle": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-07",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 3,
+                "prior_unknown_models": 0
+              },
+              {
+                "time": "2026-12-08",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 0
+              },
+              {
+                "time": "2026-12-09",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 2,
+                "prior_unknown_models": 0
+              },
+              {
+                "time": "2026-12-10",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 2,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "support_pct": 25.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 1,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "support_pct": 25.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 1,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "support_pct": 50.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 2,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        }
+      }
+    },
+    {
+      "id": "event-precipitation-20261207-group-2",
+      "name": "Redbud",
+      "primary_mode_id": "precipitation-20261207",
+      "mode_ids": [
+        "precipitation-20261207"
+      ],
+      "former_names": [],
+      "start_date": "2026-12-09",
+      "end_date": "2026-12-09",
+      "first_seen": "2026-11-24T18:57:10.943633+00:00",
+      "last_seen": "2026-11-29T10:28:12.335124+00:00",
+      "status": "not_in_latest_capture",
+      "priority": "notable",
+      "forecast_modes": {
+        "precipitation": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1.25,
+            "direction": "gte",
+            "unit": "in",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-09",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 0
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        }
+      }
+    },
+    {
+      "id": "event-showers-20261207",
+      "name": "Oriole",
+      "primary_mode_id": "showers-20261207",
+      "mode_ids": [
+        "drizzle-20261211",
+        "fog-20261209",
+        "light_snow-20261210",
+        "rain-20261210",
+        "rain-20261211-2",
+        "showers-20261207",
+        "snow-20261210",
+        "warm_night-20261212"
+      ],
+      "former_names": [],
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-14",
+      "first_seen": "2026-11-26T19:20:55.996274+00:00",
+      "last_seen": "2026-12-04T10:33:03.304990+00:00",
+      "status": "in_latest_capture",
+      "priority": "notable",
+      "forecast_modes": {
+        "drizzle": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 2,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "support_pct": 25.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 1,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "support_pct": 25.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 1,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "support_pct": 50.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 2,
+                "supporting_models": 2,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "fog": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "support_pct": null,
+                "possible_support_pct": 50.0,
+                "unknown_models": 2,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "light_snow": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "support_pct": null,
+                "possible_support_pct": 50.0,
+                "unknown_models": 2,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "rain": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 0.25,
+            "direction": "gte",
+            "unit": "in",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.006,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 3,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 3,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "support_pct": 25.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 2,
+                "supporting_models": 1,
+                "quantity": 0.204,
+                "quantity_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 0.016,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "showers": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 0.25,
+            "direction": "gte",
+            "unit": "in",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 3,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 3,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "support_pct": null,
+                "possible_support_pct": 50.0,
+                "unknown_models": 2,
+                "supporting_models": 0,
+                "quantity": 0.029,
+                "quantity_models": 2,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "snow": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 2.0,
+            "direction": "gte",
+            "unit": "in",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 3,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 3,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "support_pct": null,
+                "possible_support_pct": 50.0,
+                "unknown_models": 2,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 2,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 0.11,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "warm_night": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 2.0,
+            "direction": "gte",
+            "unit": "sigma",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "quantity": 0.5,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": 0.724,
+                "quantity_models": 3,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "support_pct": null,
+                "possible_support_pct": 25.0,
+                "unknown_models": 1,
+                "supporting_models": 0,
+                "quantity": 0.776,
+                "quantity_models": 3,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "support_pct": null,
+                "possible_support_pct": 50.0,
+                "unknown_models": 2,
+                "supporting_models": 0,
+                "quantity": 0.838,
+                "quantity_models": 2,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 0.639,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        }
+      }
+    },
+    {
+      "id": "event-wind-20261210",
+      "name": "Pawpaw",
+      "primary_mode_id": "wind-20261210",
+      "mode_ids": [
+        "drizzle-20261213",
+        "fog-20261214",
+        "light_snow-20261211",
+        "precipitation-20261211",
+        "showers-20261213",
+        "wind-20261210"
+      ],
+      "former_names": [],
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-15",
+      "first_seen": "2026-11-26T16:38:10.281935+00:00",
+      "last_seen": "2026-12-04T10:33:03.304990+00:00",
+      "status": "in_latest_capture",
+      "priority": "notable",
+      "forecast_modes": {
+        "drizzle": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-14",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "fog": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "light_snow": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "signal",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-14",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": null,
+                "quantity_models": 0,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "precipitation": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1.25,
+            "direction": "gte",
+            "unit": "in",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 0.028,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 0.008,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "showers": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 0.25,
+            "direction": "gte",
+            "unit": "in",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 0.0,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        },
+        "wind": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 45.0,
+            "direction": "gte",
+            "unit": "mph",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-04T10:33:03.304990+00:00",
+            "points": [
+              {
+                "time": "2026-12-14",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 17.2,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 10.1,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "prior_captured_at": "2026-12-03T11:57:40.780939+00:00"
+          },
+          "hourly": null
+        }
+      }
+    },
+    {
       "id": "event-drizzle-20261215",
       "name": "Killdeer",
       "primary_mode_id": "drizzle-20261215",
@@ -8235,10 +9289,14 @@
     "Larkspur",
     "Magnolia",
     "Nuthatch",
+    "Oriole",
+    "Pawpaw",
+    "Quail",
+    "Redbud",
     "Zephyr"
   ],
   "schema": 1,
-  "updated_at": "2026-12-04T11:08:24.929643+00:00",
+  "updated_at": "2026-12-04T13:48:50.776794+00:00",
   "processed_captures": [
     "2026-11-24T18:57:10.943633+00:00",
     "2026-11-24T22:29:47.747629+00:00",
