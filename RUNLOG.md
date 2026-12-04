@@ -3,6 +3,16 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 20:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 18:00. No open ChatGPT PRs.
+- Done (owner requests since 18:02):
+  - AI analysis live on the owner's subscription (secret added; PR #102 whitespace strip, #103 Central times). First live run 19:12.
+  - Hour-by-hour strip: continuous clock axis (per-day series had been laid side by side); analysis voiced as the StormLab System announcer with animated weather scenes (PR #104).
+  - One wet-weather mode with intensity levels (PR #105): each model gets one level per day/hour; the level called is the most intense one at least half the wet-leaning models reach. Page row/chip/hourly by level; per-kind series and archives unchanged. ML wet calls collapsed to one level in the analysis digest (PR #106).
+- Iris now: Fri rain 4/4, Sat drizzle 3/4, Sun heavy rain 4/4, Mon drizzle 2/4; analysis 95%.
+- Flags: session context near the compaction threshold (about 86%).
+
 ## 2026-12-04 18:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 16:00. No open ChatGPT PRs.
