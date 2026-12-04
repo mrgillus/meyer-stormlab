@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T19:12:48.086094+00:00",
+ "generated_at": "2026-12-04T19:14:42.369748+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
- "prompt_version": 1,
+ "prompt_version": 2,
  "input_sha256": "8ff70abc8b32ed5c0045d4e9c67dc7d441128ee47646ef12cf69e25139c88734",
  "auth": "subscription",
  "forecast_captured_at": "2026-12-04T16:33:38.920853+00:00",
@@ -12,47 +12,47 @@
  "events": [
   {
    "group_id": "event-precipitation-20261207",
-   "headline": "Rain today, more rain Sunday (Dec 6); drizzle and mild nights in between",
-   "current_picture": "3 of 4 global models and both short-range models show rain today, and all 4 show rain on Sunday, Dec 6. Saturday looks dry apart from drizzle (3 of 4), and nights stay mild through Saturday.",
-   "changes": "Today's rain count slipped from 4 to 3. Sunday's precipitation count rose from 3 to 4, while Sunday showers (3 to 2) and thunder (2 to 1) went down. Saturday drizzle went up from 2 to 3. The hourly data show no rain hours from midday on, only a few drizzle hours through about 19:00 UTC, so today's rain looks mostly done.",
+   "headline": "Rain today, solid model agreement on more rain Sunday (Dec 6), drizzle Saturday",
+   "current_picture": "Today (Friday) 3 of 4 global models and both short-range models show rain, but the hourly data show no rain from late morning on, only a drizzle chance from 4 to 7 PM Central (up to 2 of 4 models). Sunday has rain in all 4 models, Saturday drizzle in 3 of 4, and mild nights tonight and Saturday night (4 of 4, then 3 of 4).",
+   "changes": "Sunday firmed up: general precipitation rose from 3 to 4 of 4, and the rain count stayed at 4 of 4. Saturday drizzle rose from 2 to 3 of 4; Sunday thunder slipped from 2 to 1 of 4, and today's rain dropped from 4 to 3 of 4.",
    "alignment": "aligned",
-   "alignment_text": "ML calls yes on rain today, no on rain Saturday and yes on drizzle Saturday, which all match the models. The one split is thunder today: ML says yes, but only 1 of 4 global models and 0 of 2 short-range models show it.",
+   "alignment_text": "ML says yes to rain and drizzle today and drizzle Saturday, which matches the models. ML also says yes to thunderstorms today, but only 1 of 4 global models and neither short-range model show any. ML doesn't cover Sunday yet.",
    "trend": "steady",
-   "main_weather": "Rain",
-   "overall_chance_pct": 90,
-   "chance_basis": "All 4 models show rain Sunday, and today's rain has 3 of 4 models, both short-range models and an ML yes (ML-yes rain days verified 71% of the time in testing).",
-   "watch_next": "Watch whether the short-range models move from 1 of 2 to 2 of 2 for Sunday's rain as it gets in range, and whether thunder drops out of Sunday entirely."
+   "main_weather": "rain",
+   "overall_chance_pct": 92,
+   "chance_basis": "This rests mostly on all 4 models showing rain Sunday, backed by rain already showing up today in the models and ML (ML rain-yes days had rain 71% of the time in testing).",
+   "watch_next": "Watch whether HRRR and RRFS join in on Sunday's rain (only 1 of 2 so far), and whether ML's rain call comes on for Sunday once that day enters its range."
   },
   {
    "group_id": "event-drizzle-20261211",
-   "headline": "On-and-off drizzle possible Dec 10\u201315, low confidence",
-   "current_picture": "1 to 2 of 4 models show drizzle on each day from Dec 10 to 15, but up to 3 models haven't reported on the later days yet.",
-   "changes": "Mostly unchanged from a day earlier. Dec 12 went from 1 to 2 and Dec 13 from 0 to 2.",
+   "headline": "On-and-off drizzle possible Dec 10\u201315, still low confidence",
+   "current_picture": "No more than 2 of 4 models show drizzle on any day from Dec 10 to 15, and the later days have several models with no data yet.",
+   "changes": "There was a small uptick: Dec 12 went from 1 to 2 of 4 and Dec 13 from 0 to 2 of 4. The other days didn't change.",
    "alignment": "no_ml",
-   "alignment_text": "These days are too far out for ML, which only covers days 1\u20132.",
+   "alignment_text": "These days are too far out for ML, so only the global models apply.",
    "trend": "steady",
-   "main_weather": "Drizzle",
+   "main_weather": "drizzle",
    "overall_chance_pct": 55,
-   "chance_basis": "Over a six-day span, up to half the models show drizzle on several days, and drizzle is common here this time of year (about a third of days), but many model runs haven't reported yet.",
-   "watch_next": "Watch whether the models with no data for Dec 13\u201315 come in showing drizzle, and whether any day gets to 3 of 4."
+   "chance_basis": "This rests on a weak but steady 1\u20132 of 4 drizzle signal over six days, which makes at least one drizzly day fairly likely even though no single day stands out.",
+   "watch_next": "Watch whether the missing models start showing drizzle on Dec 13\u201315, or whether the counts climb to 3 of 4 on any day."
   },
   {
    "group_id": "event-rain-20261211-2",
    "headline": "Weak signal for a mild night Dec 13",
-   "current_picture": "Only 1 of 4 models shows a warm night on Dec 13. Two models have no data for that day yet, and no rain signal is attached to this event.",
-   "changes": "No change from a day earlier, still 1 of 4.",
+   "current_picture": "Only 1 of 4 models shows a mild night on Dec 13, and 2 models have no data for that day yet.",
+   "changes": "No change: it was 1 of 4 a day earlier too.",
    "alignment": "no_ml",
-   "alignment_text": "Dec 13 is too far out for ML.",
+   "alignment_text": "This is too far out for ML, so only the global models apply.",
    "trend": "steady",
-   "main_weather": "Warm night",
+   "main_weather": "warm night",
    "overall_chance_pct": 25,
-   "chance_basis": "One model with two still missing is a thin signal that hasn't grown in the past day.",
-   "watch_next": "Watch what the two models with no data show once Dec 13 comes into their range."
+   "chance_basis": "This rests on a lone model showing it, unchanged since yesterday, with half the models not yet reporting.",
+   "watch_next": "Watch what the two models without data show once Dec 13 comes into their range."
   }
  ],
  "usage": {
   "input_tokens": 2,
-  "output_tokens": 1879
+  "output_tokens": 1933
  },
- "archive": "20261204T191248Z-8ff70abc.json"
+ "archive": "20261204T191442Z-8ff70abc.json"
 }
