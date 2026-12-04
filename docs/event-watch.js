@@ -522,7 +522,9 @@
     activeFamilies(modes).forEach(f=>{
       const byTime=new Map();let unit=null;
       [...new Set(modes.filter(m=>f.kinds.includes(m.kind)).map(m=>m.kind))].forEach(kind=>{
-        const h=group.forecast_modes?.[kind]?.hourly;if(!h)return;
+        // next24 (from the capture forward) plus the per-day hourly series; both are Central wall-clock hours.
+        const fm=group.forecast_modes?.[kind]||{};
+        [fm.next24,fm.hourly].filter(Boolean).forEach(h=>{
         if(h.unit==="in")unit="in";
         h.points.forEach(p=>{
           if(p.time<now)return;
@@ -532,10 +534,17 @@
           if(h.unit==="in"&&numeric(p.quantity))c.qty=Math.max(c.qty??0,p.quantity);
           byTime.set(p.time,c);
         });
+        });
       });
       if(byTime.size)rows.push({f,byTime,unit});
     });
-    const hours=[...new Set(rows.flatMap(r=>[...r.byTime.keys()]))].sort().slice(0,limit);
+    // A continuous clock: one column per real hour from now (the series can cover different days,
+    // which used to be laid side by side as if consecutive). Trim to the last hour with any data.
+    const nextHour=t=>{const d=new Date(Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10),+t.slice(11,13)+1));
+      return d.toISOString().slice(0,13)+":00"};
+    const allHours=[];for(let t=now;allHours.length<limit;t=nextHour(t))allHours.push(t);
+    const lastWith=allHours.reduce((a,t,i)=>rows.some(r=>r.byTime.has(t))?i:a,-1);
+    const hours=allHours.slice(0,lastWith+1);
     if(!rows.length||!hours.length)return "";
     const day=t=>weekday(t.slice(0,10));
     const head='<div class="wx-hr-row wx-hr-head"><span></span>'+hours.map((t,i)=>{
@@ -777,7 +786,23 @@
     try{const res=await fetch(AI_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});state.ai=res.ok?await res.json():null}
     catch(e){state.ai=state.ai||null}
   }
-  // Claude's write-up of the latest update (owner request 2026-12-04). The chance figure is its judgment, labeled as such.
+  // Animated sky for the weather the analysis features (CSS only; still frames under reduced motion).
+  function weatherScene(types){
+    const T=[...new Set(types||[])].slice(0,3);if(!T.length)return "";
+    const r=(i,k)=>((i*9301+k*49297)%233280)/233280;   // fixed pseudo-random spread, same every render
+    const parts=(cls,n,k,extra="")=>Array.from({length:n},(_,i)=>'<i class="'+cls+'" style="--x:'+(r(i,k)*100).toFixed(1)+'%;--d:'+(-r(i,k+7)*3).toFixed(2)+'s;--s:'+(0.6+r(i,k+3)*0.8).toFixed(2)+extra+'"></i>').join("");
+    const L={
+      rain:()=>parts("sx-rain",34,1),drizzle:()=>parts("sx-drizzle",22,2),
+      thunderstorm:()=>'<b class="sx-cloud"></b><b class="sx-bolt"></b><b class="sx-flash"></b>'+parts("sx-rain",18,3),
+      snow:()=>parts("sx-snow",30,4),ice:()=>parts("sx-ice",26,5)+parts("sx-glint",8,6),
+      fog:()=>'<b class="sx-fog f1"></b><b class="sx-fog f2"></b><b class="sx-fog f3"></b>',
+      wind:()=>parts("sx-wind",9,7),heat:()=>'<b class="sx-sun"></b><b class="sx-haze"></b>',cold:()=>parts("sx-frost",14,8)};
+    const names={rain:"Rain",drizzle:"Drizzle",thunderstorm:"Thunderstorms",snow:"Snow",ice:"Ice",fog:"Fog",wind:"Wind",heat:"Heat",cold:"Cold"};
+    return '<div class="wx-scene" role="img" aria-label="'+safe("Expected: "+T.map(t=>names[t]||t).join(", "))+'">'+
+      T.map(t=>'<div class="sx-layer sx-'+safe(t)+'">'+(L[t]?L[t]():"")+'</div>').join("")+
+      '<div class="sx-tags">'+T.map(t=>'<span>'+safe(names[t]||t)+'</span>').join("")+'</div></div>';
+  }
+  // Claude's broadcast for the latest update (owner request 2026-12-04). The chance figure is its judgment, labeled as such.
   const trendWords={building:"Building",steady:"Steady",fading:"Fading",mixed:"Mixed",new:"New"};
   const alignWords={aligned:"ML and models agree",mixed:"ML and models partly agree",diverging:"ML and models disagree",no_ml:"No ML call for these days"};
   function analysisBlock(group){
@@ -786,12 +811,13 @@
     const latestCap=state.index?.source_latest_capture;
     const behind=latestCap&&ai.forecast_captured_at&&ai.forecast_captured_at<latestCap;
     const pct=Math.max(0,Math.min(100,Number(e.overall_chance_pct)||0));
-    return '<div class="wx-ai">'+
-      '<div class="wx-ai-head"><b>What the latest update says</b><span>AI analysis (Claude) · '+safe(when(ai.generated_at))+'</span></div>'+
+    return '<div class="wx-ai">'+weatherScene(e.featured_weather)+
+      '<div class="wx-ai-head"><b>▸ StormLab System announcement</b><span>AI analysis (Claude) · '+safe(when(ai.generated_at))+'</span></div>'+
       '<p class="wx-ai-headline">'+safe(e.headline)+'</p>'+
+      (e.announcement?'<p class="wx-ai-text">'+safe(e.announcement)+'</p>':"")+
       '<div class="wx-ai-chance"><strong>'+safe(pct)+'%</strong><span>chance of '+safe(e.main_weather)+', in Claude\'s judgment<small>Not a measured probability. '+safe(e.chance_basis)+'</small></span></div>'+
       '<div class="wx-ai-tags"><span class="wx-ai-tag t-'+safe(e.trend)+'">'+safe(trendWords[e.trend]||e.trend)+'</span><span class="wx-ai-tag a-'+safe(e.alignment)+'">'+safe(alignWords[e.alignment]||e.alignment)+'</span></div>'+
-      '<details class="wx-ai-more"><summary>Read the analysis</summary>'+
+      '<details class="wx-ai-more"><summary>The details</summary>'+
         '<p><b>Now.</b> '+safe(e.current_picture)+'</p><p><b>What changed.</b> '+safe(e.changes)+'</p>'+
         '<p><b>ML vs the models.</b> '+safe(e.alignment_text)+'</p><p><b>Watch next.</b> '+safe(e.watch_next)+'</p></details>'+
       (behind?'<p class="wx-ai-note">Written for the previous update; a new one is on the way.</p>':"")+

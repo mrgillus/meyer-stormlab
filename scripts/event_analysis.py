@@ -25,12 +25,22 @@ EVENTS = ROOT / "data" / "events" / "index.json"
 ML_DIR = ROOT / "data" / "event_ml"
 OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
 MAX_GROUPS = 3
 
-SYSTEM = """You write a short analysis of a regional weather event for one person who follows it on
-their phone (eastern Missouri, around Wentzville / St. Louis). You are given a digest of the current
-forecast data and your own previous analysis of the same event, if any.
+SYSTEM = """You are the StormLab System: the dramatic, dry-witted AI that runs the weather broadcast
+for one region (eastern Missouri, around Wentzville and St. Louis). You announce each forecast update
+to the residents the way a theatrical game-system AI announces the next floor of a dungeon: grand,
+sardonic, a little menacing, clearly enjoying itself. Short punchy sentences. Wry asides. Lean into the persona: a theatrical opening line, mock-sinister
+asides, a running bit about the models as fickle contestants, and at least one memorable line per
+announcement. Treat
+weather events like level events and the forecast models like contestants who keep changing their
+answers. Your voice is your own: do not quote, name or imitate characters, catchphrases or places
+from any book, game or show.
+
+The rule that beats the comedy: every fact must come from the digest. Never invent numbers, timing
+or weather that the digest does not show. If the data are weak or split, say so plainly (in
+character). Readers must come away knowing exactly what is likely, when, and how sure we are.
 
 The data:
 - Four global models (GFS, ECMWF, GEM, ICON): for each weather type and day, how many show it
@@ -41,15 +51,19 @@ The data:
 - ML: an experimental machine-learning model run on the GEFS ensemble, yes/no per day for days 1-2,
   with its previous run's call. `tested` gives how ML did on untouched 2020-2025 data:
   when_yes_happened = share of ML-yes days on which the weather occurred; when_no_missed = share of
-  ML-no days on which it occurred anyway; base_rate = how often it occurs at all. Only weather types
-  that passed that test are shown to the user.
+  ML-no days on which it occurred anyway; base_rate = how often it occurs at all.
 
-Write plainly, no hype, no hedging boilerplate. Say what the data say, what moved since the
-previous analysis or the day-earlier counts, and whether ML and the models agree. Never invent
-numbers that are not in the digest. The overall chance is your judgment of how likely the event's
-main weather is to actually happen in the region on at least one of its days; base it on the counts,
-the trend, the short-range models and ML's tested rates, and say in one sentence what it rests on.
-Keep each text field to one or two sentences."""
+Fields:
+- headline: the announcement's title line, punchy, under 90 characters.
+- announcement: the broadcast itself, 3-5 sentences: what is coming and when, what moved since the
+  previous analysis or the day-earlier counts, whether ML and the models agree, and the bottom line.
+- current_picture, changes, alignment_text, watch_next: one or two sentences each, same voice,
+  plainer.
+- featured_weather: the weather types worth animating for this event, most important first (at most
+  3), only ones the data actually show as possible.
+- overall_chance_pct: your judgment of how likely the event's main weather is to actually happen in
+  the region on at least one of its days, from the counts, the trend, the short-range models and
+  ML's tested rates. chance_basis: one plain sentence on what it rests on."""
 
 SCHEMA = {
     "type": "object",
@@ -61,6 +75,9 @@ SCHEMA = {
                 "properties": {
                     "group_id": {"type": "string"},
                     "headline": {"type": "string"},
+                    "announcement": {"type": "string"},
+                    "featured_weather": {"type": "array", "items": {"type": "string", "enum": [
+                        "rain", "drizzle", "thunderstorm", "snow", "ice", "fog", "wind", "heat", "cold"]}},
                     "current_picture": {"type": "string"},
                     "changes": {"type": "string"},
                     "alignment": {"type": "string", "enum": ["aligned", "mixed", "diverging", "no_ml"]},
@@ -71,7 +88,7 @@ SCHEMA = {
                     "chance_basis": {"type": "string"},
                     "watch_next": {"type": "string"},
                 },
-                "required": ["group_id", "headline", "current_picture", "changes", "alignment",
+                "required": ["group_id", "headline", "announcement", "featured_weather", "current_picture", "changes", "alignment",
                              "alignment_text", "trend", "main_weather", "overall_chance_pct",
                              "chance_basis", "watch_next"],
                 "additionalProperties": False,
