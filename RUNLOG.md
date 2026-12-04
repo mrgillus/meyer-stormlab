@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 18:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 16:00. No open ChatGPT PRs.
+- The new event-analysis workflow ran after the 16:33 and 17:13 event-watch runs and skipped cleanly: the CLAUDE_CODE_OAUTH_TOKEN repo secret is not set yet (owner step).
+- No new unit: D6 waits on the secret; Q15 days accruing. Session context about 75% of the compaction threshold.
+
 ## 2026-12-04 16:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 14:00. No open ChatGPT PRs.
