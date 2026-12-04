@@ -52,7 +52,7 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 | Q15 | Short-range models (HRRR, RRFS): collected each snapshot under short_range, shown as an "SR n/2" pill (never in the n/4 count); score them against ASOS once enough days accrue, then decide on weighting | claude | in progress: collection + display done; scoring design committed (ML_ROADMAP "Q15 short-range scoring design"); scorer scripts/short_range_score.py archives calls each cycle, first look after 30 days and 10 event days per mode | — |
 | Q11 | Heavy snow: untouched operational test 2020–2025 for the dual-output model, then shadow + display if it passes | unclaimed | unclaimed | Q10 |
 | Q9 | Add the step-3 label rule (fixed 6 stations, ≥ 5 complete) as a variant in `event_baseline.py` | claude | done (scores_by_label_rule.fixed6_min5) | Q5 (done) |
-| Q7 | Heavy snow: live shadow run of the dual-output model (unweighted amount + weighted ≥4" flag) once live profiles validate | chatgpt | in progress (freeze implementation done (PR #77); manual fit and live adapter pending) | Q3 |
+| Q7 | Heavy snow: live shadow run of the dual-output model (unweighted amount + weighted ≥4" flag) once live profiles validate | chatgpt | in progress (PR #77 merged; durable freeze storage claimed 2026-12-04) | Q3 |
 | Q8 | Heavy snow: precipitation-forecast misses (28% of heavy storms had too little forecast liquid); explore whether any GEFS member or field signals them | claude | done: max member does not help (same CSI, twice the false alarms); misses look like dry high-ratio storms (ML_ROADMAP "Q8 result") | — |
 
 ### Done recently
