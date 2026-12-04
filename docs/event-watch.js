@@ -348,7 +348,7 @@
       const label=ribbonLabels[f.id]||f.name;
       const kindsIn=[...new Set(records.map(m=>m.kind))];
       const hpts=kindsIn.flatMap(k=>group.forecast_modes?.[k]?.next24?.points||[]);
-      const hourCell=h=>{
+      const hourCell=(h,i)=>{
         const ps=hpts.filter(p=>p.time===h),d=ribbonDay(ps);
         const level=d.n>0?Math.min(4,Math.max(1,Math.round(4*d.n/d.total))):0;
         const status=d.n>0?"supported l"+level:d.n===0&&!d.missing?"clear":"unknown";
@@ -359,8 +359,15 @@
           text+=" Short-range models (HRRR, RRFS; not in the n/4 count): "+(srp.supporting?srp.supporting+" of "+srp.total+" show it ("+yesM.join(", ")+")":"neither shows it")+".";}
         const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(srp?Object.entries(srp.models).map(([k,v])=>k+":"+v):[])].join("|");
         const srPill=srp&&srp.supporting>0?'<small class="wx-sr-in" aria-hidden="true">SR'+srp.supporting+'</small>':"";
-        return '<button type="button" class="wx-ribbon-cell hour '+status+(d.n>0&&d.missing?" partial":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'" aria-expanded="false" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
-          (d.n>0?'<span class="wx-cell-main">'+safe(d.n)+"/"+safe(d.total)+'</span>':"")+srPill+'</button>';
+        // ML is a daily call: show today's on the first hour column (later dates keep it on their day cell).
+        const mc=i===0&&h.slice(0,10)===today?mlCall(f,kindsIn,today,today):null;
+        if(mc)text+=" Today's"+mc.text;
+        const mlChips=mc?"|"+mc.chips.join("|"):"";
+        const dot=!mc?"":mc.yes?'<small class="wx-ml-in yes" aria-hidden="true">ML'+(mc.trend==="joined"?"+":"")+'</small>':
+          mc.trend==="dropped"?'<small class="wx-ml-in dropped" aria-hidden="true">ML−</small>':"";
+        const side=!(d.n>0)&&(srPill||mc?.yes)?" side":"";
+        return '<button type="button" class="wx-ribbon-cell hour '+status+side+(d.n>0&&d.missing?" partial":"")+'" title="'+safe(text)+'" aria-label="'+safe(text)+'" aria-expanded="false" data-tip="'+safe(text)+'" data-models="'+safe(models+mlChips)+'">'+
+          (d.n>0?'<span class="wx-cell-main">'+safe(d.n)+"/"+safe(d.total)+'</span>':"")+srPill+dot+'</button>';
       };
       const dayCell=(day,span)=>{
           const ps=points.filter(p=>p.time===day),d=ribbonDay(ps);
@@ -394,9 +401,13 @@
           const models=[...Object.entries(d.models).map(([k,v])=>k+":"+v),...(srp?Object.entries(srp.models).map(([k,v])=>k+":"+v):[]),...(mc?mc.chips:[])].join("|");
           const dot=!mc?"":mc.yes?'<small class="wx-ml-in yes" aria-hidden="true">ML'+(mc.trend==="joined"?"+":"")+'</small>':
             mc.trend==="dropped"?'<small class="wx-ml-in dropped" aria-hidden="true">ML−</small>':"";
-          return '<button type="button" class="wx-ribbon-cell '+status+partial+(isChanged?" changed":"")+(day===today?" today":"")+'"'+(span?' style="grid-column:span '+span+'"':"")+' title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
+          // Codes on a cell the n/4 color calls clear (SR or ML yes): dashed outline so color and codes agree.
+          const side=!(d.n>0)&&(srPill||mc?.yes)?" side":"";
+          const inner=(d.n>0||arrow?'<span class="wx-cell-main'+(shown>0?" up":shown<0?" down":"")+'">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+srPill+dot;
+          return '<button type="button" class="wx-ribbon-cell '+status+side+partial+(isChanged?" changed":"")+(day===today?" today":"")+(span?" span":"")+'"'+(span?' style="grid-column:span '+span+'"':"")+' title="'+safe(text)+'" aria-label="'+safe(text)+'"'+
             ' aria-expanded="false" data-key="'+safe(key)+'" data-n="'+(numeric(d.n)?d.n:"")+'" data-tip="'+safe(text)+'" data-models="'+safe(models)+'">'+
-            (d.n>0||arrow?'<span class="wx-cell-main'+(shown>0?" up":shown<0?" down":"")+'">'+(d.n>0?safe(d.n)+"/"+safe(d.total):"")+arrow+'</span>':"")+srPill+dot+'</button>';
+            // A day cell stretched across the hour columns keeps its codes in view while scrolling.
+            (span?'<span class="wx-span-in">'+inner+'</span>':inner)+'</button>';
       };
       // Daily-only weather types (e.g. warm nights) keep today's day cell, stretched across the hourly columns.
       const hourPart=!hours.length?"":hpts.length?hours.map(hourCell).join(""):dayCell(today,hours.length);
@@ -414,7 +425,8 @@
         '<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main up">2/4<b class="wx-tr up">↑</b></span></i><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main down">2/4<b class="wx-tr down">↓</b></span></i>No ring: arrow compares with the forecast a day earlier (no arrow: same)</span>'+
         '<span><i class="wx-ribbon-cell supported l2 changed"><span class="wx-cell-main up">2/4<b class="wx-tr up">↑</b></span></i>Bright ring: changed since your last visit — its arrow shows models joining (↑) or dropping (↓) since you looked</span>'+
         '<span><i class="wx-ribbon-cell unknown"></i>Striped: some models don’t forecast this far ahead yet, so the count may rise</span>'+
-        '<span><i class="wx-ribbon-cell clear"></i>Dark: no model shows it</span>'+
+        '<span><i class="wx-ribbon-cell clear"></i>Dark: none of the 4 models show it</span>'+
+        '<span><i class="wx-ribbon-cell clear side"><small class="wx-sr-in">SR 1/2</small></i>Dashed outline: none of the 4 show it, but the short-range models or ML do</span>'+
         '<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-sr-in">SR 1/2</small></i>SR: short-range models (HRRR, RRFS) showing it, once a day is within their 2–3 day reach. Not part of the n/4 count.</span>'+
         (mlRun()?'<span><i class="wx-ribbon-cell supported l2"><span class="wx-cell-main">2/4</span><small class="wx-ml-in yes">ML+</small></i>Purple ML: our machine-learning model (experimental) says yes for the next 2 days. ML+ = new since its previous run; ML− (faint) = it dropped off; plain ML = unchanged. Only weather types that passed its 2020–2025 test; not part of the n/4 count.</span>':"")+
       '</div><p class="wx-ribbon-note">Counts of models, not probabilities. “Last visit” is remembered on this device only.</p></section>';
