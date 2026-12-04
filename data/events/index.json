@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T17:13:54.630848+00:00",
+  "generated_at": "2026-12-04T19:51:08.519600+00:00",
   "source_latest_capture": "2026-12-04T16:33:38.920853+00:00",
-  "capture_age_hours": 0.67,
+  "capture_age_hours": 3.29,
   "capture_count_processed": 44,
   "climatology": {
     "status": "available",
@@ -7296,6 +7296,1560 @@
               "hours": 24
             }
           }
+        },
+        "wet": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-04",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 100.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 0,
+                "supporting_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": "thunderstorm"
+                },
+                "quantity": 0.345,
+                "quantity_models": 4,
+                "prior_supporting_models": 4,
+                "prior_unknown_models": 0,
+                "short_range": {
+                  "models": {
+                    "HRRR": "supports",
+                    "RRFS": "supports"
+                  },
+                  "supporting": 2,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": "rain"
+                }
+              },
+              {
+                "time": "2026-12-05",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": "drizzle",
+                  "GEM": "drizzle",
+                  "ICON": null
+                },
+                "quantity": 0.028,
+                "quantity_models": 4,
+                "prior_supporting_models": 2,
+                "prior_unknown_models": 0,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-06",
+                "level": "heavy_rain",
+                "level_rank": 3,
+                "support_pct": 100.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 0,
+                "supporting_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "heavy_rain",
+                  "ECMWF": "heavy_rain",
+                  "GEM": "heavy_rain",
+                  "ICON": "thunderstorm"
+                },
+                "quantity": 1.892,
+                "quantity_models": 4,
+                "prior_supporting_models": 4,
+                "prior_unknown_models": 0,
+                "short_range": {
+                  "models": {
+                    "HRRR": "unknown",
+                    "RRFS": "supports"
+                  },
+                  "supporting": 1,
+                  "unknown": 1,
+                  "total": 2,
+                  "level": "heavy_rain"
+                }
+              },
+              {
+                "time": "2026-12-07",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": null,
+                  "GEM": "drizzle",
+                  "ICON": null
+                },
+                "quantity": 0.002,
+                "quantity_models": 4,
+                "prior_supporting_models": 3,
+                "prior_unknown_models": 0
+              },
+              {
+                "time": "2026-12-08",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 0
+              }
+            ],
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            },
+            "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
+          },
+          "hourly": {
+            "resolution": "hourly",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-06T00:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": null
+                },
+                "quantity": 0.13,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T01:00",
+                "level": "heavy_rain",
+                "level_rank": 3,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "heavy_rain",
+                  "ECMWF": "rain",
+                  "GEM": "heavy_rain",
+                  "ICON": null
+                },
+                "quantity": 0.292,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T02:00",
+                "level": "heavy_rain",
+                "level_rank": 3,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "heavy_rain",
+                  "ECMWF": "rain",
+                  "GEM": "heavy_rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.334,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T03:00",
+                "level": "heavy_rain",
+                "level_rank": 3,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "heavy_rain",
+                  "ECMWF": "rain",
+                  "GEM": "heavy_rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.341,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T04:00",
+                "level": "heavy_rain",
+                "level_rank": 3,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "heavy_rain",
+                  "ECMWF": "rain",
+                  "GEM": "heavy_rain",
+                  "ICON": "thunderstorm"
+                },
+                "quantity": 0.246,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T05:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 100.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 0,
+                "supporting_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": "thunderstorm"
+                },
+                "quantity": 0.178,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T06:00",
+                "level": "heavy_rain",
+                "level_rank": 3,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "heavy_rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": "thunderstorm"
+                },
+                "quantity": 0.252,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T07:00",
+                "level": "heavy_rain",
+                "level_rank": 3,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "heavy_rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": "thunderstorm"
+                },
+                "quantity": 0.216,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T08:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "heavy_rain",
+                  "ECMWF": "rain",
+                  "GEM": "drizzle",
+                  "ICON": "rain"
+                },
+                "quantity": 0.163,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T09:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "drizzle",
+                  "ICON": "rain"
+                },
+                "quantity": 0.122,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T10:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "drizzle",
+                  "ICON": "rain"
+                },
+                "quantity": 0.032,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T11:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "drizzle",
+                  "ICON": null
+                },
+                "quantity": 0.034,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T12:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 100.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 0,
+                "supporting_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.037,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T13:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 100.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 0,
+                "supporting_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.05,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T14:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 100.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 0,
+                "supporting_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.022,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T15:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 100.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 0,
+                "supporting_models": 4,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "rain",
+                  "GEM": "rain",
+                  "ICON": "thunderstorm"
+                },
+                "quantity": 0.094,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T16:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "drizzle",
+                  "GEM": "rain",
+                  "ICON": "thunderstorm"
+                },
+                "quantity": 0.09,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T17:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": "drizzle",
+                  "GEM": "rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.052,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T18:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": "drizzle",
+                  "GEM": "rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.018,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T19:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "drizzle",
+                  "GEM": "rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.055,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T20:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "drizzle",
+                  "GEM": "rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.032,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T21:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 75.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 0,
+                "supporting_models": 3,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
+                  "ICON": "supports"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": "drizzle",
+                  "GEM": "rain",
+                  "ICON": "rain"
+                },
+                "quantity": 0.016,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T22:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": null,
+                  "GEM": "drizzle",
+                  "ICON": null
+                },
+                "quantity": 0.004,
+                "quantity_models": 4
+              },
+              {
+                "time": "2026-12-06T23:00",
+                "level": "rain",
+                "level_rank": 2,
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "rain",
+                  "ECMWF": null,
+                  "GEM": "drizzle",
+                  "ICON": null
+                },
+                "quantity": 0.002,
+                "quantity_models": 4
+              }
+            ],
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            }
+          },
+          "next24": {
+            "resolution": "hourly",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-04T10:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-04T11:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-04T12:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-04T13:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-04T14:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-04T15:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-04T16:00",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": "drizzle",
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.001,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "supports"
+                  },
+                  "supporting": 1,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": "drizzle"
+                }
+              },
+              {
+                "time": "2026-12-04T17:00",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": "drizzle",
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.001,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "supports"
+                  },
+                  "supporting": 1,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": "drizzle"
+                }
+              },
+              {
+                "time": "2026-12-04T18:00",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": "drizzle",
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.001,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "supports"
+                  },
+                  "supporting": 1,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": "rain"
+                }
+              },
+              {
+                "time": "2026-12-04T19:00",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "supports"
+                  },
+                  "supporting": 1,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": "rain"
+                }
+              },
+              {
+                "time": "2026-12-04T20:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "supports"
+                  },
+                  "supporting": 1,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": "rain"
+                }
+              },
+              {
+                "time": "2026-12-04T21:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "supports"
+                  },
+                  "supporting": 1,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": "rain"
+                }
+              },
+              {
+                "time": "2026-12-04T22:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-04T23:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T00:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T01:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T02:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T03:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T04:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T05:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T06:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T07:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T08:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              },
+              {
+                "time": "2026-12-05T09:00",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "short_range": {
+                  "models": {
+                    "HRRR": "clear",
+                    "RRFS": "clear"
+                  },
+                  "supporting": 0,
+                  "unknown": 0,
+                  "total": 2,
+                  "level": null
+                }
+              }
+            ],
+            "window": {
+              "first": "2026-12-04T10:00",
+              "hours": 24
+            },
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            }
+          }
         }
       }
     },
@@ -7341,6 +8895,51 @@
                 "prior_unknown_models": 0
               }
             ],
+            "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
+          },
+          "hourly": null
+        },
+        "wet": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-09",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 0.0,
+                "unknown_models": 0,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "prior_supporting_models": 2,
+                "prior_unknown_models": 0
+              }
+            ],
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            },
             "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
           },
           "hourly": null
@@ -7556,6 +9155,76 @@
             "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
           },
           "hourly": null
+        },
+        "wet": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": "drizzle",
+                  "GEM": "drizzle",
+                  "ICON": null
+                },
+                "quantity": 0.006,
+                "quantity_models": 4,
+                "prior_supporting_models": 2,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 25.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 1,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": "drizzle",
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 1
+              }
+            ],
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            },
+            "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
+          },
+          "hourly": null
         }
       }
     },
@@ -7689,6 +9358,176 @@
             "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
           },
           "hourly": null
+        },
+        "wet": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-10",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 0,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "supports",
+                  "ICON": "clear"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": "drizzle",
+                  "GEM": "drizzle",
+                  "ICON": null
+                },
+                "quantity": 0.006,
+                "quantity_models": 4,
+                "prior_supporting_models": 2,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-11",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 25.0,
+                "possible_support_pct": 50.0,
+                "unknown_models": 1,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": "drizzle",
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 1
+              },
+              {
+                "time": "2026-12-12",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 1,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "clear",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": "drizzle",
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.008,
+                "quantity_models": 4,
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 2
+              },
+              {
+                "time": "2026-12-13",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 2,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": "drizzle",
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.059,
+                "quantity_models": 4,
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-14",
+                "level": "thunderstorm",
+                "level_rank": 4,
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": "thunderstorm",
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.307,
+                "quantity_models": 4,
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.004,
+                "quantity_models": 4,
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              }
+            ],
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            },
+            "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
+          },
+          "hourly": null
         }
       }
     },
@@ -7814,6 +9653,51 @@
                 "prior_unknown_models": 3
               }
             ],
+            "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
+          },
+          "hourly": null
+        },
+        "wet": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-13",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 50.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 2,
+                "supporting_models": 2,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "supports",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": "drizzle",
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.059,
+                "quantity_models": 4,
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              }
+            ],
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            },
             "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
           },
           "hourly": null
@@ -8176,6 +10060,76 @@
             "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
           },
           "hourly": null
+        },
+        "wet": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-14",
+                "level": "thunderstorm",
+                "level_rank": 4,
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": "thunderstorm",
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.307,
+                "quantity_models": 4,
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-15",
+                "level": "drizzle",
+                "level_rank": 1,
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "models": {
+                  "GFS": "supports",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": "drizzle",
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.004,
+                "quantity_models": 4,
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              }
+            ],
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            },
+            "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
+          },
+          "hourly": null
         }
       }
     },
@@ -8287,6 +10241,76 @@
                 "prior_unknown_models": 4
               }
             ],
+            "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
+          },
+          "hourly": null
+        },
+        "wet": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 1,
+            "direction": "gte",
+            "unit": "level",
+            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
+            "captured_at": "2026-12-04T16:33:38.920853+00:00",
+            "points": [
+              {
+                "time": "2026-12-17",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.008,
+                "quantity_models": 4,
+                "prior_supporting_models": 1,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2026-12-18",
+                "level": null,
+                "level_rank": 0,
+                "support_pct": 0.0,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "model_levels": {
+                  "GFS": null,
+                  "ECMWF": null,
+                  "GEM": null,
+                  "ICON": null
+                },
+                "quantity": 0.075,
+                "quantity_models": 4,
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 4
+              }
+            ],
+            "levels": {
+              "1": "drizzle",
+              "2": "rain",
+              "3": "heavy_rain",
+              "4": "thunderstorm"
+            },
             "prior_captured_at": "2026-12-03T17:34:57.144905+00:00"
           },
           "hourly": null
