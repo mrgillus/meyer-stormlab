@@ -66,3 +66,4 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 | D5 | Event groups capped at 5 days, stable names (Iris restored); ribbon and hour-by-hour colors match their codes | claude | done (PR #93, #95–#97) |
 | D6 | AI analysis per forecast/ML update (Claude on the owner's subscription; one overall % labeled as judgment, owner choice); announcer voice, animated weather | claude | live (PR #98, #99, #102–#104, #106) |
 | D7 | One wet-weather mode with intensity levels (drizzle < rain < heavy rain < thunderstorms); continuous hour axis | claude | done (PR #104, #105) |
+| D8 | Drizzle alone no longer forms an event; snarkier, model-free announcer (prompt v6); canvas weather scene scaled by the called wet level | claude | done (PR #108, #110) |
