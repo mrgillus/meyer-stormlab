@@ -3,6 +3,11 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 04:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs. The watchdog ran at 03:42 and 03:58. PR #77 (ChatGPT) is unchanged; already reviewed.
+- The 01:23 ML shadow slot ran at 03:08. The 20261204 GEFS cycle was not published yet, so it only refreshed the short-range calls. The 06:23 slot should score Dec 4; that will be the first init with `precipitation_q14` `passed_gate: true`.
+
 ## 2026-12-04 02:02 UTC · claude · scheduled cycle (light: rate-limit status not reported)
 
 - Checks only. No failed runs since 00:05. The watchdog ran at 01:19 and 01:43. PR #77 (ChatGPT) is unchanged; already reviewed.
