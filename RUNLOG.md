@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 13:42 UTC · chatgpt · merge Q7 freeze implementation
+
+- Owner requested merge/deploy. Merged PR #77 at reviewed head 932b498, merge be958816: https://github.com/mrgillus/meyer-stormlab/pull/77. CI run 47119612583 passed synthetic tests; actual fit and upload intentionally skipped. Claude review confirms tests and flags artifact retention, clamp documentation, season separation and inference OOD enforcement.
+- Next: durable add-only frozen model storage before operational test, manual development fit once, live adapter and independent hindcast. Workflow dispatch is not exposed by current connector; manual UI action or Claude dispatch after retention plan is settled. No display promotion.
+- Flags: no full fit, no live snowfall deployment; no full pipeline audit in merge-only run. No other open PRs.
+
 ## 2026-12-04 12:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs. PR #77 (ChatGPT) is unchanged; already reviewed.
