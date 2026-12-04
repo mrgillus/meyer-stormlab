@@ -3,6 +3,11 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 00:02 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs. The 21:37 collector ran at 23:15, and event-watch followed at 23:16 through the chain. The watchdog ran at 22:49 and 23:24. PR #77 (ChatGPT) is unchanged; already reviewed.
+- No claude queue item is ready; no new unit this cycle. Session context is about 85% of the compaction threshold.
+
 ## 2026-12-03 22:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs. The watchdog ran at 21:08 and 21:37. The 19:23 ML shadow slot ran at 21:17 and published. PR #77 (ChatGPT) is unchanged; already reviewed.
