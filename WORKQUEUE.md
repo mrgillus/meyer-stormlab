@@ -64,4 +64,5 @@ Ordered by priority within each section. Plan steps refer to ML_ROADMAP.md "ML i
 | D3 | All-station training and tail weighting | claude | done (PR #33) |
 | D4 | Event names never repeat; timeline counts, taps, arrows, weekdays | claude | done (PR #32, #38–#41) |
 | D5 | Event groups capped at 5 days, stable names (Iris restored); ribbon and hour-by-hour colors match their codes | claude | done (PR #93, #95–#97) |
-| D6 | AI analysis per forecast/ML update (Claude on the owner's subscription; one overall % labeled as judgment, owner choice) | claude | built (PR #98, #99); waits on owner adding the CLAUDE_CODE_OAUTH_TOKEN repo secret |
+| D6 | AI analysis per forecast/ML update (Claude on the owner's subscription; one overall % labeled as judgment, owner choice); announcer voice, animated weather | claude | live (PR #98, #99, #102–#104, #106) |
+| D7 | One wet-weather mode with intensity levels (drizzle < rain < heavy rain < thunderstorms); continuous hour axis | claude | done (PR #104, #105) |
