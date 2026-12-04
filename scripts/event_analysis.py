@@ -198,6 +198,8 @@ def call_claude_cli(digest, previous):
     """Owner's Claude subscription via the Claude Code CLI (CLAUDE_CODE_OAUTH_TOKEN); no API billing.
     No tools: Claude only reads the digest and returns JSON validated against SCHEMA."""
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    # A token copied from a wrapped terminal window can carry line breaks or spaces; tokens never contain any.
+    env["CLAUDE_CODE_OAUTH_TOKEN"] = "".join(env.get("CLAUDE_CODE_OAUTH_TOKEN", "").split())
     cmd = ["claude", "-p", "--output-format", "json", "--tools", "", "--no-session-persistence",
            "--model", MODEL, "--effort", "high", "--system-prompt", SYSTEM, "--json-schema", json.dumps(SCHEMA)]
     proc = subprocess.run(cmd, input=user_message(digest, previous), capture_output=True, text=True,
