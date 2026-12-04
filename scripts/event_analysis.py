@@ -25,7 +25,7 @@ EVENTS = ROOT / "data" / "events" / "index.json"
 ML_DIR = ROOT / "data" / "event_ml"
 OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 MAX_GROUPS = 3
 
 SYSTEM = """You are the StormLab System: the dramatic, dry-witted AI that runs the weather broadcast
@@ -45,6 +45,12 @@ character). Readers must come away knowing exactly what is likely, when, and how
 The data:
 - Four global models (GFS, ECMWF, GEM, ICON): for each weather type and day, how many show it
   ("supporting of 4"), and the count about a day earlier. These are model counts, not probabilities.
+- wet: drizzle, rain, heavy rain and thunderstorms are ONE wet-weather mode with intensity levels
+  (drizzle < rain < heavy_rain < thunderstorm). Each model has one level per day or hour; `level` is the
+  most intense level at least half of the wet-leaning models reach, and `supporting` counts models at
+  that level or above. Never describe drizzle and rain (or rain and storms) as happening at the same
+  time: name the level. For ML, use only its most intense yes among drizzle, rain, precipitation and
+  thunderstorm for a day.
 - Short-range models (HRRR, RRFS): same idea, only within 2-3 days, not part of the 4-model count.
 - next24: hourly 4-model counts for the next 24 hours. All hour times in the digest are US Central
   wall-clock (not UTC); write times as Central, like "1 PM" or "Saturday morning".
@@ -151,13 +157,20 @@ def prev_init(init):
 
 def digest_group(g, ml_by_day):
     kinds = {}
-    for kind, fm in (g.get("forecast_modes") or {}).items():
+    fms = dict(g.get("forecast_modes") or {})
+    if "wet" in fms:  # one wet-weather mode with intensity levels replaces drizzle/rain/showers/heavy/thunder
+        for k in ("drizzle", "rain", "showers", "precipitation", "thunderstorm"):
+            fms.pop(k, None)
+    for kind, fm in fms.items():
         daily = []
         for p in (fm.get("daily") or {}).get("points", []):
             total = len(p.get("models") or {}) or 4
             row = {"day": p["time"], "supporting": p.get("supporting_models"), "of": total,
                    "unknown": p.get("unknown_models") or 0,
                    "day_earlier": p.get("prior_supporting_models")}
+            if kind == "wet":
+                row["level"] = p.get("level")
+                row["each_model"] = p.get("model_levels")
             sr = p.get("short_range")
             if sr:
                 row["short_range"] = f'{sr.get("supporting")} of {sr.get("total")}'
@@ -166,6 +179,7 @@ def digest_group(g, ml_by_day):
         if hours:
             sup = [p for p in hours if (p.get("supporting_models") or 0) > 0]
             daily_note = {"hours": len(hours), "hours_with_any_support": len(sup),
+                          "levels_by_hour": {p["time"][11:16]: p.get("level") for p in sup} if kind == "wet" else None,
                           "max_supporting": max((p.get("supporting_models") or 0) for p in hours),
                           "first_supported_hour": sup[0]["time"] if sup else None,
                           "last_supported_hour": sup[-1]["time"] if sup else None}
