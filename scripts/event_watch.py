@@ -607,6 +607,11 @@ def span_days(start, end):
     return (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days + 1
 
 
+# One-time owner renames, keyed by group id. The name is that event's own former name, so nothing is reused;
+# the replaced name moves into former_names and the new name then carries forward on its own.
+OWNER_RENAMES = {"event-precipitation-20261207": "Iris"}  # owner 2026-12-04: restore the event's original name
+
+
 def group_events(summaries, previous=(), retired=()):
     """Date-overlap parent events; hazard records remain independent.
 
@@ -660,6 +665,8 @@ def group_events(summaries, previous=(), retired=()):
                 primary_id = primary["id"]
             if REPEAT_NAME.search(name):
                 name = next_event_name(reserved_names)
+            if OWNER_RENAMES.get(gid) in {prior["name"], *prior.get("former_names", [])}:
+                name = OWNER_RENAMES[gid]
         else:
             # A split or new event gets a never-used name and a fresh ID.
             name = next_event_name(reserved_names)
