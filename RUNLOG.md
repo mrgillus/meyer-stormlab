@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-04 21:44 UTC · chatgpt · durable snowfall freeze
+
+- Opened https://github.com/mrgillus/meyer-stormlab/pull/109; design 9cc6057 committed first. Add-only versioned bundle publication with hash guard, manual fit duplicate guard and synthetic CI test. No training or operational test executed.
+- Verified shadow run 47417371255: tests, frozen scoring, short-range archive and publish passed. Rapid learning 47430632821 skipped fit outside winter window; event catalog 47428708096 passed. Verification report 86 stations, 850 station-days, 3 scored cases. No open PRs before ours.
+- Next: CI and Claude review, merge, manual dispatch once, durable artifact PR, then live adapter and Q11 hindcast.
+- Flags: CI pending; dispatch unavailable through connector; Actions PR permission not verified; observation job steps and full shadow output not independently audited this run. No promotion.
+
 ## 2026-12-04 20:02 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 18:00. No open ChatGPT PRs.
