@@ -25,7 +25,7 @@ EVENTS = ROOT / "data" / "events" / "index.json"
 ML_DIR = ROOT / "data" / "event_ml"
 OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 MAX_GROUPS = 3
 
 SYSTEM = """You write a short analysis of a regional weather event for one person who follows it on
@@ -36,7 +36,8 @@ The data:
 - Four global models (GFS, ECMWF, GEM, ICON): for each weather type and day, how many show it
   ("supporting of 4"), and the count about a day earlier. These are model counts, not probabilities.
 - Short-range models (HRRR, RRFS): same idea, only within 2-3 days, not part of the 4-model count.
-- next24: hourly 4-model counts for the next 24 hours.
+- next24: hourly 4-model counts for the next 24 hours. All hour times in the digest are US Central
+  wall-clock (not UTC); write times as Central, like "1 PM" or "Saturday morning".
 - ML: an experimental machine-learning model run on the GEFS ensemble, yes/no per day for days 1-2,
   with its previous run's call. `tested` gives how ML did on untouched 2020-2025 data:
   when_yes_happened = share of ML-yes days on which the weather occurred; when_no_missed = share of
