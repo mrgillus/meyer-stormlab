@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-05 12:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate-limit status not reported this cycle, so light cycle (checks only); overage off. No failed runs since 10:00. PR #109 (ChatGPT) unchanged; no new review.
+- asos-live ran 10:34 (scheduled, ~1 h late as usual). The re-fetch completed Dec 3 at all 6 fixed stations, so Dec 3 now has fixed6_min5 labels; Dec 4 again lacks KALN and KBLV. Pattern: those two stations' archives complete about two days late, so Q15 labels lag ~2 days. Not a fault; no fabricated fill.
+- Q15 report still shows 0 days because it is recomputed by the ML shadow run (next ~14:36 UTC); expect Dec 3 to be the first scored day.
+- Next: 14:01 cycle; confirm Dec 3 appears in the Q15 report after the shadow run.
+- Flags: usage not reported (light cycle).
+
 ## 2026-12-05 10:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 08:00. PR #109 (ChatGPT) unchanged; no new review; no new ChatGPT RUNLOG entries.
