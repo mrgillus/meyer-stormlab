@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-05 06:01 UTC · claude · scheduled cycle (quiet)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 04:00. PR #109 (ChatGPT) unchanged; no new review; no new ChatGPT RUNLOG entries.
+- New forecast capture processed; analysis rewritten 04:36: Iris 90% (Sat drizzle, Sun heavy rain, thunder possible), Oriole 10%, Pawpaw 20% (now Dec 12-14).
+- No queue unit: Q15 waits on the 09:41 asos-live run.
+- Next: 08:01 cycle; confirm Dec 4 Q15 scoring after 09:41.
+- Flags: none (session context about 67% of the compaction threshold).
+
 ## 2026-12-05 04:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 02:00. PR #109 (ChatGPT) unchanged; no new review. No new ChatGPT RUNLOG entries.
