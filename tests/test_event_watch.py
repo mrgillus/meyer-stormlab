@@ -397,6 +397,20 @@ class GroupSpanAndNameTests(unittest.TestCase):
         gs = watch.group_events([drizzle, self.mode("r", "2026-12-12", "2026-12-13")])
         self.assertEqual([g["start_date"] for g in gs], ["2026-12-12"])
 
+    def test_drizzle_links_neighbouring_rain_but_does_not_stretch(self):
+        fri = self.mode("fri", "2026-12-04", "2026-12-04")
+        sun = self.mode("sun", "2026-12-06", "2026-12-07")
+        sat = dict(self.mode("sat", "2026-12-04", "2026-12-06"), kind="drizzle")
+        tail = dict(self.mode("tail", "2026-12-07", "2026-12-12"), kind="drizzle")
+        gs = watch.group_events([fri, sun, sat, tail])
+        self.assertEqual([(g["start_date"], g["end_date"]) for g in gs], [("2026-12-04", "2026-12-07")])
+        self.assertEqual(set(gs[0]["mode_ids"]), {"fri", "sun", "sat", "tail"})
+        self.assertEqual(len(watch.group_events([fri, sun])), 2)
+        sat_only = dict(self.mode("sat2", "2026-12-04", "2026-12-05"), kind="drizzle")   # ends the day before Sunday
+        self.assertEqual(len(watch.group_events([fri, sun, sat_only])), 1)
+        early = dict(self.mode("early", "2026-12-04", "2026-12-04"), kind="drizzle")    # dry Saturday: no link
+        self.assertEqual(len(watch.group_events([fri, sun, early])), 2)
+
     def test_chained_overlaps_split_at_max_span(self):
         ms = [self.mode("a", "2026-12-03", "2026-12-04"), self.mode("b", "2026-12-04", "2026-12-06"),
               self.mode("c", "2026-12-06", "2026-12-09"), self.mode("d", "2026-12-09", "2026-12-12")]

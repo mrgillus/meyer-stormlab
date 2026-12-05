@@ -118,7 +118,9 @@ ROUTINE_KINDS = {"rain", "showers", "drizzle", "light_snow", "fog"}
 # routine freezing temperatures or let them join/extend named events.
 CONTEXT_ONLY_KINDS = {"freeze"}
 # Owner 2026-12-04: drizzle alone is not an event. Drizzle is still detected and archived, and still shows as
-# the drizzle level of the wet ladder inside an event, but it does not start or extend an event group.
+# the drizzle level of the wet ladder inside an event, but it does not start an event group or stretch its dates.
+# Owner 2026-12-05: drizzle may still link two neighbouring groups when it fills the days between them (a drizzly
+# Saturday between Friday's rain and Sunday's heavy rain is one event), within MAX_GROUP_DAYS.
 NO_GROUP_KINDS = {"drizzle"}
 ANOMALY_KINDS = {"warm_day", "cold_day", "warm_night", "cold_night"}
 UNIT_ALIASES = {
@@ -753,6 +755,26 @@ def group_events(summaries, previous=(), retired=()):
         comp = components[-1]
         comp["modes"].append(item)
         comp["end_date"] = max(comp["end_date"], item["end_date"])
+    bridges = sorted((m for m in summaries if m["kind"] in NO_GROUP_KINDS and m["kind"] not in CONTEXT_ONLY_KINDS),
+                     key=lambda x: (x["start_date"], x["end_date"], x["id"]))
+    touches = lambda m, c: m["start_date"] <= c["end_date"] and m["end_date"] >= c["start_date"]
+    day_before = lambda d: (dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat()
+    # A drizzle stretch links two groups when it overlaps one and runs up to (or into) the other with no dry day
+    # between: Friday rain, Saturday drizzle, Sunday heavy rain is one event.
+    reaches = lambda m, a_, b_: (touches(m, a_) and m["end_date"] >= day_before(b_["start_date"])
+                                 or touches(m, b_) and m["start_date"] <= a_["end_date"] or touches(m, a_) and touches(m, b_))
+    i = 0
+    while i < len(components) - 1:
+        a_, b_ = components[i], components[i + 1]
+        link = [m for m in bridges if reaches(m, a_, b_)]
+        if link and span_days(a_["start_date"], max(a_["end_date"], b_["end_date"])) <= MAX_GROUP_DAYS:
+            a_["modes"] += b_["modes"]
+            a_["end_date"] = max(a_["end_date"], b_["end_date"])
+            del components[i + 1]
+        else:
+            i += 1
+    for comp in components:
+        comp["modes"] += [m for m in bridges if touches(m, comp)]
 
     # Name stability (owner 2026-12-04): a previous identity goes to the component sharing the most forecast
     # modes with it (ties: earlier start), not to whichever merged group was first seen.
@@ -770,7 +792,7 @@ def group_events(summaries, previous=(), retired=()):
         member_ids = {m["id"] for m in modes}
         matches = [g for g in previous if g["id"] not in used
                    and member_ids.intersection(g["mode_ids"])]
-        primary = min(modes, key=lambda m: (m["first_seen"],
+        primary = min(modes, key=lambda m: (m["kind"] in NO_GROUP_KINDS, m["first_seen"],
                       m["priority"] == "routine", m["kind"] != "snow", m["id"]))
         prior = min(matches, key=lambda g: (-len(member_ids.intersection(g["mode_ids"])),
                                             g["first_seen"], g["id"])) if matches else None
@@ -810,8 +832,8 @@ def group_events(summaries, previous=(), retired=()):
             "id": gid, "name": name, "primary_mode_id": primary_id,
             "mode_ids": sorted(member_ids),
             "former_names": sorted(former),
-            "start_date": min(m["start_date"] for m in modes),
-            "end_date": max(m["end_date"] for m in modes),
+            "start_date": comp["start_date"],           # drizzle members never stretch the dates
+            "end_date": comp["end_date"],
             "first_seen": min(m["first_seen"] for m in modes),
             "last_seen": max(m["last_seen"] for m in modes),
             "status": status,
