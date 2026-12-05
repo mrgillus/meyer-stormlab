@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-05 10:01 UTC · claude · scheduled cycle (quiet)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 08:00. PR #109 (ChatGPT) unchanged; no new review; no new ChatGPT RUNLOG entries.
+- asos-live (cron 09:41) has not started yet; GitHub schedules ran ~1 h late the last two days (Dec 3 11:58, Dec 4 10:36). The schedule watchdog re-dispatches it once it is more than 25 h since the last run (after ~11:36). Q15 still 0 days until it runs.
+- No queue unit this cycle.
+- Next: 12:01 cycle; confirm asos-live ran and Dec 4 Q15 scoring.
+- Flags: none.
+
 ## 2026-12-05 08:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 06:00. PR #109 (ChatGPT) unchanged; no new review; no new ChatGPT RUNLOG entries.
