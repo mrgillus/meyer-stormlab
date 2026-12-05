@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-05 22:01 UTC · claude · scheduled cycle (quiet)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 20:00. PR #109 (ChatGPT) unchanged; no new review; no new ChatGPT RUNLOG entries.
+- ML shadow refreshed short-range calls; analysis unchanged since 16:25 (Iris 96%).
+- Next: 00:01 cycle; Q15 accrual.
+- Flags: session context about 83% of the compaction threshold.
+
 ## 2026-12-05 20:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 18:00. PR #109 (ChatGPT) unchanged; no new review; no new ChatGPT RUNLOG entries.
