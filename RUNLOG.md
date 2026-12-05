@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-05 14:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 12:00. PR #109 (ChatGPT) unchanged; no new review.
+- Q15 check: ran scripts/short_range_score.py locally (not committed; the shadow workflow publishes it). Dec 3 now scores: 1 day in every mode, observed events fog and drizzle. The scorer works end to end; the first look stays at 30 days and 10 event days per mode, as designed. Labels lag ~2 days (KALN, KBLV).
+- Analysis 10:31: Iris 95% (Sat drizzle, Sat night rain, Sun thunder and downpour), Oriole 25%, Pawpaw 15%.
+- Housekeeping: PR #120 was opened by mistake from a reused branch name and closed unmerged.
+- Next: 16:01 cycle; Q15 accrual.
+- Flags: none.
+
 ## 2026-12-05 12:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported this cycle, so light cycle (checks only); overage off. No failed runs since 10:00. PR #109 (ChatGPT) unchanged; no new review.
