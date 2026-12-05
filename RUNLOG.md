@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-05 02:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 00:00. PR #109 (ChatGPT) unchanged since the 22:01 review; no new review.
+- Owner decisions (00:3x): rejoin Iris; keep events that still carry other weather. PR #113: a drizzle stretch that fills the days between two wet groups links them (5-day cap); drizzle still never starts a group or stretches its dates. Live: Iris Dec 4-8 again (85%); Pawpaw Dec 13-17 absorbed Sassafras and Killdeer.
+- Correction to the 00:01 entry: the Iris split was caused by a forecast change (warm_night-20261203 shrank from Dec 4-6 to Dec 4-5), not by PR #108.
+- Q15 audit: the scorer reports 0 days for every mode. Not a bug: short-range calls exist from Dec 3; Dec 3 has 4 of the 6 fixed stations complete (KALN, KBLV incomplete; rule needs 5), Dec 4 is partial until the next asos-live run (09:41 UTC), which also re-fetches the lookback window. Scoring starts accruing from Dec 4; first look about 30 days later per mode (rarer modes later, 10 event days needed).
+- Next: confirm Dec 4 scores after the asos-live run; Q15 accrual.
+- Flags: none.
+
 ## 2026-12-05 00:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported this cycle, so light cycle only (reviews and checks, no new work); overage off.
