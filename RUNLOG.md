@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-05 00:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate-limit status not reported this cycle, so light cycle only (reviews and checks, no new work); overage off.
+- Pipelines: no failed runs since 22:00; event analysis 23:02 success (prompt v6 live); asos-live last run 10:36 success.
+- ChatGPT: PR #109 unchanged since the 22:01 review (head cdd0dd8); no new review. RUNLOG audit entry noted.
+- Observed side effect of PR #108: with Saturday's drizzle no longer bridging groups, Iris split. Fri-Sat rain/drizzle is now a new event "Wren" (Dec 4-5); Iris keeps Sunday's heavy rain (Dec 6-8, 85%). Reported to the owner; no change made.
+- Next: owner direction on the Iris/Wren split and the drizzle-fade rule; Q15 accrual continues.
+- Flags: usage not reported (light cycle).
+
 ## 2026-12-04 22:01 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed workflow runs in the last 40; asos-live latest run success.
