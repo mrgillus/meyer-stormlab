@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-05 04:01 UTC · claude · scheduled cycle (quiet)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 02:00. PR #109 (ChatGPT) unchanged; no new review. No new ChatGPT RUNLOG entries.
+- Checked: the 02:36 ML shadow run only refreshed the Q15 short-range call archive (no new GEFS 00Z cycle yet), so the 02:37 analysis correctly made no call (inputs unchanged). Analysis stays at 00:12 (Iris 85%).
+- No queue unit this cycle: Q15 is waiting on observations (Dec 4 labels from the 09:41 asos-live run); nothing else claude-owned is open.
+- Next: 06:01 cycle; confirm Dec 4 Q15 scoring after 09:41.
+- Flags: none.
+
 ## 2026-12-05 02:01 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 00:00. PR #109 (ChatGPT) unchanged since the 22:01 review; no new review.
