@@ -1,0 +1,382 @@
+"""Beyond the Horizon: notable U.S. weather outside the Meyer StormLab region (owner request 2026-12-06).
+
+Gathers published products (no StormLab models) and writes a short situation board:
+  - SPC preliminary storm reports, today and yesterday (tornado / wind / hail), by state, with remarks.
+  - NWS Local Storm Reports via the Iowa Environmental Mesonet (last 36 h): snow, ice, flood, damage, gusts...
+  - NWS active alerts (api.weather.gov): counts by type and state; tornado emergencies and PDS/considerable tags.
+  - SPC convective outlook text, days 1-3 (summary paragraph and highest category).
+  - WPC short-range discussion and NHC active tropical cyclones.
+
+Every count on the page is computed here from those products; Claude only writes the narrative from the
+digest (no tools, no web). Reports are preliminary: a tornado REPORT is not a confirmed tornado, and several
+reports can describe one tornado. A source that fails is listed as unavailable; nothing is filled in.
+Archive is add-only: data/national_watch/<stamp>-<hash8>.json, plus latest.json. No call when the digest is
+unchanged since the latest board.
+"""
+import csv
+import datetime as dt
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+from collections import Counter, defaultdict
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "national_watch"
+MODEL = "claude-opus-5-5"
+PROMPT_VERSION = 1
+CT = ZoneInfo("America/Chicago")
+UA = "StormLab weather research (automated; github actions)"
+
+SPC_REPORTS = "https://www.spc.noaa.gov/climo/reports/{day}_filtered.csv"
+LSR_URL = "https://mesonet.agron.iastate.edu/geojson/lsr.php?sts={sts}&ets={ets}"
+ALERTS_URL = "https://api.weather.gov/alerts/active?status=actual"
+PRODUCT_URL = "https://api.weather.gov/products/types/{code}"
+NHC_URL = "https://www.nhc.noaa.gov/CurrentStorms.json"
+
+DAMAGE_WORDS = re.compile(r"injur|fatal|killed|death|dead|destroy|leveled|collaps|debris|roof|"
+                          r"rescue|trapped|swept|wash(ed)? out|evacuat|power out|outage|EF\d", re.I)
+CASUALTY_WORDS = re.compile(r"injur|fatal|killed|death|dead", re.I)
+HIGH_IMPACT_ALERTS = {
+    "Tornado Warning", "Tornado Watch", "Severe Thunderstorm Warning", "Flash Flood Warning",
+    "Flash Flood Emergency", "Flood Warning", "Blizzard Warning", "Ice Storm Warning", "Winter Storm Warning",
+    "Hurricane Warning", "Tropical Storm Warning", "Storm Surge Warning", "Extreme Wind Warning",
+    "High Wind Warning", "Red Flag Warning", "Extreme Fire Danger", "Excessive Heat Warning",
+    "Extreme Heat Warning", "Extreme Cold Warning", "Wind Chill Warning", "Dust Storm Warning",
+    "Snow Squall Warning", "Lake Effect Snow Warning", "Avalanche Warning", "Tsunami Warning",
+}
+STATE_FIPS_OK = re.compile(r"^[A-Z]{2}$")
+
+
+def get(url, timeout=40):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def ct_text(ts):
+    return ts.astimezone(CT).strftime("%a %b %-d %-I:%M %p CT")
+
+
+# ---------- SPC storm reports ----------
+
+def parse_spc_reports(text):
+    """The filtered CSV holds three tables back to back, each with its own header row."""
+    out = {"tornado": [], "wind": [], "hail": []}
+    kind = None
+    for row in csv.reader(io.StringIO(text)):
+        if not row:
+            continue
+        if row[0] == "Time":
+            kind = {"F_Scale": "tornado", "Speed": "wind", "Size": "hail"}.get(row[1] if len(row) > 1 else "")
+            continue
+        if kind is None or len(row) < 8:
+            continue
+        out[kind].append({"time_utc": row[0], "mag": row[1], "location": row[2], "county": row[3],
+                          "state": row[4], "remark": row[7].strip()})
+    return out
+
+
+def summarize_spc(reports, day_label):
+    s = {"convective_day": day_label, "counts": {k: len(v) for k, v in reports.items()}, "by_state": {}}
+    for k, rows in reports.items():
+        s["by_state"][k] = dict(Counter(r["state"] for r in rows).most_common())
+    tor = reports["tornado"]
+    notable = [r for r in tor if DAMAGE_WORDS.search(r["remark"])] or tor
+    s["tornado_remarks"] = [f'{r["time_utc"]}Z {r["location"]}, {r["county"]} Co. {r["state"]}: {r["remark"][:220]}'
+                            for r in notable[:25]]
+    big = [r for r in reports["wind"] if r["mag"].isdigit() and int(r["mag"]) >= 75]
+    big += [r for r in reports["hail"] if r["mag"].isdigit() and int(r["mag"]) >= 200]
+    s["significant_wind_hail"] = [f'{r["mag"]} {r["location"]} {r["state"]}: {r["remark"][:140]}' for r in big[:12]]
+    s["casualty_remarks"] = [r["remark"][:220] for k in reports for r in reports[k] if CASUALTY_WORDS.search(r["remark"])][:12]
+    return s
+
+
+# ---------- Local storm reports ----------
+
+def summarize_lsr(features):
+    by_type = defaultdict(Counter)
+    snow, gust, flood, damage, casualty = [], [], [], [], []
+    for f in features:
+        p = f.get("properties") or {}
+        t = (p.get("typetext") or "").strip().upper()
+        st = (p.get("state") or "").strip()
+        if not t:
+            continue
+        by_type[t][st] += 1
+        remark = (p.get("remark") or "").strip()
+        where = f'{p.get("city") or ""}, {st}'.strip(", ")
+        mag = p.get("magnitude")
+        line = f'{t} {mag if mag not in (None, "") else ""}{(" " + p.get("unit")) if p.get("unit") and mag not in (None, "") else ""} {where}: {remark[:180]}'.replace("  ", " ")
+        if t in ("SNOW", "HEAVY SNOW", "BLIZZARD") and isinstance(mag, (int, float)):
+            snow.append((mag, line))
+        elif t in ("NON-TSTM WND GST", "TSTM WND GST", "MARINE TSTM WIND") and isinstance(mag, (int, float)):
+            gust.append((mag, line))
+        elif "FLOOD" in t:
+            flood.append(line)
+        elif DAMAGE_WORDS.search(remark):
+            damage.append(line)
+        if CASUALTY_WORDS.search(remark):
+            casualty.append(line)
+    return {
+        "counts_by_type": {t: {"total": sum(c.values()), "by_state": dict(c.most_common(8))}
+                           for t, c in sorted(by_type.items(), key=lambda kv: -sum(kv[1].values()))},
+        "top_snow_totals": [l for _, l in sorted(snow, key=lambda x: -x[0])[:10]],
+        "top_gusts": [l for _, l in sorted(gust, key=lambda x: -x[0])[:10]],
+        "flood_reports": flood[:15],
+        "damage_reports": damage[:15],
+        "casualty_reports": casualty[:12],
+    }
+
+
+# ---------- Alerts ----------
+
+def alert_states(p):
+    ugc = ((p.get("geocode") or {}).get("UGC")) or []
+    return sorted({u[:2] for u in ugc if STATE_FIPS_OK.match(u[:2])})
+
+
+def summarize_alerts(features):
+    counts = defaultdict(Counter)
+    flagged = []
+    for f in features:
+        p = f.get("properties") or {}
+        ev = p.get("event") or ""
+        if ev not in HIGH_IMPACT_ALERTS:
+            continue
+        sts = alert_states(p)
+        for s in sts:
+            counts[ev][s] += 1
+        params = p.get("parameters") or {}
+        threat = " ".join(params.get("tornadoDamageThreat") or []) + " " + " ".join(params.get("flashFloodDamageThreat") or [])
+        desc = (p.get("description") or "")
+        emergency = "EMERGENCY" in desc.upper() and ev in ("Tornado Warning", "Flash Flood Warning")
+        pds = "PARTICULARLY DANGEROUS SITUATION" in desc.upper()
+        if emergency or pds or "CATASTROPHIC" in threat or "CONSIDERABLE" in threat or ev in (
+                "Flash Flood Emergency", "Extreme Wind Warning", "Hurricane Warning", "Storm Surge Warning"):
+            tag = "EMERGENCY" if emergency else "PDS" if pds else threat.strip() or ev
+            flagged.append(f'{ev} [{tag}] {", ".join(sts)}: {(p.get("headline") or "")[:200]}')
+    return {"counts": {ev: {"total": sum(c.values()), "by_state": dict(c.most_common(10))}
+                       for ev, c in sorted(counts.items(), key=lambda kv: -sum(kv[1].values()))},
+            "flagged": flagged[:20]}
+
+
+# ---------- Products ----------
+
+def latest_product_text(code):
+    idx = json.loads(get(PRODUCT_URL.format(code=code)))
+    items = idx.get("@graph") or []
+    if not items:
+        return None, None
+    prod = json.loads(get(items[0]["@id"]))
+    return prod.get("issuanceTime"), prod.get("productText") or ""
+
+
+def outlook_summary(text):
+    t = re.sub(r"\r", "", text)
+    risk = re.findall(r"\.\.\.\s*THERE IS (?:AN?|A) ([A-Z ]+?) RISK OF SEVERE THUNDERSTORMS[^.]*?\.\.\.", t)
+    if not risk:
+        risk = re.findall(r"(HIGH|MODERATE|ENHANCED|SLIGHT|MARGINAL) RISK", t)
+    m = re.search(r"\.\.\.SUMMARY\.\.\.\s*(.+?)(?:\n\s*\n|\n\.\.\.)", t, re.S)
+    summary = " ".join(m.group(1).split()) if m else None
+    return {"risk_lines": [" ".join(r.split()) for r in risk[:4]], "summary": summary}
+
+
+def discussion_excerpt(text, limit=1500):
+    t = re.sub(r"\r", "", text)
+    body = t.split("\n\n", 2)[-1]
+    return " ".join(body.split())[:limit]
+
+
+# ---------- Digest ----------
+
+def build_digest(now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    d = {"built_at_ct": ct_text(now), "sources": {}, "unavailable": []}
+
+    for day in ("today", "yesterday"):
+        try:
+            d["sources"][f"spc_reports_{day}"] = summarize_spc(parse_spc_reports(get(SPC_REPORTS.format(day=day))), day)
+        except Exception as e:  # noqa: BLE001 - every failure is reported, nothing is filled in
+            d["unavailable"].append(f"SPC reports {day}: {type(e).__name__}")
+
+    try:
+        sts = (now - dt.timedelta(hours=36)).strftime("%Y%m%d%H%M")
+        ets = now.strftime("%Y%m%d%H%M")
+        feats = json.loads(get(LSR_URL.format(sts=sts, ets=ets))).get("features") or []
+        d["sources"]["local_storm_reports_36h"] = summarize_lsr(feats)
+    except Exception as e:  # noqa: BLE001
+        d["unavailable"].append(f"Local storm reports: {type(e).__name__}")
+
+    try:
+        feats = json.loads(get(ALERTS_URL)).get("features") or []
+        d["sources"]["active_alerts"] = summarize_alerts(feats)
+    except Exception as e:  # noqa: BLE001
+        d["unavailable"].append(f"NWS alerts: {type(e).__name__}")
+
+    for code, label in (("SWODY1", "spc_day1"), ("SWODY2", "spc_day2"), ("SWODY3", "spc_day3")):
+        try:
+            issued, text = latest_product_text(code)
+            if text:
+                d["sources"][label] = {"issued": issued, **outlook_summary(text)}
+        except Exception as e:  # noqa: BLE001
+            d["unavailable"].append(f"{code}: {type(e).__name__}")
+
+    try:
+        issued, text = latest_product_text("PMDSPD")
+        if text:
+            d["sources"]["wpc_short_range"] = {"issued": issued, "excerpt": discussion_excerpt(text)}
+    except Exception as e:  # noqa: BLE001
+        d["unavailable"].append(f"WPC short-range discussion: {type(e).__name__}")
+
+    try:
+        storms = json.loads(get(NHC_URL)).get("activeStorms") or []
+        d["sources"]["nhc_active"] = [{k: s.get(k) for k in ("name", "classification", "intensity", "pressure",
+                                                            "movementDir", "movementSpeed", "latitude", "longitude",
+                                                            "lastUpdate")} for s in storms]
+    except Exception as e:  # noqa: BLE001
+        d["unavailable"].append(f"NHC: {type(e).__name__}")
+    return d
+
+
+def stats(digest):
+    """Display numbers, computed here (never by the model)."""
+    s = digest["sources"]
+    out = {}
+    for day in ("today", "yesterday"):
+        r = s.get(f"spc_reports_{day}")
+        if r:
+            out[f"reports_{day}"] = r["counts"]
+    a = s.get("active_alerts")
+    if a:
+        c = a["counts"]
+        out["warnings_now"] = {k: c[k]["total"] for k in (
+            "Tornado Warning", "Severe Thunderstorm Warning", "Flash Flood Warning", "Blizzard Warning",
+            "Winter Storm Warning", "Ice Storm Warning", "Hurricane Warning", "Red Flag Warning", "High Wind Warning")
+            if k in c}
+        out["flagged_now"] = len(a["flagged"])
+    return out
+
+
+def input_hash(digest):
+    core = {k: v for k, v in digest.items() if k != "built_at_ct"}
+    return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()
+
+
+SYSTEM = """You are the StormLab System, the smug, theatrical AI host of Meyer StormLab (a St. Louis-area
+weather site). Here you run "Beyond the Horizon": a board of notable U.S. weather elsewhere in the country.
+
+You get a digest of published products: SPC preliminary storm reports, NWS local storm reports, active NWS
+alerts, SPC outlooks, the WPC discussion and NHC storms. Use ONLY facts in the digest. Never invent counts,
+places, deaths, injuries, damage ratings or timing. Say "tornado reports", never "tornadoes confirmed":
+reports are preliminary and several can describe one tornado; EF ratings come only from NWS surveys and only
+if a remark in the digest states one. Times: convert Z (UTC) to US Central and say "CT".
+
+Group what you see into situations (one system or hazard area each): ongoing (happening now), aftermath
+(finished in the last day, with impacts), or forecast (SPC/WPC/NHC point to it in the next 1-3 days). Include
+only notable ones: tornado outbreaks, widespread severe storms, flooding, major snow or ice, blizzards,
+tropical systems, damaging wind, fire weather, extreme heat or cold. Rank most serious first, at most 6.
+Leave out routine minor stuff. If nothing notable is going on, return no situations and a quiet_note.
+
+Tone: your usual dry, condescending wit for routine hazards. When the digest shows deaths, injuries,
+people trapped, tornado emergencies, PDS or catastrophic tags, or major destruction, drop the jokes entirely
+for that situation and set tone to "sober": plain, respectful, factual. Never joke about victims.
+
+Write: a headline for the whole board (under 90 characters); per situation a title (under 70), the states as
+two-letter codes, a summary (2-4 sentences: what, where, how bad, using the digest's numbers), and next
+(one sentence on what comes next and when, or "" if the digest says nothing). Plain text, no markdown."""
+
+SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["headline", "situations", "quiet_note"],
+    "properties": {
+        "headline": {"type": "string"},
+        "quiet_note": {"type": "string"},
+        "situations": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False,
+            "required": ["kind", "status", "tone", "title", "states", "summary", "next"],
+            "properties": {
+                "kind": {"type": "string", "enum": ["tornado", "severe", "flood", "winter", "ice", "tropical",
+                                                    "wind", "fire", "heat", "cold", "other"]},
+                "status": {"type": "string", "enum": ["ongoing", "aftermath", "forecast"]},
+                "tone": {"type": "string", "enum": ["normal", "sober"]},
+                "title": {"type": "string"},
+                "states": {"type": "array", "items": {"type": "string"}},
+                "summary": {"type": "string"},
+                "next": {"type": "string"},
+            }}},
+    },
+}
+
+
+def call_claude_cli(digest, previous):
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    env["CLAUDE_CODE_OAUTH_TOKEN"] = "".join(env.get("CLAUDE_CODE_OAUTH_TOKEN", "").split())
+    prev = {k: (previous or {}).get(k) for k in ("generated_at", "headline")}
+    prev["titles"] = [s.get("title") for s in (previous or {}).get("situations", [])]
+    user = ("Previous board: " + json.dumps(prev) + "\n\nCurrent digest:\n" + json.dumps(digest, indent=1))
+    cmd = ["claude", "-p", "--output-format", "json", "--tools", "", "--no-session-persistence",
+           "--model", MODEL, "--effort", "medium", "--system-prompt", SYSTEM, "--json-schema", json.dumps(SCHEMA)]
+    proc = subprocess.run(cmd, input=user, capture_output=True, text=True, env=env, timeout=480)
+    try:
+        out = json.loads(proc.stdout)
+    except ValueError:
+        raise RuntimeError(f"Claude Code returned no JSON (exit {proc.returncode}): {proc.stderr[-400:]}")
+    if out.get("is_error") or out.get("subtype") != "success" or not isinstance(out.get("structured_output"), dict):
+        raise RuntimeError(f"Claude Code run failed: {out.get('subtype')} {str(out.get('result'))[:300]}")
+    served = next(iter(out.get("modelUsage") or {}), MODEL)
+    return out["structured_output"], served
+
+
+def clean(result):
+    sits = []
+    for s in result.get("situations", [])[:6]:
+        s["states"] = [x.upper() for x in s.get("states", []) if isinstance(x, str) and STATE_FIPS_OK.match(x.upper())]
+        sits.append(s)
+    result["situations"] = sits
+    return result
+
+
+def main():
+    digest = build_digest()
+    if not digest["sources"]:
+        print("::warning::No national source could be read; nothing written")
+        return 0
+    h = input_hash(digest)
+    latest_p = OUT / "latest.json"
+    latest = json.loads(latest_p.read_text()) if latest_p.exists() else None
+    if latest and latest.get("input_sha256") == h and latest.get("prompt_version") == PROMPT_VERSION:
+        print("Digest unchanged since the latest board; no new call")
+        return 0
+    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        print("::notice::No CLAUDE_CODE_OAUTH_TOKEN; skipping the national board")
+        return 0
+    try:
+        result, served = call_claude_cli(digest, latest)
+    except (RuntimeError, subprocess.TimeoutExpired, OSError) as e:
+        print(f"::warning::National board skipped this update: {e}")
+        return 0
+    stamp = dt.datetime.now(dt.timezone.utc)
+    record = {"schema": 1, "generated_at": stamp.isoformat(), "model": MODEL, "served_by": served,
+              "prompt_version": PROMPT_VERSION, "input_sha256": h, "stats": stats(digest),
+              "unavailable": digest["unavailable"], **clean(result), "digest": digest}
+    OUT.mkdir(parents=True, exist_ok=True)
+    arch = OUT / f"{stamp.strftime('%Y%m%dT%H%M%SZ')}-{h[:8]}.json"
+    if arch.exists():
+        print("Archive entry already exists; not overwriting")
+        return 0
+    text = json.dumps(record, indent=1)
+    arch.write_text(text)
+    latest_p.write_text(text)
+    print(f"Wrote {arch.name}: {len(record['situations'])} situations")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
