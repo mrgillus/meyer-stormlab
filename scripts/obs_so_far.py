@@ -1,0 +1,95 @@
+"""What has actually happened so far: recent ASOS reports for the analysis digest (owner request 2026-12-06).
+
+Design, written before looking at any output:
+- Stations: the six fixed6 airports (KSTL, KSUS, KBLV, KSET, KALN, KCPS); source: IEM ASOS METAR archive.
+- Weather now: each station's latest report (routine or special) within the last 2 hours: its time (Central),
+  present-weather codes with intensity (e.g. -RA, TSRA, +RA, BR), or "none reported". A station with no report
+  in 2 hours is listed as "no recent report", never as dry.
+- Rain so far: sums of the hourly P group from ROUTINE reports only, over the last 1, 3, 6 and 24 hours. A
+  routine report without a P group counts as no measurable precipitation (the standard METAR convention);
+  hours with no routine report are counted as missing and reported, never filled. PNO (sensor not operating)
+  or an impossible amount (> 4 in/h, Q14 rule) makes that station's totals unavailable for the window.
+  Trace is not in the P group and is shown as 0.00.
+- Thunder or fog in the last 6 hours: any report with TS / FG at the station.
+These are observations; they never alter forecast counts, scores or archives.
+"""
+import datetime as dt
+import re
+from zoneinfo import ZoneInfo
+
+import asos_observed as A
+import asos_live as L
+
+CT = ZoneInfo("America/Chicago")
+STATIONS = ("KSTL", "KSUS", "KBLV", "KSET", "KALN", "KCPS")
+WINDOWS = (1, 3, 6, 24)
+
+
+def ct(t):
+    return t.astimezone(CT).strftime("%a %-I:%M %p")
+
+
+def wx_codes(metar):
+    body = metar.partition(" RMK ")[0]
+    body = re.sub(r"^.*?\d{6}Z ", "", body)
+    return [t for t in body.split() if A.WX.match(t) and not t.startswith("VC")]
+
+
+def summarize(rows, now):
+    """rows: dicts with station, valid ('YYYY-MM-DD HH:MM' UTC), kind ('routine'|'special'), metar."""
+    seen, by_st = set(), {s: [] for s in STATIONS}
+    for r in rows:
+        key = (r["station"], r["valid"], r["metar"])
+        if r["station"] not in by_st or key in seen:
+            continue
+        seen.add(key)
+        t = dt.datetime.strptime(r["valid"], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+        if t > now or t < now - dt.timedelta(hours=26):
+            continue
+        m = re.search(r"\d{6}Z (.*)$", r["metar"])
+        if not m:
+            continue
+        by_st[r["station"]].append((t, r["kind"] == "routine", A.parse_metar(m.group(1)), wx_codes(r["metar"])))
+    out = {}
+    for s, reps in by_st.items():
+        reps.sort(key=lambda x: x[0])
+        recent = [x for x in reps if x[0] >= now - dt.timedelta(hours=2)]
+        st = {}
+        if recent:
+            t, _, _, codes = recent[-1]
+            st["latest_report_ct"] = ct(t)
+            st["weather_now"] = " ".join(codes) or "none reported"
+        else:
+            st["weather_now"] = "no recent report"
+        rain = {}
+        for h in WINDOWS:
+            win = [x for x in reps if x[1] and x[0] > now - dt.timedelta(hours=h)]
+            hours_seen = {x[0].replace(minute=0) for x in win}
+            if any(x[2]["pno"] or x[2]["precip_invalid"] for x in win):
+                rain[f"last_{h}h"] = "unavailable (sensor flag)"
+                continue
+            if not win:
+                rain[f"last_{h}h"] = "no routine reports"
+                continue
+            total = sum(x[2]["precip_in"] or 0 for x in win)
+            missing = max(0, h - len(hours_seen))
+            rain[f"last_{h}h"] = f"{total:.2f} in" + (f" ({missing} of {h} hourly reports missing)" if missing else "")
+        st["rain"] = rain
+        six = [x for x in reps if x[0] > now - dt.timedelta(hours=6)]
+        st["thunder_last_6h"] = any("TS" in c for x in six for c in x[3])
+        st["fog_last_6h"] = any("FG" in c and "MIFG" not in c for x in six for c in x[3])
+        out[s] = st
+    return {"as_of_ct": ct(now), "source": "ASOS METAR via Iowa Environmental Mesonet", "stations": out}
+
+
+def fetch(now):
+    rows = []
+    start, end = (now - dt.timedelta(days=2)).date(), (now + dt.timedelta(days=1)).date()
+    for kind, rt in L.KINDS.items():
+        rows += L.parse_rows(L.get(L.request_url(start, end, rt), tries=3), kind)
+    return rows
+
+
+def so_far(now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return summarize(fetch(now), now)

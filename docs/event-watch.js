@@ -841,6 +841,18 @@
   // Claude's broadcast for the latest update (owner request 2026-12-04). The chance figure is its judgment, labeled as such.
   const trendWords={building:"Building",steady:"Steady",fading:"Fading",mixed:"Mixed",new:"New"};
   const alignWords={aligned:"ML and models agree",mixed:"ML and models partly agree",diverging:"ML and models disagree",no_ml:"No ML call for these days"};
+  // Age stamp (owner request 2026-12-06): during an event the text is rewritten hourly with airport observations.
+  function ageNote(ai,group){
+    const mins=Math.round((Date.now()-Date.parse(ai.generated_at))/60000);
+    if(!isFinite(mins))return "";
+    const age=mins<60?mins+" min ago":mins<2880?Math.floor(mins/60)+" h "+(mins%60)+" min ago":Math.floor(mins/1440)+" days ago";
+    const ctDay=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(d);
+    const today=ctDay(new Date()),tomorrow=ctDay(new Date(Date.now()+864e5));
+    const near=group.start_date<=tomorrow&&group.end_date>=today;
+    const stale=near&&mins>90;
+    const obs=ai.observed_as_of?" · checked against airport reports at "+ai.observed_as_of+" CT":"";
+    return '<p class="wx-ai-age'+(stale?" stale":"")+'">Written '+safe(age)+safe(obs)+(stale?" · older than usual; the hourly rewrite is due":"")+'</p>';
+  }
   function analysisBlock(group){
     const ai=state.ai,e=ai?.events?.find(x=>x.group_id===group.id);
     if(!e)return "";
@@ -857,6 +869,7 @@
         '<p><b>Now.</b> '+safe(e.current_picture)+'</p><p><b>What changed.</b> '+safe(e.changes)+'</p>'+
         '<p><b>ML vs the models.</b> '+safe(e.alignment_text)+'</p><p><b>Watch next.</b> '+safe(e.watch_next)+'</p></details>'+
       (behind?'<p class="wx-ai-note">Written for the previous update; a new one is on the way.</p>':"")+
+      ageNote(ai,group)+
       '</div>';
   }
   async function loadML(){
