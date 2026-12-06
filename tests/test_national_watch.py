@@ -1,0 +1,73 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import national_watch as nw  # noqa: E402
+
+SPC = """Time,F_Scale,Location,County,State,Lat,Lon,Comments
+2215,UNK,2 N Town,Lee,MS,34.1,-88.7,Homes destroyed. Two injuries reported. (MEG)
+2230,UNK,Elsewhere,Pike,AL,32.0,-86.0,Trees down. (BMX)
+Time,Speed,Location,County,State,Lat,Lon,Comments
+2100,80,Ville,Cass,MO,38.6,-94.3,Measured gust. (EAX)
+2105,UNK,Ville,Cass,MO,38.6,-94.3,Trees down. (EAX)
+Time,Size,Location,County,State,Lat,Lon,Comments
+2000,175,Hailtown,Dale,AL,31.3,-85.7,Golf ball to tennis ball. (TAE)
+"""
+
+
+class ParseTests(unittest.TestCase):
+    def test_spc_three_tables(self):
+        r = nw.parse_spc_reports(SPC)
+        self.assertEqual({k: len(v) for k, v in r.items()}, {"tornado": 2, "wind": 2, "hail": 1})
+        s = nw.summarize_spc(r, "today")
+        self.assertEqual(s["by_state"]["tornado"], {"MS": 1, "AL": 1})
+        self.assertEqual(len(s["tornado_remarks"]), 1)  # only the damage remark
+        self.assertIn("injuries", s["casualty_remarks"][0])
+        self.assertEqual(len(s["significant_wind_hail"]), 1)  # 80 kt gust; 1.75 in hail is below 2 in
+
+    def test_empty_spc_file(self):
+        r = nw.parse_spc_reports(SPC.split("\n")[0] + "\n")
+        self.assertEqual(nw.summarize_spc(r, "today")["counts"], {"tornado": 0, "wind": 0, "hail": 0})
+
+    def test_alerts_flag_emergency_and_states(self):
+        feats = [
+            {"properties": {"event": "Tornado Warning", "geocode": {"UGC": ["MSC081", "ALC093"]},
+                            "parameters": {"tornadoDamageThreat": ["CATASTROPHIC"]},
+                            "description": "...TORNADO EMERGENCY FOR TUPELO...", "headline": "h"}},
+            {"properties": {"event": "Special Weather Statement", "geocode": {"UGC": ["MOC189"]}}},
+        ]
+        a = nw.summarize_alerts(feats)
+        self.assertEqual(a["counts"]["Tornado Warning"]["by_state"], {"MS": 1, "AL": 1})
+        self.assertNotIn("Special Weather Statement", a["counts"])
+        self.assertIn("EMERGENCY", a["flagged"][0])
+
+    def test_lsr_buckets(self):
+        feats = [{"properties": {"typetext": "SNOW", "magnitude": 14.0, "unit": "INCH", "state": "MI",
+                                 "city": "Gaylord", "remark": ""}},
+                 {"properties": {"typetext": "FLASH FLOOD", "state": "TN", "city": "X", "remark": "Water rescue"}}]
+        s = nw.summarize_lsr(feats)
+        self.assertEqual(s["counts_by_type"]["SNOW"]["total"], 1)
+        self.assertIn("14.0", s["top_snow_totals"][0])
+        self.assertEqual(len(s["flood_reports"]), 1)
+
+    def test_outlook_summary(self):
+        t = ("...THERE IS A MODERATE RISK OF SEVERE THUNDERSTORMS ACROSS PARTS OF MS AND AL...\n\n"
+             "...SUMMARY...\nA tornado outbreak is likely\nthis afternoon.\n\n...MS...\n")
+        o = nw.outlook_summary(t)
+        self.assertEqual(o["risk_lines"], ["MODERATE"])
+        self.assertEqual(o["summary"], "A tornado outbreak is likely this afternoon.")
+
+    def test_hash_ignores_build_time(self):
+        a = {"built_at_ct": "x", "sources": {"a": 1}, "unavailable": []}
+        b = {"built_at_ct": "y", "sources": {"a": 1}, "unavailable": []}
+        self.assertEqual(nw.input_hash(a), nw.input_hash(b))
+
+    def test_clean_drops_bad_states_and_caps(self):
+        r = nw.clean({"situations": [{"states": ["ms", "Alabama", "AL"]}] * 9})
+        self.assertEqual(len(r["situations"]), 6)
+        self.assertEqual(r["situations"][0]["states"], ["MS", "AL"])
+
+
+if __name__ == "__main__":
+    unittest.main()

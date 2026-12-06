@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#081525">
 <meta name="description" content="Meyer StormLab — follow the atmosphere from early signals to the final storm verdict. An independent, data-driven weather observatory for Greater St. Louis.">
 <title>StormLab — The Atmosphere Has a Story</title>
-<link rel="stylesheet" href="./app.css?v=20">
+<link rel="stylesheet" href="./app.css?v=21">
 <script src="./changefeed.js?v=2" defer></script>
 <script src="./verification.js?v=1" defer></script>
 <script src="./event-watch.js?v=20" defer></script>
+<script src="./beyond.js?v=1" defer></script>
 <script src="./weather-scene.js?v=1" defer></script>
 <script src="./app.js?v=14" defer></script>
 </head>
@@ -61,6 +62,13 @@
     <div id="eventWatchList" class="event-watch-list" aria-live="polite"><div class="blank-state">Reading the published regional event catalog…</div></div>
     <p class="fine-print" id="eventWatchSource">Preliminary signals based on archived daily model guidance. Not NWS warnings or calibrated probabilities.</p>
     <p class="fine-print"><a href="https://github.com/mrgillus/meyer-stormlab/blob/main/EVENT_WATCH.md" target="_blank" rel="noopener noreferrer">How StormLab identifies and tracks weather signals ↗</a></p>
+  </section>
+  <section class="event-chronicle beyond" aria-labelledby="beyondTitle">
+    <div class="story-heading"><div><span class="eyebrow">BEYOND THE HORIZON</span><h2 id="beyondTitle">Elsewhere in America.</h2></div><span class="outline-tag" id="beyondStatus">Checking the national wire</span></div>
+    <p class="event-intro">Notable weather across the U.S., outside our area: tornado outbreaks, floods, snowstorms, ice, tropical systems, damaging wind, fire weather, and extreme heat or cold. Built every hour from published SPC, NWS, WPC and NHC products. The numbers are counted straight from those products; the StormLab System writes the words.</p>
+    <div id="beyondStats" class="beyond-stats"></div>
+    <div id="beyondList" class="beyond-list" aria-live="polite"><div class="blank-state">Reading the national wire…</div></div>
+    <p class="fine-print" id="beyondSource">Storm reports are preliminary: one tornado can produce several reports, and only NWS damage surveys confirm tornadoes and ratings. For warnings, use <a href="https://www.weather.gov/">weather.gov</a> and <a href="https://www.spc.noaa.gov/">SPC</a>.</p>
   </section>
   <section class="briefing-panel" id="visitBriefing" aria-labelledby="briefingTitle">
     <div class="briefing-head">
