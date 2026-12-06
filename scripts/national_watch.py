@@ -30,7 +30,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "national_watch"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 CT = ZoneInfo("America/Chicago")
 UA = "StormLab weather research (automated; github actions)"
 
@@ -38,6 +38,10 @@ SPC_REPORTS = "https://www.spc.noaa.gov/climo/reports/{day}_filtered.csv"
 LSR_URL = "https://mesonet.agron.iastate.edu/geojson/lsr.php?sts={sts}&ets={ets}"
 ALERTS_URL = "https://api.weather.gov/alerts/active?status=actual"
 PRODUCT_URL = "https://api.weather.gov/products/types/{code}"
+# Raw text products on the NWS FTP-over-HTTPS mirror (tried first; the API product index is the fallback).
+TGFTP = {"SWODY1": "ac/acus01.kwns.swo.dy1.txt", "SWODY2": "ac/acus02.kwns.swo.dy2.txt",
+         "SWODY3": "ac/acus03.kwns.swo.dy3.txt", "PMDSPD": "fx/fxus10.kwnh.pmd.spd.txt"}
+TGFTP_URL = "https://tgftp.nws.noaa.gov/data/raw/{path}"
 NHC_URL = "https://www.nhc.noaa.gov/CurrentStorms.json"
 
 DAMAGE_WORDS = re.compile(r"injur|fatal|killed|death|dead|destroy|leveled|collaps|debris|roof|"
@@ -51,6 +55,10 @@ HIGH_IMPACT_ALERTS = {
     "Extreme Heat Warning", "Extreme Cold Warning", "Wind Chill Warning", "Dust Storm Warning",
     "Snow Squall Warning", "Lake Effect Snow Warning", "Avalanche Warning", "Tsunami Warning",
 }
+# Storm-based warnings are one polygon per storm, so a count means something. Watches and zone-based
+# warnings (winter, wind, fire...) are issued in county/zone segments: report the states they cover, not counts.
+STORM_BASED = {"Tornado Warning", "Severe Thunderstorm Warning", "Flash Flood Warning", "Flash Flood Emergency",
+               "Extreme Wind Warning", "Snow Squall Warning", "Dust Storm Warning"}
 STATE_FIPS_OK = re.compile(r"^[A-Z]{2}$")
 
 
@@ -100,6 +108,17 @@ def summarize_spc(reports, day_label):
 
 # ---------- Local storm reports ----------
 
+ROUTINE_LSR = {"FOG", "DENSE FOG", "RAIN"}  # rain kept only at 2 in or more
+
+
+def num(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f == f else None
+
+
 def summarize_lsr(features):
     by_type = defaultdict(Counter)
     snow, gust, flood, damage, casualty = [], [], [], [], []
@@ -109,11 +128,15 @@ def summarize_lsr(features):
         st = (p.get("state") or "").strip()
         if not t:
             continue
-        by_type[t][st] += 1
         remark = (p.get("remark") or "").strip()
         where = f'{p.get("city") or ""}, {st}'.strip(", ")
-        mag = p.get("magnitude")
+        mag = num(p.get("magnitude"))
+        if mag is None:
+            mag = num(p.get("magf"))
         line = f'{t} {mag if mag not in (None, "") else ""}{(" " + p.get("unit")) if p.get("unit") and mag not in (None, "") else ""} {where}: {remark[:180]}'.replace("  ", " ")
+        if t in ROUTINE_LSR and not (t == "RAIN" and (mag or 0) >= 2):
+            continue
+        by_type[t][st] += 1
         if t in ("SNOW", "HEAVY SNOW", "BLIZZARD") and isinstance(mag, (int, float)):
             snow.append((mag, line))
         elif t in ("NON-TSTM WND GST", "TSTM WND GST", "MARINE TSTM WIND") and isinstance(mag, (int, float)):
@@ -162,18 +185,37 @@ def summarize_alerts(features):
                 "Flash Flood Emergency", "Extreme Wind Warning", "Hurricane Warning", "Storm Surge Warning"):
             tag = "EMERGENCY" if emergency else "PDS" if pds else threat.strip() or ev
             flagged.append(f'{ev} [{tag}] {", ".join(sts)}: {(p.get("headline") or "")[:200]}')
-    return {"counts": {ev: {"total": sum(c.values()), "by_state": dict(c.most_common(10))}
-                       for ev, c in sorted(counts.items(), key=lambda kv: -sum(kv[1].values()))},
+    storm = {ev: c for ev, c in counts.items() if ev in STORM_BASED}
+    area = {ev: c for ev, c in counts.items() if ev not in STORM_BASED}
+    return {"storm_based_warning_counts": {ev: {"total": sum(c.values()), "by_state": dict(c.most_common(10))}
+                                           for ev, c in sorted(storm.items(), key=lambda kv: -sum(kv[1].values()))},
+            "area_alerts_states_covered": {ev: sorted(c) for ev, c in sorted(area.items())},
             "flagged": flagged[:20]}
 
 
 # ---------- Products ----------
 
 def latest_product_text(code):
+    errors = []
+    if code in TGFTP:
+        try:
+            text = get(TGFTP_URL.format(path=TGFTP[code]))
+            if text.strip():
+                return None, text
+            errors.append("tgftp empty")
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"tgftp {type(e).__name__}")
+    try:
+        return api_product_text(code)
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError("; ".join(errors + [f"api {type(e).__name__}"]))
+
+
+def api_product_text(code):
     idx = json.loads(get(PRODUCT_URL.format(code=code)))
     items = idx.get("@graph") or []
     if not items:
-        return None, None
+        raise ValueError("no products listed")
     prod = json.loads(get(items[0]["@id"]))
     return prod.get("issuanceTime"), prod.get("productText") or ""
 
@@ -223,14 +265,13 @@ def build_digest(now=None):
     for code, label in (("SWODY1", "spc_day1"), ("SWODY2", "spc_day2"), ("SWODY3", "spc_day3")):
         try:
             issued, text = latest_product_text(code)
-            if text:
-                d["sources"][label] = {"issued": issued, **outlook_summary(text)}
+            d["sources"][label] = {"issued": issued, **outlook_summary(text)}
         except Exception as e:  # noqa: BLE001
             d["unavailable"].append(f"{code}: {type(e).__name__}")
 
     try:
         issued, text = latest_product_text("PMDSPD")
-        if text:
+        if True:
             d["sources"]["wpc_short_range"] = {"issued": issued, "excerpt": discussion_excerpt(text)}
     except Exception as e:  # noqa: BLE001
         d["unavailable"].append(f"WPC short-range discussion: {type(e).__name__}")
@@ -255,11 +296,15 @@ def stats(digest):
             out[f"reports_{day}"] = r["counts"]
     a = s.get("active_alerts")
     if a:
-        c = a["counts"]
-        out["warnings_now"] = {k: c[k]["total"] for k in (
-            "Tornado Warning", "Severe Thunderstorm Warning", "Flash Flood Warning", "Blizzard Warning",
-            "Winter Storm Warning", "Ice Storm Warning", "Hurricane Warning", "Red Flag Warning", "High Wind Warning")
-            if k in c}
+        c = a["storm_based_warning_counts"]
+        out["warnings_now"] = {k: c[k]["total"] for k in ("Tornado Warning", "Severe Thunderstorm Warning",
+                                                         "Flash Flood Warning") if k in c}
+        cov = a["area_alerts_states_covered"]
+        out["states_under"] = {name: len(set().union(*[set(cov.get(k, [])) for k in kinds]))
+                               for name, kinds in (("tornado_watch", ["Tornado Watch"]),
+                                                   ("winter", ["Blizzard Warning", "Winter Storm Warning", "Ice Storm Warning"]),
+                                                   ("wind", ["High Wind Warning", "Extreme Wind Warning"]),
+                                                   ("fire", ["Red Flag Warning"]))}
         out["flagged_now"] = len(a["flagged"])
     return out
 
@@ -276,7 +321,8 @@ You get a digest of published products: SPC preliminary storm reports, NWS local
 alerts, SPC outlooks, the WPC discussion and NHC storms. Use ONLY facts in the digest. Never invent counts,
 places, deaths, injuries, damage ratings or timing. Say "tornado reports", never "tornadoes confirmed":
 reports are preliminary and several can describe one tornado; EF ratings come only from NWS surveys and only
-if a remark in the digest states one. Times: convert Z (UTC) to US Central and say "CT".
+if a remark in the digest states one. Watches and zone-based warnings are given only as the states they
+cover: never count them ("tornado watches cover parts of MS and AL", not "ten watches"). Times: convert Z (UTC) to US Central and say "CT".
 
 Group what you see into situations (one system or hazard area each): ongoing (happening now), aftermath
 (finished in the last day, with impacts), or forecast (SPC/WPC/NHC point to it in the next 1-3 days). Include

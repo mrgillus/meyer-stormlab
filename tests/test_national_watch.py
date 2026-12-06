@@ -38,18 +38,26 @@ class ParseTests(unittest.TestCase):
             {"properties": {"event": "Special Weather Statement", "geocode": {"UGC": ["MOC189"]}}},
         ]
         a = nw.summarize_alerts(feats)
-        self.assertEqual(a["counts"]["Tornado Warning"]["by_state"], {"MS": 1, "AL": 1})
-        self.assertNotIn("Special Weather Statement", a["counts"])
+        self.assertEqual(a["storm_based_warning_counts"]["Tornado Warning"]["by_state"], {"MS": 1, "AL": 1})
+        self.assertNotIn("Special Weather Statement", a["area_alerts_states_covered"])
         self.assertIn("EMERGENCY", a["flagged"][0])
 
     def test_lsr_buckets(self):
-        feats = [{"properties": {"typetext": "SNOW", "magnitude": 14.0, "unit": "INCH", "state": "MI",
+        feats = [{"properties": {"typetext": "FOG", "state": "MO"}},
+                 {"properties": {"typetext": "SNOW", "magnitude": "14.0", "unit": "INCH", "state": "MI",
                                  "city": "Gaylord", "remark": ""}},
                  {"properties": {"typetext": "FLASH FLOOD", "state": "TN", "city": "X", "remark": "Water rescue"}}]
         s = nw.summarize_lsr(feats)
         self.assertEqual(s["counts_by_type"]["SNOW"]["total"], 1)
         self.assertIn("14.0", s["top_snow_totals"][0])
         self.assertEqual(len(s["flood_reports"]), 1)
+        self.assertNotIn("FOG", s["counts_by_type"])
+
+    def test_watches_are_states_not_counts(self):
+        f = lambda ugc: {"properties": {"event": "Tornado Watch", "geocode": {"UGC": ugc}}}
+        a = nw.summarize_alerts([f(["MSC001"]), f(["MSC003", "ALC005"])])
+        self.assertEqual(a["area_alerts_states_covered"]["Tornado Watch"], ["AL", "MS"])
+        self.assertNotIn("Tornado Watch", a["storm_based_warning_counts"])
 
     def test_outlook_summary(self):
         t = ("...THERE IS A MODERATE RISK OF SEVERE THUNDERSTORMS ACROSS PARTS OF MS AND AL...\n\n"
