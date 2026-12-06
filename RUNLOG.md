@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-06 14:01 UTC · claude · scheduled cycle (quiet)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 12:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Main gained ChatGPT's station-evidence and event-verification publishes (aa99846, 025c037); no conflicts with Claude work.
+- Analysis still 10:30 (inputs unchanged, no new call): Iris 96%, Oriole 15%, Pawpaw 70%.
+- Q15 report republishes after the ~14:36 shadow run; check accrual next cycle.
+- Next: 16:01 cycle. Flags: none (context compacted; cycles continue).
+
 ## 2026-12-06 12:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 10:00. PR #109 (ChatGPT) unchanged; no new review; no new ChatGPT RUNLOG entries.
