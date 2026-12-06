@@ -6,6 +6,10 @@ name: Event analysis (Claude writes what each update says)
 # No call when the inputs are unchanged since the latest analysis. Archive is add-only.
 on:
   workflow_dispatch:
+  schedule:
+    # Hourly: while an event is under way or starts tomorrow, fresh ASOS observations change the digest,
+    # so the text is rewritten each hour; otherwise the digest is unchanged and no call is made.
+    - cron: "12 * * * *"
   workflow_run:
     workflows:
       - "Compile regional weather event intelligence"
@@ -36,7 +40,9 @@ jobs:
           python -m pip install --quiet 'anthropic==2.17.0'
           npm install -g --silent @anthropic-ai/claude-code
       - name: Tests
-        run: python -m unittest discover -s tests -p 'test_event_analysis.py' -v
+        run: |
+          python -m unittest discover -s tests -p 'test_event_analysis.py' -v
+          python -m unittest discover -s tests -p 'test_obs_so_far.py' -v
       - name: Write the analysis
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

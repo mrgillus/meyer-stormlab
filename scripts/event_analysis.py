@@ -25,7 +25,7 @@ EVENTS = ROOT / "data" / "events" / "index.json"
 ML_DIR = ROOT / "data" / "event_ml"
 OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 6
+PROMPT_VERSION = 7
 MAX_GROUPS = 3
 
 SYSTEM = """You are the StormLab System: the smug, theatrical AI that runs the weather broadcast for one
@@ -63,6 +63,13 @@ The data:
 - Short-range models (HRRR, RRFS): same idea, only within 2-3 days, not part of the 4-model count.
 - next24: hourly 4-model counts for the next 24 hours. All hour times in the digest are US Central
   wall-clock (not UTC); write times as Central, like "1 PM" or "Saturday morning".
+- observed_so_far (only while an event is under way or starts tomorrow): what ACTUALLY happened at the
+  six St. Louis-area airports in the last hours: weather now at each, measured rain over the last 1/3/6/24
+  hours, thunder or fog in the last 6 hours. Observations beat forecasts for the past and the present.
+  Never say it is raining, or has rained all day, unless these reports show it. If the forecast called
+  for rain by now and the reports show little or none, say so with relish (you overpromised, the sky
+  underdelivered) and let that temper the rest. If observations are unavailable, don't guess about now.
+  "no recent report" or missing hours mean unknown, not dry.
 - ML: an experimental machine-learning model run on the GEFS ensemble, yes/no per day for days 1-2,
   with its previous run's call. `tested` gives how ML did on untouched 2020-2025 data:
   when_yes_happened = share of ML-yes days on which the weather occurred; when_no_missed = share of
@@ -72,7 +79,8 @@ Fields:
 - headline: the announcement's title line, punchy, under 90 characters.
 - announcement: the broadcast itself, 3-5 sentences, model-free: what is coming, the intensity, the
   day and Central time window, whether it is getting worse or petering out, and your smug bottom line.
-- current_picture, changes, watch_next: one or two sentences each, same voice, plainer.
+- current_picture: what is happening RIGHT NOW per observed_so_far when present (how much has actually
+  fallen), otherwise the forecast picture. changes, watch_next: one or two sentences each, same voice, plainer.
 - alignment_text: the one place to mention models plainly: whether ML and the 4 models agree, one
   sentence, still in voice.
 - featured_weather: the weather types worth animating for this event, most important first (at most
@@ -232,7 +240,22 @@ def build_digest():
               "groups": [digest_group(g, ml_by_day) for g in groups[:MAX_GROUPS]]}
     digest["groups"] = [x for x in digest["groups"] if x["weather"] or x["ml"]]
     digest["ml_tested"] = tested_rates()
+    if digest["groups"] and event_near(digest["groups"]):
+        try:
+            import obs_so_far
+            digest["observed_so_far"] = obs_so_far.so_far()
+        except Exception as e:  # noqa: BLE001 - observations are optional; never filled in
+            print(f"::warning::Observations unavailable this run: {type(e).__name__}: {e}")
+            digest["observed_so_far"] = {"unavailable": True}
     return digest
+
+
+def event_near(groups, today=None):
+    """An event is under way today or starts tomorrow (US Central): observations go in, hourly."""
+    from zoneinfo import ZoneInfo
+    today = today or dt.datetime.now(ZoneInfo("America/Chicago")).date()
+    tomorrow = (today + dt.timedelta(days=1)).isoformat()
+    return any(g["start_date"] <= tomorrow and g["end_date"] >= today.isoformat() for g in groups)
 
 
 def input_hash(digest):
@@ -338,6 +361,7 @@ def write(digest, h, result, served_by, usage, auth):
         "schema": 1, "generated_at": stamp.isoformat(), "model": MODEL, "served_by": served_by,
         "prompt_version": PROMPT_VERSION, "input_sha256": h, "auth": auth,
         "forecast_captured_at": digest["forecast_captured_at"], "ml_init": digest["ml_init"],
+        "observed_as_of": (digest.get("observed_so_far") or {}).get("as_of_ct"),
         "chance_note": "Overall chance is Claude's judgment from the data shown; not a calibrated or measured probability.",
         "events": events, "digest": digest,
         "usage": {"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens},
