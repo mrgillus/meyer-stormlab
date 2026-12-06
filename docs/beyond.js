@@ -15,8 +15,11 @@
     if(t) h+=stat(t.wind+t.hail,"Wind + hail reports today",`${t.wind} wind · ${t.hail} hail`);
     if(w["Tornado Warning"]!=null) h+=stat(w["Tornado Warning"],"Tornado warnings now","",w["Tornado Warning"]>0);
     if(w["Flash Flood Warning"]!=null) h+=stat(w["Flash Flood Warning"],"Flash flood warnings now","");
-    const winter=(w["Blizzard Warning"]||0)+(w["Winter Storm Warning"]||0)+(w["Ice Storm Warning"]||0);
-    if(winter) h+=stat(winter,"Winter warnings now","blizzard · winter storm · ice");
+    const su=st.states_under||{};
+    if(su.tornado_watch) h+=stat(su.tornado_watch,"States under tornado watch","",true);
+    if(su.winter) h+=stat(su.winter,"States with winter warnings","blizzard · winter storm · ice");
+    if(su.wind) h+=stat(su.wind,"States with wind warnings","");
+    if(su.fire) h+=stat(su.fire,"States with red flag warnings","");
     $("beyondStats").innerHTML=h;
     const sits=d.situations||[];
     const stale=(Date.now()-Date.parse(d.generated_at))>3*3600e3;
