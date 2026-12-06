@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T14:27:16.804568+00:00",
+ "generated_at": "2026-12-06T14:29:33.947298+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
- "prompt_version": 1,
- "input_sha256": "161a6bc7b61fdba30a63f2c82d0b398a603a14c90250fa6abb466a020e76ed0c",
+ "prompt_version": 2,
+ "input_sha256": "8788d591b3b8bd59362fa41a3ce9d3a640c29b206b329d0e6a5e11e1297e7835",
  "stats": {
   "reports_today": {
    "tornado": 1,
-   "wind": 1,
+   "wind": 2,
    "hail": 0
   },
   "reports_yesterday": {
@@ -19,45 +19,48 @@
   "warnings_now": {
    "Tornado Warning": 3,
    "Severe Thunderstorm Warning": 2,
-   "Flash Flood Warning": 9,
-   "Blizzard Warning": 1,
-   "Winter Storm Warning": 9,
-   "High Wind Warning": 7
+   "Flash Flood Warning": 9
+  },
+  "states_under": {
+   "tornado_watch": 5,
+   "winter": 4,
+   "wind": 6,
+   "fire": 0
   },
   "flagged_now": 0
  },
- "unavailable": [],
- "headline": "Tornado watches cover the Deep South while the Plains assess damage and the Rockies get snow",
+ "unavailable": [
+  "WPC short-range discussion: RuntimeError"
+ ],
+ "headline": "Deep South tornado warnings, Plains cleanup, Alaska gusts past 100 mph and mountain snow",
  "situations": [
   {
    "kind": "tornado",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Tornado watches and warnings across the Deep South",
+   "title": "Tornado warnings in Mississippi under a wide watch area",
    "states": [
     "MS",
-    "LA",
     "AL",
     "AR",
+    "LA",
     "TX"
    ],
-   "summary": "Ten tornado watches are in effect across LA, MS, AL, AR and TX, and three tornado warnings plus two severe thunderstorm warnings are active in Mississippi. At 7:15 AM CT there was a report of mobile home damage on Union Church Road, 4 NW of Tomnolen in Webster County, MS. It's listed as a possible tornado. So far today SPC has one tornado report and one wind report, both in Mississippi. Kindly take the warnings more seriously than your group chat does.",
-   "next": ""
+   "summary": "Tornado watches cover parts of AL, AR, LA, MS and TX, and three tornado warnings and two severe thunderstorm warnings are active in Mississippi. Today's first tornado report came in around 7:15 AM CT from 4 NW Tomnolen in Webster County, MS, with mobile home damage on Union Church Road; it is listed as a possible tornado. Wind damage reports have also come in from MS and LA. SPC has an Enhanced risk from the Southeast north into the Ohio Valley and east into the southern and central Appalachians, with damaging wind, a few tornadoes and hail possible.",
+   "next": "The threat weakens to a Marginal risk Monday for southern Georgia into eastern South Carolina, and SPC expects no thunderstorms in the continental US on Tuesday."
   },
   {
    "kind": "severe",
    "status": "aftermath",
    "tone": "normal",
-   "title": "Southern Plains tornado reports and giant hail on Saturday",
+   "title": "Southern Plains count tornado reports and 4-inch hail",
    "states": [
     "OK",
     "TX",
     "AR",
-    "MO",
-    "LA",
-    "MS"
+    "MO"
    ],
-   "summary": "Saturday brought 10 tornado reports (OK 5, TX 3, AR 2), 21 wind reports and 31 hail reports. Emergency management reported a home destroyed 5 miles north of Sulphur, OK, from a tornado that formed between Davis and Sulphur around 6:25 PM CT. Around 9:52 PM CT near Toltec Mounds in Lonoke County, AR, a garage roof came off, a house lost its windows and an outbuilding was destroyed. Hail reached 4.00 inches in Ravia, OK, and 3.50 inches near The Village, OK. That's grapefruit-sized ice, for anyone keeping track.",
+   "summary": "Saturday brought 10 tornado reports (OK 5, TX 3, AR 2), 31 hail reports and 21 wind reports. Near Davis, OK, a tornado formed around 6:25 PM CT, and emergency managers reported a home destroyed 5 miles north of Sulphur. In Lonoke County, AR, a garage roof was blown off and an outbuilding was destroyed. The hail was the real showoff: 4.00 inches at Ravia, OK, 3.50 inches near The Village, OK, and 2.50 inches at Muenster, TX.",
    "next": ""
   },
   {
@@ -67,31 +70,42 @@
    "title": "Flash flooding from Oklahoma City to the Mid-South",
    "states": [
     "OK",
-    "MO",
     "MS",
+    "MO",
     "TN",
     "LA",
     "IL",
     "KY"
    ],
-   "summary": "Nine flash flood warnings are active across MS, MO, TN, LA, IL and KY, and streets were flooding in Scott City, MO. In the Oklahoma City area, firefighters rescued people from a stranded vehicle in The Village. In Edmond, knee- to waist-deep water sent up to 3 inches into a home, and vehicles were stranded in Edmond and Warr Acres. As ever, the water is deeper than your confidence.",
+   "summary": "In the Oklahoma City area, firefighters made a high water rescue from a stranded vehicle in The Village, and in Edmond, knee- to waist-deep water sent up to 3 inches of water into a home. Vehicles were also stranded in Edmond and Warr Acres, and streets flooded in Scott City, MO. Nine flash flood warnings are active now: MS 3, MO 2, and one each in TN, LA, IL and KY.",
    "next": ""
   },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Snow piles up across the Rockies and Great Basin",
+   "title": "Rockies and Great Basin snow tops two feet",
    "states": [
-    "CO",
-    "WY",
-    "NE",
     "NV",
+    "CO",
     "MT",
+    "WY",
     "NM",
-    "ID"
+    "ID",
+    "NE"
    ],
-   "summary": "Nine winter storm warnings are up in CO, WY and NE. Spotters filed 219 snow reports in 36 hours, led by Colorado (68), Nevada (45) and Montana (32), with more from WY, NM and ID. The digest has no snow totals, so we can only say there's a lot of it. Ski resorts are thrilled. Commuters, less so.",
+   "summary": "219 snow reports have come in over 36 hours, led by CO with 68 and NV with 45. The Nevada SNOTEL sites took the top spots: 25 inches at Corral Canyon and 24 inches at Lewis Peak, Green Mountain and Ward Mountain. Winter storm warnings remain in effect for parts of CO, NE and WY.",
+   "next": ""
+  },
+  {
+   "kind": "wind",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Alaska gusts hit 106 mph as a blizzard warning flies",
+   "states": [
+    "AK"
+   ],
+   "summary": "An observing site 2 E of Metlakatla, AK, recorded a 106 mph gust, and nearby stations reported 80 to 92 mph. A blizzard warning is also in effect for part of Alaska, in case the wind alone wasn't enough.",
    "next": ""
   },
   {
@@ -100,37 +114,26 @@
    "tone": "normal",
    "title": "High wind warnings from New Mexico to New York",
    "states": [
-    "NM",
     "TX",
+    "NM",
     "OK",
     "TN",
     "PA",
     "NY"
    ],
-   "summary": "Seven high wind warnings are active in NY, PA, TN, OK, TX and NM. Texas filed 23 non-thunderstorm wind gust reports in the past 36 hours, and there was one non-thunderstorm wind damage report there too. Secure your patio furniture, or say goodbye to it.",
-   "next": ""
-  },
-  {
-   "kind": "other",
-   "status": "aftermath",
-   "tone": "normal",
-   "title": "Maine gets a soggy, slushy mix",
-   "states": [
-    "ME"
-   ],
-   "summary": "Maine filed 98 rain reports, 22 snow reports, a freezing rain report and one non-thunderstorm wind damage report in the past 36 hours. No amounts were given. The precipitation simply came in every available format.",
+   "summary": "High wind warnings cover parts of NM, TX, OK, TN, PA and NY. West Texas has led the gust reports, with 79 mph near Matador, a 74 mph thunderstorm gust near Goree, 72 mph at Ralls and 68 mph at Lubbock's airport.",
    "next": ""
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Sun Dec 6 8:26 AM CT",
+  "built_at_ct": "Sun Dec 6 8:29 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 1,
-     "wind": 1,
+     "wind": 2,
      "hail": 0
     },
     "by_state": {
@@ -138,7 +141,8 @@
       "MS": 1
      },
      "wind": {
-      "MS": 1
+      "MS": 1,
+      "LA": 1
      },
      "hail": {}
     },
@@ -205,14 +209,6 @@
        "MN": 6
       }
      },
-     "RAIN": {
-      "total": 100,
-      "by_state": {
-       "ME": 98,
-       "FL": 1,
-       "MO": 1
-      }
-     },
      "HAIL": {
       "total": 53,
       "by_state": {
@@ -229,15 +225,6 @@
        "AK": 15,
        "NM": 3,
        "CO": 2
-      }
-     },
-     "FOG": {
-      "total": 35,
-      "by_state": {
-       "KS": 20,
-       "CO": 9,
-       "AZ": 4,
-       "NE": 2
       }
      },
      "TSTM WND DMG": {
@@ -282,6 +269,12 @@
        "TX": 1
       }
      },
+     "RAIN": {
+      "total": 1,
+      "by_state": {
+       "FL": 1
+      }
+     },
      "LIGHTNING": {
       "total": 1,
       "by_state": {
@@ -295,8 +288,30 @@
       }
      }
     },
-    "top_snow_totals": [],
-    "top_gusts": [],
+    "top_snow_totals": [
+     "SNOW 25.0 Inch Corral Canyon Snotel, NV: Corral Canyon SNOTEL (COLN2). Elevation 8444 feet.",
+     "SNOW 24.0 Inch Lewis Peak Snotel, NV: Lewis Peak SNOTEL (LWPN2). Elevation 7357 feet.",
+     "SNOW 24.0 Inch Green Mountain Snotel, NV: Green Mountain SNOTEL (GRMN2). Elevation 8184 feet.",
+     "SNOW 24.0 Inch Ward Mountain Snotel, NV: Ward Mountain SNOTEL (WDMN2). Elevation 9152 feet.",
+     "SNOW 23.0 Inch Diamond Peak Snotel, NV: Diamond Peak SNOTEL (DPKN2). Elevation 8016 feet.",
+     "SNOW 23.0 Inch Dorsey Basin Snotel, NV: Dorsey Basin SNOTEL (DRBN2). Elevation 7902 feet.",
+     "SNOW 22.0 Inch Tent Mountain Lower Sno, NV: Tent Mountain Lower SNOTEL (TMLN2). Elevation 7103 feet.",
+     "SNOW 22.0 Inch Big Creek Summit Snotel, NV: Big Creek Summit SNOTEL (BCSN2). Elevation 8684 feet.",
+     "SNOW 21.0 Inch Berry Creek Snotel, NV: Berry Creek SNOTEL (BRCN2). Elevation 9376 feet.",
+     "SNOW 20.0 Inch Defiance Mines Snotel, NV: Defiance Mines SNOTEL (DEFN2). Elevation 9304 feet."
+    ],
+    "top_gusts": [
+     "NON-TSTM WND GST 106.0 MPH 2 E Metlakatla, AK: Elevation: 865 feet Observation Site ID: G6670 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 92.0 MPH 2 E Metlakatla, AK: Elevation: 865 feet Observation Site ID: G6670 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 80.0 MPH 2 S Metlakatla, AK: Elevation: 530 feet Observation Site ID: G4906 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 80.0 MPH 3 E Metlakatla, AK: Elevation: 365 feet Observation Site ID: G5295 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 79.0 MPH 5 SW Matador, TX: Matador WTM.",
+     "TSTM WND GST 74.0 MPH 4 N Goree, TX: Observation Site ID: HFST2 Data Provider: Synoptic (WTEXAS)",
+     "NON-TSTM WND GST 72.0 MPH 1 SE Ralls, TX: Ralls WTM.",
+     "NON-TSTM WND GST 72.0 MPH 2 S Metlakatla, AK: Elevation: 530 feet Observation Site ID: G4906 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 70.0 MPH 3 NW Mcadoo, TX: McAdoo WTM.",
+     "NON-TSTM WND GST 68.0 MPH 1 NW Lubbock Int. Airpo, TX: "
+    ],
     "flood_reports": [
      "FLASH FLOOD The Village, OK: High water rescue. Fire department rescued occupants from a stranded vehicle.",
      "FLASH FLOOD 2 SE Scott City, MO: Streets and roads flooding in Scott City.",
@@ -315,33 +330,7 @@
     "casualty_reports": []
    },
    "active_alerts": {
-    "counts": {
-     "Flood Warning": {
-      "total": 13,
-      "by_state": {
-       "AZ": 7,
-       "FL": 5,
-       "MO": 1
-      }
-     },
-     "Tornado Watch": {
-      "total": 10,
-      "by_state": {
-       "LA": 3,
-       "MS": 3,
-       "AL": 2,
-       "AR": 1,
-       "TX": 1
-      }
-     },
-     "Winter Storm Warning": {
-      "total": 9,
-      "by_state": {
-       "CO": 4,
-       "WY": 3,
-       "NE": 2
-      }
-     },
+    "storm_based_warning_counts": {
      "Flash Flood Warning": {
       "total": 9,
       "by_state": {
@@ -351,17 +340,6 @@
        "LA": 1,
        "IL": 1,
        "KY": 1
-      }
-     },
-     "High Wind Warning": {
-      "total": 7,
-      "by_state": {
-       "NY": 2,
-       "NM": 1,
-       "OK": 1,
-       "TX": 1,
-       "TN": 1,
-       "PA": 1
       }
      },
      "Tornado Warning": {
@@ -375,18 +353,63 @@
       "by_state": {
        "MS": 2
       }
-     },
-     "Blizzard Warning": {
-      "total": 1,
-      "by_state": {
-       "AK": 1
-      }
      }
+    },
+    "area_alerts_states_covered": {
+     "Blizzard Warning": [
+      "AK"
+     ],
+     "Flood Warning": [
+      "AZ",
+      "FL",
+      "MO"
+     ],
+     "High Wind Warning": [
+      "NM",
+      "NY",
+      "OK",
+      "PA",
+      "TN",
+      "TX"
+     ],
+     "Tornado Watch": [
+      "AL",
+      "AR",
+      "LA",
+      "MS",
+      "TX"
+     ],
+     "Winter Storm Warning": [
+      "CO",
+      "NE",
+      "WY"
+     ]
     },
     "flagged": []
    },
+   "spc_day1": {
+    "issued": null,
+    "risk_lines": [
+     "ENHANCED"
+    ],
+    "summary": "Thunderstorms will develop over a broad area from the Southeast northward into the Ohio Valley and eastward into the southern and central Appalachians. Wind-damage, a few tornadoes and hail will be possible throughout this area."
+   },
+   "spc_day2": {
+    "issued": null,
+    "risk_lines": [
+     "MARGINAL"
+    ],
+    "summary": "Isolated severe thunderstorms may occur from southern Georgia into eastern South Carolina."
+   },
+   "spc_day3": {
+    "issued": null,
+    "risk_lines": [],
+    "summary": "Thunderstorms are not expected across the continental United States on Tuesday."
+   },
    "nhc_active": []
   },
-  "unavailable": []
+  "unavailable": [
+   "WPC short-range discussion: RuntimeError"
+  ]
  }
 }
