@@ -1,0 +1,287 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-06T19:39:52.397924+00:00",
+ "model": "claude-opus-5-5",
+ "served_by": "claude-opus-5-5",
+ "prompt_version": 2,
+ "input_sha256": "54aefc94c5364266a974abe080b918c3af5f54cead59bb80f9b91177e2543adb",
+ "stats": {
+  "reports_today": {
+   "tornado": 2,
+   "wind": 12,
+   "hail": 0
+  },
+  "reports_yesterday": {
+   "tornado": 10,
+   "wind": 33,
+   "hail": 31
+  },
+  "warnings_now": {
+   "Tornado Warning": 9,
+   "Severe Thunderstorm Warning": 10,
+   "Flash Flood Warning": 16
+  },
+  "states_under": {
+   "tornado_watch": 5,
+   "winter": 2,
+   "wind": 4,
+   "fire": 1
+  },
+  "flagged_now": 5
+ },
+ "unavailable": [
+  "Local storm reports: URLError",
+  "WPC short-range discussion: RuntimeError"
+ ],
+ "headline": "Deep South fights tornadoes and flash flood emergencies; Oklahoma counts storm damage",
+ "situations": [
+  {
+   "kind": "tornado",
+   "status": "ongoing",
+   "tone": "sober",
+   "title": "Tornado threat across the Deep South after an injury in Mississippi",
+   "states": [
+    "AL",
+    "MS",
+    "TN",
+    "GA",
+    "NC",
+    "LA"
+   ],
+   "summary": "There are 2 tornado reports from Mississippi today. One, near Tomnolen in Webster County at about 7:15 AM CT, damaged a mobile home on Union Church Road and injured one resident. Right now 9 tornado warnings are active (8 in Alabama, 1 in Mississippi), and tornado watches cover parts of AL, GA, MS, NC and TN. There have also been 12 damaging wind reports, mostly in Alabama, Louisiana and Tennessee.",
+   "next": "SPC has an Enhanced risk for tornadoes and damaging wind into this evening from the Tennessee Valley to the southern Appalachians, with severe storms possible in the Ohio Valley later this afternoon and tonight."
+  },
+  {
+   "kind": "flood",
+   "status": "ongoing",
+   "tone": "sober",
+   "title": "Flash flood emergencies in north Alabama and southern Tennessee",
+   "states": [
+    "AL",
+    "TN",
+    "MS"
+   ],
+   "summary": "NWS Huntsville has issued several Flash Flood Emergencies covering parts of north Alabama and southern Tennessee, the most recent running until 4:30 PM CT. In total, 16 flash flood warnings are active: 7 in Tennessee, 6 in Alabama and 3 in Mississippi. The Mississippi warnings carry a considerable-damage tag.",
+   "next": "The current emergency warnings expire between 2:00 and 4:30 PM CT, and more storms are expected over the same area into this evening."
+  },
+  {
+   "kind": "severe",
+   "status": "aftermath",
+   "tone": "normal",
+   "title": "Southern Plains add up tornado reports and 4-inch hail",
+   "states": [
+    "OK",
+    "TX",
+    "AR",
+    "MO",
+    "LA"
+   ],
+   "summary": "Yesterday's storms produced 10 tornado reports (5 in Oklahoma, 3 in Texas, 2 in Arkansas), 33 wind reports and 31 hail reports. Near Sulphur, OK, an emergency manager reported a home destroyed by a tornado that formed around 6:25 PM CT. In Lonoke County, AR, a garage lost its roof. Hail reached 4.00 inches in Ravia, OK, and 2.50 inches in Muenster, TX, which is a good way to rethink your car insurance.",
+   "next": ""
+  },
+  {
+   "kind": "winter",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Alaska stays under a blizzard warning",
+   "states": [
+    "AK"
+   ],
+   "summary": "A blizzard warning is still in effect for parts of Alaska. Alaskans will not be shocked to hear it.",
+   "next": ""
+  },
+  {
+   "kind": "winter",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Colorado keeps shoveling under a winter storm warning",
+   "states": [
+    "CO"
+   ],
+   "summary": "A winter storm warning remains in effect for parts of Colorado. The shovels stay out for now.",
+   "next": ""
+  },
+  {
+   "kind": "wind",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "High wind warnings scattered from New Mexico to New York",
+   "states": [
+    "NM",
+    "TN",
+    "PA",
+    "NY"
+   ],
+   "summary": "High wind warnings cover parts of New Mexico, Tennessee, Pennsylvania and New York. Hold onto your hats, and your patio furniture too.",
+   "next": ""
+  }
+ ],
+ "quiet_note": "Monday looks quieter: SPC has only a Marginal risk for isolated strong gusts from southern Georgia into eastern South Carolina, and no thunderstorms are expected anywhere in the lower 48 on Tuesday.",
+ "digest": {
+  "built_at_ct": "Sun Dec 6 1:38 PM CT",
+  "sources": {
+   "spc_reports_today": {
+    "convective_day": "today",
+    "counts": {
+     "tornado": 2,
+     "wind": 12,
+     "hail": 0
+    },
+    "by_state": {
+     "tornado": {
+      "MS": 2
+     },
+     "wind": {
+      "AL": 5,
+      "LA": 3,
+      "TN": 3,
+      "MS": 1
+     },
+     "hail": {}
+    },
+    "tornado_remarks": [
+     "1315Z 4 NW Tomnolen, Webster Co. MS: *** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured. (JAN)"
+    ],
+    "significant_wind_hail": [],
+    "casualty_remarks": [
+     "*** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured. (JAN)",
+     "Rapides parish Emergency Manager reports a tree fell onto a mobile home in Cheneyville. There were people inside at the time... but nobody was injured. Time estimated b (LCH)",
+     "Tree and live wires down on vehicle with occupant inside... but not injured at the intersection of Elk River Mills and Wallace Lane. (HUN)"
+    ]
+   },
+   "spc_reports_yesterday": {
+    "convective_day": "yesterday",
+    "counts": {
+     "tornado": 10,
+     "wind": 33,
+     "hail": 31
+    },
+    "by_state": {
+     "tornado": {
+      "OK": 5,
+      "TX": 3,
+      "AR": 2
+     },
+     "wind": {
+      "TX": 10,
+      "LA": 9,
+      "AR": 5,
+      "OK": 4,
+      "MO": 4,
+      "MS": 1
+     },
+     "hail": {
+      "OK": 21,
+      "MO": 5,
+      "TX": 3,
+      "MS": 2
+     }
+    },
+    "tornado_remarks": [
+     "0025Z 4 E Davis, Murray Co. OK: Tornado developed between Davis and Sulphur and moved northeast. EM reports home destroyed 5 miles north of Sulphur. Tornado likely continued northeast into SW Pontotoc (OUN)",
+     "0352Z 1 SW Toltec Mounds Stat, Lonoke Co. AR: Roof reported blown off garage. Windows were blown out of a nearby house... outbuilding destroyed. (LZK)"
+    ],
+    "significant_wind_hail": [
+     "250 2 N Wayne OK: Time estimated by radar. (OUN)",
+     "250 5 W Trousdale OK: Time estimated from radar. (OUN)",
+     "250 Muenster TX: Storm chaser reported 2.50 inch hail in Muenster. (FWD)",
+     "200 1 SE Seminole OK: (OUN)",
+     "400 Ravia OK: (OUN)",
+     "350 4 NE The Village OK: (OUN)",
+     "300 The Village OK: (OUN)"
+    ],
+    "casualty_remarks": []
+   },
+   "active_alerts": {
+    "storm_based_warning_counts": {
+     "Flash Flood Warning": {
+      "total": 16,
+      "by_state": {
+       "TN": 7,
+       "AL": 6,
+       "MS": 3
+      }
+     },
+     "Severe Thunderstorm Warning": {
+      "total": 10,
+      "by_state": {
+       "AL": 6,
+       "GA": 1,
+       "LA": 1,
+       "MS": 1,
+       "TN": 1
+      }
+     },
+     "Tornado Warning": {
+      "total": 9,
+      "by_state": {
+       "AL": 8,
+       "MS": 1
+      }
+     }
+    },
+    "area_alerts_states_covered": {
+     "Blizzard Warning": [
+      "AK"
+     ],
+     "Flood Warning": [
+      "AZ",
+      "FL",
+      "MO",
+      "MS"
+     ],
+     "High Wind Warning": [
+      "NM",
+      "NY",
+      "PA",
+      "TN"
+     ],
+     "Red Flag Warning": [
+      "HI"
+     ],
+     "Tornado Watch": [
+      "AL",
+      "GA",
+      "MS",
+      "NC",
+      "TN"
+     ],
+     "Winter Storm Warning": [
+      "CO"
+     ]
+    },
+    "flagged": [
+     "Flash Flood Warning [EMERGENCY] AL: Flash Flood Warning issued December 6 at 12:51PM CST until December 6 at 4:30PM CST by NWS Huntsville AL",
+     "Flash Flood Warning [CONSIDERABLE] MS: Flash Flood Warning issued December 6 at 12:25PM CST until December 6 at 3:00PM CST by NWS Jackson MS",
+     "Flash Flood Warning [EMERGENCY] AL, TN: Flash Flood Warning issued December 6 at 12:08PM CST until December 6 at 2:00PM CST by NWS Huntsville AL",
+     "Flash Flood Warning [EMERGENCY] AL: Flash Flood Warning issued December 6 at 11:56AM CST until December 6 at 2:00PM CST by NWS Huntsville AL",
+     "Flash Flood Warning [CONSIDERABLE] MS: Flash Flood Warning issued December 6 at 11:17AM CST until December 6 at 3:00PM CST by NWS Memphis TN"
+    ]
+   },
+   "spc_day1": {
+    "issued": null,
+    "risk_lines": [
+     "ENHANCED"
+    ],
+    "summary": "Thunderstorms capable of tornadoes and wind damage are expected into this evening mainly across parts of the Tennessee Valley to southern Appalachians. Severe storms will also be possible later this afternoon and tonight across the Ohio Valley."
+   },
+   "spc_day2": {
+    "issued": null,
+    "risk_lines": [
+     "MARGINAL"
+    ],
+    "summary": "Isolated severe thunderstorms producing strong gusts may occur from southern Georgia into eastern South Carolina."
+   },
+   "spc_day3": {
+    "issued": null,
+    "risk_lines": [],
+    "summary": "Thunderstorms are not expected across the continental United States on Tuesday."
+   },
+   "nhc_active": []
+  },
+  "unavailable": [
+   "Local storm reports: URLError",
+   "WPC short-range discussion: RuntimeError"
+  ]
+ }
+}
