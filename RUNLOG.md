@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-06 18:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate-limit status not reported this cycle, so light cycle (checks only, no new work). Overage off.
+- No failed runs since 16:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- National board 17:30: 21 flash flood warnings, 5 tornado warnings, 6 flagged alerts; tornado watches in 6 states. WPC discussion still unavailable (listed).
+- Analysis 17:51, checked against 11:50 AM CT airport reports: Iris 98% ("morning drizzle skipped", main rain 1-10 PM CT), Oriole up to 33%, Pawpaw 70%. Hourly rewrites working.
+- Next: 20:01 cycle; WPC discussion source.
+- Flags: usage status not reported.
+
 ## 2026-12-06 16:01 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 14:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
