@@ -240,7 +240,7 @@ def build_digest():
               "groups": [digest_group(g, ml_by_day) for g in groups[:MAX_GROUPS]]}
     digest["groups"] = [x for x in digest["groups"] if x["weather"] or x["ml"]]
     digest["ml_tested"] = tested_rates()
-    if digest["groups"] and event_near(digest["groups"]):
+    if digest["groups"] and event_near(digest["groups"]) and not os.environ.get("OBS_OFFLINE"):
         try:
             import obs_so_far
             digest["observed_so_far"] = obs_so_far.so_far()

@@ -27,7 +27,7 @@ jobs:
   analyze:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +40,8 @@ jobs:
           python -m pip install --quiet 'anthropic==2.17.0'
           npm install -g --silent @anthropic-ai/claude-code
       - name: Tests
+        env:
+          OBS_OFFLINE: "1"
         run: |
           python -m unittest discover -s tests -p 'test_event_analysis.py' -v
           python -m unittest discover -s tests -p 'test_obs_so_far.py' -v

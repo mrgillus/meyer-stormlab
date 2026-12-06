@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-06 22:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Flag found and fixed: since about 19:40 UTC the Iowa Mesonet times out from GitHub runners (observations and national LSRs). PR #139's retries stacked long timeouts, so the 20:10, 20:52 and 21:51 analysis runs hit the 10-minute job limit and were cancelled (last analysis 20:01, without observations). This PR: observation and national fetches fail fast (25 s, 2 tries), the analysis test step no longer touches the network (OBS_OFFLINE), job limit 15 min. While the Mesonet is down the text runs on forecasts only and says nothing about "now".
+- National 21:35: 5 tornado reports and 31 wind reports today; 4 tornado warnings, 17 flash flood warnings.
+- Next: 00:01 cycle; if the Mesonet stays down, add an NWS API observation fallback (needs a design for routine vs special reports first).
+- Flags: Mesonet outage (external); 3 cancelled analysis runs (fixed here).
+
 ## 2026-12-06 20:01 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 18:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.

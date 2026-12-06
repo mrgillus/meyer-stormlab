@@ -15,6 +15,7 @@ These are observations; they never alter forecast counts, scores or archives.
 """
 import datetime as dt
 import re
+import urllib.request
 from zoneinfo import ZoneInfo
 
 import asos_observed as A
@@ -83,12 +84,19 @@ def summarize(rows, now):
     return {"as_of_ct": ct(now), "source": "ASOS METAR via Iowa Environmental Mesonet", "stations": out}
 
 
+def quick_get(url, timeout=25):
+    """Fail fast: the analysis job must finish even when the source is down (2026-12-06 outage)."""
+    req = urllib.request.Request(url, headers={"User-Agent": L.AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
 def fetch(now):
     rows = []
     start, end = (now - dt.timedelta(days=2)).date(), (now + dt.timedelta(days=1)).date()
     for kind, rt in L.KINDS.items():
         url = L.request_url(start, end, rt)
-        rows += L.parse_rows(net_retry.retry(lambda: L.get(url, tries=3)), kind)
+        rows += L.parse_rows(net_retry.retry(lambda: quick_get(url), tries=2, waits=(5,)), kind)
     return rows
 
 

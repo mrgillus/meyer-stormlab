@@ -64,12 +64,12 @@ STORM_BASED = {"Tornado Warning", "Severe Thunderstorm Warning", "Flash Flood Wa
 STATE_FIPS_OK = re.compile(r"^[A-Z]{2}$")
 
 
-def get(url, timeout=40):
+def get(url, timeout=25):
     def once():
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read().decode("utf-8", "replace")
-    return net_retry.retry(once)
+    return net_retry.retry(once, tries=2, waits=(5,))
 
 
 def ct_text(ts):
