@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-06 00:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate-limit status not reported, so light cycle (checks only); overage off. No failed runs since 22:00. PR #109 (ChatGPT) unchanged; no new review.
+- Analysis 22:21: Iris 97% (drizzle now, rain tonight, downpour around 2 AM CT, thunder possible Sunday); Oriole 12%; Pawpaw up to 55% (drizzly Dec 12-15, more models joining).
+- Next: 02:01 cycle; Q15 accrual.
+- Flags: usage not reported (light cycle); session context about 85% of the compaction threshold.
+
 ## 2026-12-05 22:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 20:00. PR #109 (ChatGPT) unchanged; no new review; no new ChatGPT RUNLOG entries.
