@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-06 16:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 14:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Owner requests shipped between cycles: D9 "Beyond the Horizon" national weather board, hourly (PR #134, #135); D10 local event text checks hourly ASOS observations, rewrites hourly during events, shows its age (PR #136).
+- Both running hourly and green. National board 15:31: 7 tornado warnings, 12 flash flood warnings, 3 flagged (flash flood emergencies); WPC discussion still unavailable (listed openly). Analysis 15:52, checked against 9:50 AM CT airport reports: Iris 99% (overnight 0.3-0.9 in fell; round two from 1 PM CT), Oriole 12%, Pawpaw 70%.
+- Q15: report now at 2 scored days per mode.
+- Next: 18:01 cycle; find a working source for the WPC short-range discussion.
+- Flags: AI calls now up to about two per hour while weather is active (subscription); watch the 5-hour limit.
+
 ## 2026-12-06 14:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 12:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
