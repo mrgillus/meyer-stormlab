@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-06 20:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 18:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Found: the 19:59/20:01 analysis runs and the 19:39 national board could not reach the Iowa Mesonet ("Network is unreachable"; worked earlier today). Both degraded honestly (observations marked unavailable, no "now" claim; LSRs listed unavailable).
+- Fix (this PR): `scripts/net_retry.py` retries flaky fetches, IPv4-only from the second try; used by the observation reader and the national board. 3 tests.
+- Analysis 20:01: Iris 95% (rain 1-10 PM CT, storms possible), Oriole 35%, Pawpaw 70%. National 19:39: 9 tornado warnings, 16 flash flood warnings, 5 flagged.
+- Next: 22:01 cycle; confirm observations return; WPC discussion source.
+- Flags: none.
+
 ## 2026-12-06 18:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported this cycle, so light cycle (checks only, no new work). Overage off.

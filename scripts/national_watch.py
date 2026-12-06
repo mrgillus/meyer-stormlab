@@ -23,6 +23,8 @@ import re
 import subprocess
 import sys
 import urllib.request
+
+import net_retry
 from collections import Counter, defaultdict
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -63,9 +65,11 @@ STATE_FIPS_OK = re.compile(r"^[A-Z]{2}$")
 
 
 def get(url, timeout=40):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+    def once():
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode("utf-8", "replace")
+    return net_retry.retry(once)
 
 
 def ct_text(ts):
