@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 import asos_observed as A
 import asos_live as L
+import net_retry
 
 CT = ZoneInfo("America/Chicago")
 STATIONS = ("KSTL", "KSUS", "KBLV", "KSET", "KALN", "KCPS")
@@ -86,7 +87,8 @@ def fetch(now):
     rows = []
     start, end = (now - dt.timedelta(days=2)).date(), (now + dt.timedelta(days=1)).date()
     for kind, rt in L.KINDS.items():
-        rows += L.parse_rows(L.get(L.request_url(start, end, rt), tries=3), kind)
+        url = L.request_url(start, end, rt)
+        rows += L.parse_rows(net_retry.retry(lambda: L.get(url, tries=3)), kind)
     return rows
 
 
