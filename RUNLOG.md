@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-07 12:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 10:00 (one Pages deploy cancelled, superseded). asos-live ran 10:51 (success). PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Investigated "Pawpaw became Avocet": at 22:24 UTC Dec 6 the forecast merged most of Pawpaw (Dec 12-14) with Avocet (Dec 15-17) into one Dec 13-17 group; it shared 7 modes with Avocet and 6 with Pawpaw, so it kept Avocet under the most-shared-modes rule (owner 2026-12-04). A one-day leftover (warm night Dec 12 + drizzle) kept the Pawpaw name until it rejoined at 10:48 Dec 7, and Pawpaw retired. Working as designed; no change. Correction: "Pawpaw 45%" in my reports since 22:24 Dec 6 described that leftover, not the main event.
+- Analysis 11:20 (5:19 AM CT obs): Iris 99% (done), Oriole up to 65% (Thursday drizzle), Avocet 70% (Saturday drizzle into Sunday). New on the horizon: Clover (light snow Dec 16-17), Bobwhite (wind/cold Dec 18-20).
+- Q15: still 2 scored days (fog and drizzle have 2 event days each); the next shadow run adds Dec 5.
+- Next: 14:01 cycle.
+- Flags: none.
+
 ## 2026-12-07 10:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported, so light cycle (checks only). Overage off. No failed or cancelled runs since 08:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
