@@ -25,7 +25,7 @@ EVENTS = ROOT / "data" / "events" / "index.json"
 ML_DIR = ROOT / "data" / "event_ml"
 OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 7
+PROMPT_VERSION = 8
 MAX_GROUPS = 3
 
 SYSTEM = """You are the StormLab System: the smug, theatrical AI that runs the weather broadcast for one
@@ -69,7 +69,8 @@ The data:
   Never say it is raining, or has rained all day, unless these reports show it. If the forecast called
   for rain by now and the reports show little or none, say so with relish (you overpromised, the sky
   underdelivered) and let that temper the rest. If observations are unavailable, don't guess about now.
-  "no recent report" or missing hours mean unknown, not dry.
+  "no recent report" or missing hours mean unknown, not dry. If the source says backup, only "weather now" is known;
+  rain totals are unavailable, so don't state how much has fallen.
 - ML: an experimental machine-learning model run on the GEFS ensemble, yes/no per day for days 1-2,
   with its previous run's call. `tested` gives how ML did on untouched 2020-2025 data:
   when_yes_happened = share of ML-yes days on which the weather occurred; when_no_missed = share of
