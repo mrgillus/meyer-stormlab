@@ -34,6 +34,16 @@ class SoFarTests(unittest.TestCase):
         self.assertEqual(s["rain"]["last_1h"], "unavailable (sensor flag)")
         self.assertTrue(s["thunder_last_6h"])
 
+    def test_backup_weather_now_only(self):
+        latest = {"KSTL": ("2026-12-06T17:51:00+00:00", "KSTL 061751Z 18010KT 5SM -RA BR OVC010 10/09 A2990 RMK AO2 P0004"),
+                  "KSUS": ("2026-12-06T12:00:00+00:00", "KSUS 061200Z 00000KT 10SM CLR 05/01 A3000")}
+        b = O.backup_summary(latest, NOW)
+        self.assertEqual(b["stations"]["KSTL"]["weather_now"], "-RA BR")
+        self.assertEqual(b["stations"]["KSTL"]["rain"]["last_1h"], "unavailable (backup source)")
+        self.assertEqual(b["stations"]["KSUS"]["weather_now"], "no recent report")  # older than 2 h
+        self.assertEqual(b["stations"]["KCPS"]["weather_now"], "no recent report")
+        self.assertIn("backup", b["source"])
+
     def test_event_near(self):
         d = dt.date(2026, 12, 6)
         self.assertTrue(ea.event_near([{"start_date": "2026-12-07", "end_date": "2026-12-08"}], d))

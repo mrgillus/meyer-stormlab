@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-07 02:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 00:00 (one Pages deploy cancelled, superseded). PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Unit: NWS API backup for the observation block (design in `obs_so_far.py`, written before any backup output). When the Mesonet fails, each airport's latest NWS report gives "weather now" only; rain totals are marked unavailable rather than inferred (the feed doesn't mark routine vs special reports, and guessing from minutes would assume station clocks). Prompt v8 tells the writer not to state amounts from the backup. 1 new test.
+- Analysis 01:15 (7:14 PM CT obs): Iris 99% (rain ending about 9 PM CT), Oriole 45%, Pawpaw 45%. National 00:31: 10 tornado reports and 44 wind reports today; flash flood emergencies in the Southeast.
+- Next: 04:01 cycle; WPC discussion source.
+- Flags: none (the national board's scheduled runs land about 40 min late; GitHub schedule delay, all succeed).
+
 ## 2026-12-07 00:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported, so light cycle (checks only). Overage off. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
