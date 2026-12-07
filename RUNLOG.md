@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-07 18:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 16:00 (one Pages deploy cancelled, superseded). PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Shipped between cycles at the owner's request: Bluesky list grown to 13 accounts plus a weather-only post filter (PR #151). First run: all 13 resolve, 11 weather posts. One post (WeatherMatrix) reports 156 tornado warnings (6 PDS) and 213 severe thunderstorm warnings in 24 h on Dec 6: the board's active-warning snapshot and slow SPC reports undercounted the outbreak. Offered the owner a "warnings issued in the last 24 h" count; awaiting a reply.
+- Iris has left the analysis (no event today or tomorrow), so hourly observation rewrites have stopped. Analysis 16:39: Oriole 55%, Avocet 78% (weekend drizzle, Sunday may turn to rain), new Clover 25% (flakes Dec 16).
+- Next: 20:01 cycle.
+- Flags: session context near the compaction threshold (cycles continue after it).
+
 ## 2026-12-07 16:01 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 14:00 (one Pages deploy cancelled, superseded). PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
