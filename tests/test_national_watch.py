@@ -89,6 +89,14 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(posts[0]["url"], "https://bsky.app/profile/wxliz.bsky.social/post/abc")
         self.assertIn("CT", posts[0]["time_ct"])
 
+    def test_weather_filter(self):
+        self.assertTrue(nw.is_weather("Supercells firing in MS"))
+        self.assertTrue(nw.is_weather("snow globe conditions this morning #cowx"))
+        self.assertTrue(nw.is_weather("Tornado warning for Tupelo"))
+        self.assertFalse(nw.is_weather("Just decorated our tree, with Christmas colors."))
+        self.assertFalse(nw.is_weather("Great game last night!"))
+        self.assertFalse(nw.is_weather("Front row seats, watch this"))
+
     def test_hash_ignores_build_time(self):
         a = {"built_at_ct": "x", "sources": {"a": 1}, "unavailable": []}
         b = {"built_at_ct": "y", "sources": {"a": 1}, "unavailable": []}

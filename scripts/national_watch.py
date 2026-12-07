@@ -286,6 +286,18 @@ BSKY_CONFIG = ROOT / "config" / "bluesky_meteorologists.json"
 BSKY_HOURS = 24
 BSKY_PER_AUTHOR = 6
 BSKY_TOTAL = 30
+# Weather-only (owner 2026-12-07): a post is kept only if it mentions weather. Hashtags like #mowx/#stlwx count.
+WEATHER_WORDS = re.compile(
+    r"\b(weather|wx|forecast\w*|radar|storms?|thunder\w*|tornad\w*|supercell\w*|hail|wind\w*|gusts?|derecho|"
+    r"rain\w*|flood\w*|flash flood|drizzle|showers?|snow\w*|blizzard|sleet|freezing|ice|icy|frost|fog|cold front|"
+    r"warm front|low pressure|jet stream|cape|shear|dew ?points?|humid\w*|heat\w*|cold|temps?|temperatures?|"
+    r"degrees?|hurricane|tropical|cyclone|wildfire|fire weather|red flag|drought|smoke|outlook|"
+    r"warnings?|spc|nws|wpc|nhc|hrrr|gfs|ecmwf|euro model|ensemble\w*|precip\w*|inches|mph|"
+    r"lightning|severe|squall|nor'?easter|atmospher\w*|climate)\b|#\w*wx\b", re.I)
+
+
+def is_weather(text):
+    return bool(WEATHER_WORDS.search(text))
 
 
 def bsky_posts(feed, handle, now):
@@ -299,7 +311,7 @@ def bsky_posts(feed, handle, now):
         rec = post.get("record") or {}
         text = " ".join((rec.get("text") or "").split())
         ts = rec.get("createdAt") or post.get("indexedAt")
-        if not text or not ts or author.get("handle") != handle:
+        if not text or not ts or author.get("handle") != handle or not is_weather(text):
             continue
         try:
             t = dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
