@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-07 08:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed or cancelled runs since 06:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- National board now complete: the 06:04 and 07:01 boards list no unavailable sources (WPC discussion read from WPC's page, PR #144).
+- Queue: Q11 (heavy-snow untouched test) left unclaimed on purpose: it needs the frozen dual-output model, which is what ChatGPT's PR #109 (durable snowfall freeze) sets up; claiming now would overlap. Revisit once #109 lands. No other unit this cycle.
+- Analysis 06:19 (12:19 AM CT obs): Iris 99%, finished; Oriole 50%; Pawpaw 45%. National 07:01: tornado watches all expired; 10 tornado reports and 102 wind reports for Sunday's convective day, one injury reported; NC flash flood warnings persist.
+- Next: 10:01 cycle; asos-live (~10:31).
+- Flags: none.
+
 ## 2026-12-07 06:01 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 04:00 (one Pages deploy cancelled, superseded). PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
