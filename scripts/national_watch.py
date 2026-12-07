@@ -224,6 +224,43 @@ def api_product_text(code):
     return prod.get("issuanceTime"), prod.get("productText") or ""
 
 
+WPC_PAGE = "https://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdspd"
+WPC_TGFTP = ("fx/fxus01.kwnh.pmd.spd.txt", "fx/fxus10.kwnh.pmd.spd.txt")
+
+
+def pre_block(html):
+    m = re.search(r"<pre[^>]*>(.*?)</pre>", html, re.S | re.I)
+    if not m:
+        return None
+    text = re.sub(r"<[^>]+>", "", m.group(1))
+    return text.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+
+
+def wpc_short_range_text():
+    """WPC Short Range Forecast Discussion: WPC's own page first, then raw-text mirrors, then the API.
+    Each failure is named so the board says which routes were tried."""
+    errors = []
+    try:
+        t = pre_block(get(WPC_PAGE))
+        if t and len(t.strip()) > 200:
+            return t, "wpc page"
+        errors.append("wpc page: no text")
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"wpc page: {type(e).__name__}")
+    for path in WPC_TGFTP:
+        try:
+            t = get(TGFTP_URL.format(path=path))
+            if t.strip():
+                return t, "tgftp"
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{path.split('/')[1]}: {type(e).__name__}")
+    try:
+        return api_product_text("PMDSPD")[1], "api"
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"api: {type(e).__name__}")
+    raise RuntimeError("; ".join(errors))
+
+
 def outlook_summary(text):
     t = re.sub(r"\r", "", text)
     risk = re.findall(r"\.\.\.\s*THERE IS (?:AN?|A) ([A-Z ]+?) RISK OF SEVERE THUNDERSTORMS[^.]*?\.\.\.", t)
@@ -274,11 +311,10 @@ def build_digest(now=None):
             d["unavailable"].append(f"{code}: {type(e).__name__}")
 
     try:
-        issued, text = latest_product_text("PMDSPD")
-        if True:
-            d["sources"]["wpc_short_range"] = {"issued": issued, "excerpt": discussion_excerpt(text)}
+        text, how = wpc_short_range_text()
+        d["sources"]["wpc_short_range"] = {"via": how, "excerpt": discussion_excerpt(text)}
     except Exception as e:  # noqa: BLE001
-        d["unavailable"].append(f"WPC short-range discussion: {type(e).__name__}")
+        d["unavailable"].append(f"WPC short-range discussion: {str(e)[:160]}")
 
     try:
         storms = json.loads(get(NHC_URL)).get("activeStorms") or []
