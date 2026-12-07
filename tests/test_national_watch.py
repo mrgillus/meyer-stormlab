@@ -66,6 +66,11 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(o["risk_lines"], ["MODERATE"])
         self.assertEqual(o["summary"], "A tornado outbreak is likely this afternoon.")
 
+    def test_pre_block(self):
+        html = "<html><body><pre class='x'>Short Range Discussion\n<b>Valid</b> 12Z &amp; later</pre></body></html>"
+        self.assertEqual(nw.pre_block(html), "Short Range Discussion\nValid 12Z & later")
+        self.assertIsNone(nw.pre_block("<p>none</p>"))
+
     def test_hash_ignores_build_time(self):
         a = {"built_at_ct": "x", "sources": {"a": 1}, "unavailable": []}
         b = {"built_at_ct": "y", "sources": {"a": 1}, "unavailable": []}
