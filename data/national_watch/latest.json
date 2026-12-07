@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T03:48:47.864562+00:00",
+ "generated_at": "2026-12-07T04:57:36.471632+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 2,
- "input_sha256": "18e512138d50c6b645695dddd0110c9725e77dd496faf2703fdddff03edf4320",
+ "input_sha256": "8d07a6258b2e96d0f2be06c6e4234b1dcc8c1493e3a26f906bb005cb3d26ec25",
  "stats": {
   "reports_today": {
    "tornado": 10,
-   "wind": 86,
+   "wind": 96,
    "hail": 4
   },
   "reports_yesterday": {
@@ -17,11 +17,11 @@
    "hail": 33
   },
   "warnings_now": {
-   "Severe Thunderstorm Warning": 3,
-   "Flash Flood Warning": 5
+   "Severe Thunderstorm Warning": 1,
+   "Flash Flood Warning": 4
   },
   "states_under": {
-   "tornado_watch": 4,
+   "tornado_watch": 3,
    "winter": 1,
    "wind": 2,
    "fire": 1
@@ -31,7 +31,7 @@
  "unavailable": [
   "WPC short-range discussion: RuntimeError"
  ],
- "headline": "NC flash flood emergency, Southeast tornado watches and Ohio Valley storms overnight",
+ "headline": "NC flash flood emergency as Southeast and Ohio Valley storms run into the night",
  "situations": [
   {
    "kind": "flood",
@@ -39,44 +39,56 @@
    "tone": "sober",
    "title": "Flash flood emergency in western North Carolina",
    "states": [
-    "NC",
-    "TN",
-    "GA",
-    "AL",
-    "MS"
+    "NC"
    ],
-   "summary": "NWS Greenville-Spartanburg issued a Flash Flood Warning with an emergency tag for part of North Carolina at 8:11 PM CT. It runs until 12:15 AM CT, and a second warning in NC carries a considerable tag. Water rescues were reported in southwest Hickory, NC, centered on Highway 127. Elsewhere there was a swift water rescue in Lawrenceburg, TN, and a woman had to be removed from a flooded home in Russellville, AL. There have been 65 flash flood reports in 36 hours, led by TN with 18 and GA with 17, and flash flood warnings are active in NC and GA.",
-   "next": "The emergency warning runs until 12:15 AM CT, and flood warnings stay up across parts of AL, AR, MS, NC, TN and other states."
+   "summary": "NWS Greenville-Spartanburg has a Flash Flood Warning with an emergency tag in effect for part of North Carolina until 12:15 AM CT, and a second warning tagged considerable until 12:30 AM CT. Four flash flood warnings are active in the state. In Hickory, water rescues are reported, mostly along Highway 127 in the southwest part of the city, and highway ramps are flooding. Residents in the warned areas should get to higher ground and stay off flooded roads.",
+   "next": "The current warnings run until 12:15 AM and 12:30 AM CT, and flood warnings also cover parts of North Carolina."
   },
   {
-   "kind": "tornado",
+   "kind": "severe",
    "status": "ongoing",
    "tone": "sober",
-   "title": "Southeast tornado threat continues after a Mississippi injury",
+   "title": "Southeast storms bring tornado reports and an injury in Mississippi",
    "states": [
     "AL",
     "MS",
     "AR",
     "GA",
+    "SC",
     "NC",
-    "SC"
+    "TN",
+    "LA"
    ],
-   "summary": "Today's preliminary count is 10 tornado reports: 7 in AL, 2 in MS and 1 in AR. There are also 86 wind reports, led by GA with 27 and AL with 25. Around 7:15 AM CT, a resident was injured when a mobile home was damaged near Tomnolen, MS. An NWS survey found a brief EF-1 tornado near Maumelle, AR, around 6:30 AM CT. Tornado watches cover parts of AL, GA, NC and SC.",
-   "next": "SPC's slight risk calls for wind damage and perhaps a tornado or two overnight from southeast AL across GA into the Carolinas, then a marginal risk Monday from southern GA into eastern SC."
+   "summary": "SPC has 10 tornado reports today (7 in AL, 2 in MS, 1 in AR) and 96 wind reports, led by Georgia with 28 and Alabama with 25. Near Tomnolen, MS, a tornado report around 7:15 AM CT describes damage to a mobile home that injured one resident. An NWS survey found a brief EF-1 tornado near Maumelle, AR, around 6:30 AM CT. In Cartersville, GA, a church lost its roof, which caused extensive power outages. Tornado watches cover parts of GA, SC and NC.",
+   "next": "SPC expects damaging wind and maybe a tornado or two overnight from southeast Alabama through Georgia into the Carolinas, then a marginal risk Monday from southern Georgia into eastern South Carolina."
   },
   {
-   "kind": "severe",
+   "kind": "flood",
+   "status": "aftermath",
+   "tone": "normal",
+   "title": "Tennessee Valley flash flooding needs rescues",
+   "states": [
+    "TN",
+    "AL",
+    "GA",
+    "MS"
+   ],
+   "summary": "There were 75 flash flood reports in 36 hours, led by Tennessee with 24, Georgia with 18 and Mississippi with 11. Lawrenceburg, TN had a swift water rescue, and in Russellville, AL a woman had to be removed from her flooded home. Moving water also showed up on I-75 in Atlanta, a road that already floods with traffic most days.",
+   "next": "Flood warnings are still in effect across parts of AL, GA, MS, TN and several other states."
+  },
+  {
+   "kind": "wind",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Ohio Valley storms flatten barns, keep going overnight",
+   "title": "Ohio Valley storms flatten barns and keep going overnight",
    "states": [
     "KY",
-    "IN",
     "IL",
+    "IN",
     "MO"
    ],
-   "summary": "Wind reportedly destroyed several barns completely on the west side of Owensboro, KY. Downed lines in Union County, KY, knocked out power to as much as 40% of the county at the peak. Missouri and Illinois added a few hail reports, including 2-inch stones near Des Arc and Patterson, MO. A severe thunderstorm warning is active in KY, so the Ohio Valley is still at it.",
-   "next": "SPC expects more severe storms possible across parts of the Ohio Valley through the night."
+   "summary": "West of Owensboro, KY, several barns were reported completely destroyed, and near Robards a 40 by 60 foot pole barn was flattened. Power lines came down across Union County, KY, where outages peaked at 40 percent of the county. Southeast Missouri had 2-inch hail. These storms clearly had a problem with farm buildings.",
+   "next": "SPC says severe storms remain possible across parts of the Ohio Valley overnight."
   },
   {
    "kind": "severe",
@@ -88,14 +100,14 @@
     "TX",
     "AR"
    ],
-   "summary": "Yesterday had 12 tornado reports: 5 in OK, 5 in TX and 2 in AR. Emergency managers reported a home destroyed 5 miles north of Sulphur, OK. Hail up to 4.00 inches fell at Ravia, OK, and Oklahoma alone had 21 hail reports. West Texas also had non-thunderstorm gusts up to 79 mph near Matador.",
+   "summary": "Yesterday SPC logged 12 tornado reports (5 in TX, 5 in OK, 2 in AR) and 33 hail reports, 21 of them in Oklahoma. Around 6:25 PM CT Saturday, a tornado formed between Davis and Sulphur, OK, and emergency managers reported a home destroyed 5 miles north of Sulphur. Ravia, OK got 4-inch hail. Non-thunderstorm winds gusted to 79 mph near Matador, TX.",
    "next": ""
   },
   {
    "kind": "winter",
    "status": "aftermath",
    "tone": "normal",
-   "title": "Western snow: 2 feet in Nevada, Colorado buried in reports",
+   "title": "Western snow: 2 feet in Nevada and hundreds of reports from Colorado",
    "states": [
     "NV",
     "CO",
@@ -103,30 +115,19 @@
     "NM",
     "MT"
    ],
-   "summary": "There were 739 snow reports in 36 hours, led by CO with 332 and WY with 208. Nevada SNOTEL sites came out on top, including 25.0 inches at Corral Canyon and 24 inches at Lewis Peak, Ward Mountain and Green Mountain. Aspen Park, CO, reported 20.3 inches, which counts as a fine weekend's shoveling.",
-   "next": ""
-  },
-  {
-   "kind": "wind",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Alaska: blizzard warning and a 106 mph gust",
-   "states": [
-    "AK"
-   ],
-   "summary": "A station near Metlakatla, AK, recorded a 106 mph non-thunderstorm gust, and several nearby sites topped 80 mph. Blizzard and winter storm warnings are active in Alaska, which is very much on brand for the state.",
+   "summary": "There were 875 snow reports in 36 hours, including 336 from Colorado and 331 from Wyoming. The top total was 25 inches at Corral Canyon SNOTEL in Nevada, and several other Nevada mountain sites reported 2 feet. Near Aspen Park, CO, 20.3 inches piled up, which locals will describe as a light dusting.",
    "next": ""
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Sun Dec 6 9:48 PM CT",
+  "built_at_ct": "Sun Dec 6 10:57 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 10,
-     "wind": 86,
+     "wind": 96,
      "hail": 4
     },
     "by_state": {
@@ -136,17 +137,18 @@
       "AR": 1
      },
      "wind": {
-      "GA": 27,
+      "GA": 28,
       "AL": 25,
       "TN": 10,
-      "KY": 5,
+      "KY": 7,
+      "IL": 5,
       "LA": 4,
+      "SC": 4,
       "MS": 3,
       "NC": 3,
-      "IL": 3,
       "": 2,
+      "MO": 2,
       "Franklin": 1,
-      "MO": 1,
       "MI": 1,
       "IN": 1
      },
@@ -215,77 +217,77 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 739,
+      "total": 875,
       "by_state": {
-       "CO": 332,
-       "WY": 208,
+       "CO": 336,
+       "WY": 331,
        "NM": 64,
-       "NV": 41,
+       "NV": 40,
        "MT": 31,
        "NE": 18,
        "ME": 17,
-       "SD": 12
+       "SD": 15
       }
      },
      "TSTM WND DMG": {
-      "total": 144,
+      "total": 179,
       "by_state": {
-       "AL": 43,
-       "GA": 25,
-       "TN": 16,
+       "AL": 50,
+       "GA": 35,
+       "TN": 24,
        "LA": 15,
        "TX": 12,
-       "MS": 7,
-       "KY": 6,
+       "MS": 9,
+       "KY": 7,
        "AR": 6
       }
      },
      "FLASH FLOOD": {
-      "total": 65,
+      "total": 75,
       "by_state": {
-       "TN": 18,
-       "GA": 17,
-       "MS": 10,
-       "AL": 7,
-       "NC": 7,
+       "TN": 24,
+       "GA": 18,
+       "MS": 11,
+       "AL": 8,
+       "NC": 8,
        "OK": 5,
        "MO": 1
       }
      },
      "HAIL": {
-      "total": 60,
+      "total": 61,
       "by_state": {
        "OK": 36,
        "MO": 12,
-       "TX": 7,
+       "TX": 8,
        "IL": 3,
        "MS": 2
       }
      },
      "NON-TSTM WND GST": {
-      "total": 41,
+      "total": 39,
       "by_state": {
        "TX": 24,
-       "AK": 13,
+       "AK": 11,
        "NM": 3,
        "MT": 1
       }
      },
      "TORNADO": {
-      "total": 29,
+      "total": 32,
       "by_state": {
        "AL": 14,
+       "TX": 5,
        "OK": 5,
-       "TX": 4,
+       "AR": 4,
        "MS": 3,
-       "AR": 2,
        "LA": 1
       }
      },
      "TSTM WND GST": {
-      "total": 15,
+      "total": 17,
       "by_state": {
-       "KY": 6,
+       "KY": 8,
        "TX": 3,
        "MO": 2,
        "OK": 2,
@@ -293,25 +295,29 @@
        "LA": 1
       }
      },
-     "RAIN": {
-      "total": 6,
+     "FLOOD": {
+      "total": 11,
       "by_state": {
-       "KS": 4,
-       "MO": 1,
-       "IL": 1
+       "AL": 6,
+       "TN": 3,
+       "IL": 1,
+       "MO": 1
       }
      },
-     "FLOOD": {
-      "total": 6,
+     "RAIN": {
+      "total": 8,
       "by_state": {
-       "AL": 4,
-       "TN": 1,
+       "KS": 4,
+       "MO": 2,
+       "IN": 1,
        "IL": 1
       }
      },
      "NON-TSTM WND DMG": {
-      "total": 2,
+      "total": 5,
       "by_state": {
+       "NY": 2,
+       "MS": 1,
        "ME": 1,
        "TX": 1
       }
@@ -343,7 +349,6 @@
     ],
     "top_gusts": [
      "NON-TSTM WND GST 106.0 MPH 2 E Metlakatla, AK: Elevation: 865 feet Observation Site ID: G6670 Data Provider: Synoptic (APRSWXNET/CWOP)",
-     "NON-TSTM WND GST 92.0 MPH 2 E Metlakatla, AK: Elevation: 865 feet Observation Site ID: G6670 Data Provider: Synoptic (APRSWXNET/CWOP)",
      "NON-TSTM WND GST 80.0 MPH 3 E Metlakatla, AK: Elevation: 365 feet Observation Site ID: G5295 Data Provider: Synoptic (APRSWXNET/CWOP)",
      "NON-TSTM WND GST 80.0 MPH 2 S Metlakatla, AK: Elevation: 530 feet Observation Site ID: G4906 Data Provider: Synoptic (APRSWXNET/CWOP)",
      "NON-TSTM WND GST 79.0 MPH 5 SW Matador, TX: Matador WTM.",
@@ -351,7 +356,8 @@
      "NON-TSTM WND GST 72.0 MPH 2 S Metlakatla, AK: Elevation: 530 feet Observation Site ID: G4906 Data Provider: Synoptic (APRSWXNET/CWOP)",
      "NON-TSTM WND GST 72.0 MPH 1 SE Ralls, TX: Ralls WTM.",
      "NON-TSTM WND GST 70.0 MPH 3 NW Mcadoo, TX: McAdoo WTM.",
-     "NON-TSTM WND GST 68.0 MPH 1 NW Lubbock Int. Airpo, TX: "
+     "NON-TSTM WND GST 68.0 MPH 1 NW Lubbock Int. Airpo, TX: ",
+     "NON-TSTM WND GST 68.0 MPH 1 NW Lubbock Int. Airpo, TX: &&"
     ],
     "flood_reports": [
      "FLASH FLOOD 1 NE Lawrenceburg, TN: Swift water rescue reported on North Military Ave behind First Farmers Bank in Lawrenceburg.",
@@ -371,44 +377,43 @@
      "FLASH FLOOD 6 NE Lexington, TN: Flooding on Rabbit Trail Road and Owens Road."
     ],
     "damage_reports": [
+     "TSTM WND DMG 1 S Pendleton, SC: Trees down on power lines causing an outage.",
      "TSTM WND DMG 2 W Owensboro, KY: Multiple barns are reported to have been completely destroyed on the west side of Owensboro.",
      "TSTM WND DMG Hackleburg, AL: Reports of damage to roofing materials on a few commercial and residential buildings; a few trees down. Exact locations TBD. Time estimated from radar. No TDS noted but rotation wa",
+     "TSTM WND DMG 2 S Cedar Mountain, SC: Trees down on power lines causing an outage.",
+     "TSTM WND DMG 4 SW Robards, KY: Large 40 by 60 foot pole barn destroyed. Multiple trees down in the area as well. Time estimated.",
      "TSTM WND DMG 2 NE Possumneck, MS: Corrected report. Several trees and powerlines were blown down. A tin roof was damaged.",
+     "TSTM WND DMG 6 NW Athens, AL: Water across the roadway where a MVA occurred. No injuries.",
+     "TSTM WND DMG Simpsonville, SC: Trees down on power lines causing an outage.",
+     "TSTM WND DMG 1 E Powdersville, SC: Trees down on power lines causing an outage.",
      "TORNADO 1 SW Toltec Mounds Stat, AR: Roof reported blown off garage. Windows were blown out of a nearby house, outbuilding destroyed.",
      "TSTM WND DMG Hackleburg, AL: Reports of damage to roofing materials on a few commercial and residential buildings; a few trees down. Exact locations TBD. Time estimated from radar. No TDS noted but rotation wa",
      "TORNADO 2 NE Union, TX: Scurry County Emergency Management shared dashcam video of a tornado with debris being lofted near the Snyder Gas Plant.",
      "TSTM WND DMG 5 E Carmack, MS: Several trees and powerlines were blown down. A tin roof was damaged.",
      "TSTM WND DMG 5 SW Morganfield, KY: Several lines down across Union County. Peak outages reached 40% of the county.",
-     "TSTM WND DMG 6 NW Athens, AL: Water across the roadway where a MVA occurred. No injuries.",
-     "TORNADO 4 E Davis, OK: Tornado developed between Davis and Sulphur and moved northeast. EM reports home destroyed 5 miles north of Sulphur. Tornado likely continued northeast into SW Pontotoc County sout",
-     "TORNADO 4 NW Tomnolen, MS: *** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured.",
-     "TSTM WND DMG 2 N Fish Creek, GA: Roof damage to barn off of Bennet Rd.",
-     "TSTM WND DMG Hackleburg, AL: Reports of damage to roofing materials on a few commercial and residential buildings; a few trees down. Exact locations TBD. Time estimated from radar. No TDS noted but rotation wa",
-     "TSTM WND DMG Cheneyville, LA: Rapides parish Emergency Manager reports a tree fell onto a mobile home in Cheneyville. There were people inside at the time, but nobody was injured. Time estimated by radar.",
-     "TSTM WND DMG 2 NE Fremont Hills, MO: Photo of roof damage to an industrial building submitted via Facebook message."
+     "TSTM WND DMG 2 NW Cartersville, GA: Roof blown off of small church at the corner of Sugar Valley Rd and Cassville Rd near the Cartersville police and fire building. Roof went into power lines, causing extensive power"
     ],
     "casualty_reports": [
      "TSTM WND DMG 6 NW Athens, AL: Water across the roadway where a MVA occurred. No injuries.",
+     "TSTM WND DMG 6 NW Athens, AL: Water across the roadway where a MVA occurred. No injuries.",
      "TORNADO 4 NW Tomnolen, MS: *** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured.",
      "TSTM WND DMG Cheneyville, LA: Rapides parish Emergency Manager reports a tree fell onto a mobile home in Cheneyville. There were people inside at the time, but nobody was injured. Time estimated by radar.",
+     "TSTM WND DMG 8 SW Elkmont, AL: Tree and live wires down on vehicle with occupant inside, but not injured at the intersection of Elk River Mills and Wallace Lane.",
      "TSTM WND DMG 8 SW Elkmont, AL: Tree and live wires down on vehicle with occupant inside, but not injured at the intersection of Elk River Mills and Wallace Lane."
     ]
    },
    "active_alerts": {
     "storm_based_warning_counts": {
      "Flash Flood Warning": {
-      "total": 5,
+      "total": 4,
       "by_state": {
-       "NC": 3,
-       "GA": 2
+       "NC": 4
       }
      },
      "Severe Thunderstorm Warning": {
-      "total": 3,
+      "total": 1,
       "by_state": {
-       "NC": 1,
-       "KY": 1,
-       "SC": 1
+       "GA": 1
       }
      }
     },
@@ -421,6 +426,7 @@
       "AR",
       "AZ",
       "FL",
+      "GA",
       "IN",
       "MO",
       "MS",
@@ -435,7 +441,6 @@
       "HI"
      ],
      "Tornado Watch": [
-      "AL",
       "GA",
       "NC",
       "SC"
