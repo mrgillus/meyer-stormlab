@@ -30,6 +30,13 @@
       : `<div class="blank-state">${esc(d.quiet_note||"Nothing notable elsewhere right now.")}</div>`;
     const miss=(d.unavailable||[]).length?` · Unavailable this hour: ${esc(d.unavailable.join("; "))}`:"";
     body+=`<div class="beyond-age${stale?" stale":""}">Written ${esc(ago(d.generated_at))}${stale?" (older than usual; the next hourly update is due)":""}${miss}</div>`;
+    const so=d.social_unverified;
+    if(so&&so.posts&&so.posts.length){
+      body+=`<details class="beyond-social"><summary>From the meteorologists <small>${so.posts.length} recent Bluesky posts · unverified</small></summary>
+        <p class="beyond-social-note">Public posts from forecasters StormLab follows, shown as written. Commentary, not official warnings or counts.</p>`+
+        so.posts.map(p=>`<div class="beyond-post"><div class="beyond-post-head"><b>${esc(p.name)}</b> <span>@${esc(p.handle)} · ${esc(p.time_ct)}</span></div><p>${esc(p.text)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View on Bluesky ↗</a></div>`).join("")+
+        `</details>`;
+    }
     $("beyondList").innerHTML=body;
     $("beyondStatus").textContent=sits.length?`${sits.length} situation${sits.length>1?"s":""}`:"Quiet nationally";
   }

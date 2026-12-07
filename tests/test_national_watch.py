@@ -71,6 +71,24 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(nw.pre_block(html), "Short Range Discussion\nValid 12Z & later")
         self.assertIsNone(nw.pre_block("<p>none</p>"))
 
+    def test_bsky_filters_reposts_old_and_others(self):
+        import datetime as dt
+        now = dt.datetime(2026, 12, 7, 15, 0, tzinfo=dt.timezone.utc)
+        def item(handle, text, ts, repost=False, rkey="abc"):
+            it = {"post": {"uri": f"at://did:plc:x/app.bsky.feed.post/{rkey}", "author": {"handle": handle, "displayName": "Liz"},
+                           "record": {"text": text, "createdAt": ts}}}
+            if repost:
+                it["reason"] = {"$type": "app.bsky.feed.defs#reasonRepost"}
+            return it
+        feed = {"feed": [item("wxliz.bsky.social", "Supercells  firing in MS", "2026-12-07T14:00:00Z"),
+                         item("wxliz.bsky.social", "old news", "2026-12-05T14:00:00Z"),
+                         item("other.bsky.social", "someone else", "2026-12-07T14:30:00Z", repost=True),
+                         item("wxliz.bsky.social", "", "2026-12-07T14:10:00Z")]}
+        posts = nw.bsky_posts(feed, "wxliz.bsky.social", now)
+        self.assertEqual([p["text"] for p in posts], ["Supercells firing in MS"])
+        self.assertEqual(posts[0]["url"], "https://bsky.app/profile/wxliz.bsky.social/post/abc")
+        self.assertIn("CT", posts[0]["time_ct"])
+
     def test_hash_ignores_build_time(self):
         a = {"built_at_ct": "x", "sources": {"a": 1}, "unavailable": []}
         b = {"built_at_ct": "y", "sources": {"a": 1}, "unavailable": []}
