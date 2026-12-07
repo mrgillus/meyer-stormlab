@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-07 16:01 UTC · claude · scheduled cycle
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 14:00 (one Pages deploy cancelled, superseded). PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Shipped between cycles at the owner's request: Bluesky meteorologist posts on the national board as unverified commentary (PR #149; list in config/bluesky_meteorologists.json). First runs: all 5 accounts resolve, but they post rarely (1-2 posts per 24 h, some off-topic). Awaiting the owner's choice on more accounts and a weather-only filter; no change until then.
+- Q15: report now at 4 scored days per mode (rain has its first event day).
+- Analysis 15:09 (9:08 AM CT obs): Iris 96% (done, about 0.1 in), Oriole 70% (Thursday drizzle), Avocet 75% (Saturday and Sunday drizzle). National 15:50: Southeast damage tally; elsewhere calm.
+- Next: 18:01 cycle.
+- Flags: none.
+
 ## 2026-12-07 14:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported, so light cycle (checks only). Overage off. No failed or cancelled runs since 12:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
