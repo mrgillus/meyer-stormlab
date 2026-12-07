@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-07 00:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate-limit status not reported, so light cycle (checks only). Overage off. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Iowa Mesonet is back: the 23:48 analysis was checked against 5:48 PM CT airport reports, and national LSRs returned. The fail-fast fix (PR #140) held: no cancelled analysis runs since.
+- One GitHub Pages deploy failed at 22:51 (transient; the next five succeeded).
+- Analysis 23:48: Iris 99% (rain ending about 9 PM CT, drizzle, gone by midnight), Oriole 45%, Pawpaw down to 45%. National 23:28: 8 tornado reports today, 8 tornado warnings, flash flood emergencies in north Alabama.
+- Next: 02:01 cycle; NWS API observation fallback design (backup for Mesonet outages); WPC discussion source.
+- Flags: usage status not reported.
+
 ## 2026-12-06 22:01 UTC · claude · scheduled cycle
 
 - Usage: 5-hour limit allowed, overage off. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
