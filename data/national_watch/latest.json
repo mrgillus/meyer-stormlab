@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T14:09:33.476610+00:00",
+ "generated_at": "2026-12-07T15:50:52.832341+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "ab3584848c61f8049126898f7d09e492439e538faf670972a627134e38e891c9",
+ "input_sha256": "7932914f0f8cb0e47a9b231928dc6e8e90f4e049ab88f25bd7842201d300c6b9",
  "stats": {
   "reports_today": {
    "tornado": 0,
@@ -13,12 +13,10 @@
   },
   "reports_yesterday": {
    "tornado": 11,
-   "wind": 120,
+   "wind": 116,
    "hail": 4
   },
-  "warnings_now": {
-   "Severe Thunderstorm Warning": 2
-  },
+  "warnings_now": {},
   "states_under": {
    "tornado_watch": 0,
    "winter": 1,
@@ -37,21 +35,14 @@
     "time_ct": "Sun Dec 6 5:02 PM CT",
     "text": "Just decorated our tree, with @spann.bsky.social bringing the Christmas colors.",
     "url": "https://bsky.app/profile/tornatrix.bsky.social/post/3n3zwhppl422z"
-   },
-   {
-    "handle": "rschumacher.cloud",
-    "name": "Russ Schumacher ",
-    "time_ct": "Sun Dec 6 9:20 AM CT",
-    "text": "snow globe conditions in Fort Collins this morning (finally!) #cowx",
-    "url": "https://bsky.app/profile/rschumacher.cloud/post/3n3z4nyeibc2i"
    }
   ],
   "unavailable": []
  },
- "headline": "Southeast tallies storm damage and floodwaters while the rest of the map finally calms down",
+ "headline": "Southeast counts storm and flood damage as the rest of the country finally calms down",
  "situations": [
   {
-   "kind": "tornado",
+   "kind": "severe",
    "status": "aftermath",
    "tone": "sober",
    "title": "Southeast storms: 11 tornado reports, one injury in Mississippi",
@@ -62,16 +53,17 @@
     "GA",
     "TN",
     "KY",
-    "SC"
+    "SC",
+    "LA"
    ],
-   "summary": "Sunday's storms produced 11 preliminary tornado reports on SPC's list: 8 in Alabama, 2 in Mississippi and 1 in Arkansas. They also produced 120 wind damage reports, led by Georgia with 32 and Alabama with 29. Near Tomnolen in Webster County, Mississippi, one resident was injured when a mobile home was damaged around 7:15 AM CT. A survey near Maumelle, Arkansas found a brief EF-1 tornado that damaged roofs and trees. In Owensboro, Kentucky, barns were reported destroyed, and a church in Cartersville, Georgia lost its roof.",
-   "next": "SPC expects no severe storms in the continental U.S. Tuesday or Wednesday, so survey crews can work without interruption."
+   "summary": "Sunday's storms produced 11 preliminary tornado reports (8 in Alabama, 2 in Mississippi, 1 in Arkansas) and 116 damaging wind reports, mostly in Georgia and Alabama. Near Tomnolen in Webster County, Mississippi, a mobile home was damaged around 7:15 AM CT and one resident was injured. An NWS survey found a brief EF-1 tornado near Maumelle, Arkansas, that caused roof and tree damage. Elsewhere, barns were destroyed near Owensboro, Kentucky, and a church roof was blown off near Cartersville, Georgia.",
+   "next": "SPC expects no severe storms in the continental U.S. Tuesday or Wednesday, which should give survey crews quiet weather."
   },
   {
    "kind": "flood",
    "status": "aftermath",
    "tone": "sober",
-   "title": "Flash flooding brought water rescues from Tennessee to the Carolinas",
+   "title": "Flash flooding led to rescues from Tennessee to the Carolinas",
    "states": [
     "TN",
     "GA",
@@ -79,8 +71,22 @@
     "MS",
     "AL"
    ],
-   "summary": "Local storm reports include 81 flash flood reports in 36 hours. Tennessee had the most with 29, followed by Georgia with 18 and North Carolina and Mississippi with 11 each. There was a swift water rescue in Lawrenceburg, Tennessee, and water rescues were concentrated in southwest Hickory, North Carolina. In Russellville, Alabama, a woman had to be taken out of a flooded home. Some homes near Murphy, North Carolina had water inside.",
-   "next": "Flood warnings are still in effect for parts of AL, AR, FL, GA, IN, MO, MS and NC, but drier weather is moving in through Wednesday."
+   "summary": "There were 79 flash flood reports, led by Tennessee with 29 and Georgia with 18. Crews made a swift water rescue in Lawrenceburg, Tennessee, and carried out water rescues in southwest Hickory, North Carolina. A woman had to be removed from a flooded home in Russellville, Alabama. Water got into a few homes around Murphy, North Carolina.",
+   "next": "Flood warnings remain in effect for parts of AL, AR, GA, MS, NC, MO, IN and FL while rivers slowly go down."
+  },
+  {
+   "kind": "wind",
+   "status": "aftermath",
+   "tone": "normal",
+   "title": "Southern New England gets a windy beating, gusts up to 70 mph",
+   "states": [
+    "RI",
+    "MA",
+    "NY",
+    "ME"
+   ],
+   "summary": "Wind with no thunderstorms involved hit hard: a 70 mph gust near Block Island, Rhode Island, 66 mph at Westport, Massachusetts, and 65 mph at Portsmouth and Bourne. There were 29 wind damage reports, mostly in Massachusetts, New York and Maine. Apparently New England's trees were not ready for the season.",
+   "next": ""
   },
   {
    "kind": "severe",
@@ -90,11 +96,10 @@
    "states": [
     "GA",
     "SC",
-    "NC",
-    "FL"
+    "NC"
    ],
-   "summary": "A cold front is crossing the coast, and SPC has a Marginal risk for isolated damaging gusts from southern Georgia into the coastal Carolinas. The threat is mainly this morning. Severe thunderstorm warnings are active in Florida and Georgia. The storm system is ending with a small encore, not a big finale.",
-   "next": "WPC expects scattered afternoon storms near the coast ahead of a second cold front, then a quieter pattern through Wednesday."
+   "summary": "SPC has a Marginal risk from southern Georgia into the coastal Carolinas, with isolated strong gusts possible, mainly this morning. WPC expects a morning line of storms followed by scattered afternoon storms near the coast ahead of a second cold front. Low-lying areas could see nuisance flooding. The storms' final act is short and unimpressive.",
+   "next": "After that, WPC expects drier, quieter weather across the Southeast through Wednesday, with highs in the 50s and 60s."
   },
   {
    "kind": "winter",
@@ -104,10 +109,9 @@
    "states": [
     "CO",
     "WY",
-    "NM",
-    "NE"
+    "NM"
    ],
-   "summary": "There were 820 snow reports in 36 hours, mostly from Colorado (378) and Wyoming (328). Aspen Park, Colorado reported the most at 20.3 inches, and spots near Evergreen measured 15 to 19 inches. Per @rschumacher.cloud, Fort Collins finally got its snow-globe morning, so the Front Range can stop sulking about a brown December.",
+   "summary": "Aspen Park, Colorado, recorded 20.3 inches and Evergreen recorded 19 inches, with several other Jefferson County spots near 15 inches. The storm brought 825 snow reports, mostly from Colorado and Wyoming. Observers near Genesee say the snow is ending and the sun is coming out, so the shoveling begins.",
    "next": ""
   },
   {
@@ -116,31 +120,15 @@
    "tone": "normal",
    "title": "West Texas sandblasted by gusts up to 79 mph",
    "states": [
-    "TX",
-    "RI",
-    "MA",
-    "NY"
+    "TX"
    ],
-   "summary": "Non-thunderstorm winds hit the South Plains hard. Matador gusted to 79 mph, Ralls to 72 and McAdoo to 70, and Lubbock's airport recorded 68 mph. Southern New England had a windy day too: Block Island, Rhode Island hit 70 mph, and New York had 8 reports of wind damage.",
-   "next": ""
-  },
-  {
-   "kind": "winter",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Alaska still under blizzard and winter storm warnings",
-   "states": [
-    "AK",
-    "MT",
-    "HI"
-   ],
-   "summary": "Blizzard and winter storm warnings are still up in Alaska, because Alaska never misses a chance to remind everyone it's Alaska. There is also a high wind warning in Montana and a red flag warning in Hawaii.",
+   "summary": "A West Texas Mesonet station near Matador reported a 79 mph gust, and Pine Springs hit 63 mph. Like a cheap hair dryer, only less useful.",
    "next": ""
   }
  ],
- "quiet_note": "Beyond the coastal Southeast this morning, SPC expects no severe storms Tuesday or Wednesday. High pressure is bringing a drier, quieter pattern to the Plains, Mississippi Valley and Southeast.",
+ "quiet_note": "Quieter weather is taking over most of the country. SPC expects no severe storms Tuesday or Wednesday. Elsewhere, a winter storm warning remains in Alaska and a high wind warning in Montana.",
  "digest": {
-  "built_at_ct": "Mon Dec 7 8:09 AM CT",
+  "built_at_ct": "Mon Dec 7 9:50 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
@@ -162,7 +150,7 @@
     "convective_day": "yesterday",
     "counts": {
      "tornado": 11,
-     "wind": 120,
+     "wind": 116,
      "hail": 4
     },
     "by_state": {
@@ -174,7 +162,7 @@
      "wind": {
       "GA": 32,
       "AL": 29,
-      "TN": 10,
+      "TN": 9,
       "PA": 9,
       "SC": 8,
       "KY": 7,
@@ -182,9 +170,7 @@
       "IL": 5,
       "LA": 4,
       "MS": 3,
-      "": 2,
       "MO": 2,
-      "Franklin": 1,
       "MI": 1,
       "IN": 1,
       "OH": 1
@@ -206,17 +192,17 @@
     "casualty_remarks": [
      "*** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured. (JAN)",
      "Rapides parish Emergency Manager reports a tree fell onto a mobile home in Cheneyville. There were people inside at the time... but nobody was injured. Time estimated b (LCH)",
-     "Water across the roadway where a MVA occurred. No injuries. (HUN)"
+     "Tree and live wires down on vehicle with occupant inside... but not injured at the intersection of Elk River Mills and Wallace Lane. (HUN)"
     ]
    },
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 820,
+      "total": 825,
       "by_state": {
-       "CO": 378,
-       "WY": 328,
-       "NM": 45,
+       "CO": 384,
+       "WY": 326,
+       "NM": 46,
        "NE": 18,
        "SD": 15,
        "MN": 12,
@@ -238,37 +224,49 @@
       }
      },
      "FLASH FLOOD": {
-      "total": 81,
+      "total": 79,
       "by_state": {
        "TN": 29,
        "GA": 18,
        "NC": 11,
        "MS": 11,
        "AL": 8,
-       "OK": 3,
-       "MO": 1
+       "MO": 1,
+       "OK": 1
       }
      },
      "NON-TSTM WND GST": {
-      "total": 47,
+      "total": 33,
       "by_state": {
-       "TX": 19,
        "MA": 8,
        "RI": 7,
        "NY": 7,
+       "TX": 3,
+       "AK": 2,
        "NC": 1,
        "At": 1,
-       "WV": 1,
-       "KY": 1
+       "WV": 1
+      }
+     },
+     "NON-TSTM WND DMG": {
+      "total": 29,
+      "by_state": {
+       "MA": 11,
+       "NY": 8,
+       "ME": 5,
+       "MS": 1,
+       "PA": 1,
+       "VT": 1,
+       "MI": 1,
+       "RI": 1
       }
      },
      "TORNADO": {
-      "total": 23,
+      "total": 22,
       "by_state": {
        "AL": 15,
        "AR": 4,
-       "MS": 3,
-       "LA": 1
+       "MS": 3
       }
      },
      "TSTM WND GST": {
@@ -279,26 +277,6 @@
        "TX": 2,
        "GA": 1,
        "LA": 1
-      }
-     },
-     "NON-TSTM WND DMG": {
-      "total": 13,
-      "by_state": {
-       "NY": 8,
-       "MS": 1,
-       "ME": 1,
-       "VT": 1,
-       "MI": 1,
-       "TX": 1
-      }
-     },
-     "HAIL": {
-      "total": 13,
-      "by_state": {
-       "OK": 4,
-       "MO": 4,
-       "IL": 3,
-       "MS": 2
       }
      },
      "FLOOD": {
@@ -319,18 +297,20 @@
        "IL": 1
       }
      },
+     "HAIL": {
+      "total": 8,
+      "by_state": {
+       "IL": 3,
+       "MO": 3,
+       "MS": 2
+      }
+     },
      "MARINE TSTM WIND": {
       "total": 5,
       "by_state": {
        "At": 2,
        "PA": 2,
        "OH": 1
-      }
-     },
-     "LIGHTNING": {
-      "total": 1,
-      "by_state": {
-       "AR": 1
       }
      }
     },
@@ -348,15 +328,15 @@
     ],
     "top_gusts": [
      "NON-TSTM WND GST 79.0 MPH 5 SW Matador, TX: Matador WTM.",
-     "NON-TSTM WND GST 72.0 MPH 1 SE Ralls, TX: Ralls WTM.",
      "NON-TSTM WND GST 70.0 MPH 2 SE Block Island, RI: Observation Site ID: F8194 Data Provider: Synoptic (APRSWXNET/CWOP)",
-     "NON-TSTM WND GST 70.0 MPH 3 NW Mcadoo, TX: McAdoo WTM.",
-     "NON-TSTM WND GST 68.0 MPH 1 NW Lubbock Int. Airpo, TX: ",
-     "NON-TSTM WND GST 68.0 MPH 1 NW Lubbock Int. Airpo, TX: &&",
-     "NON-TSTM WND GST 67.0 MPH 6 NW Idalou, TX: New Deal WTM.",
-     "NON-TSTM WND GST 66.0 MPH 1 NE Wolfforth, TX: Wolfforth WTM.",
      "NON-TSTM WND GST 66.0 MPH 1 SE Westport, MA: Observation Site ID: WFT202071 Data Provider: Synoptic (TEMPEST)",
-     "NON-TSTM WND GST 65.0 MPH 2 S Portsmouth, RI: Observation Site ID: WFT179428 Data Provider: Synoptic (TEMPEST)"
+     "NON-TSTM WND GST 65.0 MPH 2 S Portsmouth, RI: Observation Site ID: WFT179428 Data Provider: Synoptic (TEMPEST)",
+     "NON-TSTM WND GST 65.0 MPH 2 SW Bourne, MA: Observation Site ID: WFT77414 Data Provider: Synoptic (TEMPEST)",
+     "NON-TSTM WND GST 64.0 MPH 1 E Provincetown, MA: Observation Site ID: WFT161437 Data Provider: Synoptic (TEMPEST)",
+     "TSTM WND GST 64.0 MPH 6 NE New Orleans, LA: The Lakefront ASOS measured a thunderstorm wind gust of 64 mph or 56 knots. Observation Site ID: KNEW Data Provider: Synoptic (ASOS/AWOS)",
+     "NON-TSTM WND GST 64.0 MPH 3 E Richmond, RI: Observation Site ID: WFT136030 Data Provider: Synoptic (TEMPEST)",
+     "NON-TSTM WND GST 63.0 MPH 1 NE Pine Springs, TX: ",
+     "NON-TSTM WND GST 62.0 MPH 4 NW Scituate, RI: Observation Site ID: WFT112178 Data Provider: Synoptic (TEMPEST)"
     ],
     "flood_reports": [
      "FLASH FLOOD 1 NE Lawrenceburg, TN: Swift water rescue reported on North Military Ave behind First Farmers Bank in Lawrenceburg.",
@@ -402,19 +382,8 @@
     ]
    },
    "active_alerts": {
-    "storm_based_warning_counts": {
-     "Severe Thunderstorm Warning": {
-      "total": 2,
-      "by_state": {
-       "FL": 1,
-       "GA": 1
-      }
-     }
-    },
+    "storm_based_warning_counts": {},
     "area_alerts_states_covered": {
-     "Blizzard Warning": [
-      "AK"
-     ],
      "Flood Warning": [
       "AL",
       "AR",
@@ -424,7 +393,8 @@
       "IN",
       "MO",
       "MS",
-      "NC"
+      "NC",
+      "NY"
      ],
      "High Wind Warning": [
       "MT"
@@ -471,13 +441,6 @@
      "time_ct": "Sun Dec 6 5:02 PM CT",
      "text": "Just decorated our tree, with @spann.bsky.social bringing the Christmas colors.",
      "url": "https://bsky.app/profile/tornatrix.bsky.social/post/3n3zwhppl422z"
-    },
-    {
-     "handle": "rschumacher.cloud",
-     "name": "Russ Schumacher ",
-     "time_ct": "Sun Dec 6 9:20 AM CT",
-     "text": "snow globe conditions in Fort Collins this morning (finally!) #cowx",
-     "url": "https://bsky.app/profile/rschumacher.cloud/post/3n3z4nyeibc2i"
     }
    ],
    "unavailable": []
