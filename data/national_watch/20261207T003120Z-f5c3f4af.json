@@ -1,0 +1,472 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-07T00:31:20.821842+00:00",
+ "model": "claude-opus-5-5",
+ "served_by": "claude-opus-5-5",
+ "prompt_version": 2,
+ "input_sha256": "f5c3f4afbfd60498a425c695433d00754d88761c12fd85371d74cafd0dadf312",
+ "stats": {
+  "reports_today": {
+   "tornado": 10,
+   "wind": 44,
+   "hail": 4
+  },
+  "reports_yesterday": {
+   "tornado": 12,
+   "wind": 33,
+   "hail": 33
+  },
+  "warnings_now": {
+   "Tornado Warning": 3,
+   "Severe Thunderstorm Warning": 5,
+   "Flash Flood Warning": 6
+  },
+  "states_under": {
+   "tornado_watch": 4,
+   "winter": 1,
+   "wind": 2,
+   "fire": 1
+  },
+  "flagged_now": 2
+ },
+ "unavailable": [
+  "WPC short-range discussion: RuntimeError"
+ ],
+ "headline": "Southeast tornado watches and flash flood emergencies stay up into Sunday night",
+ "situations": [
+  {
+   "kind": "tornado",
+   "status": "ongoing",
+   "tone": "sober",
+   "title": "Southeast tornado threat continues after a Mississippi injury",
+   "states": [
+    "AL",
+    "MS",
+    "AR",
+    "GA",
+    "NC",
+    "SC",
+    "TN",
+    "LA"
+   ],
+   "summary": "SPC has 10 tornado reports today: 7 in Alabama, 2 in Mississippi and 1 in Arkansas. There are also 44 damaging wind reports, 17 of them in Georgia. Near Tomnolen, Mississippi, a reported tornado damaged a mobile home around 7:15 AM CT and injured one person inside. An NWS survey found a brief EF-1 tornado near Maumelle, Arkansas, around 6:30 AM CT. Tornado warnings are in effect in North Carolina and Georgia, and tornado watches cover parts of AL, GA, NC and SC.",
+   "next": "SPC has an Enhanced risk for tornadoes and wind damage from the Tennessee Valley to the southern Appalachians tonight, then a Marginal risk for strong gusts from southern Georgia into eastern South Carolina on Monday."
+  },
+  {
+   "kind": "flood",
+   "status": "ongoing",
+   "tone": "sober",
+   "title": "Flash flood emergencies in north Alabama and East Tennessee",
+   "states": [
+    "AL",
+    "TN",
+    "NC",
+    "GA",
+    "MS"
+   ],
+   "summary": "Two flash flood warnings carry the emergency tag. NWS Huntsville has one in Alabama until 7:45 PM CT, and NWS Morristown has one covering Tennessee and North Carolina until 8:30 PM CT. There was a swift water rescue in Lawrenceburg, Tennessee, and a woman had to be removed from a flooded home in Russellville, Alabama. There have been 48 flash flood reports in 36 hours, led by Tennessee with 18 and Georgia and Mississippi with 10 each.",
+   "next": "Flash flood warnings are still in effect in NC, GA, TN and AL, and flood warnings cover parts of AL, MS, TN, MO, FL and AZ."
+  },
+  {
+   "kind": "severe",
+   "status": "aftermath",
+   "tone": "normal",
+   "title": "Southern Plains count tornado reports and 4-inch hail",
+   "states": [
+    "OK",
+    "TX",
+    "AR",
+    "MO"
+   ],
+   "summary": "Yesterday's storms left 12 tornado reports: 5 in Texas, 5 in Oklahoma and 2 in Arkansas. Emergency management reported a home destroyed 5 miles north of Sulphur, Oklahoma. Hail reached 4 inches in Ravia, Oklahoma, which is enough to ruin a car and your whole afternoon. Out on the dry side, a non-thunderstorm gust hit 79 mph near Matador, Texas.",
+   "next": ""
+  },
+  {
+   "kind": "winter",
+   "status": "aftermath",
+   "tone": "normal",
+   "title": "Western snow: 2 feet in Nevada, Colorado still shoveling",
+   "states": [
+    "NV",
+    "CO",
+    "NM",
+    "WY",
+    "MT"
+   ],
+   "summary": "There have been 694 snow reports in 36 hours, and Colorado filed 387 of them because Colorado likes to be noticed. Nevada's high SNOTEL sites came out on top, with 25 inches at Corral Canyon and 24 inches at several others. In Colorado, a CoCoRaHS observer near Aspen Park measured 20.3 inches.",
+   "next": ""
+  },
+  {
+   "kind": "winter",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Alaska has a blizzard warning and a 106 mph gust",
+   "states": [
+    "AK"
+   ],
+   "summary": "A blizzard warning and a winter storm warning are both up in Alaska. A ridge-top station near Metlakatla clocked a 106 mph gust, and nearby sites reached 80 mph. That isn't weather so much as an eviction notice.",
+   "next": ""
+  },
+  {
+   "kind": "wind",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "High wind warnings in Pennsylvania and New York",
+   "states": [
+    "PA",
+    "NY"
+   ],
+   "summary": "High wind warnings cover parts of Pennsylvania and New York as the big storm system pushes east. Secure the patio furniture, or watch it head off on an interstate tour.",
+   "next": ""
+  }
+ ],
+ "quiet_note": "",
+ "digest": {
+  "built_at_ct": "Sun Dec 6 6:30 PM CT",
+  "sources": {
+   "spc_reports_today": {
+    "convective_day": "today",
+    "counts": {
+     "tornado": 10,
+     "wind": 44,
+     "hail": 4
+    },
+    "by_state": {
+     "tornado": {
+      "AL": 7,
+      "MS": 2,
+      "AR": 1
+     },
+     "wind": {
+      "GA": 17,
+      "AL": 9,
+      "TN": 8,
+      "LA": 4,
+      "MS": 3,
+      "NC": 2,
+      "IL": 1
+     },
+     "hail": {
+      "MO": 2,
+      "IL": 2
+     }
+    },
+    "tornado_remarks": [
+     "1230Z 1 NW Maumelle, Pulaski Co. AR: A storm survey found that a brief EF-1 tornado touched down just off Hidden Valley Loop and continued over Odom Boulevard and Ouachita Drive causing roof and tree damag (LZK)",
+     "1315Z 4 NW Tomnolen, Webster Co. MS: *** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured. (JAN)"
+    ],
+    "significant_wind_hail": [
+     "200 4 S Des Arc MO: (PAH)",
+     "200 3 N Patterson MO: (PAH)"
+    ],
+    "casualty_remarks": [
+     "*** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured. (JAN)",
+     "Rapides parish Emergency Manager reports a tree fell onto a mobile home in Cheneyville. There were people inside at the time... but nobody was injured. Time estimated b (LCH)",
+     "Water across the roadway where a MVA occurred. No injuries. (HUN)"
+    ]
+   },
+   "spc_reports_yesterday": {
+    "convective_day": "yesterday",
+    "counts": {
+     "tornado": 12,
+     "wind": 33,
+     "hail": 33
+    },
+    "by_state": {
+     "tornado": {
+      "TX": 5,
+      "OK": 5,
+      "AR": 2
+     },
+     "wind": {
+      "TX": 10,
+      "LA": 9,
+      "AR": 5,
+      "OK": 4,
+      "MO": 4,
+      "MS": 1
+     },
+     "hail": {
+      "OK": 21,
+      "TX": 5,
+      "MO": 5,
+      "MS": 2
+     }
+    },
+    "tornado_remarks": [
+     "2108Z 2 NE Union, Scurry Co. TX: Scurry County Emergency Management shared dashcam video of a tornado with debris being lofted near the Snyder Gas Plant. (MAF)",
+     "0025Z 4 E Davis, Murray Co. OK: Tornado developed between Davis and Sulphur and moved northeast. EM reports home destroyed 5 miles north of Sulphur. Tornado likely continued northeast into SW Pontotoc (OUN)"
+    ],
+    "significant_wind_hail": [
+     "250 2 N Wayne OK: Time estimated by radar. (OUN)",
+     "250 5 W Trousdale OK: Time estimated from radar. (OUN)",
+     "225 Muenster TX: Storm chaser reported 2.25 inch hail near Muenster. (FWD)",
+     "200 1 SE Seminole OK: (OUN)",
+     "400 Ravia OK: (OUN)",
+     "350 4 NE The Village OK: (OUN)",
+     "300 The Village OK: (OUN)"
+    ],
+    "casualty_remarks": []
+   },
+   "local_storm_reports_36h": {
+    "counts_by_type": {
+     "SNOW": {
+      "total": 694,
+      "by_state": {
+       "CO": 387,
+       "NM": 72,
+       "WY": 71,
+       "NV": 44,
+       "MT": 39,
+       "ME": 24,
+       "NE": 18,
+       "SD": 13
+      }
+     },
+     "TSTM WND DMG": {
+      "total": 83,
+      "by_state": {
+       "AL": 18,
+       "GA": 15,
+       "LA": 14,
+       "TX": 12,
+       "MS": 7,
+       "AR": 6,
+       "TN": 3,
+       "MO": 3
+      }
+     },
+     "HAIL": {
+      "total": 60,
+      "by_state": {
+       "OK": 36,
+       "MO": 12,
+       "TX": 7,
+       "IL": 3,
+       "MS": 2
+      }
+     },
+     "FLASH FLOOD": {
+      "total": 48,
+      "by_state": {
+       "TN": 18,
+       "GA": 10,
+       "MS": 10,
+       "OK": 5,
+       "AL": 2,
+       "NC": 2,
+       "MO": 1
+      }
+     },
+     "NON-TSTM WND GST": {
+      "total": 43,
+      "by_state": {
+       "TX": 24,
+       "AK": 15,
+       "NM": 3,
+       "MT": 1
+      }
+     },
+     "TORNADO": {
+      "total": 28,
+      "by_state": {
+       "AL": 14,
+       "OK": 5,
+       "TX": 4,
+       "MS": 3,
+       "AR": 2
+      }
+     },
+     "TSTM WND GST": {
+      "total": 8,
+      "by_state": {
+       "TX": 3,
+       "MO": 2,
+       "OK": 2,
+       "LA": 1
+      }
+     },
+     "RAIN": {
+      "total": 6,
+      "by_state": {
+       "KS": 4,
+       "MO": 1,
+       "IL": 1
+      }
+     },
+     "NON-TSTM WND DMG": {
+      "total": 2,
+      "by_state": {
+       "ME": 1,
+       "TX": 1
+      }
+     },
+     "FLOOD": {
+      "total": 2,
+      "by_state": {
+       "IL": 1,
+       "AL": 1
+      }
+     },
+     "LIGHTNING": {
+      "total": 1,
+      "by_state": {
+       "AR": 1
+      }
+     },
+     "FREEZING RAIN": {
+      "total": 1,
+      "by_state": {
+       "ME": 1
+      }
+     }
+    },
+    "top_snow_totals": [
+     "SNOW 25.0 Inch Corral Canyon Snotel, NV: Corral Canyon SNOTEL (COLN2). Elevation 8444 feet.",
+     "SNOW 24.0 Inch Lewis Peak Snotel, NV: Lewis Peak SNOTEL (LWPN2). Elevation 7357 feet.",
+     "SNOW 24.0 Inch Ward Mountain Snotel, NV: Ward Mountain SNOTEL (WDMN2). Elevation 9152 feet.",
+     "SNOW 24.0 Inch Green Mountain Snotel, NV: Green Mountain SNOTEL (GRMN2). Elevation 8184 feet.",
+     "SNOW 23.0 Inch Dorsey Basin Snotel, NV: Dorsey Basin SNOTEL (DRBN2). Elevation 7902 feet.",
+     "SNOW 23.0 Inch Diamond Peak Snotel, NV: Diamond Peak SNOTEL (DPKN2). Elevation 8016 feet.",
+     "SNOW 22.0 Inch Big Creek Summit Snotel, NV: Big Creek Summit SNOTEL (BCSN2). Elevation 8684 feet.",
+     "SNOW 22.0 Inch Tent Mountain Lower Sno, NV: Tent Mountain Lower SNOTEL (TMLN2). Elevation 7103 feet.",
+     "SNOW 21.0 Inch Berry Creek Snotel, NV: Berry Creek SNOTEL (BRCN2). Elevation 9376 feet.",
+     "SNOW 20.3 Inch 3 W Aspen Park, CO: Observation Site ID: CO-JF-596 Data Provider: CoCoRaHS"
+    ],
+    "top_gusts": [
+     "NON-TSTM WND GST 106.0 MPH 2 E Metlakatla, AK: Elevation: 865 feet Observation Site ID: G6670 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 92.0 MPH 2 E Metlakatla, AK: Elevation: 865 feet Observation Site ID: G6670 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 80.0 MPH 3 E Metlakatla, AK: Elevation: 365 feet Observation Site ID: G5295 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 80.0 MPH 2 S Metlakatla, AK: Elevation: 530 feet Observation Site ID: G4906 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 79.0 MPH 5 SW Matador, TX: Matador WTM.",
+     "TSTM WND GST 74.0 MPH 4 N Goree, TX: Observation Site ID: HFST2 Data Provider: Synoptic (WTEXAS)",
+     "NON-TSTM WND GST 72.0 MPH 2 S Metlakatla, AK: Elevation: 530 feet Observation Site ID: G4906 Data Provider: Synoptic (APRSWXNET/CWOP)",
+     "NON-TSTM WND GST 72.0 MPH 1 SE Ralls, TX: Ralls WTM.",
+     "NON-TSTM WND GST 70.0 MPH 3 NW Mcadoo, TX: McAdoo WTM.",
+     "NON-TSTM WND GST 68.0 MPH 1 NW Lubbock Int. Airpo, TX: "
+    ],
+    "flood_reports": [
+     "FLASH FLOOD 1 NE Lawrenceburg, TN: Swift water rescue reported on North Military Ave behind First Farmers Bank in Lawrenceburg.",
+     "FLASH FLOOD 1 NE Russellville, AL: Home flooded on Auburn Street. Female had to be removed from the home.",
+     "FLASH FLOOD 2 SE Scott City, MO: Streets and roads flooding in Scott City.",
+     "FLASH FLOOD 1 NE New Georgia, GA: Officer reported Villa Rica Hwy at Nebo Rd in Dallas is flooded.",
+     "FLASH FLOOD 2 N Lawrenceburg, TN: Flooding reported on Buffalo Road from Tripp to Gaines in Lawrenceburg.",
+     "FLASH FLOOD 4 N Dalton, GA: Roadway flooded at intersection of Haigmill Rd NW/Waring Rd NW.",
+     "FLASH FLOOD 2 N Lawrenceburg, TN: S Mount Araret Road & W O Smith Road impassable.",
+     "FLASH FLOOD 2 S Saltillo, MS: Widespread flooding in the Willow Creek subdivision.",
+     "FLASH FLOOD 6 NE Lexington, TN: Flooding on Rabbit Trail Road and Owens Road.",
+     "FLASH FLOOD Maben, MS: Water was running of the road.",
+     "FLASH FLOOD 3 S Bethpage, TN: Flooding reported at Greenfield & Rogana Road between Bethpage & Casalian Springs.",
+     "FLASH FLOOD 1 S Edmond, OK: Vehicles stranded in flood waters at 12th and Broadway.",
+     "FLASH FLOOD 3 N Dalton, GA: HAM report roadway flooded along SR 71 at Fleming St.",
+     "FLASH FLOOD 2 NE New Hamilton, MS: Fast-flowing water covering Center Hill Road. Road is impassable.",
+     "FLASH FLOOD 1 S Loretto, TN: Littrell Road flooded and impassable."
+    ],
+    "damage_reports": [
+     "TSTM WND DMG Hackleburg, AL: Reports of damage to roofing materials on a few commercial and residential buildings; a few trees down. Exact locations TBD. Time estimated from radar. No TDS noted but rotation wa",
+     "TSTM WND DMG 2 NE Possumneck, MS: Corrected report. Several trees and powerlines were blown down. A tin roof was damaged.",
+     "TORNADO 1 SW Toltec Mounds Stat, AR: Roof reported blown off garage. Windows were blown out of a nearby house, outbuilding destroyed.",
+     "TSTM WND DMG Hackleburg, AL: Reports of damage to roofing materials on a few commercial and residential buildings; a few trees down. Exact locations TBD. Time estimated from radar. No TDS noted but rotation wa",
+     "TORNADO 2 NE Union, TX: Scurry County Emergency Management shared dashcam video of a tornado with debris being lofted near the Snyder Gas Plant.",
+     "TSTM WND DMG 5 E Carmack, MS: Several trees and powerlines were blown down. A tin roof was damaged.",
+     "TORNADO 4 E Davis, OK: Tornado developed between Davis and Sulphur and moved northeast. EM reports home destroyed 5 miles north of Sulphur. Tornado likely continued northeast into SW Pontotoc County sout",
+     "TORNADO 4 NW Tomnolen, MS: *** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured.",
+     "TSTM WND DMG 2 N Fish Creek, GA: Roof damage to barn off of Bennet Rd.",
+     "TSTM WND DMG Hackleburg, AL: Reports of damage to roofing materials on a few commercial and residential buildings; a few trees down. Exact locations TBD. Time estimated from radar. No TDS noted but rotation wa",
+     "TSTM WND DMG Cheneyville, LA: Rapides parish Emergency Manager reports a tree fell onto a mobile home in Cheneyville. There were people inside at the time, but nobody was injured. Time estimated by radar.",
+     "TSTM WND DMG 2 NE Fremont Hills, MO: Photo of roof damage to an industrial building submitted via Facebook message.",
+     "TSTM WND DMG 4 N Catron, MO: A few separate power outages reported just north of Catron."
+    ],
+    "casualty_reports": [
+     "TORNADO 4 NW Tomnolen, MS: *** 1 INJ *** Mobile home damage at Union Church Road. 1 resident of the mobile home was injured.",
+     "TSTM WND DMG Cheneyville, LA: Rapides parish Emergency Manager reports a tree fell onto a mobile home in Cheneyville. There were people inside at the time, but nobody was injured. Time estimated by radar."
+    ]
+   },
+   "active_alerts": {
+    "storm_based_warning_counts": {
+     "Flash Flood Warning": {
+      "total": 6,
+      "by_state": {
+       "NC": 2,
+       "GA": 2,
+       "TN": 1,
+       "AL": 1
+      }
+     },
+     "Severe Thunderstorm Warning": {
+      "total": 5,
+      "by_state": {
+       "IL": 2,
+       "GA": 1,
+       "SC": 1,
+       "KY": 1
+      }
+     },
+     "Tornado Warning": {
+      "total": 3,
+      "by_state": {
+       "NC": 2,
+       "GA": 1
+      }
+     }
+    },
+    "area_alerts_states_covered": {
+     "Blizzard Warning": [
+      "AK"
+     ],
+     "Flood Warning": [
+      "AL",
+      "AZ",
+      "FL",
+      "MO",
+      "MS",
+      "TN"
+     ],
+     "High Wind Warning": [
+      "NY",
+      "PA"
+     ],
+     "Red Flag Warning": [
+      "HI"
+     ],
+     "Tornado Watch": [
+      "AL",
+      "GA",
+      "NC",
+      "SC"
+     ],
+     "Winter Storm Warning": [
+      "AK"
+     ]
+    },
+    "flagged": [
+     "Flash Flood Warning [EMERGENCY] NC, TN: Flash Flood Warning issued December 6 at 7:24PM EST until December 6 at 9:30PM EST by NWS Morristown TN",
+     "Flash Flood Warning [EMERGENCY] AL: Flash Flood Warning issued December 6 at 5:00PM CST until December 6 at 7:45PM CST by NWS Huntsville AL"
+    ]
+   },
+   "spc_day1": {
+    "issued": null,
+    "risk_lines": [
+     "ENHANCED"
+    ],
+    "summary": "Thunderstorms capable of producing tornadoes and wind damage will continue across parts of the Tennessee Valley to southern Appalachians. Severe thunderstorms will also be possible later this afternoon and tonight across parts of the Ohio Valley."
+   },
+   "spc_day2": {
+    "issued": null,
+    "risk_lines": [
+     "MARGINAL"
+    ],
+    "summary": "Isolated severe thunderstorms producing strong gusts may occur from southern Georgia into eastern South Carolina."
+   },
+   "spc_day3": {
+    "issued": null,
+    "risk_lines": [],
+    "summary": "Thunderstorms are not expected across the continental United States on Tuesday."
+   },
+   "nhc_active": []
+  },
+  "unavailable": [
+   "WPC short-range discussion: RuntimeError"
+  ]
+ }
+}
