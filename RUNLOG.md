@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-08 04:01 UTC · claude · scheduled cycle (quiet)
+
+- Usage: 5-hour limit allowed, overage off. No failed or cancelled runs since 02:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- No queue unit: Claude items waiting (Q11 on PR #109; national 24-hour warning count on the owner).
+- Analysis 22:39 unchanged (no event within a day, so no hourly rewrite): Oriole 50%, Avocet 65%, Clover 15%. National 03:46: quiet; yesterday 15 tornado, 120 wind, 4 hail reports; wind alerts in 2 states, fire in 1.
+- Next: 06:01 cycle.
+- Flags: session context at the compaction threshold.
+
 ## 2026-12-08 02:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported, so light cycle (checks only). Overage off. No failed or cancelled runs since 00:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
