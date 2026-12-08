@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T06:48:15.227347+00:00",
+ "generated_at": "2026-12-08T08:13:36.679998+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "22c969bc40471d0e00096c4255d3aacb347339192c856fded7aae86e90f48915",
+ "input_sha256": "47fafa05336782e5d00adbe1ff3f3b299a52836ef2978dc4602ab8b4bb49c31d",
  "stats": {
   "reports_today": {
    "tornado": 0,
@@ -81,7 +81,7 @@
   ],
   "unavailable": []
  },
- "headline": "The storms have clocked out. The South, Appalachians and Rockies are still mopping up.",
+ "headline": "Storms are done for now. The South cleans up, the Rockies still howl, and Washington gets soaked",
  "situations": [
   {
    "kind": "tornado",
@@ -99,40 +99,64 @@
     "KY",
     "SC"
    ],
-   "summary": "SPC logged 15 preliminary tornado reports on Monday: 8 in Alabama, 3 in Mississippi, 2 in Illinois and 1 each in Arkansas and Michigan. There were also 120 damaging wind reports, most of them in Georgia (35) and Alabama (29). Near Tomnolen in Webster County, Mississippi, one person was hurt when a mobile home was damaged around 7:15 AM CT. NWS surveys have so far rated EF1 tornadoes near Maumelle, AR and Aberdeen, MS, plus brief EF0s in Williamson and Massac counties in Illinois and near Canton, MI.",
-   "next": "SPC expects no severe weather today or Wednesday, so survey teams can work in peace."
+   "summary": "Monday brought 15 preliminary tornado reports: 8 in Alabama, 3 in Mississippi, 2 in Illinois and 1 each in Arkansas and Michigan. There were also 120 damaging wind reports, led by Georgia with 35 and Alabama with 29. One person was injured when a mobile home was damaged near Tomnolen, MS, around 7:15 AM CT. NWS surveys so far have rated an EF1 near Maumelle, AR, an EF1 on the west side of Aberdeen, MS, and brief EF0s in Illinois and near Canton, MI. Wind destroyed several barns near Owensboro, KY, and tore the roof off a church in Cartersville, GA.",
+   "next": "SPC expects no severe storms today and thunderstorms are unlikely Wednesday, so damage surveys and cleanup can go ahead without interruption."
   },
   {
    "kind": "flood",
    "status": "aftermath",
    "tone": "sober",
-   "title": "Flash flooding forced water rescues from Tennessee to the Carolinas",
+   "title": "Flash flooding forced water rescues in Georgia and the Carolinas",
    "states": [
-    "NC",
     "GA",
-    "TN",
-    "AL"
+    "NC"
    ],
-   "summary": "Local storm reports include 44 flash flood reports: 22 from Georgia, 11 from North Carolina and 11 from Tennessee. In Hickory, NC, crews carried out several water rescues and at least one building took on water. Another water rescue was reported in Greensboro. In Cherokee County, NC, water got into a few homes near Murphy, and in north Georgia a bridge on Zion Hill Rd was damaged by floodwater.",
-   "next": "Flood warnings are still in effect in parts of states including AL, GA, NC, MS and VA, while drier air moves in through Wednesday."
+   "summary": "There were 33 flash flood reports: 22 in Georgia and 11 in North Carolina. In Hickory, NC, firefighters carried out several water rescues along Highway 127 and at least one building was affected. Another water rescue took place in Greensboro. Near Murphy, NC, a few homes had water inside, and in north Georgia a bridge on Zion Hill Rd was damaged and water was moving across I-75.",
+   "next": "Flood warnings are still in effect for parts of AL, AR, AZ, FL, GA, IN, MO, MS, NC, RI and VA."
+  },
+  {
+   "kind": "wind",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Northern Rockies wind tops 80 mph, with mountain snow on the way",
+   "states": [
+    "MT",
+    "WY"
+   ],
+   "summary": "The wind keeps blowing up north. A gust of 81 mph near Blossburg, MT, and 79 mph near East Glacier Park lead the board, and high wind warnings still cover parts of Montana and Wyoming. Per WPC, Pacific storms will also drop 6 to 12 inches of snow on the higher terrain from the Cascades into northwest Montana today. Add gusty winds and travel turns hazardous.",
+   "next": "WPC says a stronger front on Thursday brings another round of moisture and winter weather to the Northwest's higher terrain."
   },
   {
    "kind": "wind",
    "status": "aftermath",
    "tone": "normal",
-   "title": "Northeast gale peaked at 70 mph on Block Island, now leaving",
+   "title": "Northeast gale is gone, leaving 115 damage reports behind",
    "states": [
     "NY",
     "VT",
-    "NJ",
-    "PA",
     "MA",
     "ME",
+    "NJ",
+    "PA",
     "MD",
-    "RI"
+    "RI",
+    "CT",
+    "VA"
    ],
-   "summary": "The deep low racked up 696 non-thunderstorm wind gust reports, led by New York (239) and Vermont (147), plus 115 reports of wind damage. Gusts hit 70 mph on Block Island and 66 mph in Eastport, ME, North Elba, NY and Westport, MA. Vermont now has a tree in a living room, courtesy of a gust that clearly takes old trees for granted.",
-   "next": "The low leaves northeastern New England today, leaving lake-effect showers behind it, with 1-3 inches of snow possible downwind of the Tug Hill in northern New York."
+   "summary": "The Northeast windstorm generated 696 non-thunderstorm gust reports, 239 of them in New York, plus 115 wind damage reports led by New York with 41. The top gust was 70 mph on Block Island, RI, while Eastport, ME, and North Elba, NY, both reached 66 mph. In Vermont an old tree snapped and fell onto a roof.",
+   "next": ""
+  },
+  {
+   "kind": "flood",
+   "status": "forecast",
+   "tone": "normal",
+   "title": "Weak atmospheric river to soak Washington's Olympic Peninsula",
+   "states": [
+    "WA",
+    "OR"
+   ],
+   "summary": "WPC says a weak level 2 of 5 atmospheric river will bring steady, moderate rain to Washington today and Wednesday, with scattered showers farther south in Oregon. The Olympic Peninsula could see 3 to 6 inches, and that could lead to river flooding.",
+   "next": "WPC has a Marginal Risk of excessive rainfall over the Olympic Peninsula for Wednesday and Thursday."
   },
   {
    "kind": "winter",
@@ -141,27 +165,16 @@
    "title": "Colorado foothills dig out from nearly two feet of snow",
    "states": [
     "CO",
-    "WY"
+    "WY",
+    "NM"
    ],
-   "summary": "The Front Range foothills topped the snow charts: 23.8 inches near Aspen Park and 21.0 inches near Evergreen. Genesee ended with 15.4 inches and the sun breaking through, which is the mountains' way of saying sorry. Wyoming filed 268 snow reports, including 13 inches at Townsend Creek.",
+   "summary": "There were 374 snow reports, 199 of them from Colorado and 143 from Wyoming. The foothills southwest of Denver got the most: 23.8 inches near Aspen Park and 21.0 inches near Evergreen. Several other spots, including Kittredge and Conifer, came in between 12 and 14.5 inches, and Townsend Creek, WY, reported a 13-inch multi-day total.",
    "next": ""
-  },
-  {
-   "kind": "wind",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Northern Rockies still blowing a gale",
-   "states": [
-    "MT",
-    "WY"
-   ],
-   "summary": "A gust of 81 mph hit near Blossburg, MT, though NWS calls it very localized and shaped by the terrain. A RAWS station near East Glacier Park recorded 79 mph. High Wind Warnings remain in effect for parts of Montana and Wyoming.",
-   "next": "Pacific disturbances will bring rain and high-elevation snow to the Cascades and Northern Rockies over the next couple of days."
   }
  ],
- "quiet_note": "SPC sees no severe threat today or Wednesday, and WPC calls for a drier, quieter pattern across most of the country.",
+ "quiet_note": "SPC expects no severe storms today and says thunderstorms are unlikely Wednesday. What's left is aftermath, wind and some Northwest rain.",
  "digest": {
-  "built_at_ct": "Tue Dec 8 12:47 AM CT",
+  "built_at_ct": "Tue Dec 8 2:13 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
@@ -250,28 +263,15 @@
       }
      },
      "SNOW": {
-      "total": 512,
+      "total": 374,
       "by_state": {
-       "WY": 268,
-       "CO": 207,
+       "CO": 199,
+       "WY": 143,
        "MI": 15,
        "NM": 12,
-       "NE": 6,
        "AK": 3,
-       "SD": 1
-      }
-     },
-     "TSTM WND DMG": {
-      "total": 126,
-      "by_state": {
-       "GA": 45,
-       "AL": 21,
-       "PA": 17,
-       "TN": 9,
-       "SC": 8,
-       "KY": 7,
-       "NC": 6,
-       "IL": 6
+       "SD": 1,
+       "NE": 1
       }
      },
      "NON-TSTM WND DMG": {
@@ -287,30 +287,41 @@
        "WV": 3
       }
      },
+     "TSTM WND DMG": {
+      "total": 98,
+      "by_state": {
+       "GA": 38,
+       "PA": 17,
+       "SC": 8,
+       "AL": 8,
+       "KY": 7,
+       "NC": 6,
+       "IL": 6,
+       "MO": 3
+      }
+     },
      "FLASH FLOOD": {
-      "total": 44,
+      "total": 33,
       "by_state": {
        "GA": 22,
-       "NC": 11,
-       "TN": 11
+       "NC": 11
       }
      },
      "TORNADO": {
-      "total": 37,
+      "total": 19,
       "by_state": {
-       "AL": 33,
+       "AL": 15,
        "IL": 2,
        "MS": 1,
        "MI": 1
       }
      },
      "TSTM WND GST": {
-      "total": 12,
+      "total": 11,
       "by_state": {
        "KY": 8,
        "FL": 2,
-       "GA": 1,
-       "LA": 1
+       "GA": 1
       }
      },
      "HAIL": {
@@ -318,14 +329,6 @@
       "by_state": {
        "IL": 4,
        "MO": 3
-      }
-     },
-     "FLOOD": {
-      "total": 6,
-      "by_state": {
-       "AL": 4,
-       "IL": 1,
-       "MO": 1
       }
      },
      "MARINE TSTM WIND": {
@@ -336,11 +339,17 @@
        "OH": 1
       }
      },
-     "RAIN": {
-      "total": 3,
+     "FLOOD": {
+      "total": 2,
       "by_state": {
-       "KS": 2,
-       "ME": 1
+       "AL": 2
+      }
+     },
+     "RAIN": {
+      "total": 2,
+      "by_state": {
+       "ME": 1,
+       "KS": 1
       }
      },
      "COASTAL FLOOD": {
@@ -353,14 +362,14 @@
     "top_snow_totals": [
      "SNOW 23.8 Inch 3 W Aspen Park, CO: Observation Site ID: CO-JF-596 Data Provider: CoCoRaHS",
      "SNOW 21.0 Inch 3 S Evergreen, CO: Observation Site ID: CO-JF-551 Data Provider: CoCoRaHS",
-     "SNOW 15.4 Inch 1 N Genesee, CO: S\u2014 / Snow ending; sun starting to break thru / Storm Total.",
-     "SNOW 15.4 Inch 1 N Genesee, CO: S / Snow ending; sun starting to break thru / Storm Total.",
      "SNOW 14.5 Inch 4 N Floyd Hill, CO: Observation Site ID: CO-GL-34 Data Provider: CoCoRaHS",
      "SNOW 14.0 Inch 2 SE Kittredge, CO: Observation Site ID: CO-JF-128 Data Provider: CoCoRaHS",
      "SNOW 13.9 Inch 1 NE Brookvale, CO: Observation Site ID: CO-CC-2 Data Provider: CoCoRaHS",
      "SNOW 13.0 Inch 1 SW White Ranch Open S, CO: Observation Site ID: CO-JF-564 Data Provider: CoCoRaHS",
-     "SNOW 13.0 INCH TOWNSEND CREEK, WY: ",
-     "SNOW 13.0 INCH TOWNSEND CREEK, WY: MULTI-DAY TOTAL."
+     "SNOW 13.0 INCH TOWNSEND CREEK, WY: MULTI-DAY TOTAL.",
+     "SNOW 12.9 Inch 2 S Conifer, CO: Observation Site ID: CO-JF-573 Data Provider: CoCoRaHS",
+     "SNOW 12.6 Inch 1 NW Aspen Park, CO: Observation Site ID: CO-JF-51 Data Provider: CoCoRaHS",
+     "SNOW 12.2 Inch 4 SE Pinecliffe, CO: Observation Site ID: CO-JF-331 Data Provider: CoCoRaHS"
     ],
     "top_gusts": [
      "NON-TSTM WND GST 81.0 MPH 5 SE Blossburg, MT: Highly localized and terrain-influenced based on the surrounding regional wind sensors.",
@@ -382,14 +391,14 @@
      "FLASH FLOOD 2 NE Bolton, GA: Moving water reported on the roadway on I-75 near Moore's Mill Rd NW.",
      "FLASH FLOOD 4 N Dalton, GA: Roadway flooded at intersection of Haigmill Rd NW/Waring Rd NW.",
      "FLASH FLOOD 1 SW Murphy, NC: Emergency Management reported numerous reports of flooding across central and western Cherokee county, mainly near the Murphy area. This includes a few homes with water in the stru",
-     "FLASH FLOOD 1 SW Dunlap, TN: Significant flooding occuring across parts of Rhea county.",
      "FLASH FLOOD 6 S Colwell, GA: Culvert damage along Whitecliff Dr.",
-     "FLOOD 5 N Madison, AL: 4 inches of water over the road.",
      "FLASH FLOOD 1 E ANDREWS, NC: A spotter reported flooding near Junaluska Road. Water was overflowing ditches and was up to a foot deep across the roadway.",
      "FLASH FLOOD 3 N Dalton, GA: HAM report roadway flooded along SR 71 at Fleming St.",
      "FLASH FLOOD Hickory, NC: Fire dept reports multiple water rescues underway in the city of Hickory, with at least one structure impacted. Vehicle stalled in 3 feet of water in Long View.",
      "FLASH FLOOD 4 NE Mountaintown, GA: Bridge compromised due to flooding at 4100 BLK Zion Hill Rd.",
-     "FLASH FLOOD 2 N Greensboro, NC: WFMY reported a water rescue at Joseph Bryan Blvd and N Holden Rd."
+     "FLASH FLOOD 2 N Greensboro, NC: WFMY reported a water rescue at Joseph Bryan Blvd and N Holden Rd.",
+     "FLASH FLOOD 1 NE New Georgia, GA: Roadway flooded at Villa Rica Hwy and Nebo Rd.",
+     "FLASH FLOOD 2 NW Conover, NC: A stream gauge on Lyle Creek at Section House Rd exceeded minor flood stage and crested just shy of moderate flood stage. The stream is currently receding."
     ],
     "damage_reports": [
      "TSTM WND DMG 1 S Pendleton, SC: Trees down on power lines causing an outage.",
@@ -404,9 +413,9 @@
      "TSTM WND DMG 5 SW Morganfield, KY: Several lines down across Union County. Peak outages reached 40% of the county.",
      "TSTM WND DMG 2 NW Cartersville, GA: Roof blown off of small church at the corner of Sugar Valley Rd and Cassville Rd near the Cartersville police and fire building. Roof went into power lines, causing extensive power",
      "TSTM WND DMG 2 N Fish Creek, GA: Roof damage to barn off of Bennet Rd.",
-     "TORNADO 2 N Legion Field, AL: Roof damage to a warehouse and downed trees along Finley Boulevard with a TDS.",
      "TSTM WND DMG Ridgway, IL: Most of the roofing of the open sided portions of a long outbuilding were removed, and a portion of the building collapsed.",
-     "TSTM WND DMG Marble Hill, MO: Ten power outages reported in Marble Hill."
+     "TSTM WND DMG Marble Hill, MO: Ten power outages reported in Marble Hill.",
+     "TSTM WND DMG 1 NW Cartersville, GA: Roof blown off of small church at the corner of Sugar Valley Rd and Cassville Rd near the Cartersville police and fire building. Roof went into power lines, causing extensive power"
     ],
     "casualty_reports": []
    },
@@ -453,7 +462,7 @@
    },
    "wpc_short_range": {
     "via": "wpc page",
-    "excerpt": "...Marginal Risk for severe thunderstorms across the coastal Southeast today for the threat of isolated severe wind gusts... ...A much drier and quieter weather pattern is expected across most of the CONUS through Wednesday, above normal temps across the north, while below normal across the south... ... A couple of disturbances in the Northwest Pacific will bring rain and high elevation snow across the Cascades and Northern Rockies... A strong surface low is crossing out of northeastern New England today with scattered lingering light showers through this evening and some light lake induced showery activity through the early weak given strong westerly flow behind the low, some may fall as snow, with possible 1-3\" totals in the traditional downstream portions of the Tug Hill of northern New York. Further south, the attendant cold front to the deep low remains across southern Georgia into northern Peninsular Florida. Scattered thunderstorms capable of isolated severe winds are possible as the front shifts offshore this evening and the Storm Prediction Center (SPC) maintains a small Marginal Risk (level 1 of 5) for portions of southern Georgia/north-east Florida. Behind the front, a broadening high pressure across much of the CONUS will provide pleasant/quiescent weather with slightly above normal (5-15 degrees) temperatures across the northern Plains into the Great Lakes through Wed; while slightly cooler (5-10 degrees) than normal air is expected across the southern third of t"
+    "excerpt": "... A couple of disturbances in the Northwest Pacific will bring rain and high elevation snow across the Cascades and Northern Rockies over the next few days... ... Some rain is possible over the Gulf Coast region through Thursday as a weak low pressure forms along a stationary boundary in the Gulf... ...Rain showers and perhaps a few mixed snow shower are possible Wednesday across the Midwest as a clipper front swings through the region... Unsettled weather is expected across the Pacific Northwest Tuesday- Thursday as a series of fronts and an atmospheric river impact the region. A weak atmospheric river (level 2/5) will affect Washington State and bring persistent, moderate rainfall Tuesday and Wednesday with more scattered rain showers expected farther south in Oregon.Total rainfall accumulations of 3-6 inches across the Olympic Peninsula could lead to riverine flooding within this weak AR regime. WPC, accordingly, has Marginal EROs over the Olympic Peninsula for Wednesday and Thursday to account for this isolated and long duration flood risk. These disturbances will also bring moisture into the higher elevations of the Cascades eastward into northwest Montana where snowfall (6-12 inches most likely) and gusty winds will create for hazardous travel on Tuesday; Winter Weather Advisories are in effect. A stronger front on Thursday will bring the chances for a renewed moisture surge and winter weather impacts to the higher terrain in the Pacific Northwest. More to come on spe"
    },
    "nhc_active": []
   },
