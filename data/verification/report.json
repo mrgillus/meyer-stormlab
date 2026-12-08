@@ -1,17 +1,93 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T00:13:10.454734+00:00",
-  "source_latest_observation_capture": "2026-12-08T00:13:10.454734+00:00",
+  "generated_at": "2026-12-08T06:20:23.126473+00:00",
+  "source_latest_observation_capture": "2026-12-08T06:20:23.126473+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 86,
-  "reported_station_days": 1100,
-  "cases_reviewed": 33,
+  "reported_station_days": 1107,
+  "cases_reviewed": 34,
   "cases_with_daily_reports": 6,
   "cases_scored": 3,
   "verification_policy": "daily errors fail closed; snow/precipitation events scored only as clock-independent event totals (event_totals.py)",
   "events": [
+    {
+      "event_id": "precipitation-20261207",
+      "kind": "precipitation",
+      "title": "Heavy precipitation signal",
+      "forecast_dates": {
+        "start": "2026-12-09",
+        "end": "2026-12-09"
+      },
+      "observation_status": "event_window_not_complete",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No compatible measured daily station reports are available yet.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "pre_event_capture",
+        "captured_at": "2026-11-29T10:28:12.335124+00:00",
+        "snapshot_path": "data/snapshots/2026-11/20261129T102812Z.json",
+        "daily_forecasts": [
+          {
+            "town": "Wentzville",
+            "model": "GFS",
+            "calendar_date": "2026-12-09",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Louis",
+            "model": "GFS",
+            "calendar_date": "2026-12-09",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "St. Charles",
+            "model": "GFS",
+            "calendar_date": "2026-12-09",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Affton",
+            "model": "GFS",
+            "calendar_date": "2026-12-09",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Wildwood",
+            "model": "GFS",
+            "calendar_date": "2026-12-09",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Washington",
+            "model": "GFS",
+            "calendar_date": "2026-12-09",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Belleville",
+            "model": "GFS",
+            "calendar_date": "2026-12-09",
+            "modeled_daily_snow_in": 0.0
+          },
+          {
+            "town": "Alton",
+            "model": "GFS",
+            "calendar_date": "2026-12-09",
+            "modeled_daily_snow_in": 0.0
+          }
+        ],
+        "note": "Model daily calendar windows have NOT been matched to station observation-day windows. Do not calculate an error score."
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
     {
       "event_id": "rain-20261207",
       "kind": "rain",
@@ -22,7 +98,7 @@
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "verification_reason": "No supported daily station measurement for this signal type.",
       "event_total_verification": null,
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
@@ -46,7 +122,7 @@
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "verification_reason": "No supported daily station measurement for this signal type.",
       "event_total_verification": null,
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
@@ -118,7 +194,7 @@
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "verification_reason": "No supported daily station measurement for this signal type.",
       "event_total_verification": null,
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
@@ -298,7 +374,7 @@
           "reported_date": "2026-12-06",
           "value_in": 1.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -320,6 +396,17 @@
           "reported_date": "2026-12-06",
           "value_in": 0.88,
           "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "0",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:96384",
+          "station_name": "O'FALLON 3.9 NNW",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 7.0,
+          "reported_date": "2026-12-07",
+          "value_in": 0.06,
+          "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
         },
@@ -331,7 +418,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.96,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -408,7 +495,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.6,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -430,7 +517,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.65,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -441,7 +528,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.71,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -452,7 +539,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.74,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -463,7 +550,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.76,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -484,6 +571,17 @@
           "distance_to_near_town_mi": 1.9,
           "reported_date": "2026-12-06",
           "value_in": 0.74,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "0",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:75090",
+          "station_name": "BALLWIN 1.6 E",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 1.9,
+          "reported_date": "2026-12-07",
+          "value_in": 0.03,
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
@@ -518,7 +616,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.66,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -529,7 +627,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.71,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "10",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -595,7 +693,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.83,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -606,7 +704,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.51,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -639,7 +737,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.77,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -650,7 +748,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.71,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -683,7 +781,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.5,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -694,7 +792,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.65,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -705,7 +803,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.75,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -716,7 +814,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.6,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -742,6 +840,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:85549",
+          "station_name": "GLENDALE 0.3 NE",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 3.4,
+          "reported_date": "2026-12-07",
+          "value_in": 0.16,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:117679",
           "station_name": "ST. LOUIS 2.0 SSW",
           "near_town": "St. Louis",
@@ -751,43 +860,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:117679",
-          "station_name": "ST. LOUIS 2.0 SSW",
-          "near_town": "St. Louis",
-          "distance_to_near_town_mi": 3.7,
-          "reported_date": "2026-12-07",
-          "value_in": 0.05,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:11375",
-          "station_name": "ST LOUIS SCIENCE CENTER",
-          "near_town": "St. Louis",
-          "distance_to_near_town_mi": 3.9,
-          "reported_date": "2026-12-06",
-          "value_in": 0.6,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "15",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:117784",
-          "station_name": "CONCORD 1.3 S",
-          "near_town": "Affton",
-          "distance_to_near_town_mi": 4.4,
-          "reported_date": "2026-12-06",
-          "value_in": 0.78,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
-          "measurement_interval_verified": false
         }
       ],
       "station_count": 71,
-      "daily_report_count": 117,
+      "daily_report_count": 123,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-11-30T04:48:26.538840+00:00",
@@ -988,7 +1064,7 @@
           "reported_date": "2026-12-06",
           "value_in": 1.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1010,6 +1086,17 @@
           "reported_date": "2026-12-06",
           "value_in": 0.88,
           "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "0",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:96384",
+          "station_name": "O'FALLON 3.9 NNW",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 7.0,
+          "reported_date": "2026-12-07",
+          "value_in": 0.06,
+          "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
         },
@@ -1021,7 +1108,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.96,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1098,7 +1185,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.6,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1120,7 +1207,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.65,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1131,7 +1218,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.71,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1142,7 +1229,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.74,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1153,7 +1240,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.76,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1174,6 +1261,17 @@
           "distance_to_near_town_mi": 1.9,
           "reported_date": "2026-12-06",
           "value_in": 0.74,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "0",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:75090",
+          "station_name": "BALLWIN 1.6 E",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 1.9,
+          "reported_date": "2026-12-07",
+          "value_in": 0.03,
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
@@ -1208,7 +1306,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.66,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1219,7 +1317,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.71,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "10",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1285,7 +1383,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.83,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1296,7 +1394,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.51,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1329,7 +1427,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.77,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1340,7 +1438,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.71,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1373,7 +1471,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.5,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1384,7 +1482,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.65,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1395,7 +1493,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.75,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1406,7 +1504,7 @@
           "reported_date": "2026-12-06",
           "value_in": 0.6,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1432,6 +1530,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:85549",
+          "station_name": "GLENDALE 0.3 NE",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 3.4,
+          "reported_date": "2026-12-07",
+          "value_in": 0.16,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:117679",
           "station_name": "ST. LOUIS 2.0 SSW",
           "near_town": "St. Louis",
@@ -1441,43 +1550,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:117679",
-          "station_name": "ST. LOUIS 2.0 SSW",
-          "near_town": "St. Louis",
-          "distance_to_near_town_mi": 3.7,
-          "reported_date": "2026-12-07",
-          "value_in": 0.05,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:11375",
-          "station_name": "ST LOUIS SCIENCE CENTER",
-          "near_town": "St. Louis",
-          "distance_to_near_town_mi": 3.9,
-          "reported_date": "2026-12-06",
-          "value_in": 0.6,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "15",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:117784",
-          "station_name": "CONCORD 1.3 S",
-          "near_town": "Affton",
-          "distance_to_near_town_mi": 4.4,
-          "reported_date": "2026-12-06",
-          "value_in": 0.78,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
-          "measurement_interval_verified": false
         }
       ],
       "station_count": 71,
-      "daily_report_count": 117,
+      "daily_report_count": 123,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-06T04:37:50.761405+00:00",
@@ -1927,7 +2003,7 @@
           "reported_date": "2026-12-05",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1938,7 +2014,7 @@
           "reported_date": "2026-12-03",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1949,7 +2025,7 @@
           "reported_date": "2026-12-04",
           "value_in": 0.12,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -1960,7 +2036,7 @@
           "reported_date": "2026-12-05",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -2103,7 +2179,7 @@
           "reported_date": "2026-12-05",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -2180,7 +2256,7 @@
           "reported_date": "2026-12-05",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -2235,7 +2311,7 @@
           "reported_date": "2026-12-05",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -2323,7 +2399,7 @@
           "reported_date": "2026-12-05",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "8",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -2334,7 +2410,7 @@
           "reported_date": "2026-12-05",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "10",
+          "raw_observation_clock": "0",
           "measurement_interval_verified": false
         },
         {
@@ -2383,7 +2459,7 @@
         }
       ],
       "station_count": 76,
-      "daily_report_count": 193,
+      "daily_report_count": 192,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-01T17:21:34.537522+00:00",
