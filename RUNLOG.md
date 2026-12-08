@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-08 08:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate-limit status not reported, so light cycle (checks only). Overage off. No failed or cancelled runs since 06:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- Analysis rewritten 07:51: Oriole (Thursday drizzle, some flakes), Avocet (Saturday drizzle, Sunday rain, Monday uncertain), Clover (Tuesday flakes gone; Wednesday possible). National 06:47: quiet.
+- Next: 10:01 cycle.
+- Flags: usage status not reported.
+
 ## 2026-12-08 06:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. Since 04:00 one Pages deploy cancelled (superseded, harmless); no failures. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
