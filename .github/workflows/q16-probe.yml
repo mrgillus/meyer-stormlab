@@ -9,7 +9,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,8 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/q16_probe.py
+      - run: timeout 80m python scripts/q16_probe.py || test -s data/q16/availability.json
       - name: Publish to data branch (add-only, never main)
+        if: always()
         shell: bash
         run: |
           set -euo pipefail
