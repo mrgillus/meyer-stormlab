@@ -832,3 +832,52 @@ The owner approved showing heavy precipitation ("Yes"). The page shows the Q14-l
 - Context: the miss storms are drier than the other heavy storms. Median PWAT is 14.7 mm against 19.6, and q700 is 3.0 g/kg against 4.0. That fits high-ratio, low-liquid snow better than missed precipitation. One example is storm 561: 9" observed from 0.58" of mean liquid × 10.
 
 **Next.** No new candidate input for the ≥4" flag comes out of this. A snow-ratio signal for dry, cold storms is the better lead, but it would need its own design. Nothing here is displayed.
+
+## Q11 design: untouched operational test of the dual-output heavy-snow model (written 2026-12-09 04:20 UTC, before any test data is pulled or the freeze is run)
+
+Owner context 2026-12-09: ChatGPT is paused on this project; the owner had PR #109 (Q7 freeze publication)
+merged, and Claude takes over Q7 and Q11. Nothing below has been run; no 2020–2025 snow label or
+operational GEFS profile has been opened. This design is fixed before any of it is.
+
+**Model under test.** The Q7 frozen bundle `data/storm_total_frozen/v1` from `freeze-dual-snowfall.yml`
+(manual dispatch, development seasons 1999–2019 only, four heads, SHA-256 in its manifest). It is fitted
+once; if the run fails before publishing, it is fixed and rerun, but never refitted after any test data
+exists. Prediction is `freeze_dual_snowfall.predict()` unchanged: regime routing at
+`cold_precip_mm >= 5.08`, negative outputs clamped to 0, `heavy_signal_ge4 = weighted head >= 4.0"`.
+
+**Test storms and labels.** Seasons 2020-10-01 to 2025-08-24 (same window as the hindcast gate). Labels are
+built by the `storm_total_ring` rules unchanged (same 540 stations, same GHCN-Daily snowfall rules, same
+storm clustering, trace = 0, missing reports stay missing and drop the station-event, never filled). The
+label script is run on the test window once, before any prediction exists; label counts are recorded first.
+
+**Features.** Init S (the 00Z init on the storm start day), the same 13 base + 10 vertical features, built
+from the operational GEFS archive (`noaa-gefs-pds`, the system the live adapter would read) at the same
+points, members, steps and fields as the wide reforecast archive (commit 3df286fe). Before extracting,
+the operational `.idx` inventories are checked for every field (names and levels only, no values). If a
+feature has no operational equivalent, the test is reported as not runnable as designed; no substitute
+field and no zero fill. Station-events with any missing feature are dropped and counted. A feature value
+outside its recorded development range is kept (the model is scored as it would run) and counted per
+feature in the report.
+
+**Scope.** Primary: all 540 stations (the training scope). Development had 78 heavy storms in 20 winters
+there, so about 20 are expected in five test seasons; the 75 mi stations alone (27 in 20 winters, about 7
+expected) would likely miss the 10-storm floor. The 75 mi result is reported as secondary only.
+
+**Metrics (storm level, as `dual_output.summarize`).** Heavy flag: hits, misses, false alarms, CSI
+(storm forecast heavy if any station's flag is on; observed heavy if any station ≥ 4"). Amount head:
+storm-weighted MAE overall and on observed-≥4" storms. Baseline: 10:1 on GEFS ensemble-mean cold liquid,
+same rows. Climatology: always-heavy CSI (the observed heavy-storm rate). Season-block bootstrap, 2,000
+draws, seed 11.
+
+**Pass (all required).** (1) at least 10 observed heavy storms in the primary scope; (2) heavy-flag CSI
+≥ climatology CSI; (3) heavy-flag CSI ≥ 10:1 CSI, or the 90% season-block interval of (model − 10:1) CSI
+not entirely below zero; (4) amount head's storm-weighted MAE on observed-≥4" storms not worse than 10:1
+with the 90% interval of (model − 10:1) not entirely above zero. Scored once; no change after results; a
+fail keeps heavy snow off the page and the result is reported as is.
+
+**After a pass.** Live shadow (Q7) with forecast-selected 1–3 day windows only, archived, not displayed;
+display only on the owner's explicit OK.
+
+**Order of work (one unit per cycle).** (a) this design; (b) dispatch the freeze, check the bundle and
+manifest, merge its archive PR; (c) test labels; (d) `.idx` field check, then operational extraction for
+the init-S dates of labelled storms only; (e) score once, report.

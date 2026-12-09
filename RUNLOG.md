@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 04:01 UTC · claude · scheduled cycle (Q11 design)
+
+- Usage: 5-hour limit allowed, overage off. Since 02:00 one Pages deploy cancelled (superseded, harmless); no failures. No open ChatGPT PRs (ChatGPT paused by the owner).
+- Q11 claimed; Q7 taken over. Committed the Q11 untouched-test design (ML_ROADMAP "Q11 design") before any freeze run or test data: frozen v1 bundle, storm_total_ring labels on 2020-10..2025-08, init-S operational GEFS features with an `.idx` field check first, 540-station primary scope, storm-level CSI vs 10:1 and climatology plus heavy-storm MAE, season-block bootstrap, 10-storm floor.
+- Analysis 22:32 unchanged: Oriole 75%, Avocet 75%, Bobwhite 30%. National 02:08: quiet.
+- Next: 06:01 cycle, dispatch the Q7 freeze (development seasons only) and check its bundle.
+- Flags: none.
+
 ## 2026-12-09 02:20 UTC · claude · owner request
 
 - Owner merged-by-request: squash-merged ChatGPT's PR #109 (Q7 durable add-only snowfall freeze publication; CI green, my earlier review had no blockers) on the owner's explicit instruction. The owner has paused ChatGPT on this project for now, so there are no open ChatGPT PRs to review.
