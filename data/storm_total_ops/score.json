@@ -1,0 +1,147 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-09T22:04:47.481682+00:00",
+ "design": "Q11 step (f): score the frozen dual-output model once on the untouched operational test (ML_ROADMAP \"Q11 design\").\n\nRows: data/storm_total_ops/labels.csv.gz (combined-scope storm IDs, built before any prediction).\nFeatures: init S, storm_total_ring.with_features unchanged (13 base + 10 vertical) from the operational\nshards (ops-data). Station-events with any missing feature are dropped and counted; values outside the\nfrozen development range are kept and counted per feature.\nModel: data/storm_total_frozen/v1, SHA-256 checked, freeze_dual_snowfall.predict unchanged.\nMetrics: storm-level heavy flag (any station flag; any station observed >= 4\"), CSI vs climatology\n(always heavy) and 10:1; storm-weighted MAE on observed >= 4\" station-events vs 10:1; season-block\nbootstrap 90% intervals, 2,000 draws, seed 11. Pass rules as the design. Writes score.json once.\nSecondary: the 75 mi (inner) stations with storms re-clustered within that scope.\n",
+ "frozen_artifact_sha256": "b3237dac6647c024a8624c81c5f7f56a4dd0ca18c864a70c329549605b54ad55",
+ "provenance": {
+  "manifest_fingerprint": "5cd30e577887751e028bddc47f7d1ce95acc78664014809e484623c2052875bc",
+  "snapshot_sha256": "5ccdc8c07489d012d373993f32ebf0330b84ce3b92661666200596c1e4947b37",
+  "complete_inits": 967,
+  "skipped_shards": 0
+ },
+ "labels": 7834,
+ "dropped_missing_features": {},
+ "outside_development_range": {
+  "days": 0,
+  "precip_mean_mm": 0,
+  "precip_member_max_mm": 0,
+  "precip_member_min_mm": 0,
+  "cold_precip_mm": 25,
+  "marginal_precip_mm": 19,
+  "cold_share": 0,
+  "t2m_min_c": 0,
+  "t850_min_c": 32,
+  "t2m_pw_c": 74,
+  "t850_pw_c": 102,
+  "doy_sin": 0,
+  "doy_cos": 0,
+  "warm_layer_max_c": 0,
+  "warm_layer_pw_c": 1,
+  "warm_member_share": 0,
+  "t925_pw_c": 4,
+  "t700_pw_c": 0,
+  "t600_pw_c": 0,
+  "q700_max_gkg": 0,
+  "w700_min": 3,
+  "w850_min": 0,
+  "pwat_max_mm": 0
+ },
+ "primary_combined_540": {
+  "station_events": 7834,
+  "storms": 142,
+  "heavy_storms": 13,
+  "seasons": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "model_heavy_flag": {
+   "hits": 8,
+   "misses": 5,
+   "false_alarms": 3,
+   "csi": 0.5
+  },
+  "ten_to_one_heavy_flag": {
+   "hits": 8,
+   "misses": 5,
+   "false_alarms": 11,
+   "csi": 0.3333333333333333
+  },
+  "climatology_always_heavy": {
+   "csi": 0.09154929577464789
+  },
+  "heavy_storm_weighted_mae_in": {
+   "model": 2.673564849197026,
+   "ten_to_one": 3.808410357496058
+  },
+  "csi_model_minus_10to1_p05_p95": [
+   0.086,
+   0.247
+  ],
+  "heavy_mae_model_minus_10to1_p05_p95": [
+   -2.493,
+   0.367
+  ],
+  "bootstrap": {
+   "kind": "season-block",
+   "draws": 2000,
+   "seed": 11,
+   "csi_draws_used": 2000,
+   "mae_draws_used": 1999
+  },
+  "checks": {
+   "1_at_least_10_heavy_storms": true,
+   "2_csi_ge_climatology": true,
+   "3_csi_vs_10to1": true,
+   "4_heavy_mae_vs_10to1": true
+  },
+  "passed": true
+ },
+ "secondary_inner_75mi": {
+  "station_events": 2069,
+  "storms": 103,
+  "heavy_storms": 8,
+  "seasons": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "model_heavy_flag": {
+   "hits": 4,
+   "misses": 4,
+   "false_alarms": 0,
+   "csi": 0.5
+  },
+  "ten_to_one_heavy_flag": {
+   "hits": 4,
+   "misses": 4,
+   "false_alarms": 4,
+   "csi": 0.3333333333333333
+  },
+  "climatology_always_heavy": {
+   "csi": 0.07766990291262135
+  },
+  "heavy_storm_weighted_mae_in": {
+   "model": 2.412381642015145,
+   "ten_to_one": 5.559330094818376
+  },
+  "csi_model_minus_10to1_p05_p95": [
+   -0.095,
+   0.769
+  ],
+  "heavy_mae_model_minus_10to1_p05_p95": [
+   -6.073,
+   0.125
+  ],
+  "bootstrap": {
+   "kind": "season-block",
+   "draws": 2000,
+   "seed": 11,
+   "csi_draws_used": 1969,
+   "mae_draws_used": 1969
+  },
+  "checks": {
+   "1_at_least_10_heavy_storms": false,
+   "2_csi_ge_climatology": true,
+   "3_csi_vs_10to1": true,
+   "4_heavy_mae_vs_10to1": true
+  },
+  "passed": false
+ },
+ "note": "Scored once. A fail keeps heavy snow off the page. Research only; nothing displayed.",
+ "passed": true
+}
