@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 18:01 UTC · claude · scheduled cycle (Q11 extraction done)
+
+- Usage: 5-hour limit allowed, overage off. Since 16:00 two Pages deploys cancelled (superseded, harmless); no failures. No open ChatGPT PRs.
+- Q11 step (d) complete: runs 48368839580 (480 inits) and 48375989157 (last 2) finished the operational extraction: 967 of 967 cold-season inits complete, 0 exhausted, all 5 members × core + profile fields at 540 stations. No snowfall observation or model output read yet.
+- Analysis 17:42 (observation mode): Oriole 85%, Avocet 75%, Bobwhite 65%.
+- Next: 20:01 cycle, step (e): fetch GHCN 2020–2025 snowfall for the 540 stations, select windows from the operational 24 h precipitation with the unchanged ring rules, build labels, record counts (storms, heavy storms, drops) before any prediction.
+- Flags: none.
+
 ## 2026-12-09 16:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported, so light cycle; the next extraction batch waits for a full cycle. Overage off. No failed runs since 14:00. No open ChatGPT PRs.
