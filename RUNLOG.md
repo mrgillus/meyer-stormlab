@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 08:01 UTC · claude · scheduled cycle (Q7 freeze)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 06:00 apart from the freeze publish step below. No open ChatGPT PRs.
+- Q7/Q11: dispatched `freeze-dual-snowfall.yml` (run 48257163855). Fit and push succeeded; the final `gh pr create` failed ("GitHub Actions is not permitted to create or approve pull requests"), as flagged in the #109 review. Opened the archive PR by hand after checking it: add-only, research_only, 20,073 development rows (seasons 1999–2019), heads SHA-256 matches the manifest, wide archive pinned 3df286fe. Merged as PR #172. No test data touched.
+- Observation mode is live: the 07:51 analysis carries ASOS observations (IEM, as of Wed 1:51 AM CT). Oriole 65%, Avocet 70%, Bobwhite 30%.
+- Next: 10:01 cycle, Q11 test labels (storm_total_ring rules, 2020-10..2025-08), counts recorded before any prediction.
+- Flags: freeze workflow's PR step needs the repo setting "Allow GitHub Actions to create and approve pull requests" or will always need a manual PR (only matters if it is ever run again; v1 is done).
+
 ## 2026-12-09 06:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported, so light cycle (checks only); the Q7 freeze dispatch waits for a full cycle. Overage off. Since 04:00 one Pages deploy cancelled (superseded, harmless); no failures. No open ChatGPT PRs.
