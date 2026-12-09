@@ -925,3 +925,34 @@ Rejected for incomplete reports: inner 4,813, ring 13,175 (many development-era 
 or not at all after 2019). The primary scope has 13 heavy storms, so pass condition (1) (≥ 10) holds;
 fewer than the ~20 expected, so the CSI intervals will be wide. Next: features at init S and the single
 score, exactly as designed.
+
+## Q16 design: which global model forecasts our snow best? (owner request 2026-12-09; written before any archive data is pulled or any score is looked at)
+
+Trigger: a local forecaster's claim that the Canadian (GEM) should be trusted for snow. Question: at 1, 3
+and 5 days ahead, how do GFS, ECMWF, GEM and ICON compare on St. Louis-area snow storms? Research only;
+nothing is displayed or weighted on the page without the owner's OK.
+
+**Forecasts.** Open-Meteo Previous Runs archive (`previous-runs-api.open-meteo.com`, the service the page
+already uses), hourly `*_previous_day{1,3,5}` at the 8 page locations and the inner GHCN stations. The
+earlier `scripts/hindcast.py` run (KSTL, 2024–2026) showed coverage only (scores were not looked at):
+5-day snowfall from GEM and ICON from late Jan 2024, GFS from Dec 2024, and no ECMWF snowfall under
+`ecmwf_ifs025`. Step 1 probes the archive (counts of non-null values only, per model name, variable,
+lead and month) to fix the period and the ECMWF route before anything is scored.
+
+**Same variable for every model.** If any model lacks archived snowfall, all four are scored from one
+common derivation (hourly precipitation where 2 m temperature ≤ 0.5 °C, 10:1), so no model is advantaged
+by its own snow scheme; native snowfall is reported as a secondary comparison where all four have it.
+
+**Observations and clocks.** GHCN-Daily snowfall (2020–2025 already on main; later seasons fetched the
+same way), compared only as clock-independent storm totals: windows from the observed precipitation with
+the `storm_total_labels` rules (1–3 wet days, dry ring), totals over S-1..E+1, the same windows for all
+models; model totals summed over the same span. No daily matching that would assume an observation time.
+
+**False alarms.** Model storms are also found the same way from each model's own forecast precipitation;
+a model storm with < 1" observed in its window is a false alarm for that model.
+
+**Metrics, per model and lead.** Storm-level ≥ 1" and ≥ 4" hits, misses, false alarms, CSI; frequency bias
+(forecast ÷ observed storm count); storm-weighted MAE on observed storms; season-block bootstrap 90%
+intervals of each model minus the others (2,000 draws, seed 16). Ranking claims only where an interval
+clears zero. If there are fewer than 10 observed ≥ 1" storms in the period, the result is reported as
+"not enough storms" without a ranking.
