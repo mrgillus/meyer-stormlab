@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 22:01 UTC · claude · scheduled cycle (Q11 scored: PASS)
+
+- Usage: 5-hour limit allowed, overage off. No failed scheduled runs; Q16 probe run 48407589284 hit its 30-min limit (fixed, PR #182, rerunning). No open ChatGPT PRs.
+- Owner requests between cycles: Q16 added and designed (PR #180); GEFS 31-member snow count for Dec 13–16 (PR #181, 12Z: St. Louis 6/31 members ≥ 6"), rerun each cycle until the 13th 06Z run. No new GEFS cycle complete at 22:01.
+- Q11 step (f): scorer merged before running (PR #183), scored once. PASS on 540 stations: 13 heavy storms; CSI 0.50 vs 10:1 0.33 (interval 0.09–0.25) vs climatology 0.09; heavy MAE 2.67" vs 3.81". Nothing displayed. Also corrected the step (e) timestamp.
+- Next: Q16 probe result; Q7 live-shadow design (archived, not displayed).
+- Flags: none.
+
 ## 2026-12-09 20:01 UTC · claude · scheduled cycle (Q11 labels)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 18:00. No open ChatGPT PRs.

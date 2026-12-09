@@ -908,7 +908,7 @@ operational 0.5° point (found from real GRIB messages, as Q10 did), recorded pe
 manifest; stations sharing a point share its values. This grid difference is part of what the untouched
 test measures.
 
-### Q11 step (e): test labels, counts recorded before any prediction (2026-12-09 20:40 UTC)
+### Q11 step (e): test labels, counts recorded before any prediction (2026-12-09 about 20:05 UTC; first written as 20:40)
 
 `scripts/storm_total_ops_labels.py` → `data/storm_total_ops/` (observations, labels, label_counts.json).
 Operational extraction complete (967/967 inits, 0 exhausted). GHCN-Daily SNOW for the 540 stations,
@@ -956,3 +956,28 @@ a model storm with < 1" observed in its window is a false alarm for that model.
 intervals of each model minus the others (2,000 draws, seed 16). Ranking claims only where an interval
 clears zero. If there are fewer than 10 observed ≥ 1" storms in the period, the result is reported as
 "not enough storms" without a ranking.
+
+### Q11 step (f): result, scored once (2026-12-09 22:30 UTC)
+
+Scorer `scripts/storm_total_ops_score.py` merged before it ran (PR #183); output `data/storm_total_ops/score.json`.
+Frozen bundle SHA-256 matched. All 7,834 labelled station-events had complete init-S features (0 dropped).
+Kept outside the development range (counted, not removed): t850_pw_c 102, t2m_pw_c 74, t850_min_c 32,
+cold_precip_mm 25, marginal_precip_mm 19, t925_pw_c 4, w700_min 3, warm_layer_pw_c 1 station-events.
+
+**Primary (540 stations): PASS.** 142 storms, 13 with a station ≥ 4".
+
+| storm-level ≥ 4" | hits | misses | false alarms | CSI |
+|---|---|---|---|---|
+| frozen model (weighted head ≥ 4") | 8 | 5 | 3 | 0.50 |
+| 10:1 on GEFS cold liquid | 8 | 5 | 11 | 0.33 |
+| always heavy (climatology) | | | | 0.09 |
+
+CSI model − 10:1: 90% season-block interval 0.086 to 0.247. Storm-weighted MAE on observed ≥ 4"
+station-events: model 2.67", 10:1 3.81"; interval of the difference −2.49" to +0.37" (not entirely above
+zero). Checks 1–4 all pass. Secondary (75 mi stations): 103 storms, only 8 heavy, so it fails the 10-storm
+floor as expected; CSI 0.50 vs 0.33, MAE 2.41" vs 5.56".
+
+Reading: the model catches the same heavy storms as 10:1 but with far fewer false alarms (3 vs 11), and its
+amounts on heavy storms are closer. 13 heavy storms is a small test, just above the floor; it still misses
+5 of 13. Per the design, next is the live shadow (Q7): archived, not displayed. Display only on the
+owner's explicit OK.
