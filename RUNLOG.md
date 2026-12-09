@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 16:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate-limit status not reported, so light cycle; the next extraction batch waits for a full cycle. Overage off. No failed runs since 14:00. No open ChatGPT PRs.
+- Q11: first extraction run (48319560615) succeeded: 485 of 967 inits complete, 0 incomplete, 0 exhausted.
+- Analysis 15:43 (observation mode): Oriole 85%, Avocet 75%, Bobwhite 65%.
+- Next: 18:01 cycle, dispatch the second batch if usage is reported allowed.
+- Flags: usage status not reported.
+
 ## 2026-12-09 14:01 UTC · claude · scheduled cycle (Q11 extraction)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 12:00. No open ChatGPT PRs.
