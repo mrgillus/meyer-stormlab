@@ -82,8 +82,8 @@ def main():
                        for k in (f"{v}_previous_day{d}" for v in VARS for d in LEADS)}}
                        for m in sorted(hours)}}
         print(model, "errors:", len(errors), "months:", len(hours), flush=True)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
+        OUT.parent.mkdir(parents=True, exist_ok=True)  # saved after every model, so a timeout keeps what was probed
+        OUT.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
     # Compact log summary: first month with >=90% coverage of snowfall/precip day5 per model.
     for model, r in result["models"].items():
         for k in ("snowfall_previous_day5", "precipitation_previous_day5"):
