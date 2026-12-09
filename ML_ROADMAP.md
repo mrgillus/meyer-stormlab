@@ -907,3 +907,21 @@ operational files are on the 0.5° grid, not the reforecast grid, so each statio
 operational 0.5° point (found from real GRIB messages, as Q10 did), recorded per station in the test
 manifest; stations sharing a point share its values. This grid difference is part of what the untouched
 test measures.
+
+### Q11 step (e): test labels, counts recorded before any prediction (2026-12-09 20:40 UTC)
+
+`scripts/storm_total_ops_labels.py` → `data/storm_total_ops/` (observations, labels, label_counts.json).
+Operational extraction complete (967/967 inits, 0 exhausted). GHCN-Daily SNOW for the 540 stations,
+Oct–Mar 2020-10..2025-03, same quality rules: 233,652 report rows. Windows and labels by the unchanged
+ring rules on each station's own operational 24 h precipitation. No model was loaded.
+
+| scope | station-events | stations with events | storms | storms with a station ≥ 4" | station-events ≥ 4" |
+|---|---|---|---|---|---|
+| combined (primary) | 7,834 | 356 | 142 | 13 | 310 |
+| inner (75 mi) | 2,069 | 95 | 103 | 8 | 75 |
+| ring | 5,765 | 261 | 141 | 13 | 235 |
+
+Rejected for incomplete reports: inner 4,813, ring 13,175 (many development-era stations report less
+or not at all after 2019). The primary scope has 13 heavy storms, so pass condition (1) (≥ 10) holds;
+fewer than the ~20 expected, so the CSI intervals will be wide. Next: features at init S and the single
+score, exactly as designed.

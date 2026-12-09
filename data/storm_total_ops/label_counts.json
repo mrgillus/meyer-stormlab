@@ -1,0 +1,63 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-09T20:04:11.620335+00:00",
+ "design": "Q11 step (e): storm windows and storm-total labels for the untouched test (ML_ROADMAP \"Q11 design\").\n\nWindows: storm_total_ring.station_labels unchanged (storm_total_labels.find_events on each station's own\noperational-GEFS 24 h-lead ensemble-mean precipitation; storm_total_labels.label on GHCN reports S-1..E+1,\ntrace = 0, any missing report drops the station-event). Each station uses its own operational point\n(data/gefs_stations_ops manifest order). Storms are clustered by storm_total_models.storm_ids within each\nscope (inner, ring, combined), as in development.\n\nObservations: GHCN-Daily SNOW for the 540 stations, Oct-Mar of seasons 2020-2024 (test window 2020-10-01 ..\n2025-08-24), with the same quality rules as gefs_stations_wide.parse_station (value >= 0, no quality flag,\nmeasurement flag not P or A). Written once to data/storm_total_ops/observations.csv.gz (add-only).\n\nThis script reads no model and makes no prediction. It records label counts before any scoring.\n",
+ "provenance": {
+  "manifest_fingerprint": "5cd30e577887751e028bddc47f7d1ce95acc78664014809e484623c2052875bc",
+  "snapshot_sha256": "5ccdc8c07489d012d373993f32ebf0330b84ce3b92661666200596c1e4947b37",
+  "complete_inits": 967,
+  "skipped_shards": 0,
+  "observation_rows": 233652,
+  "ghcn": "https://noaa-ghcn-pds.s3.amazonaws.com/"
+ },
+ "rejected": {
+  "inner_incomplete_reports": 4813,
+  "ring_incomplete_reports": 13175
+ },
+ "counts": {
+  "combined": {
+   "station_events": 7834,
+   "stations": 356,
+   "storms": 142,
+   "storms_with_a_station_ge4in": 13,
+   "station_events_ge4in": 310,
+   "by_season": {
+    "2020": 1007,
+    "2021": 1972,
+    "2022": 1968,
+    "2023": 1447,
+    "2024": 1440
+   }
+  },
+  "inner": {
+   "station_events": 2069,
+   "stations": 95,
+   "storms": 103,
+   "storms_with_a_station_ge4in": 8,
+   "station_events_ge4in": 75,
+   "by_season": {
+    "2020": 230,
+    "2021": 501,
+    "2022": 586,
+    "2023": 359,
+    "2024": 393
+   }
+  },
+  "ring": {
+   "station_events": 5765,
+   "stations": 261,
+   "storms": 141,
+   "storms_with_a_station_ge4in": 13,
+   "station_events_ge4in": 235,
+   "by_season": {
+    "2020": 777,
+    "2021": 1471,
+    "2022": 1382,
+    "2023": 1088,
+    "2024": 1047
+   }
+  }
+ },
+ "storm_ids_scope": "combined (labels.csv.gz)",
+ "predictions_made": false
+}
