@@ -893,3 +893,17 @@ order: (c) `.idx` field check (names and levels only); (d) operational extractio
 profile fields used by init S, same members/steps as the wide archive (not just the init-S dates of
 pre-labelled storms, which was wrong); (e) windows + labels by the unchanged ring rules, counts recorded
 before any prediction; (f) score once. Everything else in the design is unchanged.
+
+### Q11 step (c): operational `.idx` field check (2026-12-09 12:15 UTC; names and levels only, no values read)
+
+Inventories of `noaa-gefs-pds` `pgrb2a`/`pgrb2b` 0.5° files for inits 2020-10-01, 2023-01-15 and
+2025-08-01, members gec00 and gep04, at +12, +24 and +72 h: every field the model needs is present in all
+18 combinations: TMP 2 m, TMP 850 (a); APCP surface as 6 h buckets ("18-24 hour acc fcst", a, summed to
+24 h exactly as `gefs_stations.py` does); TMP 925, TMP 700, VVEL 850, PWAT (a); TMP 800, TMP 600,
+SPFH 700, VVEL 700 (b). The test is runnable as designed; no substitute fields.
+
+Notes fixed now, before extraction: members c00, p01–p04 map to gec00, gep01–gep04 (as Q10). The
+operational files are on the 0.5° grid, not the reforecast grid, so each station uses its nearest
+operational 0.5° point (found from real GRIB messages, as Q10 did), recorded per station in the test
+manifest; stations sharing a point share its values. This grid difference is part of what the untouched
+test measures.

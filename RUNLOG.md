@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 12:01 UTC · claude · scheduled cycle (Q11 field check)
+
+- Usage: 5-hour limit allowed, overage off. Since 10:00 one Pages deploy cancelled (superseded, harmless); no failures. No open ChatGPT PRs.
+- Q11 step (c): operational `.idx` inventories (names and levels only) contain all 11 model inputs in 2020, 2023 and 2025 for c00 and p04 at +12/+24/+72 h. Runnable as designed. Fixed now: nearest operational 0.5° point per station (as Q10).
+- Analysis 11:50 (observation mode): Oriole up to 82%, Avocet 73%, Bobwhite up to 60% (next Wednesday drizzle).
+- Next: 14:01 cycle, write the operational extraction (every 00Z init 2020-10-01..2025-08-24, 540 stations, 5 members) with tests, then dispatch.
+- Flags: none.
+
 ## 2026-12-09 10:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported, so light cycle (no data pulls). Overage off. No failed runs since 08:10. No open ChatGPT PRs.
