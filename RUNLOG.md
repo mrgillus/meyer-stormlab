@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 14:01 UTC · claude · scheduled cycle (Q11 extraction)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 12:00. No open ChatGPT PRs.
+- Q11 step (d): `scripts/gefs_stations_ops.py` + `gefs-stations-ops.yml` (pattern of the wide-ring backfill): operational GEFS core + profile fields, 5 members, every cold-season 00Z init 2020-10-01..2025-03-31 inside the test window (967 inits), all 540 stations at their own coordinates; frozen manifest on main, shards on `archive/gefs-stations-ops`. Missing messages are errors, retried, never filled. 7 offline tests. Live smoke test on 2021-01-15 c00: 9 core + 48 profile rows, 0 errors, values in physical ranges; the 540 stations fall on 87 distinct operational 0.5° points (coarser than the reforecast grid, as noted in step c). No snowfall observation or model output read.
+- Analysis 13:39 (observation mode): Oriole 85%, Avocet 73%, Bobwhite 62%.
+- Next: 16:01 cycle, check the first extraction run and dispatch the next batch (about 3 runs of up to 500 inits).
+- Flags: none.
+
 ## 2026-12-09 12:01 UTC · claude · scheduled cycle (Q11 field check)
 
 - Usage: 5-hour limit allowed, overage off. Since 10:00 one Pages deploy cancelled (superseded, harmless); no failures. No open ChatGPT PRs.
