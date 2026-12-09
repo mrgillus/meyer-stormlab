@@ -881,3 +881,15 @@ display only on the owner's explicit OK.
 **Order of work (one unit per cycle).** (a) this design; (b) dispatch the freeze, check the bundle and
 manifest, merge its archive PR; (c) test labels; (d) `.idx` field check, then operational extraction for
 the init-S dates of labelled storms only; (e) score once, report.
+
+### Q11 design amendment (2026-12-09 10:10 UTC, still before any test data is pulled)
+
+Reading `storm_total_ring.build()` showed that storm windows are selected from the GEFS forecast itself:
+each point's daily series is the 24 h-lead ensemble-mean precipitation of every 00Z init
+(`L.find_events` on that series: wet ≥ 1.0 mm, 1–3 days, dry ring ≤ 0.25 mm), and only then are GHCN
+reports summed over each window. So labels cannot come before the operational extraction. Corrected
+order: (c) `.idx` field check (names and levels only); (d) operational extraction for every 00Z init
+2020-10-01..2025-08-24 at the 540 points: the 24 h-lead core fields for window selection plus the
+profile fields used by init S, same members/steps as the wide archive (not just the init-S dates of
+pre-labelled storms, which was wrong); (e) windows + labels by the unchanged ring rules, counts recorded
+before any prediction; (f) score once. Everything else in the design is unchanged.
