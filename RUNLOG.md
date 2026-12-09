@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 20:01 UTC · claude · scheduled cycle (Q11 labels)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 18:00. No open ChatGPT PRs.
+- Q11 step (e): test windows + labels built before any prediction (`scripts/storm_total_ops_labels.py`, `data/storm_total_ops/`). Combined scope: 7,834 station-events at 356 stations, 142 storms, 13 with a station ≥ 4" (floor of 10 met). Inner: 103 storms, 8 heavy. 233,652 GHCN report rows; no model loaded.
+- Analysis 19:04 (observation mode): Oriole 85%, Avocet 72%, Bobwhite 60%.
+- Next: 22:01 cycle, init-S features and the single score per the design.
+- Flags: session context near the compaction threshold.
+
 ## 2026-12-09 18:01 UTC · claude · scheduled cycle (Q11 extraction done)
 
 - Usage: 5-hour limit allowed, overage off. Since 16:00 two Pages deploys cancelled (superseded, harmless); no failures. No open ChatGPT PRs.
