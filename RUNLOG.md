@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 10:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate-limit status not reported, so light cycle (no data pulls). Overage off. No failed runs since 08:10. No open ChatGPT PRs.
+- Q11: design amended before any test data: storm windows are selected from GEFS 24 h-lead ensemble-mean precipitation, so the operational extraction must precede labels and must cover every 00Z init in the test window, not just pre-labelled storm dates (ML_ROADMAP "Q11 design amendment").
+- Analysis 09:58 (observation mode, ASOS as of 3:57 AM CT): Oriole 73%, Avocet 70%, Bobwhite 28%.
+- Next: 12:01 cycle, `.idx` field check for the operational archive (names and levels only).
+- Flags: usage status not reported.
+
 ## 2026-12-09 08:01 UTC · claude · scheduled cycle (Q7 freeze)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 06:00 apart from the freeze publish step below. No open ChatGPT PRs.
