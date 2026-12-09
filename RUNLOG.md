@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 02:01 UTC · claude · scheduled cycle (quiet)
+
+- Usage: 5-hour limit allowed, overage off. No failed or cancelled runs since 00:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
+- No queue unit: Claude items waiting (Q11 on PR #109; national 24-hour warning count on the owner).
+- Analysis 22:32 unchanged: Oriole 75%, Avocet 75%, Bobwhite 30%. Checked the hourly-observation trigger: groups are Oriole Dec 10-11, Avocet Dec 12-14, Bobwhite Dec 15-19 (its "Wednesday" is Dec 16), so observation mode correctly starts when Dec 9 begins in Central time (06 UTC). National 00:44: quiet.
+- Next: 04:01 cycle.
+- Flags: none.
+
 ## 2026-12-09 00:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate-limit status not reported, so light cycle (checks only). Overage off. Since 22:00 one Pages deploy cancelled (superseded, harmless); no failures. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
