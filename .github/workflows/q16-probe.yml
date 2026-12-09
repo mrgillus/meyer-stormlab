@@ -1,0 +1,34 @@
+name: Q16 archive availability probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stormlab-q16-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/q16_probe.py
+      - name: Publish to data branch (add-only, never main)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/q16/availability.json "$RUNNER_TEMP/a.json"
+          name="availability-${GITHUB_RUN_ID}.json"
+          if git fetch origin archive/q16-probe; then git checkout -q -B probe FETCH_HEAD; else git checkout -q --orphan probe && git rm -rq --cached . && git clean -fdq; fi
+          mkdir -p q16
+          cp "$RUNNER_TEMP/a.json" "q16/$name"
+          git add "q16/$name"
+          git commit -qm "Q16 availability probe run ${GITHUB_RUN_ID}"
+          git push origin HEAD:archive/q16-probe
