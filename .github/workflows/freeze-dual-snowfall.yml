@@ -7,7 +7,11 @@ on:
       - '.github/workflows/freeze-dual-snowfall.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
+concurrency:
+  group: freeze-dual-snowfall-v1
+  cancel-in-progress: false
 jobs:
   freeze:
     runs-on: ubuntu-latest
@@ -23,6 +27,14 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy==2.2.6 scikit-learn==1.6.1 joblib==1.4.2
       - run: python -m unittest discover -s tests -p test_freeze_dual_snowfall.py -v
+      - run: python -m unittest discover -s tests -p test_publish_frozen_snowfall.py -v
+      - name: Refuse repeat fit
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          git fetch origin main
+          test -z "$(git ls-tree origin/main data/storm_total_frozen/v1)"
+          test -z "$(git ls-remote --heads origin research/frozen-snowfall-v1)"
       - uses: actions/checkout@v4
         if: github.event_name == 'workflow_dispatch'
         with:
@@ -37,3 +49,16 @@ jobs:
           name: frozen-snowfall-${{ github.sha }}
           path: frozen-snowfall/
           if-no-files-found: error
+      - name: Publish immutable bundle for review
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/publish_frozen_snowfall.py frozen-snowfall data/storm_total_frozen/v1
+          git config user.name stormlab-bot
+          git config user.email stormlab-bot@users.noreply.github.com
+          git switch -c research/frozen-snowfall-v1
+          git add data/storm_total_frozen/v1
+          git commit -m "Archive frozen snowfall v1"
+          git push origin HEAD
+          gh pr create --base main --head research/frozen-snowfall-v1 --title "Archive frozen snowfall v1" --body "Development-only immutable bundle; no operational test or display."

@@ -1,0 +1,3 @@
+# Q7 durable freeze publication
+
+Before training, check the dedicated immutable version directory on main. Version is fixed to v1, with pinned source and wide archive revisions in the manifest. If already present, fail before fitting. Serialize manual runs with one concurrency group; no scheduled fit. Publish only heads and manifest in a new directory on a dedicated research branch via a PR, never overwrite. Verify SHA256 before staging. Test publication guard using synthetic temporary directories: absent target accepted, existing target rejected, mismatched hash rejected. No operational data accessed. Document negative clamp; season 2019 ends before October 2020 test start. Inference range enforcement remains a separate step.
