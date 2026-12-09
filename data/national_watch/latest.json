@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T14:37:00.527019+00:00",
+ "generated_at": "2026-12-09T16:24:17.501986+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "16bfddba78a4474701f5d0481d841aea61278447af70b1bdc99238910af945f9",
+ "input_sha256": "76443d428a137199e945078ca43a6569f4e63e3e1b68ff03f180be0d5ef5dc55",
  "stats": {
   "reports_today": {
    "tornado": 0,
@@ -88,49 +88,50 @@
   ],
   "unavailable": []
  },
- "headline": "The Rockies still gust past 80 mph while the Northwest lines up rain and Cascade snow",
+ "headline": "A 98 mph gust in Wyoming headlines a windy West while the Northwest braces for rain and snow",
  "situations": [
   {
    "kind": "wind",
    "status": "ongoing",
    "tone": "normal",
-   "title": "The Rocky Mountain Front keeps gusting past 80 mph",
+   "title": "The Rockies keep gusting, now with a 98 mph high score",
    "states": [
-    "MT",
     "WY",
-    "CO"
+    "MT",
+    "CO",
+    "AK"
    ],
-   "summary": "The wind across the northern and central Rockies has not let up. There have been 271 non-thunderstorm gust reports in the last 36 hours, mostly from Wyoming (129) and Montana (114), with 9 from Colorado. Montana also has 5 reports of high sustained winds. The top gusts were 84 mph southeast of East Glacier Park, MT and northeast of Woods Landing, WY, 83 mph near Livingston, MT and Federal, WY, and 82 mph near Salina, CO. High Wind Warnings remain in effect for parts of MT, WY, CO and AK.",
-   "next": "The High Wind Warnings are still in effect, so loose trash cans should stay tied down for now."
+   "summary": "The wind across the Rockies apparently refuses to give up. Local storm reports over the past 36 hours include 395 non-thunderstorm wind gusts: 181 in Wyoming, 131 in Montana and 63 in Colorado. The top gust was 98 mph at 10,855 feet, 15 miles east of Smoot, WY. Down at less lofty elevations, 84 mph was reported near East Glacier Park, MT, and 83 mph just south of Livingston, MT. High Wind Warnings still cover parts of CO, MT, WY and AK.",
+   "next": "High Wind Warnings remain in effect for parts of CO, MT, WY and AK, so hold onto anything you'd prefer not to find in the next county."
   },
   {
    "kind": "flood",
    "status": "forecast",
    "tone": "normal",
-   "title": "A weak atmospheric river soaks the Olympic Peninsula again",
+   "title": "A weak atmospheric river keeps soaking the Olympic Peninsula",
    "states": [
     "WA",
     "OR"
    ],
-   "summary": "A weak atmospheric river is bringing steady, moderate rain to Washington and lighter rain to Oregon. WPC expects another 3 to 4 inches on the Olympic Peninsula through Thursday. WPC dropped today's Marginal Risk because the moisture may aim farther north into Canada, but it says isolated river flooding on the peninsula is still possible. The Pacific Northwest is getting rain while most of the country stays dry.",
-   "next": "A Marginal Risk of excessive rainfall stays in place for Thursday as a stronger cold front pushes through."
+   "summary": "WPC expects steady, moderate rain across Washington and lighter rain in Oregon as a weak atmospheric river runs ahead of a stronger cold front. Another 3 to 4 inches could fall on the Olympic Peninsula through Thursday. Today's Marginal Risk for excessive rainfall was dropped because the moisture plume may aim farther north into Canada. WPC says isolated river flooding on the Olympic Peninsula is still possible either way.",
+   "next": "A Marginal Risk for excessive rainfall stays in place for Thursday as the cold front moves through."
   },
   {
    "kind": "winter",
    "status": "forecast",
    "tone": "normal",
-   "title": "The Cascades get 10 to 20 inches behind Thursday's cold front",
+   "title": "The Cascades pick up 10 to 20 inches behind Thursday's front",
    "states": [
     "WA",
     "OR"
    ],
-   "summary": "WPC says a stronger surge of moisture and cold air will come with a cold front crossing the region Thursday into Friday. Parts of the northern Washington Cascades could get 10 to 20 inches of snow, and the Oregon Cascades 6 to 12 inches. Anyone driving the mountain passes should carry chains.",
-   "next": "Heavy snow arrives with the front's passage Thursday into Friday."
+   "summary": "WPC says a stronger surge of moisture and cold air arrives with a cold front Thursday into Friday. Parts of the northern Washington Cascades could get 10 to 20 inches of snow, and the Oregon Cascades 6 to 12 inches. Mountain passes will look very different by the weekend.",
+   "next": "The heaviest snow comes with the front Thursday into Friday."
   }
  ],
- "quiet_note": "There is no severe weather anywhere: SPC has zero storm reports today and yesterday and expects no severe storms through Friday. Rain and a few embedded thunderstorms will cross the Gulf Coast and Southeast today and Thursday. A clipper will bring scattered rain to the Midwest and Ohio Valley and possibly upslope snow in the Appalachians. Flood Warnings are also up in parts of AZ, FL, IN and MS. One forecaster post adds that NWS Birmingham has rated Sunday's tornado near Tuskegee, AL an EF2, per @myradar.",
+ "quiet_note": "Outside the West, things are calm. SPC has no severe thunderstorms in the forecast for today through Friday, and there have been no storm reports yesterday or today. WPC expects rain with some embedded thunderstorms along the Gulf Coast and Southeast today and Thursday, plus a clipper bringing scattered rain to the Midwest and Ohio Valley.",
  "digest": {
-  "built_at_ct": "Wed Dec 9 8:36 AM CT",
+  "built_at_ct": "Wed Dec 9 10:24 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
@@ -167,16 +168,16 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "NON-TSTM WND GST": {
-      "total": 271,
+      "total": 395,
       "by_state": {
-       "WY": 129,
-       "MT": 114,
-       "CO": 9,
+       "WY": 181,
+       "MT": 131,
+       "CO": 63,
        "AK": 7,
-       "CA": 5,
        "ID": 4,
-       "WA": 2,
-       "ME": 1
+       "CA": 4,
+       "SD": 3,
+       "WA": 2
       }
      },
      "RAIN": {
@@ -197,20 +198,28 @@
       "by_state": {
        "FL": 1
       }
+     },
+     "SNOW": {
+      "total": 1,
+      "by_state": {
+       "SD": 1
+      }
      }
     },
-    "top_snow_totals": [],
+    "top_snow_totals": [
+     "SNOW 0.5 inch 3 ESE Cheyenne Crossing, SD: 24-hour snowfall."
+    ],
     "top_gusts": [
+     "NON-TSTM WND GST 98.0 MPH 15 E Smoot, WY: Elevation: 10855 feet",
+     "NON-TSTM WND GST 85.0 MPH 6 NW Moose, WY: Elevation: 9770 feet",
      "NON-TSTM WND GST 84.0 MPH 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
+     "NON-TSTM WND GST 84.0 MPH 13 SW Red Lodge, MT: Elevation: 9774 feet Observation Site ID: WAPC1 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 84.0 MPH 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 84.0 MPH 8 SE East Glacier Park, MT: Elevation: 5340 feet Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 84.0 MPH 12 NE Woods Landing, WY: Observation Site ID: WFT201613 Data Provider: Synoptic (TEMPEST)",
      "NON-TSTM WND GST 83.0 MPH 1 S Livingston, MT: Elevation: 4580 feet Observation Site ID: MTLRH Data Provider: Synoptic (MT DOT)",
      "NON-TSTM WND GST 83.0 MPH 8 S Federal, WY: Observation Site ID: WFT130853 Data Provider: Synoptic (TEMPEST)",
-     "NON-TSTM WND GST 82.0 MPH 1 N Salina, CO: Elevation: 7308 feet Observation Site ID: DVI023207 Data Provider: Synoptic (DAVIS)",
-     "NON-TSTM WND GST 81.0 MPH 5 SE Blossburg, MT: Highly localized and terrain-influenced based on the surrounding regional wind sensors.",
-     "NON-TSTM WND GST 81.0 MPH 5 SE Federal, WY: Observation Site ID: WFT139812 Data Provider: Synoptic (TEMPEST)",
-     "NON-TSTM WND GST 81.0 MPH 4 SE Tolland, CO: Elevation: 10938 feet Observation Site ID: KC99 Data Provider: Synoptic (ASOS/AWOS)"
+     "NON-TSTM WND GST 82.0 MPH 1 N Salina, CO: Elevation: 7308 feet Observation Site ID: DVI023207 Data Provider: Synoptic (DAVIS)"
     ],
     "flood_reports": [],
     "damage_reports": [],
@@ -222,7 +231,6 @@
      "Flood Warning": [
       "AZ",
       "FL",
-      "IN",
       "MS"
      ],
      "High Wind Warning": [
