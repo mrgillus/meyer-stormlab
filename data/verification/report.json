@@ -1,17 +1,113 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T00:18:45.301357+00:00",
-  "source_latest_observation_capture": "2026-12-09T00:18:45.301357+00:00",
+  "generated_at": "2026-12-09T07:00:04.301192+00:00",
+  "source_latest_observation_capture": "2026-12-09T07:00:04.301192+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 86,
-  "reported_station_days": 1157,
-  "cases_reviewed": 34,
+  "reported_station_days": 1162,
+  "cases_reviewed": 37,
   "cases_with_daily_reports": 6,
   "cases_scored": 3,
   "verification_policy": "daily errors fail closed; snow/precipitation events scored only as clock-independent event totals (event_totals.py)",
   "events": [
+    {
+      "event_id": "showers-20261207",
+      "kind": "showers",
+      "title": "Convective showers",
+      "forecast_dates": {
+        "start": "2026-12-10",
+        "end": "2026-12-10"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
+    {
+      "event_id": "freeze-20261210",
+      "kind": "freeze",
+      "title": "Freezing temperature",
+      "forecast_dates": {
+        "start": "2026-12-10",
+        "end": "2026-12-10"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
+    {
+      "event_id": "fog-20261209",
+      "kind": "fog",
+      "title": "Fog signal",
+      "forecast_dates": {
+        "start": "2026-12-10",
+        "end": "2026-12-10"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
+    {
+      "event_id": "drizzle-20261208",
+      "kind": "drizzle",
+      "title": "Drizzle",
+      "forecast_dates": {
+        "start": "2026-12-10",
+        "end": "2026-12-10"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
     {
       "event_id": "precipitation-20261207",
       "kind": "precipitation",
@@ -137,30 +233,6 @@
       "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
     },
     {
-      "event_id": "drizzle-20261208",
-      "kind": "drizzle",
-      "title": "Drizzle",
-      "forecast_dates": {
-        "start": "2026-12-07",
-        "end": "2026-12-07"
-      },
-      "observation_status": "measurement_type_not_connected",
-      "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
-      "event_total_verification": null,
-      "actual_observed_storm_total_in": null,
-      "forecast_error_in": null,
-      "model_skill": null,
-      "station_daily_reports": [],
-      "station_count": 0,
-      "daily_report_count": 0,
-      "forecast_reference": {
-        "status": "unsupported_variable",
-        "daily_forecasts": []
-      },
-      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
-    },
-    {
       "event_id": "wind-20261207",
       "kind": "wind",
       "title": "Strong wind signal",
@@ -266,7 +338,7 @@
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "verification_reason": "No supported daily station measurement for this signal type.",
       "event_total_verification": null,
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
@@ -384,6 +456,17 @@
           "distance_to_near_town_mi": 2.4,
           "reported_date": "2026-12-07",
           "value_in": 0.04,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:70972",
+          "station_name": "WENTZVILLE 2.0 NNW",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 2.4,
+          "reported_date": "2026-12-08",
+          "value_in": 0.0,
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
@@ -849,21 +932,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "8",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:101694",
-          "station_name": "ST. CHARLES 2.6 S",
-          "near_town": "St. Charles",
-          "distance_to_near_town_mi": 2.8,
-          "reported_date": "2026-12-08",
-          "value_in": 0.0,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
         }
       ],
       "station_count": 73,
-      "daily_report_count": 171,
+      "daily_report_count": 176,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-11-30T04:48:26.538840+00:00",
@@ -1079,6 +1151,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:70972",
+          "station_name": "WENTZVILLE 2.0 NNW",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 2.4,
+          "reported_date": "2026-12-08",
+          "value_in": 0.0,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:96384",
           "station_name": "O'FALLON 3.9 NNW",
           "near_town": "Wentzville",
@@ -1539,21 +1622,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "8",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:101694",
-          "station_name": "ST. CHARLES 2.6 S",
-          "near_town": "St. Charles",
-          "distance_to_near_town_mi": 2.8,
-          "reported_date": "2026-12-08",
-          "value_in": 0.0,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
         }
       ],
       "station_count": 73,
-      "daily_report_count": 171,
+      "daily_report_count": 176,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-06T04:37:50.761405+00:00",
