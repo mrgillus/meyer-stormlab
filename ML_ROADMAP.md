@@ -981,3 +981,25 @@ Reading: the model catches the same heavy storms as 10:1 but with far fewer fals
 amounts on heavy storms are closer. 13 heavy storms is a small test, just above the floor; it still misses
 5 of 13. Per the design, next is the live shadow (Q7): archived, not displayed. Display only on the
 owner's explicit OK.
+
+### Q16 step 1: archive availability (2026-12-09, probe run 48413478554; counts only, nothing scored)
+
+Raw counts on data branch `archive/q16-probe`. Cold-season months (Oct–Mar, Oct 2021 – Dec 8 2026) where
+the hourly lead-1 and lead-5 values are ≥ 90% non-null at KSTL:
+
+| model name | snowfall | precipitation, 2 m temperature |
+|---|---|---|
+| cmc_gem_gdps (= gem_global, gem_seamless) | 17 months from 2024-02 | 17 from 2024-02 |
+| icon_global (= icon_seamless) | 17 from 2024-02 | 17 from 2024-02 |
+| ncep_gfs_global (= gfs_seamless) | 12 from 2025-01 | precip 17 from 2024-02 |
+| ecmwf_ifs025 | none | 16 from 2024-03 |
+| ecmwf_ifs | 8 from 2025-10 | 8–9 from 2025-10 |
+| ecmwf_ifs04 / ecmwf_aifs025 / ncep_gfs025 | none | short or none |
+
+Consequences, applying the design as written: ECMWF has no archived snowfall over the common period, so
+all four models are scored from the common derivation (hourly precipitation where 2 m temperature ≤ 0.5 °C,
+10:1) using cmc_gem_gdps, icon_global, ncep_gfs_global and ecmwf_ifs025. Common period: 2024-03 through
+2026-03 plus Oct–Nov 2026 as available (about two winters). Native snowfall is a secondary comparison for
+GEM, ICON and GFS from 2025-01 only, without ECMWF. With two winters, the season-block bootstrap has only
+two or three blocks; if that leaves no usable interval, storm-level bootstrap is reported instead and
+labelled as such (decided now, before any score).
