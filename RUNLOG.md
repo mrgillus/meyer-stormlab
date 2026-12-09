@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-09 02:20 UTC · claude · owner request
+
+- Owner merged-by-request: squash-merged ChatGPT's PR #109 (Q7 durable add-only snowfall freeze publication; CI green, my earlier review had no blockers) on the owner's explicit instruction. The owner has paused ChatGPT on this project for now, so there are no open ChatGPT PRs to review.
+- Q11 (heavy-snow untouched test) was waiting on #109; it is now unblocked for Claude.
+- Next: 04:01 cycle.
+
 ## 2026-12-09 02:01 UTC · claude · scheduled cycle (quiet)
 
 - Usage: 5-hour limit allowed, overage off. No failed or cancelled runs since 00:00. PR #109 (ChatGPT) unchanged (head cdd0dd8); no new review.
