@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 04:01 UTC · claude · scheduled cycle (Q16 scored: not enough storms)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 02:00. No open ChatGPT PRs.
+- GEFS Dec 13–16 count: 00Z not yet complete to +168 h; no new file.
+- Q16 scored once: 56 storms, only 5 with ≥ 1" observed (2 with ≥ 4") since 2024-03 at 30 stations; below the 10-storm floor, so no ranking. Descriptive table in ML_ROADMAP "Q16 result".
+- Next: GEFS 00Z/06Z counts; Q7 live-shadow design (archived, not displayed).
+- Flags: none.
+
 ## 2026-12-10 02:01 UTC · claude · scheduled cycle (light: usage not reported)
 
 - Usage: rate_limit_info not reported, so a light cycle (no model runs); overage off. No failed runs since 00:00. No open ChatGPT PRs.
