@@ -1,0 +1,316 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-10T04:02:21.826848+00:00",
+ "design": "Q16 step 3: per-model storm-total snow scores (ML_ROADMAP \"Q16 design\", \"step 1\", \"step 2\").\n\nReads the add-only pull on archive/q16-data ($Q16_DATA). Writes data/q16/score.json once.\n\nObserved storms: per station, GHCN-Daily PRCP (value >= 0, no quality flag, measurement flag not P/A,\ntenths of mm) as a daily series -> storm_total_labels.find_events (wet >= 1.0 mm, 1-3 days, dry ring);\nsnow truth = storm_total_labels.label over reports S-1..E+1 (trace = 0, any missing report drops the\nstation-event). Storms are clustered across stations by storm_total_models.storm_ids.\nModel totals (clock-independent): hourly values summed from S-2 12Z to E+2 06Z, which covers report days\nS-1..E+1 for both morning and midnight observers; snow = precipitation in hours with 2 m temperature\n<= 0.5 C, at 10:1 (same derivation for all four models). A station-event is kept only if every model has\nevery hour at every lead (identical rows for all models). Native snowfall (cm -> in) is secondary, for\nGEM, ICON and GFS from 2025-01, same rows.\nHits / misses: an observed storm (any station >= T) is a hit for a model-lead if the model total is >= T at\nany of its kept station-events. False alarms: each model-lead's own storms (find_events on its own daily\nprecipitation, CST days, clustered), with model snow >= T at some station, that overlap no observed storm\nreaching T (by date span) -> one false alarm each. CSI, frequency bias (hits + FA) / (hits + misses).\nMAE: storm-weighted over station-events of observed >= 1\" storms.\nIntervals: season-block bootstrap of model-minus-model differences (2,000 draws, seed 16); if fewer than 3\nseasons have observed storms, storm-level bootstrap instead, labelled. No ranking unless an interval clears\nzero; fewer than 10 observed >= 1\" storms -> \"not enough storms\".\n",
+ "station_events": 387,
+ "stations": 30,
+ "storms": 56,
+ "observed_storms_ge1in": 5,
+ "observed_storms_ge4in": 2,
+ "enough_storms": false,
+ "bootstrap": "storm-level (fewer than 3 seasons)",
+ "seasons_with_ge1in_storms": [
+  2024,
+  2025
+ ],
+ "results": {
+  "GEM_day1": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 4,
+    "csi": 0.5555555555555556,
+    "frequency_bias": 1.8
+   },
+   "ge4in": {
+    "hits": 2,
+    "misses": 0,
+    "false_alarms": 2,
+    "csi": 0.5,
+    "frequency_bias": 2.0
+   },
+   "storm_weighted_mae_in": 1.4988291208791207
+  },
+  "GEM_day3": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 5,
+    "csi": 0.5,
+    "frequency_bias": 2.0
+   },
+   "ge4in": {
+    "hits": 2,
+    "misses": 0,
+    "false_alarms": 1,
+    "csi": 0.6666666666666666,
+    "frequency_bias": 1.5
+   },
+   "storm_weighted_mae_in": 1.936632967032967
+  },
+  "GEM_day5": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 3,
+    "csi": 0.625,
+    "frequency_bias": 1.6
+   },
+   "ge4in": {
+    "hits": 2,
+    "misses": 0,
+    "false_alarms": 0,
+    "csi": 1.0,
+    "frequency_bias": 1.0
+   },
+   "storm_weighted_mae_in": 2.1035778388278388
+  },
+  "ICON_day1": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 1,
+    "csi": 0.8333333333333334,
+    "frequency_bias": 1.2
+   },
+   "ge4in": {
+    "hits": 2,
+    "misses": 0,
+    "false_alarms": 1,
+    "csi": 0.6666666666666666,
+    "frequency_bias": 1.5
+   },
+   "storm_weighted_mae_in": 1.6329093406593405
+  },
+  "ICON_day3": {
+   "ge1in": {
+    "hits": 4,
+    "misses": 1,
+    "false_alarms": 4,
+    "csi": 0.4444444444444444,
+    "frequency_bias": 1.6
+   },
+   "ge4in": {
+    "hits": 2,
+    "misses": 0,
+    "false_alarms": 2,
+    "csi": 0.5,
+    "frequency_bias": 2.0
+   },
+   "storm_weighted_mae_in": 2.578154761904762
+  },
+  "ICON_day5": {
+   "ge1in": {
+    "hits": 4,
+    "misses": 1,
+    "false_alarms": 2,
+    "csi": 0.5714285714285714,
+    "frequency_bias": 1.2
+   },
+   "ge4in": {
+    "hits": 1,
+    "misses": 1,
+    "false_alarms": 1,
+    "csi": 0.3333333333333333,
+    "frequency_bias": 1.0
+   },
+   "storm_weighted_mae_in": 3.22991923076923
+  },
+  "GFS_day1": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 2,
+    "csi": 0.7142857142857143,
+    "frequency_bias": 1.4
+   },
+   "ge4in": {
+    "hits": 2,
+    "misses": 0,
+    "false_alarms": 1,
+    "csi": 0.6666666666666666,
+    "frequency_bias": 1.5
+   },
+   "storm_weighted_mae_in": 2.4202880952380954
+  },
+  "GFS_day3": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 3,
+    "csi": 0.625,
+    "frequency_bias": 1.6
+   },
+   "ge4in": {
+    "hits": 1,
+    "misses": 1,
+    "false_alarms": 2,
+    "csi": 0.25,
+    "frequency_bias": 1.5
+   },
+   "storm_weighted_mae_in": 5.506285164835165
+  },
+  "GFS_day5": {
+   "ge1in": {
+    "hits": 2,
+    "misses": 3,
+    "false_alarms": 3,
+    "csi": 0.25,
+    "frequency_bias": 1.0
+   },
+   "ge4in": {
+    "hits": 1,
+    "misses": 1,
+    "false_alarms": 0,
+    "csi": 0.5,
+    "frequency_bias": 0.5
+   },
+   "storm_weighted_mae_in": 3.3313415750915754
+  },
+  "ECMWF_day1": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 2,
+    "csi": 0.7142857142857143,
+    "frequency_bias": 1.4
+   },
+   "ge4in": {
+    "hits": 2,
+    "misses": 0,
+    "false_alarms": 1,
+    "csi": 0.6666666666666666,
+    "frequency_bias": 1.5
+   },
+   "storm_weighted_mae_in": 1.6911978021978022
+  },
+  "ECMWF_day3": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 4,
+    "csi": 0.5555555555555556,
+    "frequency_bias": 1.8
+   },
+   "ge4in": {
+    "hits": 2,
+    "misses": 0,
+    "false_alarms": 2,
+    "csi": 0.5,
+    "frequency_bias": 2.0
+   },
+   "storm_weighted_mae_in": 1.6133738095238097
+  },
+  "ECMWF_day5": {
+   "ge1in": {
+    "hits": 5,
+    "misses": 0,
+    "false_alarms": 6,
+    "csi": 0.45454545454545453,
+    "frequency_bias": 2.2
+   },
+   "ge4in": {
+    "hits": 1,
+    "misses": 1,
+    "false_alarms": 3,
+    "csi": 0.2,
+    "frequency_bias": 2.0
+   },
+   "storm_weighted_mae_in": 3.0543553113553115
+  }
+ },
+ "native_snowfall_secondary": {
+  "GEM_day1": {
+   "ge1in_hits_misses": {
+    "hits": 4,
+    "misses": 0,
+    "false_alarms": 0,
+    "csi": 1.0,
+    "frequency_bias": 1.0
+   },
+   "storm_weighted_mae_in": 2.0520132783882783
+  },
+  "GEM_day3": {
+   "ge1in_hits_misses": {
+    "hits": 4,
+    "misses": 0,
+    "false_alarms": 0,
+    "csi": 1.0,
+    "frequency_bias": 1.0
+   },
+   "storm_weighted_mae_in": 2.700192765567766
+  },
+  "GEM_day5": {
+   "ge1in_hits_misses": {
+    "hits": 4,
+    "misses": 0,
+    "false_alarms": 0,
+    "csi": 1.0,
+    "frequency_bias": 1.0
+   },
+   "storm_weighted_mae_in": 2.164532738095238
+  },
+  "ICON_day1": {
+   "ge1in_hits_misses": {
+    "hits": 4,
+    "misses": 0,
+    "false_alarms": 0,
+    "csi": 1.0,
+    "frequency_bias": 1.0
+   },
+   "storm_weighted_mae_in": 2.1734503205128206
+  },
+  "ICON_day3": {
+   "ge1in_hits_misses": {
+    "hits": 3,
+    "misses": 1,
+    "false_alarms": 0,
+    "csi": 0.75,
+    "frequency_bias": 0.75
+   },
+   "storm_weighted_mae_in": 3.4602156593406592
+  },
+  "ICON_day5": {
+   "ge1in_hits_misses": {
+    "hits": 2,
+    "misses": 2,
+    "false_alarms": 0,
+    "csi": 0.5,
+    "frequency_bias": 0.5
+   },
+   "storm_weighted_mae_in": 4.590034569597069
+  },
+  "GFS_day1": {
+   "ge1in_hits_misses": {
+    "hits": 4,
+    "misses": 0,
+    "false_alarms": 0,
+    "csi": 1.0,
+    "frequency_bias": 1.0
+   },
+   "storm_weighted_mae_in": 2.5734688644688646
+  },
+  "GFS_day3": {
+   "ge1in_hits_misses": {
+    "hits": 4,
+    "misses": 0,
+    "false_alarms": 0,
+    "csi": 1.0,
+    "frequency_bias": 1.0
+   },
+   "storm_weighted_mae_in": 3.4833557692307693
+  },
+  "GFS_day5": {
+   "ge1in_hits_misses": {
+    "hits": 1,
+    "misses": 3,
+    "false_alarms": 0,
+    "csi": 0.25,
+    "frequency_bias": 0.25
+   },
+   "storm_weighted_mae_in": 4.394144001831503
+  }
+ },
+ "intervals": null,
+ "note": "Research only; nothing displayed. Rankings only where an interval clears zero."
+}

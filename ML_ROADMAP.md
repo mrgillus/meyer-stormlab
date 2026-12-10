@@ -1022,3 +1022,21 @@ the design left open: model totals are summed from S-2 12Z to E+2 06Z so they co
 both morning and midnight observers (the same span for every model); a station-event is kept only if all
 four models have every hour at every lead; a false alarm is a model-lead's own storm (from its own daily
 precipitation) with ≥ T at some station that overlaps no observed storm reaching T; storms from 2024-03 on.
+
+### Q16 result: not enough storms, no ranking (2026-12-10 04:20 UTC, scored once)
+
+`data/q16/score.json` (scorer merged unrun in PR #187). 387 station-events at 30 stations, 56 storms from
+2024-03 on, but only **5 observed storms with ≥ 1"** (2 with ≥ 4"), in seasons 2024 and 2025. That is below
+the design's floor of 10, so the result is "not enough storms": no model is ranked and no interval is used.
+Descriptive counts only (≥ 1" hits / misses / false alarms; storm-weighted MAE):
+
+| lead | GEM | ICON | GFS | ECMWF |
+|---|---|---|---|---|
+| day 1 | 5/0/4, 1.50" | 5/0/1, 1.63" | 5/0/2, 2.42" | 5/0/2, 1.69" |
+| day 3 | 5/0/5, 1.94" | 4/1/4, 2.58" | 5/0/3, 5.51" | 5/0/4, 1.61" |
+| day 5 | 5/0/3, 2.10" | 4/1/2, 3.23" | 2/3/3, 3.33" | 5/0/6, 3.05" |
+
+With 5 storms, a single storm moves any of these a lot; none of it supports "use the Canadian for snow" or
+the reverse. The archive only reaches back to early 2024, so the honest path is to let storms accrue:
+the same scorer can be rerun as a new, separately dated score after this winter (design unchanged), and
+the result reported then.
