@@ -18,6 +18,8 @@ WATCH = {
     "event-watch.yml": 6.5,        # after the collector (workflow_run), plus 04:17 10:17 16:17 22:17
     "asos-live.yml": 25,           # 09:41 daily
     "event-ml-shadow.yml": 8,      # 01:23 06:23 13:23 19:23
+    "nws-watch.yml": 0.75,         # :07 and :37, each run polls ~30 min
+    "storm-total-shadow.yml": 25,  # 07:17 daily
 }
 ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}
 

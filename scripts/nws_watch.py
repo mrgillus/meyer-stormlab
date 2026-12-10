@@ -76,6 +76,7 @@ def products(now):
     out = []
     for code, name in PRODUCTS.items():
         graph = json.loads(get(f"{API}/products/types/{code}/locations/LSX", "application/ld+json")).get("@graph", [])
+        print(code, "listed:", len(graph), (graph[0].get("issuanceTime") if graph else ""))
         for item in graph[:3]:
             rel = f"products/{code}/{item['id']}.json"
             if (DATA / rel).exists():
