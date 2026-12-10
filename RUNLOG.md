@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 10:01 UTC · claude · scheduled cycle (Q7 shadow live)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 08:00. No open ChatGPT PRs.
+- GEFS Dec 13–16 count: 06Z not yet complete; latest 00Z (St. Louis ≥ 6" 13/31).
+- Q7: shadow script + tests + daily workflow (07:17 UTC, data branch archive/storm-total-shadow, add-only, never displayed). Smoke test on 2026-12-10 00Z passed (47 s).
+- Next: dispatch today's shadow after merge; GEFS 06Z/12Z counts.
+- Flags: none.
+
 ## 2026-12-10 08:01 UTC · claude · scheduled cycle (light: usage not reported)
 
 - Usage: rate_limit_info not reported, so a light cycle (no new queue work); overage off. No failed runs since 06:00. No open ChatGPT PRs.

@@ -1,0 +1,50 @@
+name: Heavy-snow live shadow (archived, never displayed)
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+    inputs:
+      init:
+        description: 'YYYYMMDD (00Z init); default today UTC'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: stormlab-storm-total-shadow
+  cancel-in-progress: false
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scikit-learn==1.6.1 joblib==1.4.2 'eccodes>=2.40,<3' requests
+      - run: python -m unittest tests.test_storm_total_shadow -v
+      - name: Check out the data branch (add-only)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin archive/storm-total-shadow; then
+            git worktree add shadow-data FETCH_HEAD
+          else
+            git worktree add --detach shadow-data && cd shadow-data && git checkout -q --orphan tmp && git rm -rqf . && git commit -q --allow-empty -m "Heavy-snow shadow data branch"
+          fi
+      - name: Run shadow
+        env:
+          SHADOW_DATA: shadow-data
+        run: python scripts/storm_total_shadow.py ${{ inputs.init }}
+      - name: Publish (add-only)
+        run: |
+          cd shadow-data
+          git add -A
+          git diff --cached --quiet && exit 0
+          if git diff --cached --diff-filter=MD --name-only | grep -q .; then echo "::error::existing file changed"; exit 1; fi
+          git commit -qm "Shadow ${{ inputs.init || 'scheduled' }} run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do git push origin HEAD:refs/heads/archive/storm-total-shadow && exit 0; sleep 5; git pull -q --rebase origin archive/storm-total-shadow; done
+          exit 1

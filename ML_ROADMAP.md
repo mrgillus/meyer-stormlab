@@ -1062,3 +1062,14 @@ never displayed, no owner-visible number until the owner says so.
   untouched test.
 - **Order.** (a) this design; (b) shadow script reusing `gefs_stations_ops.extract` for one init and its
   tests; (c) daily workflow on a data branch; (d) first season's score.
+
+### Q7 step (b)/(c): shadow script and daily workflow (2026-12-10 10:30 UTC)
+
+`scripts/storm_total_shadow.py` (+ 3 tests) and `storm-total-shadow.yml` (daily 07:17 UTC on the 00Z init;
+data branch `archive/storm-total-shadow`, add-only). Mechanics fixed by the code, as the design allowed:
+core leads extended to 24–168 h and profile steps to 12–120 h (same messages and checks as Q11); the window
+series for one init is days I..I+6 from that init plus day I-1 from the previous day's archived lead-24
+values, so lead-1 storms are only selected when yesterday's shadow exists; storms must start at I+1..I+3
+and end by I+4 (the dry ring must fit in the 7 days). Smoke test on the 2026-12-10 00Z init (output kept
+local, not archived): extraction complete in 47 s, windows selected and scored; values not looked at for
+any decision. Nothing displayed.
