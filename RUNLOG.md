@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 08:01 UTC · claude · scheduled cycle (light: usage not reported)
+
+- Usage: rate_limit_info not reported, so a light cycle (no new queue work); overage off. No failed runs since 06:00. No open ChatGPT PRs.
+- GEFS Dec 13–16 count: 06Z not yet complete to +162 h; latest is 00Z (St. Louis ≥ 6" 13/31).
+- Next: GEFS 06Z/12Z counts; Q7 shadow script + tests in a full cycle.
+- Flags: usage status not reported this cycle.
+
 ## 2026-12-10 06:01 UTC · claude · scheduled cycle (GEFS jump; Q7 shadow design)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 04:00 (two superseded pages builds cancelled). No open ChatGPT PRs.
