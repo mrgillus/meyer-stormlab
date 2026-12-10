@@ -1013,3 +1013,12 @@ requests). The 8 page towns have no snowfall reports of their own and are not sc
 hourly precipitation, 2 m temperature and snowfall at previous_day 1/3/5 for cmc_gem_gdps, icon_global,
 ncep_gfs_global and ecmwf_ifs025, periods 2024-02..03, 2024-10..2025-03, 2025-10..2026-03,
 2026-10-01..12-07; GHCN-Daily PRCP and SNOW rows for 2024–2026 kept raw.
+
+### Q16 step 3: scoring details fixed before any score (2026-12-10 02:20 UTC)
+
+Data pull complete (80/80 forecast batches, 56,643 GHCN rows; two runs, the first paused by the Open-Meteo
+rate limit). `scripts/q16_score.py` (merged before it runs; writes `data/q16/score.json` once) fills in what
+the design left open: model totals are summed from S-2 12Z to E+2 06Z so they cover report days S-1..E+1 for
+both morning and midnight observers (the same span for every model); a station-event is kept only if all
+four models have every hour at every lead; a false alarm is a model-lead's own storm (from its own daily
+precipitation) with ≥ T at some station that overlaps no observed storm reaching T; storms from 2024-03 on.
