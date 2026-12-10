@@ -1003,3 +1003,13 @@ all four models are scored from the common derivation (hourly precipitation wher
 GEM, ICON and GFS from 2025-01 only, without ECMWF. With two winters, the season-block bootstrap has only
 two or three blocks; if that leaves no usable interval, storm-level bootstrap is reported instead and
 labelled as such (decided now, before any score).
+
+### Q16 step 2: scoring stations and data pull (2026-12-10 00:20 UTC, before any forecast or report is pulled)
+
+Stations: the 65 inner GHCN stations (data/gefs_stations manifest) within 60 km of downtown St. Louis,
+chosen to keep the Open-Meteo pull inside its free daily volume (4 models × 4 periods × 5 batches = 80
+requests). The 8 page towns have no snowfall reports of their own and are not scored. Pull:
+`scripts/q16_fetch.py` via `q16-fetch.yml` to the data branch `archive/q16-data` (add-only, resumable):
+hourly precipitation, 2 m temperature and snowfall at previous_day 1/3/5 for cmc_gem_gdps, icon_global,
+ncep_gfs_global and ecmwf_ifs025, periods 2024-02..03, 2024-10..2025-03, 2025-10..2026-03,
+2026-10-01..12-07; GHCN-Daily PRCP and SNOW rows for 2024–2026 kept raw.
