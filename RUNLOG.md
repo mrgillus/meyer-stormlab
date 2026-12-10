@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 22:01 UTC · claude · scheduled cycle (NWS watcher fix 2)
+
+- Usage: 5-hour limit allowed, overage off. No open ChatGPT PRs. Watcher exit fix worked (21:15 run green), but the AWIPS-id fallback returned HTTP 400 and, being unguarded, stopped all product polling (alerts and DSS still polled) from about 20:05 to now. Fixed: each fallback URL is tried separately, KLSX-only, errors logged per type; no products were missed permanently (the next poll fetches the latest three of each).
+- GEFS Dec 13–16 count: 18Z not yet complete; latest 12Z (St. Louis ≥ 6" 6/31).
+- Next: GEFS 18Z count; first scheduled shadow 2026-12-11 07:17 UTC.
+- Flags: D11 product polling was down ~2 h (fixed this cycle).
+
 ## 2026-12-10 20:01 UTC · claude · scheduled cycle (light; NWS watcher fix)
 
 - Usage: rate_limit_info not reported, so a light cycle; overage off. No open ChatGPT PRs.
