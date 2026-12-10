@@ -75,9 +75,17 @@ def alerts(now):
 def products(now):
     out = []
     for code, name in PRODUCTS.items():
-        graph = json.loads(get(f"{API}/products/types/{code}/locations/LSX", "application/ld+json")).get("@graph", [])
-        if not graph:   # some product types are listed only by AWIPS id
-            graph = json.loads(get(f"{API}/products?awipsid={code}LSX&limit=3", "application/ld+json")).get("@graph", [])
+        graph = []
+        for url in (f"{API}/products/types/{code}/locations/LSX", f"{API}/products?type={code}&office=KLSX",
+                    f"{API}/products?type={code}&location=LSX"):
+            try:
+                graph = json.loads(get(url, "application/ld+json")).get("@graph", [])
+            except urllib.error.HTTPError as e:
+                print(code, url.split("/products")[1], "HTTP", e.code)
+                continue
+            graph = [g for g in graph if g.get("issuingOffice", "KLSX") == "KLSX"]
+            if graph:
+                break
         print(code, "listed:", len(graph), (graph[0].get("issuanceTime") if graph else ""))
         for item in graph[:3]:
             rel = f"products/{code}/{item['id']}.json"
