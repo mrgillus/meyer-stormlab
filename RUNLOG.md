@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 20:01 UTC · claude · scheduled cycle (light; NWS watcher fix)
+
+- Usage: rate_limit_info not reported, so a light cycle; overage off. No open ChatGPT PRs.
+- D11: both looping runs failed at the end only (the last loop's `[ $i -lt 8 ] && sleep` returned 1 under bash -e); every poll inside ran and published. Fixed. HWO/SPS/WSW listed 0 by type+location; now falls back to the AWIPS-id listing (HWOLSX etc.).
+- GEFS Dec 13–16 count: 18Z not yet complete; latest 12Z (St. Louis ≥ 6" 6/31, median 2.8").
+- Next: GEFS 18Z count; first scheduled shadow 2026-12-11 07:17 UTC.
+- Flags: usage status not reported; D11 runs marked failed until this fix (data unaffected).
+
 ## 2026-12-10 18:01 UTC · claude · scheduled cycle (GEFS 12Z drop; NWS watcher fix)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 16:00. No open ChatGPT PRs.
