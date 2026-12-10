@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 18:01 UTC · claude · scheduled cycle (GEFS 12Z drop; NWS watcher fix)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 16:00. No open ChatGPT PRs.
+- Owner request between cycles: D11 NWS product watcher (PR #195), pushing to the existing ntfy topic; first push was the LSX briefing packet.
+- GEFS Dec 13–16 count, 12Z: St. Louis ≥ 6" 6/31 (was 14), ≥ 3" 15 (20), median 2.8" (4.7); Wentzville 4 (7), 7 (12), 1.3" (2.3); Peoria 4 (5), 5 (10), 0.6" (1.4).
+- D11 fix: GitHub ran the 5-minute schedule only twice in 2 h, so each run now polls every 4 min for ~30 min (crons :07 and :37), and the watchdog covers nws-watch (0.75 h) and storm-total-shadow (25 h). Product listing counts now logged (HWO/SPS/WSW listed nothing so far).
+- Next: GEFS 18Z count; first scheduled shadow 2026-12-11 07:17 UTC.
+- Flags: none.
+
 ## 2026-12-10 16:01 UTC · claude · scheduled cycle (quiet; pages rerun)
 
 - Usage: 5-hour limit allowed, overage off. Pages build 15:47 failed on another transient GitHub API 503; rerun requested. No open ChatGPT PRs.
