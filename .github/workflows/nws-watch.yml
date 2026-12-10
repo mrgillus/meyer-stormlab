@@ -47,5 +47,5 @@ jobs:
                 git push -q origin HEAD:refs/heads/archive/nws-products
               fi
             )
-            [ "$i" -lt 8 ] && sleep 240
+            if [ "$i" -lt 8 ]; then sleep 240; fi
           done

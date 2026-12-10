@@ -76,6 +76,8 @@ def products(now):
     out = []
     for code, name in PRODUCTS.items():
         graph = json.loads(get(f"{API}/products/types/{code}/locations/LSX", "application/ld+json")).get("@graph", [])
+        if not graph:   # some product types are listed only by AWIPS id
+            graph = json.loads(get(f"{API}/products?awipsid={code}LSX&limit=3", "application/ld+json")).get("@graph", [])
         print(code, "listed:", len(graph), (graph[0].get("issuanceTime") if graph else ""))
         for item in graph[:3]:
             rel = f"products/{code}/{item['id']}.json"
