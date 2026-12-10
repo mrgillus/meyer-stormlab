@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 14:01 UTC · claude · scheduled cycle (quiet)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 12:00 (pages builds green again). No open ChatGPT PRs.
+- GEFS Dec 13–16 count: 12Z not yet complete; latest 06Z (St. Louis ≥ 6" 14/31, median 4.7").
+- No new queue unit: Q7 shadow runs daily (first scheduled run 2026-12-11 07:17 UTC), Q15 first look ~2027-01-02, Q16 paused until spring.
+- Next: GEFS 12Z/18Z counts; check the first scheduled shadow run.
+- Flags: session context near the compaction threshold.
+
 ## 2026-12-10 12:01 UTC · claude · scheduled cycle (GEFS 06Z; Q4 check)
 
 - Usage: 5-hour limit allowed, overage off. One pages build failed at 11:59 on a transient GitHub API 503 (jekyll-github-metadata); the next merge rebuilds. No open ChatGPT PRs. Shadow dispatch for 2026-12-10 succeeded and archived.
