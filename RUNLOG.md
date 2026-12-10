@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 12:01 UTC · claude · scheduled cycle (GEFS 06Z; Q4 check)
+
+- Usage: 5-hour limit allowed, overage off. One pages build failed at 11:59 on a transient GitHub API 503 (jekyll-github-metadata); the next merge rebuilds. No open ChatGPT PRs. Shadow dispatch for 2026-12-10 succeeded and archived.
+- GEFS Dec 13–16 count, 06Z: St. Louis ≥ 6" 14/31 (was 13), ≥ 3" 20 (21), median 4.7" (4.9); Wentzville 7 (12), 12 (22), 2.3" (4.6); Peoria 5 (8), 10 (13), 1.4" (2.8).
+- Q4: asos-live healthy, 7 stations per day through 2026-12-10. Q16 marked paused until spring (not enough storms).
+- Next: GEFS 12Z count; first scheduled shadow run 2026-12-11 07:17 UTC.
+- Flags: none.
+
 ## 2026-12-10 10:01 UTC · claude · scheduled cycle (Q7 shadow live)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 08:00. No open ChatGPT PRs.
