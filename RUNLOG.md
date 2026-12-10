@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 06:01 UTC · claude · scheduled cycle (GEFS jump; Q7 shadow design)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 04:00 (two superseded pages builds cancelled). No open ChatGPT PRs.
+- GEFS Dec 13–16 count, 00Z: St. Louis ≥ 6" 13/31 (was 4), ≥ 3" 21 (11), ≥ 10" 5, median 4.9" (2.1); Wentzville 12 (5), 22 (7), 4.6" (0.3); Peoria 8 (4), 13 (6), 2.8" (0.2). Deterministic 05:21 snapshot, Mon Dec 14 St. Louis: GEM 6.9", GFS 5.0", ICON 0.5", ECMWF dry.
+- Q7: live-shadow design committed (archived, never displayed).
+- Next: GEFS 06Z count; Q7 shadow script + tests.
+- Flags: none.
+
 ## 2026-12-10 04:01 UTC · claude · scheduled cycle (Q16 scored: not enough storms)
 
 - Usage: 5-hour limit allowed, overage off. No failed runs since 02:00. No open ChatGPT PRs.

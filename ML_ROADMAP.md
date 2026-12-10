@@ -1040,3 +1040,25 @@ With 5 storms, a single storm moves any of these a lot; none of it supports "use
 the reverse. The archive only reaches back to early 2024, so the honest path is to let storms accrue:
 the same scorer can be rerun as a new, separately dated score after this winter (design unchanged), and
 the result reported then.
+
+## Q7 live shadow design (2026-12-10 06:20 UTC; written before any shadow output exists)
+
+After the Q11 pass, the frozen `data/storm_total_frozen/v1` model runs live in shadow: computed and archived,
+never displayed, no owner-visible number until the owner says so.
+
+- **Inputs.** Each day's 00Z operational GEFS (gec00, gep01–gep04, 0.5°), the same 11 fields, steps and
+  points as Q11 (`gefs_stations_ops` code path), at the 540 stations. A run with any field missing writes
+  nothing for that day (no fill).
+- **Windows.** Forecast-selected only: `storm_total_labels.find_events` on each station's 24 h-lead
+  ensemble-mean precipitation from the same init, storms starting 1–3 days ahead (init S-1..S-3 relative
+  to the start), so the shadow is tested at leads the page would actually use. A storm already under way
+  is not scored.
+- **Output.** One add-only file per init on a data branch: station, window, features, the unweighted
+  amount, the weighted signal and the ≥ 4" flag, 10:1 for comparison, bundle SHA-256 and code revision.
+- **Scoring (after the season, once).** Same labels and metrics as Q11 (storm-level heavy-flag CSI vs
+  10:1 and climatology, heavy-storm MAE), per lead 1/2/3 days; reported as is, whatever it shows. Q11 was
+  at lead 0 (init S); leads 1–3 are new and may score worse.
+- **Not in scope.** Display, retraining, threshold tuning. Any change makes a new frozen version and a new
+  untouched test.
+- **Order.** (a) this design; (b) shadow script reusing `gefs_stations_ops.extract` for one init and its
+  tests; (c) daily workflow on a data branch; (d) first season's score.
