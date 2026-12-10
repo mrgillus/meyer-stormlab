@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-10 00:01 UTC · claude · scheduled cycle (Q16 data pull)
+
+- Usage: 5-hour limit allowed, overage off. No failed runs since 22:00 (one superseded pages build cancelled). No open ChatGPT PRs.
+- Q16 step 1 recorded (PR #185): ECMWF has no archived snowfall, so all four models use precip + 2 m temperature at 10:1; about two winters.
+- GEFS Dec 13–16 count, 18Z: St. Louis ≥ 6" 4/31 (was 6), ≥ 3" 11 (12), median 2.1" (1.9); Wentzville 5 (4), 7 (7), 0.3" (1.2); Peoria 4 (3), 6 (6), 0.2" (0.6).
+- Q16 step 2: 65 stations within 60 km of St. Louis; fetch script + workflow to data branch archive/q16-data; dispatched.
+- Next: storm windows and Q16 scoring script, merged before any score.
+- Flags: none.
+
 ## 2026-12-09 22:01 UTC · claude · scheduled cycle (Q11 scored: PASS)
 
 - Usage: 5-hour limit allowed, overage off. No failed scheduled runs; Q16 probe run 48407589284 hit its 30-min limit (fixed, PR #182, rerunning). No open ChatGPT PRs.

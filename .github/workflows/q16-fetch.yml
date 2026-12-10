@@ -1,0 +1,43 @@
+name: Q16 forecast and observation fetch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stormlab-q16-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check out the data branch (add-only)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin archive/q16-data; then
+            git worktree add q16-data FETCH_HEAD
+          else
+            git worktree add --detach q16-data && cd q16-data && git checkout -q --orphan tmp && git rm -rqf . && git commit -q --allow-empty -m "Q16 data branch"
+          fi
+      - name: Fetch
+        env:
+          Q16_DATA: q16-data
+          Q16_MINUTES: '100'
+        run: python scripts/q16_fetch.py
+      - name: Publish new files
+        if: always()
+        run: |
+          cd q16-data
+          git add -A
+          git diff --cached --quiet && exit 0
+          if git diff --cached --diff-filter=MD --name-only | grep -q .; then echo "::error::existing file changed"; exit 1; fi
+          git commit -qm "Q16 fetch run ${GITHUB_RUN_ID}"
+          git push origin HEAD:refs/heads/archive/q16-data
