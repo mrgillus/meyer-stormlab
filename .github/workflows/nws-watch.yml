@@ -1,0 +1,45 @@
+name: NWS product watcher (archive + ntfy push)
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stormlab-nws-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest tests.test_nws_watch
+      - name: Check out the data branch (add-only)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin archive/nws-products; then
+            git worktree add nws-data FETCH_HEAD
+          else
+            git worktree add --detach nws-data && cd nws-data && git checkout -q --orphan tmp && git rm -rqf . && git commit -q --allow-empty -m "NWS products data branch"
+          fi
+      - name: Watch
+        env:
+          NWS_DATA: nws-data
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python scripts/nws_watch.py
+      - name: Publish (add-only)
+        run: |
+          cd nws-data
+          git add -A
+          git diff --cached --quiet && exit 0
+          if git diff --cached --diff-filter=MD --name-only | grep -q .; then echo "::error::existing file changed"; exit 1; fi
+          git commit -qm "NWS products run ${GITHUB_RUN_ID}"
+          git push origin HEAD:refs/heads/archive/nws-products
