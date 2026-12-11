@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 16:01 UTC · claude · scheduled cycle (light; checks only)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- GEFS 12Z Dec 11 not yet complete; latest counted is 06Z Dec 11 (St. Louis 6 of 31 at >=6", median 1.5"). No 4c ping.
+- All workflow runs since 14Z succeeded. No open PRs. The stable-grouping change (PR #206) has not yet met a new capture; the next one is due near 17 UTC.
+- Waiting on the owner: storm-grouping settings and whether to fold Kingfisher into Avocet.
+
 ## 2026-12-11 14:01 UTC · claude · scheduled cycle (staleness test repaired)
 
 - Usage: five-hour limit "allowed", overage off.
