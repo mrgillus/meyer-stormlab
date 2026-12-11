@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 00:01 UTC · claude · scheduled cycle (light; GEFS 18Z climb ping)
+
+- Usage: rate_limit_info not reported, so a light cycle; overage off. No failed runs since 22:00. No open ChatGPT PRs.
+- GEFS Dec 13–16 count, 18Z: St. Louis ≥ 6" 11/31 (was 6), ≥ 3" 16 (15), median 3.2" (2.8); Wentzville 4 (4), 9 (7), 1.2" (1.3); Peoria 4 (4), 8 (5), 0.4" (0.6). Owner's climb ping sent (rule 4c).
+- D11: product polling healthy again (AFD listed and pushed); WSW/SPS/HWO list 0 from all three listing routes with no HTTP errors.
+- Next: GEFS 00Z count; first scheduled shadow 07:17 UTC.
+- Flags: usage status not reported; session context near the compaction threshold.
+
 ## 2026-12-10 22:01 UTC · claude · scheduled cycle (NWS watcher fix 2)
 
 - Usage: 5-hour limit allowed, overage off. No open ChatGPT PRs. Watcher exit fix worked (21:15 run green), but the AWIPS-id fallback returned HTTP 400 and, being unguarded, stopped all product polling (alerts and DSS still polled) from about 20:05 to now. Fixed: each fallback URL is tried separately, KLSX-only, errors logged per type; no products were missed permanently (the next poll fetches the latest three of each).
