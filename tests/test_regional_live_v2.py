@@ -81,12 +81,18 @@ class StalenessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             path=Path(t)/"status.json"
             current=v2.training_reports()
-            self.assertFalse(v2.artifacts_already_consumed(path))
-            windows=[dict(lead_hours=l,training_generated_at=g) for l,g in current.items()]
+            now=dt.datetime(2026,12,11,9,tzinfo=dt.timezone.utc)   # cycle 20261211, all leads due
+            self.assertFalse(v2.artifacts_already_consumed(path,now))
+            windows=[dict(initialization_utc="20261211T00Z",lead_hours=l,status="research_only",
+                          training_generated_at=g) for l,g in current.items()]
             path.write_text(json.dumps(dict(windows=windows)))
-            self.assertEqual(v2.artifacts_already_consumed(path),bool(windows))
+            self.assertEqual(v2.artifacts_already_consumed(path,now),bool(windows))
             windows[0]["training_generated_at"]="2000-01-01T00:00:00+00:00"
             path.write_text(json.dumps(dict(windows=windows)))
-            self.assertFalse(v2.artifacts_already_consumed(path))
+            self.assertFalse(v2.artifacts_already_consumed(path,now))
+            windows[0]["training_generated_at"]=current[windows[0]["lead_hours"]]
+            windows[1]["initialization_utc"]="20261210T00Z"                    # an older cycle does not count
+            path.write_text(json.dumps(dict(windows=windows)))
+            self.assertFalse(v2.artifacts_already_consumed(path,now))
 
 if __name__=="__main__":unittest.main()

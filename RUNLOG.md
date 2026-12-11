@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 14:01 UTC · claude · scheduled cycle (staleness test repaired)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 12Z Dec 11 not yet complete; latest counted is 06Z Dec 11 (St. Louis 6 of 31 at >=6", median 1.5"). No 4c ping.
+- All workflow runs since 12Z succeeded, including the event credibility tests after PR #206 (two pages builds cancelled by newer builds). No open PRs.
+- Queue unit: tests/test_regional_live_v2.py staleness test had been failing since the 2026-11-26 change that made artifacts_already_consumed require the current 00Z cycle, status research_only, and every due lead. The test still wrote windows in the old shape. Updated it to the current contract with a fixed clock, and added a check that an older cycle does not count. The function is unchanged. Full suite: 183 pass.
+
 ## 2026-12-11 13:30 UTC · claude · owner request: storm names and time frames must hold
 
 - Owner: "We need to get the storm system names/time frames to hold. They keep shifting, new ones/names show up, dates expand/contract even over periods of no weather."
