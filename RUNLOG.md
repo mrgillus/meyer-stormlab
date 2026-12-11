@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 10:01 UTC · claude · scheduled cycle (checks only)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 06Z Dec 11 not yet complete; latest counted is 00Z Dec 11 (St. Louis 3 of 31 at >=6", median 1.4"). No 4c ping.
+- Q7: the 07:17 UTC scheduled shadow run did start, 1 h 47 min late (09:04 UTC). It succeeded and left the archive unchanged, because 20261211 was already archived by the manual run (add-only held).
+- All workflow runs since 08Z succeeded. No open PRs. No queue unit this cycle: open items are paused or waiting on data.
+
 ## 2026-12-11 08:01 UTC · claude · scheduled cycle (Q7 shadow recovery)
 
 - Usage: five-hour limit "allowed", overage off.
