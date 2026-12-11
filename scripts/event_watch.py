@@ -854,7 +854,7 @@ def _day(d, n=0):
     return (dt.date.fromisoformat(d) + dt.timedelta(days=n)).isoformat()
 
 
-def stabilize_groups(summaries, previous, retired, today, pending=()):
+def stabilize_groups(summaries, previous, retired, today, pending=(), capture=None):
     """Group modes with sticky identities. Returns (groups, pending_candidates).
 
     - A mode already in a named group stays in that group (it is let go only if its dates drift more than
@@ -897,7 +897,9 @@ def stabilize_groups(summaries, previous, retired, today, pending=()):
             leftover.append(m)
     reserved_names = set(retired) | {n for g in previous for n in [g["name"], *g.get("former_names", [])]}
     reserved_ids = {g["id"] for g in previous}
-    pending_ids = [set(p.get("mode_ids", [])) for p in pending]
+    # A rerun on the same capture is not a second sighting.
+    pending_ids = [set(p.get("mode_ids", [])) for p in pending if capture is None or p.get("capture") != capture]
+    carried = [p for p in pending if capture is not None and p.get("capture") == capture]
     fresh, held = [], []
     for g in group_events(leftover + drizzle, (), reserved_names):
         core_ids = {mid for mid in g["mode_ids"] if mid in core and mid not in owner}
@@ -906,7 +908,8 @@ def stabilize_groups(summaries, previous, retired, today, pending=()):
         lead = (dt.date.fromisoformat(g["start_date"]) - today).days
         seen_before = any(core_ids & p for p in pending_ids)
         if lead >= NEW_GROUP_CONFIRM_LEAD_DAYS and not seen_before:
-            held.append({"mode_ids": sorted(core_ids), "start_date": g["start_date"], "end_date": g["end_date"]})
+            held.append({"mode_ids": sorted(core_ids), "start_date": g["start_date"], "end_date": g["end_date"],
+                         "capture": next((p["capture"] for p in carried if core_ids & set(p["mode_ids"])), capture)})
             continue
         gid, n = g["id"], 2
         while gid in reserved_ids:
@@ -930,10 +933,15 @@ def stabilize_groups(summaries, previous, retired, today, pending=()):
             shown = (a["start_date"], a["end_date"])
             if raw != shown:
                 before = a.get("pending_window") or {}
-                runs = before.get("runs", 0) + 1 if (before.get("start_date"), before.get("end_date")) == raw else 1
+                same = (before.get("start_date"), before.get("end_date")) == raw
+                if same and capture is not None and before.get("capture") == capture:
+                    runs = before.get("runs", 1)          # a rerun on the same capture is not a second sighting
+                else:
+                    runs = before.get("runs", 0) + 1 if same else 1
                 if runs < WINDOW_CONFIRM_RUNS:
                     start, end = shown
-                    pending_window = {"start_date": raw[0], "end_date": raw[1], "runs": runs}
+                    pending_window = {"start_date": raw[0], "end_date": raw[1], "runs": runs,
+                                      "capture": before.get("capture") if same and runs == before.get("runs") else capture}
         if not members:
             continue      # every member is gone from the catalog; nothing left to show
         all_modes = members + [m for m in drizzle if touches(m, start, end)]
@@ -957,14 +965,19 @@ def stabilize_groups(summaries, previous, retired, today, pending=()):
             group["pending_window"] = pending_window
         groups.append(group)
     groups.sort(key=lambda g: (g["start_date"], g["end_date"], g["id"]))
-    # Two named groups never claim the same day: the earlier group keeps a shared day.
-    last_end = None
+    # Two named groups never claim the same day: the earlier group keeps a shared day, unless that would swallow
+    # the later group whole; then the earlier group ends the day before the later one starts.
+    prev = None
     for g in groups:
         if g["status"] == "forecast_window_passed":
             continue
-        if last_end and g["start_date"] <= last_end and _day(last_end, 1) <= g["end_date"]:
-            g["start_date"] = _day(last_end, 1)
-        last_end = max(last_end or g["end_date"], g["end_date"])
+        if prev and g["start_date"] <= prev["end_date"]:
+            if _day(prev["end_date"], 1) <= g["end_date"]:
+                g["start_date"] = _day(prev["end_date"], 1)
+            elif _day(g["start_date"], -1) >= prev["start_date"]:
+                prev["end_date"] = _day(g["start_date"], -1)
+        if not prev or g["end_date"] > prev["end_date"]:
+            prev = g
     return sorted(groups, key=lambda g: (g["start_date"], g["end_date"], g["id"])), held
 
 
@@ -1049,7 +1062,7 @@ def main():
     retired = set(prior.get("retired_names", [])) | {
         n for g in prior.get("event_groups", []) for n in [g["name"], *g.get("former_names", [])]}
     groups, pending_groups = stabilize_groups(summarized, prior.get("event_groups", []), retired, today,
-                                              prior.get("pending_groups", []))
+                                              prior.get("pending_groups", []), latest_stamp)
     retired |= {n for g in groups for n in [g["name"], *g["former_names"]]}
     visible_groups = [g for g in groups if g["status"] != "forecast_window_passed"] + sorted(
         (g for g in groups if g["status"] == "forecast_window_passed"),

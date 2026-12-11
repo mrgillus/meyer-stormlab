@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 18:01 UTC · claude · scheduled cycle (GEFS 12Z climb ping; stable-grouping fixes)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 12Z Dec 11 counted (data/gefs_snow_count/2026121112.json). St. Louis >=6": 11 of 31 (was 6); >=3": 20 (was 11); median 4.6" (was 1.5"). Wentzville 8/13/2.8" (was 1/3/0.6"). Peoria 3/10/1.3" (was 0/0/0.2"). 4c ping sent (up 5, and back to 10 or more).
+- PR #206 first live capture (17Z): names held (no merges, no new names). Two bugs: (1) event-watch ran twice on the same capture (17:03 and 17:42), and the second run counted as a second sighting, so Elm and Lark took new dates after one capture; (2) Lark (12-24..25) sat wholly inside Elm (12-21..25), and the overlap clip only handled partial overlap. Fixed: sightings now count per capture (window changes and new far-out groups), and when a group sits inside the earlier one, the earlier group ends the day before. Dry run on the live catalog gives Elm 12-21..23, Lark 12-24..25. 2 new tests; suite 185 pass.
+- All workflow runs since 16Z succeeded. No open PRs.
+
 ## 2026-12-11 16:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.

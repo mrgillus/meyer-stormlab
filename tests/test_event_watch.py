@@ -527,3 +527,26 @@ class StableGroupTests(unittest.TestCase):
         self.assertEqual({g["name"] for g in gs}, {"Grosbeak", "Elm"})
         days = [(g["start_date"], g["end_date"]) for g in gs]
         self.assertTrue(all(a[1] < b[0] for a, b in zip(days, days[1:])), days)
+
+    def test_rerun_on_same_capture_is_not_a_second_sighting(self):
+        prev = [self.group("g1", "Avocet", ["a"], "2026-12-13", "2026-12-14")]
+        moved = [self.mode("a", "2026-12-14", "2026-12-15")]
+        gs, _ = watch.stabilize_groups(moved, prev, {"Avocet"}, self.today, (), "cap1")
+        gs, _ = watch.stabilize_groups(moved, gs, {"Avocet"}, self.today, (), "cap1")     # same capture again
+        self.assertEqual((gs[0]["start_date"], gs[0]["end_date"]), ("2026-12-13", "2026-12-14"))
+        gs, _ = watch.stabilize_groups(moved, gs, {"Avocet"}, self.today, (), "cap2")
+        self.assertEqual((gs[0]["start_date"], gs[0]["end_date"]), ("2026-12-14", "2026-12-15"))
+        far = self.mode("far", "2026-12-20", "2026-12-20")
+        _, held = watch.stabilize_groups(moved + [far], gs, {"Avocet"}, self.today, (), "cap2")
+        gs2, held = watch.stabilize_groups(moved + [far], gs, {"Avocet"}, self.today, held, "cap2")
+        self.assertEqual(len(gs2), 1)                                    # still held after a same-capture rerun
+        gs3, _ = watch.stabilize_groups(moved + [far], gs, {"Avocet"}, self.today, held, "cap3")
+        self.assertEqual(len(gs3), 2)
+
+    def test_group_inside_another_trims_the_earlier_group(self):
+        prev = [self.group("g1", "Elm", ["a"], "2026-12-21", "2026-12-25"),
+                self.group("g2", "Lark", ["b"], "2026-12-24", "2026-12-25")]
+        ms = [self.mode("a", "2026-12-21", "2026-12-25"), self.mode("b", "2026-12-24", "2026-12-25")]
+        gs, _ = watch.stabilize_groups(ms, prev, {"Elm", "Lark"}, self.today, (), "c")
+        self.assertEqual([(g["name"], g["start_date"], g["end_date"]) for g in gs],
+                         [("Elm", "2026-12-21", "2026-12-23"), ("Lark", "2026-12-24", "2026-12-25")])
