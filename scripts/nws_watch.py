@@ -100,6 +100,19 @@ def products(now):
                     counts[g.get("productCode")] = counts.get(g.get("productCode"), 0) + 1
                 print("office listing codes:", dict(sorted(counts.items())))
             graph = [g for g in office if g.get("productCode") == code]
+        if not graph and code == "HWO":
+            # Diagnostic: LSX normally issues an HWO daily, yet every route lists none. Show what the national
+            # HWO listing holds so the right route or filter can be chosen.
+            try:
+                nat = json.loads(get(f"{API}/products/types/HWO", "application/ld+json")).get("@graph", [])
+                offices = {}
+                for g in nat:
+                    offices[g.get("issuingOffice")] = offices.get(g.get("issuingOffice"), 0) + 1
+                print("HWO national listing:", len(nat), "items;", "KLSX-like:",
+                      {k: v for k, v in offices.items() if k and "LSX" in k}, "sample:",
+                      [(g.get("issuingOffice"), g.get("wmoCollectiveId"), g.get("issuanceTime")) for g in nat[:3]])
+            except urllib.error.HTTPError as e:
+                print("HWO national listing HTTP", e.code)
         print(code, "listed:", len(graph), (graph[0].get("issuanceTime") if graph else ""))
         for item in graph[:3]:
             rel = f"products/{code}/{item['id']}.json"
