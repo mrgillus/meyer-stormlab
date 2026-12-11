@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 06:01 UTC · claude · scheduled cycle (light; GEFS 00Z Dec 11 big drop)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- GEFS 00Z Dec 11 counted (data/gefs_snow_count/2026121100.json). St. Louis >=6": 3 of 31 (was 11); >=3": 5 (was 16); median 1.4" (was 3.2"). Wentzville 1/2/0.1" (was 4/9/1.2"). Peoria 2/2/0.0" (was 4/8/0.4"). No 4c ping (a drop).
+- D11 fallback ran: the KLSX office-wide listing (500 items, about 12 h) holds no WSW, SPS or HWO either, so the typed routes were probably right and none were issued in that span. No errors. Still to confirm on the next active day.
+- All workflow runs since 04Z succeeded (one pages build cancelled by a newer build). No open PRs.
+
 ## 2026-12-11 04:01 UTC · claude · scheduled cycle (D11 product-listing fallback)
 
 - Usage: five-hour limit "allowed", overage off.
