@@ -468,3 +468,62 @@ class WetLadderTests(unittest.TestCase):
         self.assertEqual((p["level"], p["supporting_models"]), ("drizzle", 1))
         d = watch.wet_point("t", self.pts(drizzle=[C] * 4, rain=[C] * 4), watch.MODELS)
         self.assertEqual((d["level"], d["supporting_models"]), (None, 0))
+
+
+class StableGroupTests(unittest.TestCase):
+    """Owner 2026-12-11: storm names and time frames must hold between forecast updates."""
+    today = dt.date(2026, 12, 11)
+
+    def mode(self, mid, start, end, kind="rain"):
+        seen = "2026-12-10T00:00:00+00:00"
+        return {"id": mid, "kind": kind, "start_date": start, "end_date": end, "first_seen": seen,
+                "last_seen": seen, "status": "in_latest_capture", "priority": "routine"}
+
+    def group(self, gid, name, ids, start, end):
+        return {"id": gid, "name": name, "primary_mode_id": ids[0], "mode_ids": ids, "former_names": [],
+                "start_date": start, "end_date": end, "first_seen": "2026-12-10T00:00:00+00:00"}
+
+    def test_named_groups_never_merge_and_new_mode_joins_one(self):
+        prev = [self.group("g1", "Oriole", ["a"], "2026-12-12", "2026-12-13"),
+                self.group("g2", "Avocet", ["b"], "2026-12-14", "2026-12-15")]
+        ms = [self.mode("a", "2026-12-12", "2026-12-13"), self.mode("b", "2026-12-14", "2026-12-15"),
+              self.mode("bridge", "2026-12-13", "2026-12-14")]      # would chain both into one group before
+        gs, held = watch.stabilize_groups(ms, prev, {"Oriole", "Avocet"}, self.today)
+        self.assertEqual([g["name"] for g in gs], ["Oriole", "Avocet"])
+        self.assertEqual(sum("bridge" in g["mode_ids"] for g in gs), 1)
+        self.assertEqual(held, [])
+
+    def test_far_new_group_waits_for_second_capture_near_one_does_not(self):
+        prev = [self.group("g1", "Oriole", ["a"], "2026-12-12", "2026-12-13")]
+        base = [self.mode("a", "2026-12-12", "2026-12-13")]
+        far = self.mode("far", "2026-12-20", "2026-12-20")
+        gs, held = watch.stabilize_groups(base + [far], prev, {"Oriole"}, self.today)
+        self.assertEqual([g["name"] for g in gs], ["Oriole"])
+        self.assertEqual(held[0]["mode_ids"], ["far"])
+        gs, held = watch.stabilize_groups(base + [far], gs, {"Oriole"}, self.today, held)
+        self.assertEqual(len(gs), 2)
+        self.assertEqual(held, [])
+        near = self.mode("near", "2026-12-11", "2026-12-11")      # starts today: shown at once
+        gs, _ = watch.stabilize_groups(base + [near], prev, {"Oriole"}, self.today)
+        self.assertEqual(len(gs), 2)
+
+    def test_dates_change_only_after_two_captures_agree(self):
+        prev = [self.group("g1", "Avocet", ["a"], "2026-12-13", "2026-12-14")]
+        moved = [self.mode("a", "2026-12-14", "2026-12-15")]
+        gs, _ = watch.stabilize_groups(moved, prev, {"Avocet"}, self.today)
+        self.assertEqual((gs[0]["start_date"], gs[0]["end_date"]), ("2026-12-13", "2026-12-14"))
+        back = watch.stabilize_groups([self.mode("a", "2026-12-13", "2026-12-14")], gs, {"Avocet"}, self.today)[0]
+        self.assertNotIn("pending_window", back[0])                 # a one-run wobble never shows
+        gs, _ = watch.stabilize_groups(moved, gs, {"Avocet"}, self.today)
+        self.assertEqual((gs[0]["start_date"], gs[0]["end_date"]), ("2026-12-14", "2026-12-15"))
+        self.assertEqual(gs[0]["name"], "Avocet")
+
+    def test_whole_group_moving_keeps_its_name_and_days_never_overlap(self):
+        prev = [self.group("g1", "Grosbeak", ["a"], "2026-12-15", "2026-12-16"),
+                self.group("g2", "Elm", ["b"], "2026-12-18", "2026-12-18")]
+        ms = [self.mode("a", "2026-12-20", "2026-12-21"), self.mode("b", "2026-12-16", "2026-12-18")]
+        gs, _ = watch.stabilize_groups(ms, prev, {"Grosbeak", "Elm"}, self.today)
+        gs, _ = watch.stabilize_groups(ms, gs, {"Grosbeak", "Elm"}, self.today)
+        self.assertEqual({g["name"] for g in gs}, {"Grosbeak", "Elm"})
+        days = [(g["start_date"], g["end_date"]) for g in gs]
+        self.assertTrue(all(a[1] < b[0] for a, b in zip(days, days[1:])), days)
