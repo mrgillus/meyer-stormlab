@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 22:01 UTC · claude · scheduled cycle (light; D11 HWO question settled)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- GEFS 18Z Dec 11 not yet complete; latest counted is 12Z Dec 11 (St. Louis 11 of 31 at >=6", median 4.6"). No 4c ping.
+- D11 diagnostic result: the national HWO listing holds 655 products from other offices (KICT, KILX, KDTX, ...) and none from KLSX. So the watcher's routes and filters work, and St. Louis simply has no text HWO in the API. WSW and SPS list 0 because none were issued in that span. Removed the diagnostic (it added a national call to every poll).
+- All workflow runs since 20Z succeeded. No open PRs.
+
 ## 2026-12-11 20:01 UTC · claude · scheduled cycle (D11 HWO diagnostic)
 
 - Usage: five-hour limit "allowed", overage off.
