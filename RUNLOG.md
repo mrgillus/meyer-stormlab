@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 08:01 UTC · claude · scheduled cycle (Q7 shadow recovery)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 06Z Dec 11 not yet complete; latest counted is 00Z Dec 11 (St. Louis 3 of 31 at >=6", median 1.4"). No 4c ping.
+- Q7: the 07:17 UTC scheduled storm-total-shadow run never started (GitHub dropped the cron; the watchdog would have re-dispatched near 11 UTC). Dispatched init=20261211 by hand: run 48741225396 succeeded and archived shadow/2026/20261211.json.gz with used_previous_init_for_day_minus_1 = true, 11 rows, frozen artifact unchanged.
+- All other workflow runs since 06Z succeeded. No open PRs.
+
 ## 2026-12-11 06:01 UTC · claude · scheduled cycle (light; GEFS 00Z Dec 11 big drop)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
