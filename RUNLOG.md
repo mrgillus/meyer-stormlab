@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 12:01 UTC · claude · scheduled cycle (light; GEFS 06Z Dec 11 counted, 4c ping)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- GEFS 06Z Dec 11 counted (data/gefs_snow_count/2026121106.json). St. Louis >=6": 6 of 31 (was 3); >=3": 11 (was 5); median 1.5" (was 1.4"). Wentzville 1/3/0.6" (was 1/2/0.1"). Peoria 0/0/0.2" (was 2/2/0.0"). 4c ping sent (St. Louis up 3).
+- All workflow runs since 10Z succeeded (one pages build cancelled by a newer build). No open PRs.
+
 ## 2026-12-11 10:01 UTC · claude · scheduled cycle (checks only)
 
 - Usage: five-hour limit "allowed", overage off.
