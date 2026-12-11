@@ -1,74 +1,75 @@
 {
  "schema": 1,
- "generated_at": "2026-12-11T03:42:49.419664+00:00",
+ "generated_at": "2026-12-11T05:16:26.713212+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 8,
- "input_sha256": "aed7a3c4fd32376297e9d308d23105a40f5d6dbf4d6453bda1eefeac19ba45b6",
+ "input_sha256": "42d03c4079097fa950fda7bc525284fab490fb3ddd07ec94c947ac5bc467caa9",
  "auth": "subscription",
- "forecast_captured_at": "2026-12-10T22:50:37.905746+00:00",
+ "forecast_captured_at": "2026-12-11T05:14:19.016752+00:00",
  "ml_init": "20261210",
- "observed_as_of": "Thu 9:42 PM",
+ "observed_as_of": "Thu 11:15 PM",
  "chance_note": "Overall chance is Claude's judgment from the data shown; not a calibrated or measured probability.",
  "events": [
   {
+   "group_id": "event-showers-20261207",
+   "headline": "Jay: Thursday's wet little effort is over. You may lower your umbrellas.",
+   "announcement": "Attention, damp ones: Thursday's wet weather has packed up and left, and it didn't exactly put on a show. Lambert got 0.15 inches, the St. Charles area about a tenth, and the rest of you got a few hundredths, which is less a storm and more a sneeze. Nothing has fallen at any airport in the last six hours, and I have nothing planned for overnight or Friday. Go ahead and complain about your Friday commute. It will be dry, and you'll find something else to whine about.",
+   "featured_weather": [
+    "drizzle",
+    "rain"
+   ],
+   "current_picture": "Dry right now everywhere that's reporting, with no measurable rain in the last 6 hours. Thursday's 24-hour totals: 0.15 in at Lambert, 0.10 in at St. Charles County, 0.07 in at Spirit of St. Louis, 0.04 in at Cahokia, and nothing at Alton, though Alton is missing about half its reports. Belleville sent no rain totals, so its amount is unknown.",
+   "changes": "The light snow idea for Thursday has slipped further, and none of the airports reported snow falling now. Friday still looks dry, same as before.",
+   "alignment": "aligned",
+   "alignment_text": "The ML model and the four global models agree: drizzle-level wet weather on Thursday, nothing on Friday. The ML model also flagged some light snow Thursday, but nothing seen so far backs that up.",
+   "trend": "fading",
+   "main_weather": "Drizzle-to-light-rain on Thursday, now over; dry Friday",
+   "overall_chance_pct": 95,
+   "chance_basis": "Thursday's wet weather has already happened: four airports measured rain in the last 24 hours, and nothing in the forecast supports more on Friday.",
+   "watch_next": "Nothing to watch. It turns below freezing tonight and Friday by the ML model's reckoning, so if anything's still wet out there, expect slick spots."
+  },
+  {
    "group_id": "event-wind-20261210-group-2",
-   "headline": "Avocet: Thursday's sprinkle is over, Saturday drizzles, Sunday rains, Monday snows",
-   "announcement": "Attention, residents. Thursday's soaking turned out to be a tenth of an inch of wet sarcasm, and it has stopped. You may lower your umbrellas and pretend you survived something. Friday looks dry, so go ahead and run your errands. Saturday I deliver drizzle, the weather equivalent of a limp handshake, timed for your holiday shopping, and I'm quite sure about it. Sunday I upgrade you to actual rain, though I'm still deciding how much effort you deserve. Monday is the real show: snow, and I'm more certain of it with every update, so enjoy scraping your windshield before work while I watch. I can't give you hours for any of the weekend yet, so I'll just let you wonder.",
+   "headline": "Avocet: Saturday drizzles, Sunday rains, Monday I bring out the snow",
+   "announcement": "Behold my long weekend lineup, humans. Saturday opens with drizzle, a cheap little insult aimed straight at your errands and your car wash. Sunday I'm upgrading to actual rain, though I'm still deciding whether you deserve the full chore or just the drizzle again. Then Monday is the main event: snow, booked with real confidence, just in time for you to rediscover that you never bought an ice scraper. A heavy-rain version of Monday exists, but only barely, and Tuesday looks like I'll be too bored to bother.",
    "featured_weather": [
     "snow",
     "rain",
     "drizzle"
    ],
-   "current_picture": "As of 9:42 PM Thursday, every reporting airport is dry, with nothing measured in the last 6 hours. Over the last 24 hours Lambert got 0.15 in, Spirit 0.07, St. Charles 0.10 and Cahokia 0.04; Alton shows nothing but is missing reports, and Belleville has no totals.",
-   "changes": "Monday's snow has gained support since yesterday, and Sunday's rain has firmed up a little. Thursday's snow flakes never showed up anywhere I can see, and Friday stays dry.",
-   "alignment": "aligned",
-   "alignment_text": "The ML and the four global models agree: drizzle Thursday, which happened, and a dry, freezing Friday, though ML's Thursday light-snow call got no help from the models or the airports.",
-   "trend": "building",
-   "main_weather": "Saturday drizzle, Sunday rain, then Monday snow",
-   "overall_chance_pct": 85,
-   "chance_basis": "Most global models show Saturday drizzle and Monday snow, Monday's support grew since yesterday, and one short-range model also has Saturday's drizzle.",
-   "watch_next": "Watch whether Monday's snow holds its support and whether Sunday's rain gets heavier or fades back to drizzle. Once the weekend is inside my hourly window, I'll give you times."
-  },
-  {
-   "group_id": "event-fog-20261214",
-   "headline": "Ibis: a Tuesday fog rumor I can barely be bothered to fog up for",
-   "announcement": "Some Tuesday fog may be headed your way. Tuesday the 15th, and I can't give you an hour yet. I'm hardly committed, so don't start planning your dramatic, mysterious morning commute. If it shows up, you'll squint at brake lights for a bit. If it doesn't, I was never serious about it.",
-   "featured_weather": [
-    "fog"
-   ],
-   "current_picture": "Forecast only: one global model hints at fog on Tuesday, December 15. The rest aren't interested.",
-   "changes": "It went from zero support yesterday to a single lonely vote today. That's barely a change.",
+   "current_picture": "Forecast only, so no timing within each day yet. Saturday: drizzle is well supported. Sunday: rain, with support split. Monday: snow is well supported, and one outlier goes for heavy rain instead. Tuesday: mostly quiet, maybe a few flakes.",
+   "changes": "Sunday rain gained some ground and Monday's light snow firmed up a lot, but snow on Sunday mostly fell apart. A small chance of wet weather on Tuesday dropped out.",
    "alignment": "no_ml",
-   "alignment_text": "The ML doesn't look this far ahead, so the four global models are on their own, and only one of them cares.",
-   "trend": "steady",
-   "main_weather": "Possible fog Tuesday",
-   "overall_chance_pct": 15,
-   "chance_basis": "Only one of four global models shows fog Tuesday, with no ML or short-range input yet.",
-   "watch_next": "See whether a second model picks up Tuesday fog once the short-range models come within range."
+   "alignment_text": "The ML model doesn't reach out this far, so it's the four global models alone, and they're firm on Saturday drizzle and Monday snow but split on Sunday rain.",
+   "trend": "building",
+   "main_weather": "Drizzle Saturday, rain Sunday, snow Monday",
+   "overall_chance_pct": 85,
+   "chance_basis": "Three of four global models show Saturday drizzle and three show Monday snow, both holding steady from a day ago, and Sunday rain is gaining; there's no ML call this far out.",
+   "watch_next": "Watch whether Monday stays snow or flips toward the lone heavy-rain outlier, and whether Sunday ends up as rain or just more drizzle. The short-range models will start covering the weekend soon."
   },
   {
    "group_id": "event-wind-20261219",
-   "headline": "Bobwhite: next week's drizzle settles onto Friday and Saturday",
-   "announcement": "Next week I'm planning drizzle, the lowest form of precipitation, and I'm aiming it at Friday the 18th and Saturday the 19th. Right when you're doing last-minute holiday errands. How festive. I'm only half committed, but I'm warming to the idea, which should worry you. Wednesday and Thursday might get a stray drizzle or a few snowflakes, but I'm barely trying. Sunday is a blank for now. No hours yet, of course. Suspense is part of the service.",
+   "headline": "Bobwhite: next week's drizzle creeps toward Saturday, if I can be bothered",
+   "announcement": "Next week I'm planning a slow drip, mostly drizzle, with Saturday as the leading candidate for ruining your last-minute holiday shopping. Friday might get a splash of actual rain, but I'm being coy about that, mostly because I haven't decided yet. Wednesday and Thursday have only the faintest drizzle rumors, and a lonely snowflake idea Thursday that I wouldn't bet your sled on. Support is weak but creeping up, so keep your umbrella handy and your expectations modest.",
    "featured_weather": [
     "drizzle",
-    "snow"
+    "rain"
    ],
-   "current_picture": "Forecast only: drizzle is split down the middle for Friday the 18th and Saturday the 19th. Wednesday and Thursday get only a single drizzle vote each, plus one model with light snow Thursday. Sunday is mostly missing data.",
-   "changes": "Yesterday nothing showed drizzle on Friday or Saturday; now half the global models do. A lone light-snow signal moved from Wednesday to Thursday.",
+   "current_picture": "Forecast only. Saturday is the best-supported day for drizzle, but even that's split. Friday has a single rain signal, and Wednesday and Thursday have single drizzle signals. Sunday is mostly unknown.",
+   "changes": "Thursday, Friday and Saturday all picked up some wet-weather support that wasn't there a day ago, with Saturday gaining the most. One model has a cold day Saturday, and fog Wednesday is still just a single-model idea.",
    "alignment": "no_ml",
-   "alignment_text": "The ML can't see this far out, so the four global models are deciding alone, and they're split.",
+   "alignment_text": "This is past the ML model's range, so it's the four global models alone, and at best they're split, with Saturday drizzle the only day getting two of them.",
    "trend": "building",
-   "main_weather": "Drizzle, mainly Friday and Saturday",
+   "main_weather": "Light drizzle chances Wednesday through Saturday, best on Saturday",
    "overall_chance_pct": 45,
-   "chance_basis": "Two of four global models show drizzle Friday and Saturday, up from none a day ago, but there's no ML or short-range confirmation yet.",
-   "watch_next": "Watch whether Friday and Saturday's drizzle gains a third model, and whether Sunday fills in once its missing data arrive."
+   "chance_basis": "Wet-weather support is weak but growing, at most two of four models on Saturday, with most models silent on Sunday and no ML or short-range coverage yet.",
+   "watch_next": "See whether Saturday's drizzle picks up more support and whether Friday's rain idea spreads beyond a single model."
   }
  ],
  "usage": {
-  "input_tokens": 2,
-  "output_tokens": 3411
+  "input_tokens": 4,
+  "output_tokens": 5950
  },
- "archive": "20261211T034249Z-aed7a3c4.json"
+ "archive": "20261211T051626Z-42d03c40.json"
 }
