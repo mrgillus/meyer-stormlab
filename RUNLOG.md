@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 20:01 UTC · claude · scheduled cycle (D11 HWO diagnostic)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 18Z Dec 11 not yet complete; latest counted is 12Z Dec 11 (St. Louis 11 of 31 at >=6", median 4.6"). No 4c ping.
+- All workflow runs since 18Z succeeded. No open PRs.
+- D11: WSW/SPS/HWO still list 0 on every route, including the office-wide fallback (about 12 h of KLSX products, which shows other codes but no HWO). LSX normally issues an HWO daily, so a listing or filter problem is now more likely than "none issued". api.weather.gov is blocked from this session, so I added a logged diagnostic: when HWO lists nothing, print what the national HWO listing holds (count, LSX-like issuing offices, a sample). Read it next cycle.
+
 ## 2026-12-11 18:01 UTC · claude · scheduled cycle (GEFS 12Z climb ping; stable-grouping fixes)
 
 - Usage: five-hour limit "allowed", overage off.
