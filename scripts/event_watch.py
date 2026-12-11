@@ -842,6 +842,132 @@ def group_events(summaries, previous=(), retired=()):
     return sorted(groups, key=lambda g: (g["start_date"], g["end_date"], g["id"]))
 
 
+# Owner 2026-12-11: "storm system names/time frames need to hold". Each run used to regroup every mode from
+# scratch, so two named groups could merge and later split under a brand-new name (Oriole -> Hickory -> Jay),
+# fresh one-day names appeared beside existing groups, and windows jittered as single modes moved a day.
+NEW_GROUP_CONFIRM_LEAD_DAYS = 3     # a new group starting this many days out must show in 2 captures in a row
+WINDOW_CONFIRM_RUNS = 2             # a named group's dates change only when 2 captures in a row agree
+RELEASE_GAP_DAYS = 2                # a member mode that drifts this far from its group's dates is let go
+
+
+def _day(d, n=0):
+    return (dt.date.fromisoformat(d) + dt.timedelta(days=n)).isoformat()
+
+
+def stabilize_groups(summaries, previous, retired, today, pending=()):
+    """Group modes with sticky identities. Returns (groups, pending_candidates).
+
+    - A mode already in a named group stays in that group (it is let go only if its dates drift more than
+      RELEASE_GAP_DAYS from the group's window). Named groups never merge with each other.
+    - A new mode joins the named group whose window it overlaps most, if the span stays within MAX_GROUP_DAYS.
+    - Leftover modes form new groups (the original date-overlap rules). A new group that starts
+      NEW_GROUP_CONFIRM_LEAD_DAYS or more days out is held back until it appears in two captures in a row.
+    - A named group's start/end dates change only once WINDOW_CONFIRM_RUNS captures in a row agree on the
+      new dates. Drizzle still never stretches dates.
+    """
+    previous = [g for g in previous if g.get("mode_ids")]
+    if not previous:
+        return group_events(summaries, (), retired), []
+    modes = {m["id"]: m for m in summaries if m["kind"] not in CONTEXT_ONLY_KINDS}
+    core = {k: m for k, m in modes.items() if m["kind"] not in NO_GROUP_KINDS}
+    drizzle = [m for m in modes.values() if m["kind"] in NO_GROUP_KINDS]
+    touches = lambda m, a, b: m["start_date"] <= b and m["end_date"] >= a
+    anchors, owner = [], {}
+    for g in sorted(previous, key=lambda g: (g["start_date"], g["id"])):
+        a = {k: v for k, v in g.items() if k != "forecast_modes"}
+        mine = [core[mid] for mid in g["mode_ids"] if mid in core and mid not in owner]
+        near = [m for m in mine if touches(m, _day(g["start_date"], -RELEASE_GAP_DAYS),
+                                           _day(g["end_date"], RELEASE_GAP_DAYS))]
+        a["members"] = near or mine     # if the whole group moved, it moves together and keeps its name
+        owner.update((m["id"], a["id"]) for m in a["members"])
+        anchors.append(a)
+    orphans = sorted((m for k, m in core.items() if k not in owner),
+                     key=lambda m: (m["start_date"], m["end_date"], m["id"]))
+    leftover = []
+    for m in orphans:
+        def shared(a):
+            lo, hi = max(m["start_date"], a["start_date"]), min(m["end_date"], a["end_date"])
+            return (dt.date.fromisoformat(hi) - dt.date.fromisoformat(lo)).days + 1 if lo <= hi else 0
+        fits = [a for a in anchors if a["members"] and shared(a) > 0 and span_days(
+            min(a["start_date"], m["start_date"]), max(a["end_date"], m["end_date"])) <= MAX_GROUP_DAYS]
+        if fits:
+            best = max(fits, key=lambda a: (shared(a), -len(a["members"]), a["id"]))
+            best["members"].append(m)
+        else:
+            leftover.append(m)
+    reserved_names = set(retired) | {n for g in previous for n in [g["name"], *g.get("former_names", [])]}
+    reserved_ids = {g["id"] for g in previous}
+    pending_ids = [set(p.get("mode_ids", [])) for p in pending]
+    fresh, held = [], []
+    for g in group_events(leftover + drizzle, (), reserved_names):
+        core_ids = {mid for mid in g["mode_ids"] if mid in core and mid not in owner}
+        if not core_ids:
+            continue
+        lead = (dt.date.fromisoformat(g["start_date"]) - today).days
+        seen_before = any(core_ids & p for p in pending_ids)
+        if lead >= NEW_GROUP_CONFIRM_LEAD_DAYS and not seen_before:
+            held.append({"mode_ids": sorted(core_ids), "start_date": g["start_date"], "end_date": g["end_date"]})
+            continue
+        gid, n = g["id"], 2
+        while gid in reserved_ids:
+            gid = g["id"].split("-group-")[0] + "-group-" + str(n)
+            n += 1
+        name = g["name"] if g["name"] not in reserved_names else next_event_name(reserved_names)
+        reserved_ids.add(gid)
+        reserved_names.add(name)
+        fresh.append({"id": gid, "name": name, "primary_mode_id": g["primary_mode_id"], "former_names": [],
+                      "members": [core[mid] for mid in sorted(core_ids)],
+                      "start_date": g["start_date"], "end_date": g["end_date"], "new": True})
+    groups = []
+    for a in anchors + fresh:
+        members = a["members"]
+        if members:
+            raw = (min(m["start_date"] for m in members), max(m["end_date"] for m in members))
+        else:
+            raw = (a["start_date"], a["end_date"])
+        start, end, pending_window = raw[0], raw[1], None
+        if not a.get("new") and members:
+            shown = (a["start_date"], a["end_date"])
+            if raw != shown:
+                before = a.get("pending_window") or {}
+                runs = before.get("runs", 0) + 1 if (before.get("start_date"), before.get("end_date")) == raw else 1
+                if runs < WINDOW_CONFIRM_RUNS:
+                    start, end = shown
+                    pending_window = {"start_date": raw[0], "end_date": raw[1], "runs": runs}
+        if not members:
+            continue      # every member is gone from the catalog; nothing left to show
+        all_modes = members + [m for m in drizzle if touches(m, start, end)]
+        ids = {m["id"] for m in all_modes}
+        statuses = {m["status"] for m in all_modes}
+        primary_id = a.get("primary_mode_id") if a.get("primary_mode_id") in ids else min(
+            all_modes, key=lambda m: (m["kind"] in NO_GROUP_KINDS, m["first_seen"], m["id"]))["id"]
+        group = {
+            "id": a["id"], "name": a["name"], "primary_mode_id": primary_id, "mode_ids": sorted(ids),
+            "former_names": sorted(a.get("former_names", [])), "start_date": start, "end_date": end,
+            "first_seen": min(m["first_seen"] for m in all_modes),
+            "last_seen": max(m["last_seen"] for m in all_modes),
+            "status": ("in_latest_capture" if "in_latest_capture" in statuses else
+                       "not_in_latest_capture" if "not_in_latest_capture" in statuses else
+                       "forecast_window_passed"),
+            "priority": "notable" if any(m["priority"] == "notable" for m in all_modes) else "routine",
+        }
+        if end < today.isoformat():
+            group["status"] = "forecast_window_passed"
+        if pending_window:
+            group["pending_window"] = pending_window
+        groups.append(group)
+    groups.sort(key=lambda g: (g["start_date"], g["end_date"], g["id"]))
+    # Two named groups never claim the same day: the earlier group keeps a shared day.
+    last_end = None
+    for g in groups:
+        if g["status"] == "forecast_window_passed":
+            continue
+        if last_end and g["start_date"] <= last_end and _day(last_end, 1) <= g["end_date"]:
+            g["start_date"] = _day(last_end, 1)
+        last_end = max(last_end or g["end_date"], g["end_date"])
+    return sorted(groups, key=lambda g: (g["start_date"], g["end_date"], g["id"])), held
+
+
 def main():
     history = read_json(DATA / "history.json", [])
     if not isinstance(history, list):
@@ -922,7 +1048,8 @@ def main():
                                    -x["snapshots_seen"]))
     retired = set(prior.get("retired_names", [])) | {
         n for g in prior.get("event_groups", []) for n in [g["name"], *g.get("former_names", [])]}
-    groups = group_events(summarized, prior.get("event_groups", []), retired)
+    groups, pending_groups = stabilize_groups(summarized, prior.get("event_groups", []), retired, today,
+                                              prior.get("pending_groups", []))
     retired |= {n for g in groups for n in [g["name"], *g["former_names"]]}
     visible_groups = [g for g in groups if g["status"] != "forecast_window_passed"] + sorted(
         (g for g in groups if g["status"] == "forecast_window_passed"),
@@ -936,7 +1063,7 @@ def main():
                 captures[-1] if captures else None, group,
                 [by_id[mid] for mid in group["mode_ids"]], earlier)
     catalog = {
-        "event_groups": groups, "retired_names": sorted(retired),
+        "event_groups": groups, "pending_groups": pending_groups, "retired_names": sorted(retired),
         "schema": SCHEMA, "updated_at": now.isoformat(),
         "processed_captures": sorted(processed), "anomaly_processed_captures": sorted(anomaly_processed), "events": events,
     }

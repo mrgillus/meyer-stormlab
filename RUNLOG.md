@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 13:30 UTC · claude · owner request: storm names and time frames must hold
+
+- Owner: "We need to get the storm system names/time frames to hold. They keep shifting, new ones/names show up, dates expand/contract even over periods of no weather."
+- Cause: every update regrouped all forecast modes from scratch. Two named groups chained together through a shared day, then split again under a new name (Dec 10-11: Oriole -> merged into Avocet -> Hickory -> merged -> Jay). Fresh one-day names appeared beside existing groups (Kingfisher), and windows moved whenever one mode shifted a day.
+- Fix (scripts/event_watch.py `stabilize_groups`): a mode stays with its named group; named groups never merge; a new mode joins the group it overlaps most; a group's dates change only when two updates in a row agree; neighbouring groups never claim the same day (the earlier keeps it); a brand-new group starting 3+ days out appears only after showing in two updates in a row (near-term ones show at once).
+- Replay of the six captures from 12-10 05Z to 12-11 11Z with the new rules: no merges, no new names except one 12-24 signal (shown after its second sighting), no overlapping days. Live names are unchanged on deploy (Jay, Kingfisher, Avocet, Bobwhite, Elm, Lark) and hold from here.
+- Tests: 4 new (tests/test_event_watch.py StableGroupTests). Full suite 182 pass; 1 failure (test_regional_live_v2 staleness) predates this change.
+
 ## 2026-12-11 12:01 UTC · claude · scheduled cycle (light; GEFS 06Z Dec 11 counted, 4c ping)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
