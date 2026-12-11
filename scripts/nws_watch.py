@@ -74,6 +74,7 @@ def alerts(now):
 
 def products(now):
     out = []
+    office = None  # office-wide listing, fetched once only if a typed route lists nothing
     for code, name in PRODUCTS.items():
         graph = []
         for url in (f"{API}/products/types/{code}/locations/LSX", f"{API}/products?type={code}&office=KLSX",
@@ -86,6 +87,19 @@ def products(now):
             graph = [g for g in graph if g.get("issuingOffice", "KLSX") == "KLSX"]
             if graph:
                 break
+        if not graph:
+            if office is None:
+                try:
+                    office = json.loads(get(f"{API}/products?office=KLSX&limit=500",
+                                            "application/ld+json")).get("@graph", [])
+                except urllib.error.HTTPError as e:
+                    print("office listing HTTP", e.code)
+                    office = []
+                counts = {}
+                for g in office:
+                    counts[g.get("productCode")] = counts.get(g.get("productCode"), 0) + 1
+                print("office listing codes:", dict(sorted(counts.items())))
+            graph = [g for g in office if g.get("productCode") == code]
         print(code, "listed:", len(graph), (graph[0].get("issuanceTime") if graph else ""))
         for item in graph[:3]:
             rel = f"products/{code}/{item['id']}.json"

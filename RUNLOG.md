@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-11 04:01 UTC · claude · scheduled cycle (D11 product-listing fallback)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 00Z Dec 11 not yet complete; latest counted is still 18Z Dec 10 (St. Louis 11 of 31 at >=6", median 3.2"). No 4c ping.
+- All workflow runs since 02Z succeeded. No open PRs.
+- D11: WSW/SPS/HWO listed 0 on every typed route, with no HTTP errors, while AFD listed 43. Added a fallback: if no typed route lists a product, fetch the KLSX office-wide listing once per run and filter by productCode. The run also logs the office's product-code counts. Verify on the next run.
+
 ## 2026-12-11 02:01 UTC · claude · scheduled cycle (pipeline check; no new GEFS cycle)
 
 - Usage: five-hour limit "allowed", overage off.
