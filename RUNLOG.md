@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-12 06:01 UTC · claude · scheduled cycle (GEFS 00Z Dec 12)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 00Z Dec 12 counted (data/gefs_snow_count/2026121200.json). St. Louis >=6": 4 of 31 (was 9); >=3": 17 (was 20); median 3.3" (was 3.9"). Wentzville 3/13/2.3" (was 4/7/1.6"). Peoria 0/4/1.1" (was 1/5/0.7"). No 4c ping.
+- 4d: the ML does not cover Monday yet (regional ML windows still from 20261211T00Z; heavy-snow shadow newest 20261211). No ping.
+- Event groups held through the 05Z capture (Jay, Kingfisher, Avocet 13-17, Bobwhite, Elm, Lark; same dates).
+- All workflow runs since 04Z succeeded. No open PRs.
+
 ## 2026-12-12 04:01 UTC · claude · scheduled cycle (checks only)
 
 - Usage: five-hour limit "allowed", overage off.
