@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-12 08:01 UTC · claude · scheduled cycle (light; ML first look at Monday, 4d ping sent)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- GEFS 06Z Dec 12 not yet complete; latest counted is 00Z Dec 12 (St. Louis 4 of 31 at >=6", median 3.3"). No 4c ping.
+- Q7: the 07:17 UTC scheduled shadow run had not started by 08:01 (second day GitHub dropped or delayed it). Dispatched init=20261212: run 48950038111 succeeded and archived shadow/2026/20261212.json.gz (20 rows, previous init used for day I-1).
+- 4d ping sent. The heavy-snow shadow sees a 12-13..12-14 (Sun-Mon) storm window at 18 St. Louis-area stations (12 inner, 6 ring): expected accumulation about 1.6-1.7" per station, heavy signal max 2.15", no station at the 4" heavy flag. Plus a separate one-day 12-14 ring window at 2 stations (0.3"). The regional ML has not yet produced 20261212T00Z windows. Research-only; first live storm for this model; nothing displayed.
+- All workflow runs since 06Z succeeded. No open PRs.
+
 ## 2026-12-12 06:01 UTC · claude · scheduled cycle (GEFS 00Z Dec 12)
 
 - Usage: five-hour limit "allowed", overage off.
