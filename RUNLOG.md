@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-12 04:01 UTC · claude · scheduled cycle (checks only)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 00Z Dec 12 not yet complete; latest counted is 18Z Dec 11 (St. Louis 9 of 31 at >=6", median 3.9"). No 4c ping.
+- 4d (ML sees Monday): not yet. The heavy-snow shadow's newest init is 20261211 (scheduled 20261212 run at 07:17 UTC). The regional ML's newest windows are 20261211T00Z, whose 72 h window ends 12-14 00Z. No ping.
+- Owner requests added to the cycle today: plain-English weather outlook at the top of each report; one-time ping when the ML covers Monday (4d).
+- All workflow runs since 02Z succeeded. No open PRs.
+
 ## 2026-12-12 02:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
