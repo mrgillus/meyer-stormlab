@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-12 00:01 UTC · claude · scheduled cycle (GEFS 18Z Dec 11; groups held)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 18Z Dec 11 counted (data/gefs_snow_count/2026121118.json). St. Louis >=6": 9 of 31 (was 11); >=3": 20 (was 20); median 3.9" (was 4.6"). Wentzville 4/7/1.6" (was 8/13/2.8"). Peoria 1/5/0.7" (was 3/10/1.3"). No 4c ping.
+- Stable groups held through the 23Z capture (two event-watch runs): same names and dates (Jay 10-11, Kingfisher 12, Avocet 13-17, Bobwhite 18-20, Elm 21-23, Lark 24-25). Elm carries a pending window that one capture cannot adopt; no overlap.
+- All workflow runs since 22Z succeeded. No open PRs.
+
 ## 2026-12-11 22:01 UTC · claude · scheduled cycle (light; D11 HWO question settled)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
