@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-12 12:01 UTC · claude · scheduled cycle (GEFS 06Z Dec 12)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 06Z Dec 12 counted (data/gefs_snow_count/2026121206.json). St. Louis >=6": 5 of 31 (was 4); >=3": 13 (was 17); median 2.7" (was 3.3"). Wentzville 4/12/2.1" (was 3/13/2.3"). Peoria 1/2/0.6" (was 0/4/1.1"). No 4c ping.
+- Page analysis (11:17 UTC): Avocet now "Sunday drizzle locked in, Monday snow still a maybe", trend mixed, Claude's judgment 75 (was 85-90). Kingfisher: drizzle and an evening rain on Saturday after about 1 PM.
+- All workflow runs since 10Z succeeded. No NWS alerts pushed. No open PRs.
+
 ## 2026-12-12 10:01 UTC · claude · scheduled cycle (regional ML on Monday; shadow backup slot)
 
 - Usage: five-hour limit "allowed", overage off.
