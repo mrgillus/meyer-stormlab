@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-12 22:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 18Z Dec 12 not yet complete; latest counted is 12Z Dec 12 (St. Louis 11 of 31 at >=6", median 4.8").
+- D11 archived the 2:48 PM CST LSX AFD: the heaviest snow is favoured along and south of I-44; more guidance shows a weaker, faster system, so amounts were nudged down slightly; the advisory stands at 1 to 3 inches, locally 5.
+- Page analysis (21:07 UTC): Kingfisher dry so far, drizzle then evening rain (fading); Avocet unchanged (mixed).
+- Workflow runs since 20Z: all succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-12 20:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off. Context was compacted, so room is back.
