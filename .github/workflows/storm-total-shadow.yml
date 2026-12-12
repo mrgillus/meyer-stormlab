@@ -2,6 +2,7 @@ name: Heavy-snow live shadow (archived, never displayed)
 on:
   schedule:
     - cron: '17 7 * * *'
+    - cron: '47 9 * * *'   # backup: GitHub dropped or delayed the 07:17 run on 12-11 and 12-12; archive is add-only, so a second run for the same init changes nothing
   workflow_dispatch:
     inputs:
       init:

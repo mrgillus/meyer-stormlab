@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-12 10:01 UTC · claude · scheduled cycle (regional ML on Monday; shadow backup slot)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 06Z Dec 12 not yet complete; latest counted is 00Z Dec 12 (St. Louis 4 of 31 at >=6", median 3.3"). No 4c ping.
+- Regional ML (regional_live_v2, 20261212T00Z) now covers Monday. 72 h window (Sun 6 PM to Mon 6 PM Central) at 34 points: random-forest median 0.76" (utc_end_date mapping) or 1.32" (previous-date mapping), boosted model about 0.2-0.3", highest uncalibrated chance of 1"+ 0.25. Every point is flagged outside the training range (Southeast US precipitation at synoptic point 32N 82W above the training maximum), so low trust. Sat 6 PM to Sun 6 PM: about 0.1" or less. Research-only, not displayed. Matches the heavy-snow shadow in calling a modest storm (shadow 1.6-1.7").
+- Q7: added a backup schedule slot (09:47 UTC) to storm-total-shadow.yml. The 07:17 run was dropped or delayed on both 12-11 and 12-12. The archive is add-only, so a second run for an init that is already archived changes nothing (seen on 12-11).
+- All workflow runs since 08Z succeeded. No open PRs.
+
 ## 2026-12-12 08:01 UTC · claude · scheduled cycle (light; ML first look at Monday, 4d ping sent)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
