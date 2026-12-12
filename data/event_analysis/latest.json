@@ -1,73 +1,75 @@
 {
  "schema": 1,
- "generated_at": "2026-12-12T12:12:13.819342+00:00",
+ "generated_at": "2026-12-12T13:26:10.033224+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 8,
- "input_sha256": "87f93569957949edc91f1bdf2da78e934b12b1952ed6d75cb4413e94db2ee38a",
+ "input_sha256": "68581fb5019b5dd416aacdbe7778502c14692ba653bd4b2790312971e1edfa14",
  "auth": "subscription",
  "forecast_captured_at": "2026-12-12T10:43:40.633534+00:00",
  "ml_init": "20261212",
- "observed_as_of": "Sat 6:11 AM",
+ "observed_as_of": "Sat 7:25 AM",
  "chance_note": "Overall chance is Claude's judgment from the data shown; not a calibrated or measured probability.",
  "events": [
   {
    "group_id": "event-wind-20261210",
-   "headline": "Kingfisher: Saturday stays dry till 1 PM, then I turn the hose on you",
-   "announcement": "Good morning, my damp little test subjects. Every airport around St. Louis is bone dry right now, so go ahead, run your Saturday errands and feel clever. Around 1 PM I start with light rain, drop to a sad drizzle from about 3 to 5 PM, then go back to proper rain from 6 PM until roughly 1 AM Sunday, right on top of your dinner plans and your holiday party. I've toned it down a little since yesterday, more of a chore than a commitment, but I've already booked it. Bring the umbrella you keep forgetting in the car.",
+   "headline": "Kingfisher: Dry till 1 PM, then I hose down your Saturday night",
+   "announcement": "Good morning, damp little test subjects. Every airport is bone dry as of 7:25 AM, so go ahead and run your Saturday errands, I'm not even trying yet. Around 1 PM I start with a quick shot of rain, ease off to a pathetic drizzle from about 3 to 5 PM, then switch to proper rain from about 6 PM until roughly 1 AM Sunday, right as you sit down to dinner and fumble your way to the holiday party. I've dialed it back a bit since yesterday, more sulky than savage, but you'll still need that umbrella you forgot in the car. The night out is cancelled; the rain is on.",
    "featured_weather": [
     "rain",
-    "drizzle"
+    "drizzle",
+    "wind"
    ],
-   "current_picture": "Dry so far. As of 6:11 AM Saturday, none of the reporting airports show any weather, and none recorded rain in the last 24 hours (two stations, Alton and Belleville, have gaps in their reports). That fits the plan, since nothing was due before 1 PM.",
-   "changes": "A bit weaker than yesterday. Slightly fewer models now show wet weather for the day, and the overall call dropped from rain to drizzle, though the evening hours still show light rain. The breezy midday hours have barely any support.",
+   "current_picture": "Nothing yet: all six St. Louis-area airports report no weather and 0.00 in of rain over the last 24 hours as of about 7 AM (two stations have gaps in their reports). The wet stuff isn't due until around 1 PM, so I haven't missed my cue.",
+   "changes": "Support for the day slipped a notch and the daily call dropped from rain to drizzle, but the hourly picture still shows rain from evening into just after midnight. A brief breezy spell from about 10 AM to 1 PM has only weak backing.",
    "alignment": "aligned",
-   "alignment_text": "The ML now calls drizzle for Saturday, down from rain, which matches the 4 global models' daily drizzle level, and both short-range models show wet weather too.",
+   "alignment_text": "The ML model and the global models both land on drizzle for the day, and the ML model softened from rain to drizzle, just like everyone else.",
    "trend": "fading",
-   "main_weather": "Light rain around 1 PM, drizzle in the afternoon, then light rain from 6 PM Saturday to about 1 AM Sunday",
+   "main_weather": "Drizzle by day, turning to rain this evening (about 6 PM\u20131 AM)",
    "overall_chance_pct": 70,
-   "chance_basis": "Both short-range models show wet weather today, up to 3 of 4 global models agree on some hours, and the ML's drizzle call has been right about 77% of the time when tested, but the daily support has slipped from 3 to 2.",
-   "watch_next": "See whether anything shows up on the airport reports around 1 PM. If they're still dry by mid-afternoon, I oversold this and the evening rain is next in line to disappoint."
+   "chance_basis": "Both short-range models and half the global models bring wet weather, peaking at three of four overnight, and the ML model says drizzle; that's tempered by the slight drop since yesterday and a dry morning so far.",
+   "watch_next": "Watch for the first drops around 1 PM; if the airports are still dry by mid-afternoon, I may have oversold the evening rain too."
   },
   {
    "group_id": "event-wind-20261210-group-2",
-   "headline": "Avocet: Sunday drizzle is locked in, Monday snow can't make up its mind",
-   "announcement": "Sunday you get drizzle, the weather equivalent of a passive-aggressive sticky note, and I'm quite sure of it. Expect it to sit on your church parking lot and your brunch plans. It will also get cold enough Sunday to freeze, so enjoy the slick windshield. Monday I'm thinking about snow for your commute, but I haven't decided whether you're worth the effort. Thursday brings a more serious chance of light snow, so maybe don't put off the grocery run.",
+   "headline": "Avocet: Sunday drizzle and a freeze, Monday snow still can't make up its mind",
+   "announcement": "Sunday you get drizzle, the weather equivalent of being spat at, and I'm quite sure about it, though I haven't picked the hour yet. Sunday also looks freezing, so enjoy the scraper. Monday I might toss you some snow for the commute, and I'm enjoying watching you guess whether to buy bread and milk. Then on Thursday I'm leaning toward light snow, because what's a December week without one more slippery commute? My bottom line: Sunday is gray, wet and pitiful, and the rest of the week is my little snow lottery.",
    "featured_weather": [
     "drizzle",
-    "snow"
+    "snow",
+    "cold"
    ],
-   "current_picture": "This is all forecast for now. The airport reports are dry this morning, and Saturday's rain is due to run into about 1 AM Sunday before this event takes over with Sunday drizzle.",
-   "changes": "Sunday drizzle is holding steady. On Monday, a few more models now show real snow but fewer show light snow, so it's shifting rather than growing. Thursday's light snow is steady.",
+   "current_picture": "Forecast only: drizzle on Sunday with strong support, a freeze flagged for Sunday, a split call on snow Monday, and decent support for light snow Thursday. No ice in sight.",
+   "changes": "Sunday's drizzle support held steady. Monday's snow gained a supporter while light snow lost one, and the earlier hints of wet weather on Monday, Tuesday and Thursday have dried out.",
    "alignment": "aligned",
-   "alignment_text": "The ML calls drizzle for Sunday, matching 3 of the 4 global models, and it also expects a freeze that day.",
+   "alignment_text": "The ML model agrees on Sunday drizzle and doesn't expect light snow that day, which fits the weak global support for snow on Sunday; it also flags a freeze.",
    "trend": "mixed",
-   "main_weather": "Drizzle on Sunday, Dec 13, with a possible snow chance Monday and light snow Thursday",
+   "main_weather": "Drizzle Sunday; possible snow Monday; light snow leaning likely Thursday",
    "overall_chance_pct": 75,
-   "chance_basis": "3 of 4 global models have held Sunday drizzle steady, the ML agrees and its drizzle calls held up about 77% of the time in testing, but only 1 of 2 short-range models shows it.",
-   "watch_next": "Monday's snow is a toss-up for now (2 of 4 models, and 1 of 2 short-range), so watch whether it firms up. Also keep an eye on Thursday's light snow, which 3 of 4 models show."
+   "chance_basis": "Three of four global models and the ML model call for Sunday drizzle, steady since yesterday, though only one of two short-range models agrees.",
+   "watch_next": "See whether Monday's snow picks up more support or fizzles, and whether Thursday's light snow holds once the short-range models can see it."
   },
   {
    "group_id": "event-wind-20261219",
-   "headline": "Bobwhite: Rain for the Dec 19\u201320 weekend is still just a rumor",
-   "announcement": "Next weekend, Saturday and Sunday, December 19 and 20, there's a rumor of rain. It's a small rumor, mostly started by me being bored. Hardly anything agrees with it, and Friday the 18th has dried up completely. So go ahead and pencil in your last-minute holiday shopping. I may or may not turn up to ruin it.",
+   "headline": "Bobwhite: Weekend rain for Dec 19\u201320 is still just a rumor",
+   "announcement": "Next weekend, Saturday the 19th and Sunday the 20th, I might rain on your last-minute holiday shopping. Might. Right now only a lone voice in my head wants it, and I find it very boring. Friday the 18th has dried out completely, so you can't even blame me for that one. Keep your weekend plans for now; I'll decide later whether you're worth the effort.",
    "featured_weather": [
     "rain"
    ],
-   "current_picture": "Forecast only. Just one model shows rain on Saturday and Sunday, one model's data is missing for both days, and Friday now looks dry.",
-   "changes": "Friday's lone wet signal is gone. Saturday and Sunday picked up a little rain from one model, after none a day ago.",
+   "current_picture": "Forecast only: rain shows up on Saturday Dec 19 and Sunday Dec 20 in a single global model; Friday Dec 18 now looks dry, and one model's data is missing for the weekend.",
+   "changes": "Friday's lone wet signal vanished while Saturday and Sunday each picked up one rain supporter. Cold has dropped to zero support.",
    "alignment": "no_ml",
-   "alignment_text": "The ML doesn't reach this far out, so for now the 4 global models are on their own, and they mostly don't buy it.",
+   "alignment_text": "This is too far out for the ML model, so the global models are the only ones talking, and only one of them wants rain.",
    "trend": "mixed",
-   "main_weather": "Possible rain on Saturday, Dec 19, and Sunday, Dec 20",
+   "main_weather": "Possible rain Saturday Dec 19\u2013Sunday Dec 20",
    "overall_chance_pct": 20,
-   "chance_basis": "Only 1 of 4 global models shows rain each weekend day, one model's data is missing, and there's no ML or short-range data this far out.",
-   "watch_next": "See whether a second model starts showing rain on Dec 19\u201320. Until then, this is an idle threat."
+   "chance_basis": "Only one of four global models shows rain on either weekend day, one model's data is missing, and the support hasn't settled.",
+   "watch_next": "See whether a second model joins the weekend rain or whether it fades like Friday did."
   }
  ],
  "usage": {
   "input_tokens": 2,
-  "output_tokens": 3273
+  "output_tokens": 3155
  },
- "archive": "20261212T121213Z-87f93569.json"
+ "archive": "20261212T132610Z-68581fb5.json"
 }
