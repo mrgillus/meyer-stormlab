@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-13 14:01 UTC · claude · scheduled cycle (checks) + owner event-rule change
+
+- Usage: five-hour limit "allowed", overage off.
+- Owner request (2026-12-13): events now form only from hazards (snow 2"+, ice, thunderstorms, heavy precip 1.25"+, gusts 45+ mph, extreme cold/heat); rain, showers, drizzle, fog, flurries and seasonal temps ride along but never create, stretch or link events. Max span 2 days; events stay with their longest-tracked hazard; from 2 days out dates only shrink; routine-only events dropped (names retired). PR #231, merged; event-watch rerun.
+- Live groups after the change: Avocet Mon Dec 14; Bobwhite Dec 19-20; Elm Dec 22 (pending Dec 24) and Lark Dec 23-24 (pending Dec 23) settle on the next capture; the Wed-Thu cold/wind/ice/snow cluster is held as a new event until it shows again.
+- GEFS counting (4b) ended after the 06Z Dec 13 count.
+- No new NWS products since the 5:44 AM CST AFD. Workflow runs since 12Z: all succeeded (superseded pages deploys cancelled). No open PRs, no ChatGPT activity.
+
 ## 2026-12-13 12:01 UTC · claude · scheduled cycle (final GEFS count, 06Z Dec 13)
 
 - Usage: five-hour limit "allowed", overage off.
