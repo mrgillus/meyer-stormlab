@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-13 00:01 UTC · claude · scheduled cycle (GEFS 18Z Dec 12)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 18Z Dec 12 counted: St. Louis 8 of 31 at >=6" (was 11), 17 at >=3" (was 22), median 3.6" (was 4.8"); every member now gives St. Louis at least 1". Wentzville 5/18/3.1" (unchanged); Peoria 1/2/2.1". No 4c ping (count fell).
+- D11 archived the 5:48 PM CST LSX AFD: key message unchanged, 1 to 3 inches, locally 5, late Sunday night into Monday; favoured along/south of I-44 (MO) and I-55 (IL).
+- Page analysis (23:09 UTC): Avocet "Sunday drizzle, Monday snow, then light snow keeps coming back" (building).
+- Workflow runs since 22Z: all succeeded (one superseded pages deploy cancelled). No open PRs, no ChatGPT activity.
+
 ## 2026-12-12 22:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
