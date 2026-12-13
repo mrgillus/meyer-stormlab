@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-13 18:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- The 16:37 UTC capture settled the new event rules: Avocet Mon Dec 14; Mallard (new, Wed-Thu cold/wind/ice/snow cluster confirmed on its second capture) Dec 16-17; Bobwhite Dec 19-20; Lark Dec 23; Elm Dec 24. No pending windows or held groups; no overlaps; all spans 2 days or less.
+- D11 archived an 11:36 AM CST LSX AFD; key messages unchanged (1 to 3 inches, locally up to 6, Monday; next chance Wednesday night).
+- Workflow runs since 16Z: all succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-13 16:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
