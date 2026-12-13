@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-13 10:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 06Z Dec 13 not yet complete; latest counted is 00Z Dec 13 (St. Louis 5 of 31 at >=6", median 3.4").
+- Storm-total shadow 20261213 ran on schedule at 09:04 UTC (late cron, success). It produced 11 ring-station rows for a Monday-only window (amount 0.02 to 1.8", heavy signal max 2.0", none flagged >=4"); no inner-station rows this init.
+- Regional ML 20261213T00Z lead 48 (Monday): rf median 0.63" under both day mappings, boosted 0.18 or 0.66", highest p>=1" 0.35; all 34 points outside the training range. Research only.
+- D11 archived the 2:49 AM CST LSX AFD (1 to 3 inches, locally up to 6, Monday; morning commute impacts likely) and a new DSS briefing (09:47 UTC).
+- Workflow runs since 08Z: all succeeded (superseded pages deploys cancelled). No open PRs, no ChatGPT activity.
+
 ## 2026-12-13 08:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
