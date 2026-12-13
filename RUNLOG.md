@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-13 12:01 UTC · claude · scheduled cycle (final GEFS count, 06Z Dec 13)
+
+- Usage: five-hour limit "allowed", overage off.
+- GEFS 06Z Dec 13 counted (last pre-storm count; the 4b task ends here): St. Louis 7 of 31 at >=6" (was 5), 20 at >=3" (unchanged), median 3.8" (was 3.4"); Wentzville 4/12/2.4" (was 4/18/3.1"); Peoria 0/5/1.5". No 4c ping (rose by 2).
+- D11 archived a 5:44 AM CST LSX AFD; key messages unchanged (1 to 3 inches, locally up to 6, Monday; morning commute impacts likely).
+- Page analysis (11:31 UTC): Avocet "snow crashes Sunday night" (building).
+- Workflow runs since 10Z: all succeeded (superseded pages deploys cancelled). No open PRs, no ChatGPT activity.
+- Next: after the storm, score GEFS counts, the heavy-snow shadow and regional ML against measured snow; look into why shadow 20261213 had no inner-station rows.
+
 ## 2026-12-13 10:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
