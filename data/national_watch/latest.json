@@ -1,28 +1,28 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T21:48:20.715292+00:00",
+ "generated_at": "2026-12-13T22:49:00.042819+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "46ca260680ea971f17533902bb813451a8e9e84d69e3a26754a881a41f655a7e",
+ "input_sha256": "97e833a03af6d6c694428b443563aa727c35ef484c5cb3d095f5515dc5108905",
  "stats": {
   "reports_today": {
    "tornado": 0,
    "wind": 0,
-   "hail": 3
+   "hail": 8
   },
   "reports_yesterday": {
    "tornado": 0,
    "wind": 0,
-   "hail": 0
+   "hail": 1
   },
   "warnings_now": {
-   "Severe Thunderstorm Warning": 1
+   "Severe Thunderstorm Warning": 2
   },
   "states_under": {
    "tornado_watch": 0,
    "winter": 6,
-   "wind": 6,
+   "wind": 5,
    "fire": 0
   },
   "flagged_now": 0
@@ -72,74 +72,75 @@
     "time_ct": "Sun Dec 13 11:35 AM CT",
     "text": "Tonight\u2019s tornado risk will be isolated in Florida, and it\u2019s unclear if any rotating supercells will form. If they do, the greatest severe weather potential will be along a warm front draped near/north of I-4. @MatthewCappucci has a writeup: myradar.com/layers/metno...",
     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n4kxgog7a22z"
-   },
-   {
-    "handle": "weathermatrix.bsky.social",
-    "name": "WeatherMatrix",
-    "time_ct": "Sat Dec 12 4:32 PM CT",
-    "text": "This SPC Mesoscale Discussion is only for offshore waters. Weird. 5% chance of a Severe Thunderstorm Watch.",
-    "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4ixkv7u3c2v"
    }
   ],
   "unavailable": []
  },
- "headline": "Texas hail now, Florida tornado risk next, and the West keeps piling up snow and wind",
+ "headline": "Texas hail, a Florida tornado risk, Montana gusts to 85 mph and the West still snowing",
  "situations": [
   {
    "kind": "severe",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Texas hail today, Florida tornado risk tonight and Monday",
+   "title": "Hail keeps bouncing off southeast Texas and Louisiana",
    "states": [
     "TX",
-    "LA",
+    "LA"
+   ],
+   "summary": "SPC has 8 preliminary hail reports today, 7 in Texas and 1 in Louisiana, and local storm reports show 13 hail reports over 36 hours. Two severe thunderstorm warnings are active in Texas, and SPC's Slight Risk covers southeast Texas and Louisiana with large hail expected. Per @myradar, a severe thunderstorm watch covers parts of Texas until 9 PM CT, and earlier warnings mentioned hail up to 1.75 inches near Bay City. Golf balls in December, and nobody even asked for them.",
+   "next": "The low moves northeast toward the Ohio Valley by Monday evening, and the Texas hail risk goes with it."
+  },
+  {
+   "kind": "tornado",
+   "status": "forecast",
+   "tone": "normal",
+   "title": "Florida tornado risk tonight, Monday and into Tuesday",
+   "states": [
     "FL",
     "TN",
     "AL"
    ],
-   "summary": "Texas has 3 hail reports so far today, and a severe thunderstorm warning is active there. SPC expects scattered severe storms with large hail in southeast Texas and Louisiana, and storms with damaging winds and a few tornadoes over the Florida Peninsula. On Monday the Slight Risk stays over Florida, and isolated severe storms are possible from Middle Tennessee into northern Alabama. Per @myradar, a severe thunderstorm watch covers parts of Texas until 9 PM CT, and the best chance for a couple of supercells is South Florida late Monday into Tuesday.",
-   "next": "Florida's tornado risk runs through Monday, and isolated strong storms may hang on in South Florida through Tuesday afternoon."
+   "summary": "SPC has a Slight Risk over parts of the Florida Peninsula today and across Florida on Monday, with damaging winds and a few tornadoes possible. On Monday, isolated severe storms may also reach from Middle Tennessee into northern Alabama. Per @myradar, tonight's tornado risk is isolated and would be greatest along a warm front near or north of I-4. The best chance of supercells comes late Monday into Tuesday in South Florida.",
+   "next": "Florida's risk peaks Monday, then a Marginal Risk keeps isolated strong storms over South Florida through Tuesday afternoon."
   },
   {
    "kind": "flood",
-   "status": "forecast",
+   "status": "ongoing",
    "tone": "normal",
-   "title": "Heavy rain for the Gulf Coast, Florida and the Southeast coast",
+   "title": "Heavy rain from the Gulf Coast to the Carolina coast",
    "states": [
     "FL",
     "GA",
     "SC",
     "NC",
+    "AL",
     "AR",
     "AZ"
    ],
-   "summary": "WPC has a Slight Risk of excessive rainfall today over parts of the eastern Gulf Coast and the Southeast. On Monday the risk moves to the Carolina coast, the Georgia coast and north and central Florida. Flood warnings are already in effect in parts of AR, AZ, FL and GA. Low-lying ground in those areas should expect standing water.",
-   "next": "The heavy rain threat moves to the Carolina and Georgia coasts and north and central Florida on Monday."
+   "summary": "WPC has a Slight Risk of excessive rainfall over parts of the eastern Gulf Coast and the Southeast today. On Monday the risk moves to the Carolina and Georgia coasts and north and central Florida. Flood warnings are active in parts of Florida, Georgia, Arkansas and Arizona. Florida gets tornadoes and soggy shoes on the same trip.",
+   "next": "Monday's rain targets the Carolina coast, the Georgia coast and north and central Florida."
   },
   {
    "kind": "wind",
-   "status": "aftermath",
+   "status": "ongoing",
    "tone": "normal",
-   "title": "Montana gusts hit 85 mph; Texas and Wyoming top 70",
+   "title": "Montana gusts hit 85 mph, Wyoming and West Texas reach the 70s",
    "states": [
     "MT",
     "WY",
     "TX",
-    "MI",
-    "SD",
     "AK",
-    "CA",
     "MA",
     "RI"
    ],
-   "summary": "The top gust was 85 mph, 8 miles southeast of East Glacier Park, MT. Livingston, MT hit 74 mph, Pine Springs, TX hit 72, and Buford and Elk Mountain, WY each reached 70. There were 203 non-thunderstorm wind gust reports in 36 hours, led by WY with 50 and MT with 42. High wind warnings cover parts of AK, CA, MA, MT, RI and WY.",
+   "summary": "A RAWS station 8 miles southeast of East Glacier Park, Montana, recorded an 85 mph gust, and Livingston reached 74 mph. Near Moose, Wyoming, a gust hit 74 mph, and Pine Springs, Texas, hit 72. There were 228 non-thunderstorm wind gust reports in 36 hours, led by Wyoming with 74 and Montana with 42. High wind warnings cover parts of Montana, Wyoming, Alaska, Massachusetts and Rhode Island.",
    "next": ""
   },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Up to 15 inches in Montana's mountains, Santa Fe gets 8 to 9",
+   "title": "Mountain snow piles up from Montana to New Mexico",
    "states": [
     "MT",
     "NM",
@@ -149,39 +150,41 @@
     "WA",
     "AK"
    ],
-   "summary": "Up to an estimated 15 inches fell in the Bridger mountains northeast of Bozeman, MT, and Basin, MT got 10. In New Mexico, Pecos reported 11 inches, Glorieta 10, the Santa Fe Ski Area 8 to 9, and Santa Fe itself 8. Colorado logged 173 snow reports in 36 hours. Winter storm warnings cover parts of AK, MT, NM, OR and WA.",
-   "next": "WPC expects more heavy snow over the Cascades, the Northern Intermountain Region and the Northern Rockies from Sunday into Tuesday."
+   "summary": "The Bridger Mountains near Bozeman got an estimated 15 inches, Basin, Montana, got 10, and spots near Pecos and Glorieta, New Mexico, got 10 to 11. Santa Fe itself got 8 inches. Colorado led the West with 173 of 499 snow reports in 36 hours. Winter storm warnings cover parts of Montana, New Mexico, Oregon, Washington and Alaska, and per @weathermatrix, the snow stakes are noticeably taller.",
+   "next": "WPC expects heavy snow in the Cascades, the Northern Intermountain Region and the Northern Rockies from Sunday into Tuesday."
   },
   {
    "kind": "winter",
    "status": "forecast",
    "tone": "normal",
-   "title": "Snow on the cold side of the low, from the Southern Plains to the Great Lakes",
+   "title": "Snow from the Southern Plains to the Great Lakes",
    "states": [
     "MO",
     "MN",
-    "WI"
+    "WI",
+    "MI"
    ],
-   "summary": "WPC expects snow from the Southern Plains into the Great Lakes from Sunday into Tuesday. Low pressure over eastern Texas and the Lower Mississippi Valley will head northeast toward the Ohio Valley. A winter storm warning covers part of Missouri. Minnesota has already logged 107 snow reports and Wisconsin 20 in the past 36 hours.",
-   "next": "The low should reach the Ohio Valley by Monday evening and southeastern Canada by Tuesday morning, which is when the snow ends."
+   "summary": "WPC expects snow on the cold side of the low from the Southern Plains into the Great Lakes, Sunday into Tuesday. A winter storm warning is active in parts of Missouri. Minnesota already has 107 snow reports and Wisconsin has 20 over the past 36 hours. Yes, Missouri, this one includes you.",
+   "next": "The low reaches the Ohio Valley by Monday evening and southeastern Canada by Tuesday morning, so the snow ends from west to east."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Sun Dec 13 3:47 PM CT",
+  "built_at_ct": "Sun Dec 13 4:48 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 0,
      "wind": 0,
-     "hail": 3
+     "hail": 8
     },
     "by_state": {
      "tornado": {},
      "wind": {},
      "hail": {
-      "TX": 3
+      "TX": 7,
+      "LA": 1
      }
     },
     "tornado_remarks": [],
@@ -193,12 +196,14 @@
     "counts": {
      "tornado": 0,
      "wind": 0,
-     "hail": 0
+     "hail": 1
     },
     "by_state": {
      "tornado": {},
      "wind": {},
-     "hail": {}
+     "hail": {
+      "LA": 1
+     }
     },
     "tornado_remarks": [],
     "significant_wind_hail": [],
@@ -207,7 +212,7 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 501,
+      "total": 499,
       "by_state": {
        "CO": 173,
        "MN": 107,
@@ -216,20 +221,27 @@
        "WY": 22,
        "WI": 20,
        "NY": 13,
-       "WV": 9
+       "WV": 7
       }
      },
      "NON-TSTM WND GST": {
-      "total": 203,
+      "total": 228,
       "by_state": {
-       "WY": 50,
+       "WY": 74,
        "MT": 42,
-       "MI": 30,
+       "MI": 28,
        "SD": 20,
+       "": 17,
        "La": 16,
-       "": 16,
        "AL": 11,
-       "FL": 9
+       "FL": 11
+      }
+     },
+     "HAIL": {
+      "total": 13,
+      "by_state": {
+       "TX": 11,
+       "LA": 2
       }
      },
      "MARINE TSTM WIND": {
@@ -238,12 +250,6 @@
        "TX": 3,
        "Gu": 1,
        "": 1
-      }
-     },
-     "HAIL": {
-      "total": 4,
-      "by_state": {
-       "TX": 4
       }
      },
      "HIGH SUST WINDS": {
@@ -267,9 +273,9 @@
      "SNOW 10.0 Inch Basin, MT: Estimated 10 inches of new snowfall in Basin on Saturday.",
      "SNOW 9.0 Inch 2 SE Santa Fe Ski Area, NM: Santa Fe SNOTEL.",
      "SNOW 8.4 INCH 1 NNE RABBIT EARS PASS, CO: COLUMBINE SNOTEL SNOWFALL BETWEEN 11 AM 12/11/2026 AND 11 AM 12/12/2026 ESTIMATED USING A 14.0 TO 1 SNOW-TO-LIQUID RATIO",
-     "SNOW 8.0 Inch Mcgrath, AK: McGrath Snotel.",
      "SNOW 8.0 Inch 1 E Santa Fe, NM: Santa Fe proper.",
-     "SNOW 8.0 Inch Santa Fe Ski Area, NM: "
+     "SNOW 8.0 Inch Santa Fe Ski Area, NM: ",
+     "SNOW 8.0 Inch 6 S Santa Fe, NM: Observation Site ID: COOPSFEN5 Data Provider: Synoptic (COOPB)"
     ],
     "top_gusts": [
      "NON-TSTM WND GST 85.0 MPH 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
@@ -277,11 +283,11 @@
      "NON-TSTM WND GST 75.0 MPH 9 SE East Glacier Park, MT: Observation Site ID: DOGM8 Data Provider: Synoptic (UMT)",
      "NON-TSTM WND GST 75.0 MPH 9 SE East Glacier Park, MT: Observation Site ID: DOGM8 Data Provider: Synoptic (UMT)",
      "NON-TSTM WND GST 74.0 MPH 1 S Livingston, MT: ",
+     "NON-TSTM WND GST 74.0 MPH 6 NW Moose, WY: Elevation: 9770 feet Observation Site ID: SPPBT Data Provider: Synoptic (BTAVAL)",
+     "NON-TSTM WND GST 72.0 MPH 8 S Federal, WY: Observation Site ID: WFT130853 Data Provider: Synoptic (TEMPEST)",
      "NON-TSTM WND GST 72.0 MPH Pine Springs, TX: Observation Site ID: PSST2 Data Provider: Synoptic (WTEXAS)",
      "NON-TSTM WND GST 72.0 MPH 4 W Fairfield, MT: Observation Site ID: WFT162598 Data Provider: Synoptic (TEMPEST)",
-     "NON-TSTM WND GST 70.0 MPH 2 W Buford, WY: Observation Site ID: UR535 Data Provider: Synoptic (UPR)",
-     "NON-TSTM WND GST 70.0 MPH 7 NW Elk Mountain, WY: Observation Site ID: WY18 Data Provider: Synoptic (WY DOT)",
-     "NON-TSTM WND GST 68.0 MPH 7 NW Elk Mountain, WY: Observation Site ID: WY18 Data Provider: Synoptic (WY DOT)"
+     "NON-TSTM WND GST 70.0 MPH 2 W Buford, WY: Observation Site ID: UR535 Data Provider: Synoptic (UPR)"
     ],
     "flood_reports": [],
     "damage_reports": [],
@@ -292,9 +298,9 @@
    "active_alerts": {
     "storm_based_warning_counts": {
      "Severe Thunderstorm Warning": {
-      "total": 1,
+      "total": 2,
       "by_state": {
-       "TX": 1
+       "TX": 2
       }
      }
     },
@@ -307,7 +313,6 @@
      ],
      "High Wind Warning": [
       "AK",
-      "CA",
       "MA",
       "MT",
       "RI",
@@ -396,13 +401,6 @@
      "time_ct": "Sun Dec 13 11:35 AM CT",
      "text": "Tonight\u2019s tornado risk will be isolated in Florida, and it\u2019s unclear if any rotating supercells will form. If they do, the greatest severe weather potential will be along a warm front draped near/north of I-4. @MatthewCappucci has a writeup: myradar.com/layers/metno...",
      "url": "https://bsky.app/profile/myradar.bsky.social/post/3n4kxgog7a22z"
-    },
-    {
-     "handle": "weathermatrix.bsky.social",
-     "name": "WeatherMatrix",
-     "time_ct": "Sat Dec 12 4:32 PM CT",
-     "text": "This SPC Mesoscale Discussion is only for offshore waters. Weird. 5% chance of a Severe Thunderstorm Watch.",
-     "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4ixkv7u3c2v"
     }
    ],
    "unavailable": []
