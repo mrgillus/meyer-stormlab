@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:51:03.992663+00:00",
+  "generated_at": "2026-12-13T07:43:08.067389+00:00",
   "training_generated_at": "2026-11-27T01:04:47.569668+00:00",
   "station": "USW00013994",
   "event_id": "event-wind-20261210-group-2",
@@ -20,7 +20,14 @@
         "GEM",
         "ICON"
       ],
-      "status": "not_yet_eligible"
+      "status": "experimental",
+      "raw": {
+        "GEM": 0.0,
+        "ICON": 0.0
+      },
+      "exceeds_training_range": [],
+      "learned_inches": 0.0,
+      "equal_inches": 0.0
     },
     {
       "date": "2026-12-14",
@@ -87,7 +94,16 @@
         "GEM",
         "ICON"
       ],
-      "status": "not_yet_eligible"
+      "status": "outside_training_range",
+      "raw": {
+        "GEM": 3.5826771653543306,
+        "ICON": 0.7440944881889764
+      },
+      "exceeds_training_range": [
+        "GEM"
+      ],
+      "learned_inches": null,
+      "equal_inches": 2.163
     },
     {
       "date": "2026-12-15",
