@@ -283,10 +283,9 @@ class EventWatchTests(unittest.TestCase):
         freeze = mode("freeze", "freeze", "2026-11-26", "2026-11-30")
         rain = mode("rain", "rain", "2026-11-29", "2026-11-29")
         groups = watch.group_events([snow, freeze, rain])
-        self.assertEqual(len(groups), 2)
+        self.assertEqual(len(groups), 1)                     # owner 2026-12-13: plain rain is not an event
         self.assertEqual(groups[0]["end_date"], "2026-11-26")
         self.assertEqual(groups[0]["mode_ids"], ["snow"])
-        self.assertEqual(groups[1]["mode_ids"], ["rain"])
 
     def test_temperature_anomalies_use_matching_daily_high_and_low(self):
         stamp = dt.datetime.now(watch.UTC).isoformat()
@@ -388,7 +387,7 @@ class Next24Tests(unittest.TestCase):
 
 class GroupSpanAndNameTests(unittest.TestCase):
     def mode(self, mid, start, end, seen="2026-11-25T00:00:00+00:00"):
-        return {"id": mid, "kind": "rain", "start_date": start, "end_date": end, "first_seen": seen,
+        return {"id": mid, "kind": "snow", "start_date": start, "end_date": end, "first_seen": seen,
                 "last_seen": seen, "status": "in_latest_capture", "priority": "routine"}
 
     def test_drizzle_alone_makes_no_event(self):
@@ -397,19 +396,18 @@ class GroupSpanAndNameTests(unittest.TestCase):
         gs = watch.group_events([drizzle, self.mode("r", "2026-12-12", "2026-12-13")])
         self.assertEqual([g["start_date"] for g in gs], ["2026-12-12"])
 
-    def test_drizzle_links_neighbouring_rain_but_does_not_stretch(self):
+    def test_routine_weather_never_forms_links_or_stretches(self):
+        # Owner 2026-12-13: rain, showers, drizzle, fog, flurries and seasonal-temperature signals never make,
+        # link or stretch an event; they still ride along inside the event they touch.
+        routine = [dict(self.mode(k, "2026-12-03", "2026-12-08"), kind=k) for k in
+                   ("rain", "showers", "drizzle", "fog", "light_snow", "warm_night", "cold_day")]
+        self.assertEqual(watch.group_events(routine), [])
         fri = self.mode("fri", "2026-12-04", "2026-12-04")
-        sun = self.mode("sun", "2026-12-06", "2026-12-07")
-        sat = dict(self.mode("sat", "2026-12-04", "2026-12-06"), kind="drizzle")
-        tail = dict(self.mode("tail", "2026-12-07", "2026-12-12"), kind="drizzle")
-        gs = watch.group_events([fri, sun, sat, tail])
-        self.assertEqual([(g["start_date"], g["end_date"]) for g in gs], [("2026-12-04", "2026-12-07")])
-        self.assertEqual(set(gs[0]["mode_ids"]), {"fri", "sun", "sat", "tail"})
-        self.assertEqual(len(watch.group_events([fri, sun])), 2)
-        sat_only = dict(self.mode("sat2", "2026-12-04", "2026-12-05"), kind="drizzle")   # ends the day before Sunday
-        self.assertEqual(len(watch.group_events([fri, sun, sat_only])), 1)
-        early = dict(self.mode("early", "2026-12-04", "2026-12-04"), kind="drizzle")    # dry Saturday: no link
-        self.assertEqual(len(watch.group_events([fri, sun, early])), 2)
+        sun = self.mode("sun", "2026-12-06", "2026-12-06")
+        gs = watch.group_events([fri, sun] + routine)
+        self.assertEqual([(g["start_date"], g["end_date"]) for g in gs],
+                         [("2026-12-04", "2026-12-04"), ("2026-12-06", "2026-12-06")])
+        self.assertIn("rain", gs[0]["mode_ids"])
 
     def test_chained_overlaps_split_at_max_span(self):
         ms = [self.mode("a", "2026-12-03", "2026-12-04"), self.mode("b", "2026-12-04", "2026-12-06"),
@@ -423,8 +421,8 @@ class GroupSpanAndNameTests(unittest.TestCase):
                  "first_seen": "2026-11-20T00:00:00+00:00"},
                 {"id": "event-cur", "name": "Iris", "primary_mode_id": "a", "mode_ids": ["a", "b"], "former_names": [],
                  "first_seen": "2026-11-25T00:00:00+00:00"}]
-        ms = [self.mode("x", "2026-12-03", "2026-12-04", "2026-11-20T00:00:00+00:00"),
-              self.mode("a", "2026-12-04", "2026-12-05"), self.mode("b", "2026-12-05", "2026-12-06")]
+        ms = [self.mode("x", "2026-12-03", "2026-12-03", "2026-11-20T00:00:00+00:00"),
+              self.mode("a", "2026-12-03", "2026-12-04"), self.mode("b", "2026-12-04", "2026-12-04")]
         gs = watch.group_events(ms, prev, {"Aster", "Iris"})
         self.assertEqual([g["name"] for g in gs], ["Iris"])
 
@@ -432,7 +430,7 @@ class GroupSpanAndNameTests(unittest.TestCase):
 class OwnerRenameTests(unittest.TestCase):
     def test_restores_own_former_name(self):
         seen = "2026-11-25T00:00:00+00:00"
-        m = {"id": "a", "kind": "rain", "start_date": "2026-12-04", "end_date": "2026-12-05", "first_seen": seen,
+        m = {"id": "a", "kind": "snow", "start_date": "2026-12-04", "end_date": "2026-12-05", "first_seen": seen,
              "last_seen": seen, "status": "in_latest_capture", "priority": "routine"}
         gid = next(iter(watch.OWNER_RENAMES))
         prev = [{"id": gid, "name": "Cedar", "primary_mode_id": "a", "mode_ids": ["a"],
@@ -472,9 +470,9 @@ class WetLadderTests(unittest.TestCase):
 
 class StableGroupTests(unittest.TestCase):
     """Owner 2026-12-11: storm names and time frames must hold between forecast updates."""
-    today = dt.date(2026, 12, 11)
+    today = dt.date(2026, 12, 9)
 
-    def mode(self, mid, start, end, kind="rain"):
+    def mode(self, mid, start, end, kind="snow"):
         seen = "2026-12-10T00:00:00+00:00"
         return {"id": mid, "kind": kind, "start_date": start, "end_date": end, "first_seen": seen,
                 "last_seen": seen, "status": "in_latest_capture", "priority": "routine"}
@@ -487,7 +485,7 @@ class StableGroupTests(unittest.TestCase):
         prev = [self.group("g1", "Oriole", ["a"], "2026-12-12", "2026-12-13"),
                 self.group("g2", "Avocet", ["b"], "2026-12-14", "2026-12-15")]
         ms = [self.mode("a", "2026-12-12", "2026-12-13"), self.mode("b", "2026-12-14", "2026-12-15"),
-              self.mode("bridge", "2026-12-13", "2026-12-14")]      # would chain both into one group before
+              self.mode("bridge", "2026-12-13", "2026-12-13")]      # would chain both into one group before
         gs, held = watch.stabilize_groups(ms, prev, {"Oriole", "Avocet"}, self.today)
         self.assertEqual([g["name"] for g in gs], ["Oriole", "Avocet"])
         self.assertEqual(sum("bridge" in g["mode_ids"] for g in gs), 1)
@@ -503,7 +501,7 @@ class StableGroupTests(unittest.TestCase):
         gs, held = watch.stabilize_groups(base + [far], gs, {"Oriole"}, self.today, held)
         self.assertEqual(len(gs), 2)
         self.assertEqual(held, [])
-        near = self.mode("near", "2026-12-11", "2026-12-11")      # starts today: shown at once
+        near = self.mode("near", "2026-12-11", "2026-12-11")      # starts within 3 days: shown at once
         gs, _ = watch.stabilize_groups(base + [near], prev, {"Oriole"}, self.today)
         self.assertEqual(len(gs), 2)
 
@@ -544,9 +542,37 @@ class StableGroupTests(unittest.TestCase):
         self.assertEqual(len(gs3), 2)
 
     def test_group_inside_another_trims_the_earlier_group(self):
-        prev = [self.group("g1", "Elm", ["a"], "2026-12-21", "2026-12-25"),
-                self.group("g2", "Lark", ["b"], "2026-12-24", "2026-12-25")]
-        ms = [self.mode("a", "2026-12-21", "2026-12-25"), self.mode("b", "2026-12-24", "2026-12-25")]
+        prev = [self.group("g1", "Elm", ["a"], "2026-12-21", "2026-12-22"),
+                self.group("g2", "Lark", ["b"], "2026-12-22", "2026-12-22")]
+        ms = [self.mode("a", "2026-12-21", "2026-12-22"), self.mode("b", "2026-12-22", "2026-12-22")]
         gs, _ = watch.stabilize_groups(ms, prev, {"Elm", "Lark"}, self.today, (), "c")
         self.assertEqual([(g["name"], g["start_date"], g["end_date"]) for g in gs],
-                         [("Elm", "2026-12-21", "2026-12-23"), ("Lark", "2026-12-24", "2026-12-25")])
+                         [("Elm", "2026-12-21", "2026-12-21"), ("Lark", "2026-12-22", "2026-12-22")])
+
+    def test_no_event_spans_more_than_two_days(self):
+        prev = [self.group("g1", "Avocet", ["a", "b"], "2026-12-12", "2026-12-17")]
+        ms = [self.mode("a", "2026-12-14", "2026-12-14"), self.mode("b", "2026-12-17", "2026-12-17"),
+              self.mode("long", "2026-12-14", "2026-12-18")]
+        for cap in ("c1", "c2"):
+            prev, _ = watch.stabilize_groups(ms, prev, {"Avocet"}, self.today, (), cap)
+        self.assertTrue(all(watch.span_days(g["start_date"], g["end_date"]) <= 2 for g in prev), prev)
+        self.assertEqual(prev[0]["name"], "Avocet")
+
+    def test_routine_only_group_is_dropped_and_name_not_reused(self):
+        prev = [self.group("g1", "Kingfisher", ["r"], "2026-12-10", "2026-12-10")]
+        ms = [self.mode("r", "2026-12-10", "2026-12-10", kind="rain"), self.mode("s", "2026-12-10", "2026-12-10")]
+        gs, _ = watch.stabilize_groups(ms, prev, {"Kingfisher"}, self.today)
+        self.assertEqual(len(gs), 1)
+        self.assertNotEqual(gs[0]["name"], "Kingfisher")
+        self.assertIn("r", gs[0]["mode_ids"])                    # the rain rides along, it just can't lead
+
+    def test_close_in_dates_only_shrink(self):
+        prev = [self.group("g1", "Avocet", ["a"], "2026-12-10", "2026-12-11")]   # starts tomorrow
+        for cap in ("c1", "c2"):
+            prev, _ = watch.stabilize_groups([self.mode("a", "2026-12-11", "2026-12-12")], prev,
+                                             {"Avocet"}, self.today, (), cap)
+        self.assertEqual((prev[0]["start_date"], prev[0]["end_date"]), ("2026-12-11", "2026-12-11"))
+        for cap in ("c3", "c4"):
+            prev, _ = watch.stabilize_groups([self.mode("a", "2026-12-10", "2026-12-11")], prev,
+                                             {"Avocet"}, self.today, (), cap)
+        self.assertEqual((prev[0]["start_date"], prev[0]["end_date"]), ("2026-12-11", "2026-12-11"))

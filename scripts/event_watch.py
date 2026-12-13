@@ -121,7 +121,11 @@ CONTEXT_ONLY_KINDS = {"freeze"}
 # the drizzle level of the wet ladder inside an event, but it does not start an event group or stretch its dates.
 # Owner 2026-12-05: drizzle may still link two neighbouring groups when it fills the days between them (a drizzly
 # Saturday between Friday's rain and Sunday's heavy rain is one event), within MAX_GROUP_DAYS.
-NO_GROUP_KINDS = {"drizzle"}
+# Owner 2026-12-13: only hazards start or extend an event. Rain, showers, drizzle, fog, light snow/flurries and
+# warm/cold-for-the-season temperatures are still detected, archived and shown inside an event, but they never
+# create one, stretch its dates, or link two events together. (This replaces the 2026-12-05 drizzle-link rule.)
+EVENT_KINDS = {"snow", "ice", "thunderstorm", "precipitation", "wind", "cold", "heat", "heat_stress", "cold_stress"}
+NO_GROUP_KINDS = set(THRESHOLDS) - EVENT_KINDS - CONTEXT_ONLY_KINDS
 ANOMALY_KINDS = {"warm_day", "cold_day", "warm_night", "cold_night"}
 UNIT_ALIASES = {
     "in": {"inch": 1., "in": 1., "cm": 1/2.54, "mm": 1/25.4},
@@ -719,7 +723,8 @@ def update_assessments(events, captures):
         event["assessments"] = sorted(old.values(), key=lambda t: parse_time(t["captured_at"]))
 
 
-MAX_GROUP_DAYS = 5
+MAX_GROUP_DAYS = 2          # owner 2026-12-13 (was 5): a longer system becomes two named events
+LOCK_LEAD_DAYS = 2          # owner 2026-12-13: from 2 days before its start, an event's dates can only shrink
 
 
 def span_days(start, end):
@@ -754,25 +759,11 @@ def group_events(summaries, previous=(), retired=()):
             components.append({"start_date": item["start_date"], "end_date": item["end_date"], "modes": []})
         comp = components[-1]
         comp["modes"].append(item)
-        comp["end_date"] = max(comp["end_date"], item["end_date"])
+        comp["end_date"] = min(max(comp["end_date"], item["end_date"]), _day(comp["start_date"], MAX_GROUP_DAYS - 1))
     bridges = sorted((m for m in summaries if m["kind"] in NO_GROUP_KINDS and m["kind"] not in CONTEXT_ONLY_KINDS),
                      key=lambda x: (x["start_date"], x["end_date"], x["id"]))
     touches = lambda m, c: m["start_date"] <= c["end_date"] and m["end_date"] >= c["start_date"]
-    day_before = lambda d: (dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat()
-    # A drizzle stretch links two groups when it overlaps one and runs up to (or into) the other with no dry day
-    # between: Friday rain, Saturday drizzle, Sunday heavy rain is one event.
-    reaches = lambda m, a_, b_: (touches(m, a_) and m["end_date"] >= day_before(b_["start_date"])
-                                 or touches(m, b_) and m["start_date"] <= a_["end_date"] or touches(m, a_) and touches(m, b_))
-    i = 0
-    while i < len(components) - 1:
-        a_, b_ = components[i], components[i + 1]
-        link = [m for m in bridges if reaches(m, a_, b_)]
-        if link and span_days(a_["start_date"], max(a_["end_date"], b_["end_date"])) <= MAX_GROUP_DAYS:
-            a_["modes"] += b_["modes"]
-            a_["end_date"] = max(a_["end_date"], b_["end_date"])
-            del components[i + 1]
-        else:
-            i += 1
+    # Non-hazard modes ride along with the event they touch; they never link two events (owner 2026-12-13).
     for comp in components:
         comp["modes"] += [m for m in bridges if touches(m, comp)]
 
@@ -854,6 +845,23 @@ def _day(d, n=0):
     return (dt.date.fromisoformat(d) + dt.timedelta(days=n)).isoformat()
 
 
+def fit_window(members, prefer, anchor=None):
+    """The MAX_GROUP_DAYS-day window holding the most members (ties: nearest to `prefer`).
+
+    With an `anchor` mode, only windows that include the anchor are considered: an event stays with the hazard
+    it was first named for, and other hazards that no longer fit split off (owner 2026-12-13)."""
+    starts = sorted({m["start_date"] for m in members} | {prefer} | {_day(m["end_date"], 1 - MAX_GROUP_DAYS) for m in members})
+    if anchor is not None:
+        prefer = anchor["start_date"]
+        starts = [d for d in starts if d <= anchor["end_date"] and _day(d, MAX_GROUP_DAYS - 1) >= anchor["start_date"]] or [prefer]
+    def score(s0):
+        e0 = _day(s0, MAX_GROUP_DAYS - 1)
+        hits = sum(m["start_date"] <= e0 and m["end_date"] >= s0 for m in members)
+        return (-hits, abs((dt.date.fromisoformat(s0) - dt.date.fromisoformat(prefer)).days), s0)
+    s0 = min(starts, key=score)
+    return s0, _day(s0, MAX_GROUP_DAYS - 1)
+
+
 def stabilize_groups(summaries, previous, retired, today, pending=(), capture=None):
     """Group modes with sticky identities. Returns (groups, pending_candidates).
 
@@ -863,7 +871,8 @@ def stabilize_groups(summaries, previous, retired, today, pending=(), capture=No
     - Leftover modes form new groups (the original date-overlap rules). A new group that starts
       NEW_GROUP_CONFIRM_LEAD_DAYS or more days out is held back until it appears in two captures in a row.
     - A named group's start/end dates change only once WINDOW_CONFIRM_RUNS captures in a row agree on the
-      new dates. Drizzle still never stretches dates.
+      new dates. Non-hazard modes never stretch dates. From LOCK_LEAD_DAYS before its start, an event's dates
+      can only shrink. No event spans more than MAX_GROUP_DAYS.
     """
     previous = [g for g in previous if g.get("mode_ids")]
     if not previous:
@@ -879,6 +888,12 @@ def stabilize_groups(summaries, previous, retired, today, pending=(), capture=No
         near = [m for m in mine if touches(m, _day(g["start_date"], -RELEASE_GAP_DAYS),
                                            _day(g["end_date"], RELEASE_GAP_DAYS))]
         a["members"] = near or mine     # if the whole group moved, it moves together and keeps its name
+        if a["members"]:
+            # The event's anchor is its longest-tracked hazard (ties: the one nearest the shown dates).
+            gap = lambda m: abs((dt.date.fromisoformat(m["start_date"]) - dt.date.fromisoformat(g["start_date"])).days)
+            anchor = min(a["members"], key=lambda m: (m["first_seen"], gap(m), m["id"]))
+            ws, we = fit_window(a["members"], g["start_date"], anchor)
+            a["members"] = [m for m in a["members"] if m["start_date"] <= we and m["end_date"] >= ws]
         owner.update((m["id"], a["id"]) for m in a["members"])
         anchors.append(a)
     orphans = sorted((m for k, m in core.items() if k not in owner),
@@ -926,12 +941,22 @@ def stabilize_groups(summaries, previous, retired, today, pending=(), capture=No
         members = a["members"]
         if members:
             raw = (min(m["start_date"] for m in members), max(m["end_date"] for m in members))
+            if span_days(*raw) > MAX_GROUP_DAYS:          # one long mode never stretches an event past the cap
+                ws, we = fit_window(members, a["start_date"])
+                raw = (max(ws, raw[0]), min(we, raw[1]))
         else:
             raw = (a["start_date"], a["end_date"])
         start, end, pending_window = raw[0], raw[1], None
         if not a.get("new") and members:
             shown = (a["start_date"], a["end_date"])
-            if raw != shown:
+            if (dt.date.fromisoformat(shown[0]) - today).days <= LOCK_LEAD_DAYS:
+                # Close in, dates can only shrink: never grow or slide (owner 2026-12-13).
+                lo, hi = max(raw[0], shown[0]), min(raw[1], shown[1])
+                raw = (lo, hi) if lo <= hi else shown
+                start, end = raw
+            if raw != shown and span_days(*shown) > MAX_GROUP_DAYS:
+                pass                                       # an over-long window is cut back at once, no wait
+            elif raw != shown:
                 before = a.get("pending_window") or {}
                 same = (before.get("start_date"), before.get("end_date")) == raw
                 if same and capture is not None and before.get("capture") == capture:
