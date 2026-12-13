@@ -81,6 +81,8 @@ Current events use a featured weather-family hero, a daily evidence ribbon, and 
 
 ### Temperature event policy
 
+**What makes an event (owner 2026-12-13).** Only hazards start or extend a named event: accumulating snow (2"+), freezing rain/drizzle, thunderstorms, heavy precipitation (1.25"+), gusts of 45 mph or more, extreme cold (10°F or below, or apparent 0°F or below) and extreme heat. Rain, showers, drizzle, fog, light snow/flurries and warm/cold-for-the-season temperatures are still collected and shown inside the event they touch, but never create an event, stretch its dates or link two events. An event spans at most 2 days; a longer system becomes two named events. Each event stays with the hazard it was first named for (its longest-tracked hazard); other hazards that drift away split off as their own event. Names never change or get reused. Dates change only when two forecast updates in a row agree, and from 2 days before an event starts its dates can only shrink, never grow or slide.
+
 Routine temperatures, including ordinary overnight freezing at 32°F or below, are contextual forecast data rather than named-event modes. Legacy freeze records remain in the raw catalog, but are excluded from grouping and the public event index so a routine freeze cannot join unrelated events or artificially lengthen an event window. Extreme temperature rules remain 10°F or below, 100°F or above, apparent temperature 0°F or below or 105°F or above. These are provisional StormLab screening levels, not official warning criteria. Freezing rain and freezing drizzle remain independent hazards.
 
 ### Seasonal temperature anomaly detection
