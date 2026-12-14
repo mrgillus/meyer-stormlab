@@ -1,26 +1,28 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T00:51:25.823705+00:00",
+ "generated_at": "2026-12-14T02:44:14.172126+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "633fc2440bd225bd98d9cef9dc7d1fd01a5d0f1c7aa9e416587448651321100a",
+ "input_sha256": "a24141c8815477425c66ad7273e26136dd50ef0ae9038556fbaa240d81d41879",
  "stats": {
   "reports_today": {
    "tornado": 0,
    "wind": 1,
-   "hail": 8
+   "hail": 9
   },
   "reports_yesterday": {
    "tornado": 0,
    "wind": 0,
    "hail": 1
   },
-  "warnings_now": {},
+  "warnings_now": {
+   "Severe Thunderstorm Warning": 1
+  },
   "states_under": {
    "tornado_watch": 0,
    "winter": 5,
-   "wind": 6,
+   "wind": 4,
    "fire": 0
   },
   "flagged_now": 0
@@ -29,6 +31,20 @@
  "social_unverified": {
   "accounts": 13,
   "posts": [
+   {
+    "handle": "myradar.bsky.social",
+    "name": "MyRadar",
+    "time_ct": "Sun Dec 13 8:11 PM CT",
+    "text": "4.00-inch (softball-size) hail was reported near Trinity, Texas \u2013 about 75 miles north of Houston \u2013 at 5:20 p.m. CST. Broadcast media shared a photo showing a large hailstone from the Lake L Subdivision on Trinity's east side. Hailstone size was estimated at 3 to 4 inches.",
+    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n4lubk4uxc2c"
+   },
+   {
+    "handle": "weathermatrix.bsky.social",
+    "name": "WeatherMatrix",
+    "time_ct": "Sun Dec 13 7:28 PM CT",
+    "text": "A wake low helped boost wind gusts today in the Gulf to over 60 mph, storm surges that topped 3 feet, and waves over 13 feet! You'd have thought there was a tropical storm down there.",
+    "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4lrty2r7k2d"
+   },
    {
     "handle": "myradar.bsky.social",
     "name": "MyRadar",
@@ -70,30 +86,23 @@
     "time_ct": "Sun Dec 13 12:20 PM CT",
     "text": "The jet stream is blowing over the southern U.S., and will help generate multiple batches of severe thunderstorms. In East Texas, large, damaging hail is possible. In Florida, a few tornadoes likely. @matthewcappucci.bsky.social has an update. myradar.com/videos/6908",
     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n4kzwmdtn224"
-   },
-   {
-    "handle": "myradar.bsky.social",
-    "name": "MyRadar",
-    "time_ct": "Sun Dec 13 11:35 AM CT",
-    "text": "Tonight\u2019s tornado risk will be isolated in Florida, and it\u2019s unclear if any rotating supercells will form. If they do, the greatest severe weather potential will be along a warm front draped near/north of I-4. @MatthewCappucci has a writeup: myradar.com/layers/metno...",
-    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n4kxgog7a22z"
    }
   ],
   "unavailable": []
  },
- "headline": "Texas hail, a Florida tornado risk, 85 mph in Montana, and the West keeps snowing",
+ "headline": "Softball hail near Trinity, Florida tornadoes next, and the West keeps on snowing",
  "situations": [
   {
    "kind": "severe",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Hail keeps pelting southeast Texas and Louisiana",
+   "title": "East Texas hail grows to softball size",
    "states": [
     "TX",
     "LA"
    ],
-   "summary": "SPC has 8 hail reports today, 7 in Texas and 1 in Louisiana, plus one wind report in Texas. Local storm reports add up to 13 hail reports over 36 hours. The day 1 Slight Risk calls for scattered severe storms with large hail across southeast Texas and Louisiana. Per @myradar.bsky.social, a severe thunderstorm watch covers parts of Texas until 9 PM CT, so the ice is still falling from the sky in December, which is apparently what we're doing now.",
-   "next": "The watch mentioned per @myradar.bsky.social runs until 9 PM CT tonight. After that, the low pulls northeast toward the Ohio Valley by Monday evening."
+   "summary": "Today's SPC preliminary reports list 9 hail reports (8 in Texas, 1 in Louisiana) and one wind report in Texas, and local storm reports add up to 17 hail reports over the past 36 hours. The standout is a report 3 SE of Trinity, TX, where a broadcast media photo from the Lake L subdivision showed a stone listed at 4.00 inches. Per @myradar, that was softball size at 5:20 PM CT. One severe thunderstorm warning is still active in Texas, because a single giant hailstone apparently wasn't enough.",
+   "next": "SPC's Slight Risk keeps some chance of severe hail and wind across eastern Texas into the lower Mississippi Valley tonight."
   },
   {
    "kind": "tornado",
@@ -105,53 +114,55 @@
     "TN",
     "AL"
    ],
-   "summary": "SPC has a Slight Risk over parts of the Florida Peninsula tonight for damaging winds and a few tornadoes, and another Slight Risk for Florida on Monday. Isolated severe storms could also reach Middle Tennessee and northern Alabama on Monday. Per @myradar.bsky.social, tonight's best chance is near or north of I-4, and the bigger supercell threat comes late Monday in South Florida. Non-thunderstorm winds already tore roofing off the El Matador in Fort Walton Beach, which had only recently been repaired after Hurricane Isaias.",
-   "next": "Isolated strong storms may linger in South Florida through Tuesday afternoon under a Marginal Risk."
+   "summary": "SPC expects strong storms on the central and northern Florida Peninsula late this evening and overnight, with a risk of tornadoes and damaging gusts. On Monday, a Slight Risk covers parts of Florida for damaging winds and a few tornadoes, and isolated severe storms are possible from Middle Tennessee into northern Alabama. An emergency manager has already reported non-thunderstorm wind roof damage to the El Matador on Santa Rosa Blvd near Fort Walton Beach. That building had only recently been repaired after Hurricane Isaias.",
+   "next": "Isolated strong storms may linger over South Florida through Tuesday afternoon, where @myradar sees the best chance of a couple of supercells late Monday into Tuesday."
   },
   {
    "kind": "wind",
-   "status": "ongoing",
+   "status": "aftermath",
    "tone": "normal",
-   "title": "Montana gusts hit 85 mph, Southern California tops 80",
+   "title": "Montana gusts hit 85 mph, Southern California 83",
    "states": [
     "MT",
-    "CA",
     "WY",
-    "FL",
+    "CA",
+    "AK",
     "MA",
-    "RI",
-    "AK"
+    "RI"
    ],
-   "summary": "A station 8 miles southeast of East Glacier Park, MT, measured an 85 mph gust, and Livingston reached 74. In Southern California, gusts hit 83 mph near Lake Forest and 76 mph at Crestline, while a site near Moose, WY, reached 74. Over 36 hours there were 271 non-thunderstorm wind gust reports, led by Wyoming with 87. High Wind Warnings cover parts of MT, WY, FL, MA, RI and AK.",
-   "next": ""
+   "summary": "A station 8 SE of East Glacier Park, MT recorded an 85 mph gust, Livingston hit 74, and a site 6 NE of Lake Forest, CA reached 83 mph, with Crestline at 76. Wyoming filed 92 non-thunderstorm gust reports, including 74 mph near Moose. In the Gulf, a wake low pushed gusts past 60 mph and waves over 13 feet, per @weathermatrix.",
+   "next": "High Wind Warnings are still in effect for parts of AK, MA, RI and WY."
   },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Mountain snow piles up from the Cascades to New Mexico",
+   "title": "Mountain snow from the Cascades to New Mexico",
    "states": [
-    "MT",
-    "NM",
-    "CO",
     "OR",
     "WA",
+    "MT",
+    "ID",
     "WY",
-    "ID"
+    "CO",
+    "NM",
+    "AK"
    ],
-   "summary": "The Bridger Mountains near Bozeman, MT, picked up an estimated 15 inches. Pecos, NM, had 11 inches, Glorieta and Basin, MT, had 10 each, and Santa Fe itself got 8. Colorado led the 491 snow reports from the last 36 hours with 169. Winter Storm Warnings cover parts of MT, OR, WA and AK, because nature takes the Weather Service's word as a dare.",
-   "next": "WPC expects more heavy snow over the Cascades, the Northern Intermountain Region and the Northern Rockies from Sunday into Tuesday, with a new front arriving Monday afternoon."
+   "summary": "Spotters and SNOTEL sites reported up to 13.5 inches near Elgin, OR (Tollgate, still snowing), 11 inches at Pecos National Historical Park, NM, 10 inches at Glorieta, NM and Basin, MT, and 8 inches in Santa Fe itself. Colorado and New Mexico filed 110 and 100 snow reports respectively. Winter Storm Warnings cover parts of OR, WA, MT and AK.",
+   "next": "WPC expects heavy snow in the Cascades and the Northern Intermountain Region and Northern Rockies to continue into Tuesday, and a second front brings more snow by Tuesday morning."
   },
   {
    "kind": "winter",
-   "status": "forecast",
+   "status": "ongoing",
    "tone": "normal",
    "title": "Snow from the Southern Plains to the Great Lakes",
    "states": [
+    "MN",
+    "WI",
     "MO"
    ],
-   "summary": "WPC expects snow from the Southern Plains into the Great Lakes from Sunday into Tuesday, on the cold side of the low tracking from eastern Texas to the Ohio Valley. A Winter Storm Warning covers part of Missouri. Yes, that's close enough to home to qualify as \"beyond\" in only the loosest sense.",
-   "next": "The low reaches the Ohio Valley by Monday evening and southeastern Canada by Tuesday morning."
+   "summary": "Minnesota filed 106 snow reports and Wisconsin 20 in the past 36 hours. A Winter Storm Warning covers part of Missouri, uncomfortably close to home.",
+   "next": "WPC expects snow from the Southern Plains into the Great Lakes through Tuesday as low pressure tracks to the Ohio Valley by Monday evening."
   },
   {
    "kind": "flood",
@@ -166,20 +177,20 @@
     "AR",
     "AZ"
    ],
-   "summary": "WPC has a Slight Risk of excessive rainfall over parts of the Eastern Gulf Coast and the Southeast on Sunday. Flood Warnings are in effect for parts of AR, AZ, FL and GA, though the digest has no flood reports so far.",
-   "next": "On Monday the excessive rainfall risk moves to the Carolina coast, the Georgia coast and north and central Florida."
+   "summary": "WPC has a Slight Risk of excessive rainfall over parts of the eastern Gulf Coast and the Southeast today. Flood Warnings cover parts of AR, AZ, FL and GA.",
+   "next": "On Monday, the excessive rainfall risk moves to the Carolina and Georgia coasts and north and central Florida."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Sun Dec 13 6:50 PM CT",
+  "built_at_ct": "Sun Dec 13 8:43 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 0,
      "wind": 1,
-     "hail": 8
+     "hail": 9
     },
     "by_state": {
      "tornado": {},
@@ -187,12 +198,14 @@
       "TX": 1
      },
      "hail": {
-      "TX": 7,
+      "TX": 8,
       "LA": 1
      }
     },
     "tornado_remarks": [],
-    "significant_wind_hail": [],
+    "significant_wind_hail": [
+     "400 3 SE Trinity TX: Broadcast media shared a photo showing a large hailstone from the Lake L Subdivision on Trinity's east side. Hailstone size was estimated at"
+    ],
     "casualty_remarks": []
    },
    "spc_reports_yesterday": {
@@ -216,35 +229,35 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 491,
+      "total": 401,
       "by_state": {
-       "CO": 169,
-       "MN": 107,
+       "CO": 110,
+       "MN": 106,
        "NM": 100,
-       "MT": 46,
-       "WY": 22,
+       "MT": 38,
        "WI": 20,
        "ID": 7,
-       "AK": 6
+       "WY": 7,
+       "AK": 5
       }
      },
      "NON-TSTM WND GST": {
-      "total": 271,
+      "total": 283,
       "by_state": {
-       "WY": 87,
+       "WY": 92,
        "MT": 42,
-       "MI": 28,
+       "MI": 30,
        "CA": 26,
        "SD": 20,
-       "FL": 17,
-       "": 17,
-       "La": 15
+       "FL": 19,
+       "La": 18,
+       "": 17
       }
      },
      "HAIL": {
-      "total": 13,
+      "total": 17,
       "by_state": {
-       "TX": 11,
+       "TX": 15,
        "LA": 2
       }
      },
@@ -282,7 +295,7 @@
      }
     },
     "top_snow_totals": [
-     "SNOW 15.0 Inch 11 NE Bozeman, MT: Estimated up to 15 inches of snow in the Bridger mountains since 4 PM Friday. Report estimated from the combination of Bridger snow report, web cams, and avalanche reports.",
+     "SNOW 13.5 Inch 17 NW Elgin, OR: Social media post from the Tollgate crossing store. Estimated between 12 and 15 inches as of 4 PM and still snowing.",
      "SNOW 11.0 Inch 38 NE Kiana, AK: Salmon River RAWS Snotel.",
      "SNOW 11.0 Inch 1 SW Pecos National His, NM: Observation Site ID: NM-SM-40 Data Provider: CoCoRaHS",
      "SNOW 10.0 Inch 1 SE Glorieta, NM: Observation Site ID: NM-SF-249 Data Provider: CoCoRaHS",
@@ -314,7 +327,14 @@
     ]
    },
    "active_alerts": {
-    "storm_based_warning_counts": {},
+    "storm_based_warning_counts": {
+     "Severe Thunderstorm Warning": {
+      "total": 1,
+      "by_state": {
+       "TX": 1
+      }
+     }
+    },
     "area_alerts_states_covered": {
      "Flood Warning": [
       "AR",
@@ -324,9 +344,7 @@
      ],
      "High Wind Warning": [
       "AK",
-      "FL",
       "MA",
-      "MT",
       "RI",
       "WY"
      ],
@@ -345,7 +363,7 @@
     "risk_lines": [
      "SLIGHT"
     ],
-    "summary": "Scattered severe storms are possible over parts of the Florida Peninsula, with a risk of damaging winds and a few tornadoes. Other scattered severe storms are expected across parts of southeast Texas and Louisiana, with large hail expected."
+    "summary": "Strong thunderstorm development may continue to pose at least some risk for severe hail and wind across parts of eastern Texas into portions of the lower Mississippi Valley tonight. Additional strong thunderstorm development may begin to impact portions of the central and northern Florida Peninsula late this evening and overnight, accompanied by a risk for tornadoes and damaging wind gusts."
    },
    "spc_day2": {
     "issued": null,
@@ -371,6 +389,20 @@
   "social_unverified": {
    "accounts": 13,
    "posts": [
+    {
+     "handle": "myradar.bsky.social",
+     "name": "MyRadar",
+     "time_ct": "Sun Dec 13 8:11 PM CT",
+     "text": "4.00-inch (softball-size) hail was reported near Trinity, Texas \u2013 about 75 miles north of Houston \u2013 at 5:20 p.m. CST. Broadcast media shared a photo showing a large hailstone from the Lake L Subdivision on Trinity's east side. Hailstone size was estimated at 3 to 4 inches.",
+     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n4lubk4uxc2c"
+    },
+    {
+     "handle": "weathermatrix.bsky.social",
+     "name": "WeatherMatrix",
+     "time_ct": "Sun Dec 13 7:28 PM CT",
+     "text": "A wake low helped boost wind gusts today in the Gulf to over 60 mph, storm surges that topped 3 feet, and waves over 13 feet! You'd have thought there was a tropical storm down there.",
+     "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4lrty2r7k2d"
+    },
     {
      "handle": "myradar.bsky.social",
      "name": "MyRadar",
@@ -412,13 +444,6 @@
      "time_ct": "Sun Dec 13 12:20 PM CT",
      "text": "The jet stream is blowing over the southern U.S., and will help generate multiple batches of severe thunderstorms. In East Texas, large, damaging hail is possible. In Florida, a few tornadoes likely. @matthewcappucci.bsky.social has an update. myradar.com/videos/6908",
      "url": "https://bsky.app/profile/myradar.bsky.social/post/3n4kzwmdtn224"
-    },
-    {
-     "handle": "myradar.bsky.social",
-     "name": "MyRadar",
-     "time_ct": "Sun Dec 13 11:35 AM CT",
-     "text": "Tonight\u2019s tornado risk will be isolated in Florida, and it\u2019s unclear if any rotating supercells will form. If they do, the greatest severe weather potential will be along a warm front draped near/north of I-4. @MatthewCappucci has a writeup: myradar.com/layers/metno...",
-     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n4kxgog7a22z"
     }
    ],
    "unavailable": []
