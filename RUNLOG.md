@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 08:01 UTC · claude · scheduled cycle (light; checks only)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- No new forecast capture since 05:25 UTC and no new NWS products since the 11:04 PM CST AFD; advisory unchanged. Latest station read (11:59 PM CST) still had no snow at the St. Louis-area airports.
+- Workflow runs since 06Z: all succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 06:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
