@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 02:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- D11 archived the 5:44 PM CST LSX AFD: a narrow heavier snow band (4 to 6 inches, rates over 0.5 in/hr) expected late tonight through Monday morning, most likely near I-44 then shifting east; 1 to 3 inches outside it; rain/sleet mix lasting into midday in southeast MO and southwest IL. Advisory unchanged (midnight to 6 PM CST Monday).
+- Owner asked for a radar/donut visual; built a standalone mockup for Avocet (hazard radar + storm clock) as a private artifact, nothing on the live page.
+- Workflow runs since 00Z: all succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 00:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
