@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 06:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- 05:25 UTC capture: events held (Avocet Dec 14, Mallard Dec 16-17, Bobwhite Dec 19-20, Lark Dec 23, Elm Dec 24). St. Louis Monday snow by model: GFS 1.9, ECMWF 2.3, GEM 4.6, ICON 1.6 in; short-range lighter (HRRR 0.6, RRFS 1.0 in). Event analysis lowered Avocet's overall chance from 92 to 75 on the lighter short-range signal.
+- D11 archived the 11:04 PM CST LSX AFD: key messages unchanged (narrow band up to 6 inches Monday morning, 1 to 3 outside it). No snow at the St. Louis-area airports as of 11:59 PM CST.
+- One Pages deploy cancelled (superseded by a newer deploy); all other runs since 04Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 04:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
