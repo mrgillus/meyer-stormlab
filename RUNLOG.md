@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 10:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- D11 archived the 2:03 AM CST LSX WSW: advisory continued until 6 PM CST, 1 to 3 inches, locally up to 6, St. Louis metro (up to 2 inches for Jefferson City/Fulton/Lincoln/Warren). Station read at 3 AM CST: only light rain at KBLV, no snow observed yet. Event analysis eased Avocet to 65 (mixed) pending onset.
+- Shadow coverage note (post-storm investigation item): init 20261213 holds 11 ring rows for Dec 14 (lead 1, no inner stations); init 20261214 holds 99 rows (71 ring, 28 inner) but all for Dec 17 (Mallard, lead 3) and none for Dec 14, so the shadow has no inner-station call for Monday. To check after the storm whether lead-0 days and inner stations are excluded by design.
+- Workflow runs since 08Z: all succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 08:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
