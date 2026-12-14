@@ -1,29 +1,29 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T11:41:42.432149+00:00",
+ "generated_at": "2026-12-14T13:27:09.434549+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "56a70a681f8fbdee474096517f8c06404341aea964874128ba05c6f0d6879b15",
+ "input_sha256": "2b623cd9bcee972edbaf87dfe525e340325b14fcf86858b0605f3ce9c98bed6f",
  "stats": {
   "reports_today": {
+   "tornado": 0,
+   "wind": 2,
+   "hail": 0
+  },
+  "reports_yesterday": {
    "tornado": 0,
    "wind": 1,
    "hail": 9
   },
-  "reports_yesterday": {
-   "tornado": 0,
-   "wind": 0,
-   "hail": 1
-  },
   "warnings_now": {
    "Severe Thunderstorm Warning": 2,
-   "Flash Flood Warning": 1
+   "Flash Flood Warning": 4
   },
   "states_under": {
    "tornado_watch": 3,
-   "winter": 4,
-   "wind": 5,
+   "winter": 2,
+   "wind": 7,
    "fire": 0
   },
   "flagged_now": 0
@@ -32,6 +32,13 @@
  "social_unverified": {
   "accounts": 13,
   "posts": [
+   {
+    "handle": "spann.bsky.social",
+    "name": "James Spann",
+    "time_ct": "Mon Dec 14 5:46 AM CT",
+    "text": "A few strong thunderstorms are possible across parts of Alabama this afternoon... then much colder air rolls into the Deep South tomorrow. Forecast details are on today's morning briefing: www.youtube.com/live/AGslrX3...",
+    "url": "https://bsky.app/profile/spann.bsky.social/post/3n4mug22jhc2g"
+   },
    {
     "handle": "myradar.bsky.social",
     "name": "MyRadar",
@@ -91,7 +98,7 @@
   ],
   "unavailable": []
  },
- "headline": "Florida floods and twists, Texas counts hailstones, the West blows and snows",
+ "headline": "Central Florida floods under a Moderate Risk while the West keeps blowing and snowing",
  "situations": [
   {
    "kind": "flood",
@@ -99,23 +106,27 @@
    "tone": "normal",
    "title": "Central Florida flash flooding under a Moderate Risk",
    "states": [
-    "FL"
+    "FL",
+    "NC",
+    "SC"
    ],
-   "summary": "WPC has a Moderate Risk (level 3 of 4) of excessive rainfall over parts of central Florida. Repeated rounds of storms running parallel to a front could drop 4 to 6 inches or more, with scattered to widespread flash flooding possible. A flash flood warning is already active in Florida, and flood warnings cover parts of FL, GA, AR and AZ. Unseasonably high Gulf moisture is apparently in no hurry to leave.",
-   "next": "WPC says more scattered flash flooding is possible into northern Florida and the southeastern Atlantic coast today."
+   "summary": "WPC has a Moderate Risk (level 3 of 4) of excessive rainfall for parts of central Florida. Repeated rounds of storms moving along a front could drop 4 to 6 inches or more there, with scattered to widespread flash flooding. Flash flood warnings are active in Florida, North Carolina and South Carolina. Near Lake City, school buses could not get through some flooded dirt roads in Columbia County, so the morning commute is already going badly.",
+   "next": "WPC says more scattered flash flooding is possible into north Florida and along the southeast Atlantic coast through today (Monday)."
   },
   {
    "kind": "severe",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Florida Peninsula damaging wind and tornado risk",
+   "title": "Florida Peninsula storms bring damaging wind and tornado risk",
    "states": [
     "FL",
     "AL",
-    "GA"
+    "GA",
+    "SC",
+    "WV"
    ],
-   "summary": "SPC has a Slight Risk (level 2 of 5) for much of the Florida Peninsula today through tonight, with damaging gusts and a few tornadoes possible. A tornado watch covers parts of FL and nearby coastal waters, and two severe thunderstorm warnings are active in Florida. Some severe weather could also develop from eastern Alabama into northwestern Georgia and north toward the Cumberland and Allegheny Plateau. Near Fort Walton Beach, an emergency manager reported roof damage from non-thunderstorm wind.",
-   "next": "SPC keeps a Marginal Risk for isolated strong storms in South Florida through Tuesday afternoon, and per @myradar.bsky.social a couple of supercells there are the main thing to watch."
+   "summary": "SPC has a Slight Risk out for much of the Florida Peninsula today through tonight, with damaging gusts and a few tornadoes possible. A tornado watch covers parts of Florida and nearby coastal waters, and severe thunderstorm warnings are active in Florida and South Carolina. South Carolina has 2 wind reports so far today. SPC also sees some severe risk from eastern Alabama into northwest Georgia and north toward West Virginia, and per @spann.bsky.social a few strong storms could reach Alabama this afternoon.",
+   "next": "Isolated strong storms may linger over South Florida through Tuesday afternoon under a Marginal Risk, and SPC expects no thunderstorms Wednesday."
   },
   {
    "kind": "severe",
@@ -126,7 +137,7 @@
     "TX",
     "LA"
    ],
-   "summary": "SPC logged a 4.00-inch hail report 3 SE Trinity, TX, based on a photo from the Lake L Subdivision on the town's east side. Per @myradar.bsky.social, it fell around 5:20 PM CT Sunday about 75 miles north of Houston. Today's SPC tally has 9 hail reports (8 in TX, 1 in LA) and one wind report in TX. Somewhere in East Texas a windshield never had a chance.",
+   "summary": "Yesterday's storms produced 9 SPC hail reports, 8 in Texas and 1 in Louisiana, plus 1 wind report in Texas. The biggest was a 4-inch report 3 SE of Trinity. A broadcast media photo from the Lake L Subdivision showed a stone estimated at 3 to 4 inches. Per @myradar.bsky.social it fell around 5:20 PM CT, which is a rough time to be parked outside.",
    "next": ""
   },
   {
@@ -136,52 +147,69 @@
    "title": "85 mph gusts in Montana, 83 mph in Southern California",
    "states": [
     "MT",
-    "WY",
     "CA",
-    "MA",
-    "RI",
-    "ME"
+    "WY",
+    "FL"
    ],
-   "summary": "Gusts reached 85 mph southeast of East Glacier Park, MT, and 83 mph near Lake Forest, CA, with 76 mph at Crestline, CA, and 74 mph near Moose, WY. Wyoming led with 94 non-thunderstorm gust reports, and Montana added 37. High wind warnings cover parts of MT, AK, MA, ME and RI.",
-   "next": "WPC expects gusty winds along the coastal Mid-Atlantic and especially southern New England later Monday and Monday night."
+   "summary": "Non-thunderstorm gusts reached 85 mph 8 SE of East Glacier Park, Montana, and 83 mph 6 NE of Lake Forest, California. Crestline, California hit 76 mph and Moose, Wyoming 74 mph. Wyoming alone sent in 94 gust reports. In Fort Walton Beach, Florida, wind damaged the roof of a building that had only recently been repaired after Hurricane Isaias.",
+   "next": "High wind warnings remain in Montana, and WPC expects gusty winds along the coastal Mid-Atlantic and especially southern New England later Monday into Monday night, where high wind warnings cover MA, RI and ME."
   },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Mountain snow from the Cascades to New Mexico",
+   "title": "Mountain snow from the Northwest to New Mexico",
    "states": [
+    "MT",
     "OR",
-    "WA",
     "NM",
     "CO",
-    "MT",
+    "WA",
     "ID",
     "WY"
    ],
-   "summary": "Snow totals reached about 13.5 inches near Elgin, OR (still falling at last report), 11 inches near Pecos National Historical Park, NM, and 8 to 10 inches around Santa Fe and Glorieta. New Mexico sent in 100 snow reports and Colorado 72. Winter storm warnings cover parts of OR, WA and AK.",
-   "next": "WPC says periods of moderate to heavy snow will continue over the higher mountains of the Pacific Northwest and the Great Basin and Rockies."
+   "summary": "Local storm reports list 338 snow reports over 36 hours, including 100 from New Mexico and 72 from Colorado. Top totals: 15 inches at Darkhorse Lake SNOTEL in Montana, 13.5 inches near Elgin in Oregon, and 11 inches each near Pecos, New Mexico and at Big Sky and Bridger Bowl in Montana. Ski areas are happy about it.",
+   "next": "WPC says moderate to heavy snow will keep falling at higher elevations of the Pacific Northwest, Great Basin and Rockies."
   },
   {
    "kind": "winter",
-   "status": "forecast",
+   "status": "ongoing",
    "tone": "normal",
    "title": "Snow bands push into the Great Lakes",
    "states": [
     "MN",
     "WI",
-    "MO"
+    "MO",
+    "MI"
    ],
-   "summary": "Minnesota has filed 72 snow reports and Wisconsin 20 in the last 36 hours. WPC expects bands of accumulating snow to spread into the Great Lakes today. Winter storm warnings also cover parts of Missouri, a little closer to home than this board usually likes.",
-   "next": "WPC says the snow shifts east into the Lower Great Lakes and Appalachians on Tuesday."
+   "summary": "Bands of accumulating snow are moving into the Great Lakes today, after 68 snow reports from Minnesota, 19 from Wisconsin and 12 from Missouri. A winter storm warning covers parts of Missouri. That's close enough to home that St. Louis should pay attention.",
+   "next": "WPC expects the snow to spread east into the Lower Great Lakes and Appalachians on Tuesday, with much colder air reaching the Deep South."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Mon Dec 14 5:41 AM CT",
+  "built_at_ct": "Mon Dec 14 7:26 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
+    "counts": {
+     "tornado": 0,
+     "wind": 2,
+     "hail": 0
+    },
+    "by_state": {
+     "tornado": {},
+     "wind": {
+      "SC": 2
+     },
+     "hail": {}
+    },
+    "tornado_remarks": [],
+    "significant_wind_hail": [],
+    "casualty_remarks": []
+   },
+   "spc_reports_yesterday": {
+    "convective_day": "yesterday",
     "counts": {
      "tornado": 0,
      "wind": 1,
@@ -203,49 +231,31 @@
     ],
     "casualty_remarks": []
    },
-   "spc_reports_yesterday": {
-    "convective_day": "yesterday",
-    "counts": {
-     "tornado": 0,
-     "wind": 0,
-     "hail": 1
-    },
-    "by_state": {
-     "tornado": {},
-     "wind": {},
-     "hail": {
-      "LA": 1
-     }
-    },
-    "tornado_remarks": [],
-    "significant_wind_hail": [],
-    "casualty_remarks": []
-   },
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 324,
+      "total": 338,
       "by_state": {
        "NM": 100,
-       "MN": 72,
        "CO": 72,
-       "MT": 35,
-       "WI": 20,
+       "MN": 68,
+       "MT": 40,
+       "WI": 19,
+       "MO": 12,
        "ID": 7,
-       "WY": 6,
-       "MO": 3
+       "WY": 6
       }
      },
      "NON-TSTM WND GST": {
-      "total": 259,
+      "total": 264,
       "by_state": {
        "WY": 94,
-       "MT": 37,
+       "MT": 38,
        "MI": 29,
        "CA": 26,
-       "FL": 19,
+       "FL": 22,
+       "": 17,
        "La": 16,
-       "": 16,
        "AL": 11
       }
      },
@@ -254,6 +264,13 @@
       "by_state": {
        "TX": 15,
        "LA": 2
+      }
+     },
+     "TSTM WND DMG": {
+      "total": 3,
+      "by_state": {
+       "SC": 2,
+       "TX": 1
       }
      },
      "MARINE TSTM WIND": {
@@ -275,24 +292,30 @@
        "FL": 2
       }
      },
-     "TSTM WND DMG": {
+     "FLOOD": {
       "total": 1,
       "by_state": {
-       "TX": 1
+       "FL": 1
+      }
+     },
+     "TSTM WND GST": {
+      "total": 1,
+      "by_state": {
+       "SC": 1
       }
      }
     },
     "top_snow_totals": [
+     "SNOW 15.0 Inch Darkhorse Lake SNOTEL, MT: The period of the Snow report was 24 hours.",
      "SNOW 13.5 Inch 17 NW Elgin, OR: Social media post from the Tollgate crossing store. Estimated between 12 and 15 inches as of 4 PM and still snowing.",
+     "SNOW 11.0 Inch Big Sky Ski Area, MT: The period of the Snow report was 24 hours.",
      "SNOW 11.0 Inch 1 SW Pecos National His, NM: Observation Site ID: NM-SM-40 Data Provider: CoCoRaHS",
+     "SNOW 11.0 Inch Bridger Bowl Ski, MT: The period of the Snow report was 24 hours.",
      "SNOW 10.0 Inch 1 SE Glorieta, NM: Observation Site ID: NM-SF-249 Data Provider: CoCoRaHS",
      "SNOW 10.0 Inch Basin, MT: Estimated 10 inches of new snowfall in Basin on Saturday.",
      "SNOW 10.0 Inch 23 S Dayton, OR: MILK SHAKES, OR (SNOTEL - PDT) Elev: 5580.0 ft.",
      "SNOW 9.0 Inch 2 SE Santa Fe Ski Area, NM: Santa Fe SNOTEL.",
-     "SNOW 9.0 Inch 8 E Adams Fork Campgrou, WA: POTATO HILL, WA (SNOTEL - PDT) Elev: 4510.0 ft.",
-     "SNOW 8.0 Inch 1 E Santa Fe, NM: Santa Fe proper.",
-     "SNOW 8.0 Inch Santa Fe Ski Area, NM: ",
-     "SNOW 8.0 Inch 6 S Santa Fe, NM: Observation Site ID: COOPSFEN5 Data Provider: Synoptic (COOPB)"
+     "SNOW 9.0 Inch 8 E Adams Fork Campgrou, WA: POTATO HILL, WA (SNOTEL - PDT) Elev: 4510.0 ft."
     ],
     "top_gusts": [
      "NON-TSTM WND GST 85.0 MPH 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
@@ -306,7 +329,9 @@
      "NON-TSTM WND GST 73.0 MPH 8 NE Tustin, CA: Observation Site ID: FRCC1 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 72.0 MPH 8 S Federal, WY: Observation Site ID: WFT130853 Data Provider: Synoptic (TEMPEST)"
     ],
-    "flood_reports": [],
+    "flood_reports": [
+     "FLOOD 1 SE Lake City, FL: Columbia County Schools reported that school buses could not travel through some flooded dirt roads in the county."
+    ],
     "damage_reports": [
      "NON-TSTM WND DMG 2 S Fort Walton Beach, FL: Emergency manager reports roof damage to the El Matador on Santa Rosa Blvd. It had recently been repaired from Hurricane Isaias."
     ],
@@ -314,32 +339,37 @@
    },
    "active_alerts": {
     "storm_based_warning_counts": {
+     "Flash Flood Warning": {
+      "total": 4,
+      "by_state": {
+       "FL": 2,
+       "NC": 1,
+       "SC": 1
+      }
+     },
      "Severe Thunderstorm Warning": {
       "total": 2,
       "by_state": {
-       "FL": 2
-      }
-     },
-     "Flash Flood Warning": {
-      "total": 1,
-      "by_state": {
+       "SC": 1,
        "FL": 1
       }
      }
     },
     "area_alerts_states_covered": {
      "Flood Warning": [
-      "AR",
       "AZ",
       "FL",
-      "GA"
+      "GA",
+      "OH"
      ],
      "High Wind Warning": [
       "AK",
       "MA",
       "ME",
       "MT",
-      "RI"
+      "NC",
+      "RI",
+      "SC"
      ],
      "Tornado Watch": [
       "AM",
@@ -348,9 +378,7 @@
      ],
      "Winter Storm Warning": [
       "AK",
-      "MO",
-      "OR",
-      "WA"
+      "MO"
      ]
     },
     "flagged": []
@@ -360,7 +388,7 @@
     "risk_lines": [
      "SLIGHT"
     ],
-    "summary": "Strong to severe thunderstorm development may impact much of the Florida Peninsula today through tonight, accompanied by a risk for damgaging wind gusts and a few tornadoes. Some risk for severe weather could also develop across parts of eastern Alabama into northwestern Georgia, northward through the Cumberland and Allegheny Plateau vicinity."
+    "summary": "Strong to severe thunderstorm development may impact much of the Florida Peninsula today through tonight, accompanied by a risk for damaging wind gusts and a few tornadoes. Some risk for severe weather could also develop across parts of eastern Alabama into northwestern Georgia, northward into West Virginia."
    },
    "spc_day2": {
     "issued": null,
@@ -384,6 +412,13 @@
   "social_unverified": {
    "accounts": 13,
    "posts": [
+    {
+     "handle": "spann.bsky.social",
+     "name": "James Spann",
+     "time_ct": "Mon Dec 14 5:46 AM CT",
+     "text": "A few strong thunderstorms are possible across parts of Alabama this afternoon... then much colder air rolls into the Deep South tomorrow. Forecast details are on today's morning briefing: www.youtube.com/live/AGslrX3...",
+     "url": "https://bsky.app/profile/spann.bsky.social/post/3n4mug22jhc2g"
+    },
     {
      "handle": "myradar.bsky.social",
      "name": "MyRadar",
