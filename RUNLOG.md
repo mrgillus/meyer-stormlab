@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 04:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- No new NWS products since the 5:44 PM CST AFD; advisory unchanged (midnight to 6 PM CST Monday; 1 to 3 inches, 4 to 6 in a narrow band). No snow yet at the St. Louis-area airports as of 9:41 PM CST.
+- No new forecast capture since 22:38 UTC (next expected near 04:40 UTC).
+- Owner design work: the storm-dials mockup now splits into a storm clock (event in progress) and a model target (events ahead); still a private artifact, nothing on the live page.
+- Workflow runs since 02Z: all succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 02:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
