@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T06:50:37.346967+00:00",
+ "generated_at": "2026-12-14T09:22:36.947542+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "f7fa9687cd113a686be73e83d00b49cb673b6cffdb2b218899baf27268f61dc8",
+ "input_sha256": "0ebe6b76126b0fda4a91756ec8cb6e9fbe1670d8054b836f0edaeaba5943fca1",
  "stats": {
   "reports_today": {
    "tornado": 0,
@@ -19,7 +19,7 @@
   "warnings_now": {},
   "states_under": {
    "tornado_watch": 0,
-   "winter": 5,
+   "winter": 4,
    "wind": 5,
    "fire": 0
   },
@@ -88,20 +88,32 @@
   ],
   "unavailable": []
  },
- "headline": "Florida's tornado risk is up, Texas counts its hail, and the West keeps blowing and snowing",
+ "headline": "Florida gets flooding and tornado risk, Texas has its hail, the West has its wind",
  "situations": [
+  {
+   "kind": "flood",
+   "status": "forecast",
+   "tone": "normal",
+   "title": "Central Florida flash flooding risk today",
+   "states": [
+    "FL",
+    "GA"
+   ],
+   "summary": "WPC has a Moderate Risk (level 3 of 4) of Excessive Rainfall over parts of central Florida. Repeated rounds of storms moving along a front could drop locally 4 to 6 inches or more and cause scattered to widespread flash flooding. More scattered flooding is possible in northern Florida and along the southeast Atlantic coast, and Flood Warnings are already up in parts of FL and GA. Turns out unseasonably high Gulf moisture doesn't care what month it is.",
+   "next": "The heaviest rain is expected today (Monday) as the moisture builds ahead of a second front."
+  },
   {
    "kind": "severe",
    "status": "forecast",
    "tone": "normal",
-   "title": "Florida Peninsula tornado and wind risk today and tonight",
+   "title": "Florida Peninsula damaging wind and tornado risk",
    "states": [
     "FL",
     "AL",
     "GA"
    ],
-   "summary": "SPC has a Slight Risk over much of the Florida Peninsula from today through tonight, with damaging wind gusts and a few tornadoes possible. Some severe weather could also form from eastern Alabama into northwestern Georgia, then north toward the Cumberland and Allegheny Plateaus. Per @myradar.bsky.social, the best chance for a couple of supercells is South Florida late Monday into Tuesday, when storms may pop up ahead of an incoming squall line. A December tornado threat in Florida: the state's way of reminding everyone it doesn't do winter.",
-   "next": "SPC's Day 2 and Day 3 outlooks keep a Marginal Risk for isolated strong storms in South Florida through Tuesday afternoon."
+   "summary": "SPC has a Slight Risk today through tonight for much of the Florida Peninsula, with damaging gusts and a few tornadoes possible. Some severe risk could also reach eastern Alabama, northwestern Georgia and north toward the Cumberland and Allegheny Plateau. Near Fort Walton Beach, an emergency manager reported roof damage to a building on Santa Rosa Blvd that had only recently been repaired after Hurricane Isaias. Per @myradar.bsky.social, South Florida has the best shot at a couple of supercells late Monday into Tuesday.",
+   "next": "SPC has a Marginal Risk for isolated strong storms in South Florida through Tuesday afternoon, and no thunderstorms are expected Wednesday."
   },
   {
    "kind": "severe",
@@ -112,8 +124,8 @@
     "TX",
     "LA"
    ],
-   "summary": "Sunday's storms in East Texas brought a 4.00-inch hail report 3 miles southeast of Trinity, backed by a photo from the Lake L Subdivision. Per @myradar.bsky.social, the hail fell around 5:20 PM CT and was estimated at 3 to 4 inches. SPC's preliminary reports for the day show 8 hail reports in Texas, 1 in Louisiana and 1 wind report in Texas. Local storm reports over the last 36 hours add up to 17 hail reports in TX and LA, so cars there had a rough Sunday.",
-   "next": "WPC expects the low to track northeast to the Ohio Valley by Monday evening, which takes the severe threat away from East Texas."
+   "summary": "East Texas storms brought 9 hail reports and 1 wind report to SPC today, almost all in Texas, with one hail report from Louisiana. The standout came from the Lake L Subdivision on Trinity's east side, where a broadcast media photo showed a hailstone estimated at 3 to 4 inches. Per @myradar.bsky.social, that's softball size, reported around 5:20 PM CT Sunday. Over 36 hours, local storm reports list 17 hail reports in TX and LA.",
+   "next": ""
   },
   {
    "kind": "wind",
@@ -122,15 +134,15 @@
    "title": "85 mph gusts in Montana, 83 in Southern California",
    "states": [
     "MT",
-    "WY",
     "CA",
+    "WY",
     "AK",
     "MA",
     "ME",
     "RI"
    ],
-   "summary": "A weather station 8 miles southeast of East Glacier Park, MT, measured an 85 mph gust, and one 6 miles northeast of Lake Forest, CA, hit 83. Crestline, CA, reached 76, Livingston, MT, 74, and a site near Moose, WY, 74. Wyoming filed 94 wind gust reports, more than any other state. High Wind Warnings are now in effect for parts of WY, AK, MA, ME and RI, which means the wind has made it to New England too.",
-   "next": ""
+   "summary": "A station 8 miles southeast of East Glacier Park, Montana, recorded an 85 mph gust, and one near Lake Forest, California, reached 83 mph. Crestline, CA hit 76 mph and a 9,770-foot site near Moose, Wyoming hit 74 mph, out of 269 non-thunderstorm gust reports in the past 36 hours. High Wind Warnings cover parts of AK, MA, ME, MT and RI.",
+   "next": "WPC expects gusty winds on the coastal Mid-Atlantic and especially southern New England later Monday and Monday night."
   },
   {
    "kind": "winter",
@@ -140,49 +152,32 @@
    "states": [
     "OR",
     "WA",
-    "MT",
-    "ID",
-    "WY",
-    "CO",
     "NM",
+    "MT",
+    "CO",
     "AK"
    ],
-   "summary": "The highest totals are 13.5 inches near Elgin, OR (still snowing at last report), 11 inches near Pecos National Historical Park, NM, and 10 inches at both Glorieta, NM, and Basin, MT. Santa Fe itself got 8 inches. Local storm reports include 100 snow reports from New Mexico and 98 from Colorado. Winter Storm Warnings cover parts of AK, MT, OR and WA, so the ski areas are doing just fine.",
-   "next": "WPC calls for heavy snow in the Cascades and the Northern Rockies through Tuesday, with another round of snow arriving Tuesday morning behind a new front."
+   "summary": "The top total was 13.5 inches estimated near Elgin, Oregon, with more falling. In New Mexico, Pecos reported 11 inches, Glorieta 10 and Santa Fe proper 8. Basin, Montana got about 10 inches. Winter Storm Warnings cover parts of AK, OR and WA.",
+   "next": "WPC says periods of moderate to heavy snow will keep falling in the higher mountains of the Pacific Northwest, Great Basin and Rockies."
   },
   {
    "kind": "winter",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Snow from the Southern Plains to the Great Lakes",
-   "states": [
-    "MO",
-    "MN",
-    "WI"
-   ],
-   "summary": "WPC expects snow from the Southern Plains into the Great Lakes from Sunday into Tuesday. The low driving it is moving northeast from eastern Texas toward the Ohio Valley. Local storm reports include 87 snow reports from Minnesota and 20 from Wisconsin. A Winter Storm Warning covers part of Missouri, so some of our own neighbors are being reminded that December exists.",
-   "next": "WPC expects the low to reach southeastern Canada by Tuesday morning, which should end the snow."
-  },
-  {
-   "kind": "flood",
    "status": "forecast",
    "tone": "normal",
-   "title": "Heavy rain risk for the Southeast coast and Florida",
+   "title": "Snow bands push into the Great Lakes",
    "states": [
-    "FL",
-    "GA",
-    "SC",
-    "NC",
-    "AR",
-    "AZ"
+    "MN",
+    "WI",
+    "MO",
+    "MI"
    ],
-   "summary": "WPC has a Slight Risk of excessive rainfall today for the Carolina coast, the Georgia coast and North and Central Florida. Flood Warnings are in effect for parts of AR, AZ, FL and GA. Wind on the Gulf Coast damaged the roof of the El Matador in Fort Walton Beach, FL, a building that had only recently been repaired after Hurricane Isaias. Per @weathermatrix.bsky.social, a wake low pushed Gulf gusts past 60 mph on Sunday.",
-   "next": "WPC's excessive rainfall risk runs through today along the Southeast coast and in North and Central Florida."
+   "summary": "Minnesota sent 82 snow reports and Wisconsin 20 over the past 36 hours, and a Winter Storm Warning covers part of Missouri. WPC expects bands of accumulating snow to move into the Great Lakes today. Plows, please report to your stations.",
+   "next": "WPC expects the snow to reach the Lower Great Lakes and Appalachians on Tuesday."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Mon Dec 14 12:50 AM CT",
+  "built_at_ct": "Mon Dec 14 3:21 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
@@ -228,11 +223,11 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 365,
+      "total": 335,
       "by_state": {
        "NM": 100,
-       "CO": 98,
-       "MN": 87,
+       "MN": 82,
+       "CO": 72,
        "MT": 35,
        "WI": 20,
        "ID": 7,
@@ -241,16 +236,16 @@
       }
      },
      "NON-TSTM WND GST": {
-      "total": 281,
+      "total": 269,
       "by_state": {
        "WY": 94,
-       "MT": 42,
+       "MT": 39,
        "MI": 30,
        "CA": 26,
-       "SD": 20,
        "FL": 19,
-       "La": 17,
-       "": 17
+       "": 17,
+       "La": 16,
+       "SD": 12
       }
      },
      "HAIL": {
@@ -260,10 +255,17 @@
        "LA": 2
       }
      },
-     "HIGH SUST WINDS": {
-      "total": 4,
+     "MARINE TSTM WIND": {
+      "total": 3,
       "by_state": {
-       "MT": 4
+       "TX": 2,
+       "FL": 1
+      }
+     },
+     "HIGH SUST WINDS": {
+      "total": 3,
+      "by_state": {
+       "MT": 3
       }
      },
      "NON-TSTM WND DMG": {
@@ -272,22 +274,10 @@
        "FL": 2
       }
      },
-     "MARINE TSTM WIND": {
-      "total": 2,
-      "by_state": {
-       "TX": 2
-      }
-     },
      "TSTM WND DMG": {
       "total": 1,
       "by_state": {
        "TX": 1
-      }
-     },
-     "SNOW/ICE DAMAGE": {
-      "total": 1,
-      "by_state": {
-       "AK": 1
       }
      }
     },
@@ -300,8 +290,8 @@
      "SNOW 10.0 Inch 23 S Dayton, OR: MILK SHAKES, OR (SNOTEL - PDT) Elev: 5580.0 ft.",
      "SNOW 9.0 Inch 2 SE Santa Fe Ski Area, NM: Santa Fe SNOTEL.",
      "SNOW 9.0 Inch 8 E Adams Fork Campgrou, WA: POTATO HILL, WA (SNOTEL - PDT) Elev: 4510.0 ft.",
-     "SNOW 8.4 INCH 1 NNE RABBIT EARS PASS, CO: COLUMBINE SNOTEL SNOWFALL BETWEEN 11 AM 12/11/2026 AND 11 AM 12/12/2026 ESTIMATED USING A 14.0 TO 1 SNOW-TO-LIQUID RATIO",
-     "SNOW 8.0 Inch 1 E Santa Fe, NM: Santa Fe proper."
+     "SNOW 8.0 Inch 1 E Santa Fe, NM: Santa Fe proper.",
+     "SNOW 8.0 Inch Santa Fe Ski Area, NM: "
     ],
     "top_gusts": [
      "NON-TSTM WND GST 85.0 MPH 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
@@ -319,9 +309,7 @@
     "damage_reports": [
      "NON-TSTM WND DMG 2 S Fort Walton Beach, FL: Emergency manager reports roof damage to the El Matador on Santa Rosa Blvd. It had recently been repaired from Hurricane Isaias."
     ],
-    "casualty_reports": [
-     "SNOW 4.2 INCH 9 E GLENDEVEY, CO: DEADMAN HILL SNOTEL SNOWFALL BETWEEN 11 AM 12/11/2026 AND 11 AM 12/12/2026 ESTIMATED USING A 14.0 TO 1 SNOW-TO-LIQUID RATIO"
-    ]
+    "casualty_reports": []
    },
    "active_alerts": {
     "storm_based_warning_counts": {},
@@ -336,13 +324,12 @@
       "AK",
       "MA",
       "ME",
-      "RI",
-      "WY"
+      "MT",
+      "RI"
      ],
      "Winter Storm Warning": [
       "AK",
       "MO",
-      "MT",
       "OR",
       "WA"
      ]
@@ -365,14 +352,12 @@
    },
    "spc_day3": {
     "issued": null,
-    "risk_lines": [
-     "MARGINAL"
-    ],
-    "summary": "Isolated strong storms may persist across South Florida through Tuesday afternoon."
+    "risk_lines": [],
+    "summary": "Thunderstorms are not expected on Wednesday."
    },
    "wpc_short_range": {
     "via": "wpc page",
-    "excerpt": "..Heavy snow over parts of the Cascades and the Northern Intermountain Region/Northern Rockies on Sunday into Tuesday... ...Snow from the Southern Plains into the Great Lakes from Sunday into Tuesday... ...There is a Slight Risk of excessive rainfall over parts of the Eastern Gulf Coast and the Southeast on Sunday and the Carolina Coast, Georgia Coast and North/Central Florida on Monday... ...There is a Slight Risk of severe thunderstorms over parts of Florida and southeastern Texas/southwestern Louisiana on Sunday and over parts of Florida on Monday... Onshore flow over the Pacific Northwest will produce coastal and lower-elevation rain and higher-elevation snow along with snow over the Northern Intermountain Region into parts of the Northern Rockies through Monday evening. On Monday afternoon, an approaching front will aid in developing rain along the Northwest Coast, which will change over the higher-elevation snow and snow over the Northern Intermountain Region by Tuesday morning. The storm has prompted Winter Weather Advisories and Winter Storm Warnings over parts of the Cascades and the Northern Intermountain Region. Meanwhile, low pressure over eastern Texas and the Lower Mississippi Valley will move northeastward to the Ohio Valley by Monday evening and into southeastern Canada by Tuesday morning. The storm will produce showers and severe thunderstorms over eastern Texas and the Lower Mississippi Valley and a second area over parts of Florida. Therefore, the SPC has i"
+    "excerpt": "...Scattered to widespread instances of flash flooding as well as severe weather expected for portions of Florida Monday... ...Bands of accumulating snowfall will spread into the Great Lakes Monday and east to the Lower Great Lakes/Appalachians Tuesday... ...Periods of moderate to heavy snow will continue across higher mountain elevations of the Pacific Northwest and Great Basin/Rockies... Widespread showers and thunderstorms producing moderate to locally heavy rainfall are expected ahead of an eastward moving cold front from the Ohio/Tennessee Valleys to the East Coast today (Monday). The most significant rainfall is forecast across portions of the southeast/Florida as unseasonably high Gulf moisture pools ahead of a secondary frontal boundary. There is now a Moderate Risk (level 3/4) of Excessive Rainfall for portions of central Florida as repeated rounds of thunderstorms in flow parallel to the frontal boundary could lead to locally heavy totals of 4-6\"+ and scattered to widespread/significant instances of flash flooding. Additional, more scattered instances of flash flooding are possible into northern Florida and the southeastern Atlantic coast. Severe weather will be possible across central Florida as well, and the Storm Prediction Center maintains a Slight Risk (level 2/5) for the threat of damaging winds and tornadoes. Gusty winds are also forecast for portions of the coastal Mid-Atlantic and particularly southern New England later Monday/Monday night. The front will r"
    },
    "nhc_active": []
   },
