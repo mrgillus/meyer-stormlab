@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 22:03 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- Avocet winding down: at 2:41 PM CST light snow only at KSET and KCPS, rain/mist at KBLV, nothing at KSTL/KSUS/KALN. D11 archived the 2:20 PM CST LSX WSW (Osage cancelled; St. Louis metro still to 6 PM CST) and the 2:24 PM CST AFD: snow exits west to east this evening, refreeze tonight into the 20s; rain/snow mix Wednesday night with 1 inch or less north of I-70 (Mallard).
+- Preliminary Avocet check (owner asked, 20:05 UTC; dispatched asos-live.yml for a fresh pull): storm liquid midnight to 2 PM CST KSTL 0.22, KSUS 0.21, KFYG 0.20, KSET 0.16, KCPS 0.12 in; KSTL snow depth 1 in at 11:51 AM CST; temperatures 33-35 F (wet, compacting snow). Against St. Louis guidance: NWS 1-3 in range (low end); global models on water roughly right, GEM (4.6) high; HRRR/RRFS (0.6/1.0) closest to depth; GEFS final count (median 3.8, 20/31 >=3) too high; heavy-snow shadow correctly flagged nothing. Formal score waits for CoCoRaHS/NWS snowfall reports Tuesday morning.
+- New events past the horizon: Nettle Dec 26 (not in latest capture). One Pages deploy cancelled (superseded); all other runs since 20Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 20:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
