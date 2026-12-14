@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T23:42:44.324425+00:00",
+ "generated_at": "2026-12-14T00:51:25.823705+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "910f1c0fd2e1d7a64b2de9b4601c488a39f73da7aab4bbd923f08cbf6b984d45",
+ "input_sha256": "633fc2440bd225bd98d9cef9dc7d1fd01a5d0f1c7aa9e416587448651321100a",
  "stats": {
   "reports_today": {
    "tornado": 0,
-   "wind": 0,
+   "wind": 1,
    "hail": 8
   },
   "reports_yesterday": {
@@ -16,12 +16,10 @@
    "wind": 0,
    "hail": 1
   },
-  "warnings_now": {
-   "Severe Thunderstorm Warning": 3
-  },
+  "warnings_now": {},
   "states_under": {
    "tornado_watch": 0,
-   "winter": 6,
+   "winter": 5,
    "wind": 6,
    "fire": 0
   },
@@ -83,19 +81,19 @@
   ],
   "unavailable": []
  },
- "headline": "Texas hail, a Florida tornado risk, Montana gusts to 85 mph and the West still snowing",
+ "headline": "Texas hail, a Florida tornado risk, 85 mph in Montana, and the West keeps snowing",
  "situations": [
   {
    "kind": "severe",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Hail keeps bouncing off southeast Texas and Louisiana",
+   "title": "Hail keeps pelting southeast Texas and Louisiana",
    "states": [
     "TX",
     "LA"
    ],
-   "summary": "SPC has 8 preliminary hail reports today, 7 in Texas and 1 in Louisiana, and local storm reports count 13 hail reports over 36 hours. Three severe thunderstorm warnings are active in Texas right now. SPC's Day 1 slight risk calls for scattered severe storms in southeast Texas and Louisiana with large hail, so windshields everywhere are nervous. Per @myradar.bsky.social, a severe thunderstorm watch covers parts of Texas until 9 PM CT, and one warning mentioned hail up to 1.75 inches.",
-   "next": "SPC's Day 2 outlook drops Texas and moves the isolated severe threat to Middle Tennessee and northern Alabama on Monday."
+   "summary": "SPC has 8 hail reports today, 7 in Texas and 1 in Louisiana, plus one wind report in Texas. Local storm reports add up to 13 hail reports over 36 hours. The day 1 Slight Risk calls for scattered severe storms with large hail across southeast Texas and Louisiana. Per @myradar.bsky.social, a severe thunderstorm watch covers parts of Texas until 9 PM CT, so the ice is still falling from the sky in December, which is apparently what we're doing now.",
+   "next": "The watch mentioned per @myradar.bsky.social runs until 9 PM CT tonight. After that, the low pulls northeast toward the Ohio Valley by Monday evening."
   },
   {
    "kind": "tornado",
@@ -107,8 +105,53 @@
     "TN",
     "AL"
    ],
-   "summary": "SPC has a slight risk over parts of the Florida Peninsula tonight for damaging winds and a few tornadoes, and another slight risk across Florida on Monday. Isolated severe storms may also reach from Middle Tennessee into northern Alabama on Monday. Per @myradar.bsky.social, tonight's tornado risk looks isolated and focused near or north of I-4, while late Monday into Tuesday South Florida could see a couple of supercells form ahead of a squall line.",
-   "next": "SPC's Day 3 marginal risk keeps isolated strong storms in South Florida through Tuesday afternoon."
+   "summary": "SPC has a Slight Risk over parts of the Florida Peninsula tonight for damaging winds and a few tornadoes, and another Slight Risk for Florida on Monday. Isolated severe storms could also reach Middle Tennessee and northern Alabama on Monday. Per @myradar.bsky.social, tonight's best chance is near or north of I-4, and the bigger supercell threat comes late Monday in South Florida. Non-thunderstorm winds already tore roofing off the El Matador in Fort Walton Beach, which had only recently been repaired after Hurricane Isaias.",
+   "next": "Isolated strong storms may linger in South Florida through Tuesday afternoon under a Marginal Risk."
+  },
+  {
+   "kind": "wind",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Montana gusts hit 85 mph, Southern California tops 80",
+   "states": [
+    "MT",
+    "CA",
+    "WY",
+    "FL",
+    "MA",
+    "RI",
+    "AK"
+   ],
+   "summary": "A station 8 miles southeast of East Glacier Park, MT, measured an 85 mph gust, and Livingston reached 74. In Southern California, gusts hit 83 mph near Lake Forest and 76 mph at Crestline, while a site near Moose, WY, reached 74. Over 36 hours there were 271 non-thunderstorm wind gust reports, led by Wyoming with 87. High Wind Warnings cover parts of MT, WY, FL, MA, RI and AK.",
+   "next": ""
+  },
+  {
+   "kind": "winter",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Mountain snow piles up from the Cascades to New Mexico",
+   "states": [
+    "MT",
+    "NM",
+    "CO",
+    "OR",
+    "WA",
+    "WY",
+    "ID"
+   ],
+   "summary": "The Bridger Mountains near Bozeman, MT, picked up an estimated 15 inches. Pecos, NM, had 11 inches, Glorieta and Basin, MT, had 10 each, and Santa Fe itself got 8. Colorado led the 491 snow reports from the last 36 hours with 169. Winter Storm Warnings cover parts of MT, OR, WA and AK, because nature takes the Weather Service's word as a dare.",
+   "next": "WPC expects more heavy snow over the Cascades, the Northern Intermountain Region and the Northern Rockies from Sunday into Tuesday, with a new front arriving Monday afternoon."
+  },
+  {
+   "kind": "winter",
+   "status": "forecast",
+   "tone": "normal",
+   "title": "Snow from the Southern Plains to the Great Lakes",
+   "states": [
+    "MO"
+   ],
+   "summary": "WPC expects snow from the Southern Plains into the Great Lakes from Sunday into Tuesday, on the cold side of the low tracking from eastern Texas to the Ohio Valley. A Winter Storm Warning covers part of Missouri. Yes, that's close enough to home to qualify as \"beyond\" in only the loosest sense.",
+   "next": "The low reaches the Ohio Valley by Monday evening and southeastern Canada by Tuesday morning."
   },
   {
    "kind": "flood",
@@ -118,70 +161,31 @@
    "states": [
     "FL",
     "GA",
-    "AL",
     "SC",
-    "NC"
+    "NC",
+    "AR",
+    "AZ"
    ],
-   "summary": "WPC has a slight risk of excessive rainfall over parts of the eastern Gulf Coast and the Southeast today. On Monday that moves to the Carolina coast, the Georgia coast and north and central Florida. Flood warnings already cover parts of Florida and Georgia, along with Arkansas and Arizona.",
-   "next": "The excessive rainfall risk moves to the Carolina coast, the Georgia coast and north and central Florida on Monday."
-  },
-  {
-   "kind": "wind",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Montana gusts hit 85 mph, Wyoming and West Texas reach the 70s",
-   "states": [
-    "MT",
-    "WY",
-    "TX"
-   ],
-   "summary": "A weather station 8 miles southeast of East Glacier Park, Montana, recorded an 85 mph gust, and Livingston, Montana, reached 74 mph. Moose, Wyoming, also hit 74 mph, and Pine Springs, Texas, reached 72 mph. Local storm reports count 235 non-thunderstorm wind gusts in 36 hours, led by Wyoming with 80 and Montana with 42. High wind warnings cover parts of Montana, Wyoming, Alaska, Florida, Massachusetts and Rhode Island.",
-   "next": ""
-  },
-  {
-   "kind": "winter",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Mountain snow piles up from Montana to New Mexico",
-   "states": [
-    "MT",
-    "NM",
-    "CO",
-    "WY",
-    "OR",
-    "WA"
-   ],
-   "summary": "The Bridger Mountains near Bozeman, Montana, have an estimated 15 inches of snow, and Basin, Montana, reported 10 inches. Near Pecos, New Mexico, an observer measured 11 inches, Glorieta got 10 and Santa Fe proper got 8. A snow sensor in Oregon recorded 10 inches. Colorado logged 173 snow reports, and winter storm warnings cover parts of Montana, New Mexico, Oregon, Washington and Alaska.",
-   "next": "WPC expects heavy snow over the Cascades, the Northern Intermountain Region and the Northern Rockies from Sunday into Tuesday, with another round arriving by Tuesday morning."
-  },
-  {
-   "kind": "winter",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Snow from the Southern Plains to the Great Lakes",
-   "states": [
-    "MO",
-    "MN",
-    "WI"
-   ],
-   "summary": "WPC expects snow from the Southern Plains into the Great Lakes from Sunday into Tuesday. The storm's low is moving from eastern Texas toward the Ohio Valley. Minnesota has filed 107 snow reports and Wisconsin 20, and a winter storm warning covers part of Missouri, close enough that St. Louis should pay attention.",
-   "next": "WPC expects the low to reach the Ohio Valley by Monday evening and southeastern Canada by Tuesday morning."
+   "summary": "WPC has a Slight Risk of excessive rainfall over parts of the Eastern Gulf Coast and the Southeast on Sunday. Flood Warnings are in effect for parts of AR, AZ, FL and GA, though the digest has no flood reports so far.",
+   "next": "On Monday the excessive rainfall risk moves to the Carolina coast, the Georgia coast and north and central Florida."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Sun Dec 13 5:42 PM CT",
+  "built_at_ct": "Sun Dec 13 6:50 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 0,
-     "wind": 0,
+     "wind": 1,
      "hail": 8
     },
     "by_state": {
      "tornado": {},
-     "wind": {},
+     "wind": {
+      "TX": 1
+     },
      "hail": {
       "TX": 7,
       "LA": 1
@@ -212,29 +216,29 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 499,
+      "total": 491,
       "by_state": {
-       "CO": 173,
+       "CO": 169,
        "MN": 107,
-       "NM": 90,
+       "NM": 100,
        "MT": 46,
        "WY": 22,
        "WI": 20,
-       "NY": 13,
-       "WV": 7
+       "ID": 7,
+       "AK": 6
       }
      },
      "NON-TSTM WND GST": {
-      "total": 235,
+      "total": 271,
       "by_state": {
-       "WY": 80,
+       "WY": 87,
        "MT": 42,
        "MI": 28,
+       "CA": 26,
        "SD": 20,
+       "FL": 17,
        "": 17,
-       "La": 15,
-       "FL": 13,
-       "AL": 11
+       "La": 15
       }
      },
      "HAIL": {
@@ -258,6 +262,18 @@
        "MT": 4
       }
      },
+     "NON-TSTM WND DMG": {
+      "total": 2,
+      "by_state": {
+       "FL": 2
+      }
+     },
+     "TSTM WND DMG": {
+      "total": 1,
+      "by_state": {
+       "TX": 1
+      }
+     },
      "SNOW/ICE DAMAGE": {
       "total": 1,
       "by_state": {
@@ -273,37 +289,32 @@
      "SNOW 10.0 Inch Basin, MT: Estimated 10 inches of new snowfall in Basin on Saturday.",
      "SNOW 10.0 Inch 23 S Dayton, OR: MILK SHAKES, OR (SNOTEL - PDT) Elev: 5580.0 ft.",
      "SNOW 9.0 Inch 2 SE Santa Fe Ski Area, NM: Santa Fe SNOTEL.",
+     "SNOW 9.0 Inch 8 E Adams Fork Campgrou, WA: POTATO HILL, WA (SNOTEL - PDT) Elev: 4510.0 ft.",
      "SNOW 8.4 INCH 1 NNE RABBIT EARS PASS, CO: COLUMBINE SNOTEL SNOWFALL BETWEEN 11 AM 12/11/2026 AND 11 AM 12/12/2026 ESTIMATED USING A 14.0 TO 1 SNOW-TO-LIQUID RATIO",
-     "SNOW 8.0 Inch 1 E Santa Fe, NM: Santa Fe proper.",
-     "SNOW 8.0 Inch Santa Fe Ski Area, NM: "
+     "SNOW 8.0 Inch 1 E Santa Fe, NM: Santa Fe proper."
     ],
     "top_gusts": [
      "NON-TSTM WND GST 85.0 MPH 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 83.0 MPH 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
+     "NON-TSTM WND GST 83.0 MPH 6 NE Lake Forest, CA: Observation Site ID: OSYC1 Data Provider: Synoptic (RAWS)",
+     "NON-TSTM WND GST 76.0 MPH 1 SW Crestline, CA: Observation Site ID: WXM9879 Data Provider: Synoptic (WeatherXM)",
      "NON-TSTM WND GST 75.0 MPH 9 SE East Glacier Park, MT: Observation Site ID: DOGM8 Data Provider: Synoptic (UMT)",
      "NON-TSTM WND GST 75.0 MPH 9 SE East Glacier Park, MT: Observation Site ID: DOGM8 Data Provider: Synoptic (UMT)",
      "NON-TSTM WND GST 74.0 MPH 1 S Livingston, MT: ",
      "NON-TSTM WND GST 74.0 MPH 6 NW Moose, WY: Elevation: 9770 feet Observation Site ID: SPPBT Data Provider: Synoptic (BTAVAL)",
-     "NON-TSTM WND GST 72.0 MPH 8 S Federal, WY: Observation Site ID: WFT130853 Data Provider: Synoptic (TEMPEST)",
-     "NON-TSTM WND GST 72.0 MPH Pine Springs, TX: Observation Site ID: PSST2 Data Provider: Synoptic (WTEXAS)",
-     "NON-TSTM WND GST 72.0 MPH 4 W Fairfield, MT: Observation Site ID: WFT162598 Data Provider: Synoptic (TEMPEST)",
-     "NON-TSTM WND GST 70.0 MPH 2 W Buford, WY: Observation Site ID: UR535 Data Provider: Synoptic (UPR)"
+     "NON-TSTM WND GST 73.0 MPH 8 NE Tustin, CA: Observation Site ID: FRCC1 Data Provider: Synoptic (RAWS)",
+     "NON-TSTM WND GST 72.0 MPH 8 S Federal, WY: Observation Site ID: WFT130853 Data Provider: Synoptic (TEMPEST)"
     ],
     "flood_reports": [],
-    "damage_reports": [],
+    "damage_reports": [
+     "NON-TSTM WND DMG 2 S Fort Walton Beach, FL: Emergency manager reports roof damage to the El Matador on Santa Rosa Blvd. It had recently been repaired from Hurricane Isaias."
+    ],
     "casualty_reports": [
      "SNOW 4.2 INCH 9 E GLENDEVEY, CO: DEADMAN HILL SNOTEL SNOWFALL BETWEEN 11 AM 12/11/2026 AND 11 AM 12/12/2026 ESTIMATED USING A 14.0 TO 1 SNOW-TO-LIQUID RATIO"
     ]
    },
    "active_alerts": {
-    "storm_based_warning_counts": {
-     "Severe Thunderstorm Warning": {
-      "total": 3,
-      "by_state": {
-       "TX": 3
-      }
-     }
-    },
+    "storm_based_warning_counts": {},
     "area_alerts_states_covered": {
      "Flood Warning": [
       "AR",
@@ -323,7 +334,6 @@
       "AK",
       "MO",
       "MT",
-      "NM",
       "OR",
       "WA"
      ]
