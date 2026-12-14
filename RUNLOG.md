@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 00:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- 22:38 UTC capture: events held exactly (Avocet Dec 14, Mallard Dec 16-17, Bobwhite Dec 19-20, Lark Dec 23, Elm Dec 24); no pending windows or held groups.
+- No new NWS products since the 20:57 UTC DSS briefing; advisory unchanged (1 to 3 inches, locally 6, midnight to 6 PM CST Monday).
+- Owner declined (2026-12-13) a phone alert on the heavy-snow shadow signal; shadow stays archive-only.
+- Workflow runs since 22Z: all succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-13 22:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
