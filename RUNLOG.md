@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 12:01 UTC · claude · scheduled cycle (light; checks only)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- Avocet onset confirmed: light snow at KSTL and KCPS near 5 AM CST, light rain at KBLV; gauges still 0.00 or missing. Event analysis back to 95 (steady).
+- 11:32 UTC capture, St. Louis Monday snow: GFS 1.3, ECMWF 2.1, GEM 3.3, ICON 1.8; HRRR 1.6, RRFS 0.5 in (GEM down from 4.6).
+- D11 archived the 4:03 AM CST LSX AFD and a DSS briefing: 1 to 3 inch swath, locally up to 6 where bands persist; amounts vary a lot over short distances; rain lasting longer in southeast MO and southern IL. Next light precipitation chance late Wednesday into Thursday (Mallard).
+- One Pages deploy cancelled (superseded); all other runs since 10Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 10:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
