@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-14 20:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- Avocet in progress: at 12:22 PM CST light snow at all six airports; 6-hour liquid about 0.16 to 0.21 in at KSTL, KSUS, KSET; KCPS 0.04 (3 h); KALN nothing yet; KBLV totals not reporting. Event analysis 98 (steady).
+- D11 archived the 1:45 PM CST LSX WSW: advisory cancelled for the northwest counties (Jefferson City, Fulton, Lincoln, Warren: snow moved out); St. Louis metro continues to 6 PM CST with up to one more inch of wet snow.
+- Mallard (Wed-Thu): drizzle Wednesday now the majority view, light snow Thursday in all four global models; event analysis 85 (building).
+- One Pages deploy cancelled (superseded); all other runs since 18Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 18:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
