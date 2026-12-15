@@ -270,6 +270,9 @@ def forecast_reference(case):
             "daily_forecasts":forecasts[:500],
             "note":"Model daily calendar windows have NOT been matched to station observation-day windows. Do not calculate an error score."}
 
+# Signal kinds with a station measurement. Light snow is scored on snowfall like snow (2026-12-15).
+MEASURED_KIND={"snow":"snow","light_snow":"snow","precipitation":"precipitation"}
+
 def eligible_cases(catalog,today):
     result=[]
     for case in catalog.get("events",[]):
@@ -280,6 +283,9 @@ def eligible_cases(catalog,today):
         if start>end or (end-start).days>MAX_CASE_DAYS:continue
         if end>=today-dt.timedelta(days=21) and start<=today+dt.timedelta(days=1):
             result.append(case)
+    # The 30-case cap used to keep catalog order and silently dropped measurable cases (on 2026-12-15 it
+    # dropped 29 of 59, including snow-20261214). Measurable kinds first, newest first, then the rest.
+    result.sort(key=lambda c:(c.get("kind") not in MEASURED_KIND,-parseday(c["end_date"]).toordinal(),c.get("id","")))
     return result[:30]
 
 def build_reports(cases,stations,observations,today):
@@ -288,7 +294,8 @@ def build_reports(cases,stations,observations,today):
     for case in cases:
         start=parseday(case["start_date"])
         end=parseday(case["end_date"])
-        category={"snow":"snowfall_in","precipitation":"precipitation_in"}.get(case["kind"])
+        measured=MEASURED_KIND.get(case["kind"])
+        category={"snow":"snowfall_in","precipitation":"precipitation_in"}.get(measured)
         # Pre-event station values remain in the raw archive, not in the
         # event-evidence list; reported dates can still cover earlier hours.
         earliest=start
@@ -319,7 +326,7 @@ def build_reports(cases,stations,observations,today):
         ref=forecast_reference(case) if category else {"status":"unsupported_variable","daily_forecasts":[]}
         totals=None
         if category and end<today:
-            totals=event_totals.score_event(case,case["kind"],stations,observations,list(TOWNS),
+            totals=event_totals.score_event(case,measured,stations,observations,list(TOWNS),
                                             find_prior_capture,lambda p:load(p,{}))
             if totals.get("forecast_capture"):
                 totals["forecast_capture"]["snapshot_path"]=str(pathlib.Path(totals["forecast_capture"]["snapshot_path"]).relative_to(DATA.parent))
