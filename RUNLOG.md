@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 20:01 UTC · claude · scheduled cycle (light; checks only)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off. Context about 270k of the 367k compaction threshold.
+- D11 archived the 1:06 PM CST LSX AFD: rain (80%) Wednesday night into Thursday morning; light snow mixing in only along and north of Highway 36/I-72, no impactful accumulation; above-normal temperatures this weekend into next week. That is farther north than our models' Thursday light snow (about half of the four; Mallard analysis 55, mixed). Also archived a 12:09 PM CST LSR (CoCoRaHS/co-op Avocet totals in the Ozarks, 3.7-4.4 in).
+- Lark (Tue Dec 22) 43, Elm (Dec 24) 14. Two Pages deploys cancelled (superseded); all other runs since 18Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 18:01 UTC · claude · scheduled cycle
 
 - Usage: five-hour limit "allowed", overage off.
