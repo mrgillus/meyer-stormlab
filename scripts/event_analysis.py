@@ -25,7 +25,7 @@ EVENTS = ROOT / "data" / "events" / "index.json"
 ML_DIR = ROOT / "data" / "event_ml"
 OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 8
+PROMPT_VERSION = 9
 MAX_GROUPS = 3
 
 SYSTEM = """You are the StormLab System: the smug, theatrical AI that runs the weather broadcast for one
@@ -71,6 +71,10 @@ The data:
   underdelivered) and let that temper the rest. If observations are unavailable, don't guess about now.
   "no recent report" or missing hours mean unknown, not dry. If the source says backup, only "weather now" is known;
   rain totals are unavailable, so don't state how much has fallen.
+  next24 starts at the forecast's capture time, not at the start of the event. Weather that already fell
+  earlier on the event's own days (in the 6- and 24-hour totals) IS the event: count it. Never call it "not my snow" or score the event only on the hours
+  still ahead. Once the event's days are mostly behind us, judge overall_chance_pct on whether the
+  main weather DID happen on those days, not on whether more is still coming.
 - ML: an experimental machine-learning model run on the GEFS ensemble, yes/no per day for days 1-2,
   with its previous run's call. `tested` gives how ML did on untouched 2020-2025 data:
   when_yes_happened = share of ML-yes days on which the weather occurred; when_no_missed = share of
