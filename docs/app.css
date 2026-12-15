@@ -239,3 +239,32 @@ body.events-only #view-now > :not(.section-entrance):not(.event-chronicle){displ
 .beyond-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.beyond-pill{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;border:1px solid #365568;color:#cfe0ec}.beyond-pill.s-ongoing{border-color:#e0645a;color:#ffb3a6}.beyond-pill.s-forecast{border-color:#4f8a9a;color:#9fd8e8}.beyond-pill.s-aftermath{border-color:#8a8a8a;color:#d0d0d0}.beyond-states{font-size:11px;color:#8fa8ba}.beyond-card h3{margin:2px 0 6px;font-size:15px;color:#f2f8fc}.beyond-card p{margin:4px 0;font-size:13px;line-height:1.5;color:#dcebf5}.beyond-card p.next{color:#bad9e9;font-size:12px}.beyond-age{font-size:10px;color:#8fa8ba;margin-top:8px}.beyond-age.stale{color:#ecc996}
 .wx-ai-age{margin:8px 0 0;font-size:10px;color:#8fa8ba}.wx-ai-age.stale{color:#ecc996}.wx-ai.is-stale .wx-ai-text,.wx-ai.is-stale .wx-ai-headline{opacity:.75}
 .beyond-social{margin-top:12px;padding:10px 12px;border-radius:12px;background:#0d1e2b;border:1px solid #2f4b60}.beyond-social summary{cursor:pointer;font-size:12px;font-weight:700;color:#cfe0ec}.beyond-social summary small{font-weight:400;color:#8fa8ba;margin-left:6px}.beyond-social-note{font-size:11px;color:#8fa8ba;margin:8px 0}.beyond-post{padding:8px 0;border-top:1px solid #20384a}.beyond-post-head{font-size:12px;color:#e2edf5}.beyond-post-head span{color:#8fa8ba;font-size:11px}.beyond-post p{margin:4px 0;font-size:12px;line-height:1.45;color:#dcebf5;overflow-wrap:anywhere}.beyond-post a{font-size:11px;color:#8dd4ea}
+
+/* Event dials (owner 2026-12-15): storm clock for events in progress, model target for events ahead. */
+.wx-dial{margin-top:14px;padding:12px;border-radius:12px;background:#0d1e2b;border:1px solid #2f4b60;display:grid;gap:8px}
+.wx-dial-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wx-dial-head b{font-size:12px;color:#e2edf5}.wx-dial-head span{font-size:10px;color:#8fa8ba}
+.wx-dial-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10px;color:#9fb6c7}
+.wx-dial-key span{display:inline-flex;align-items:center;gap:5px}
+.wx-dial-key i,.wx-dial-sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}
+.wx-dial-sw{margin-right:5px}
+.wx-dial-key i.ghost{border:1.5px dashed #c9d6e0;background:none;box-sizing:border-box}
+.wx-dial-key i.now{width:3px;background:#ffce83}
+.wx-dial-fig{width:100%;max-width:400px;margin:0 auto;aspect-ratio:1/1}
+.wx-dial-fig svg{width:100%;height:100%;display:block;font-family:inherit}
+.wx-dial-fig text{fill:#dcebf5;font-size:12px;paint-order:stroke;stroke:#0d1e2b;stroke-width:3px}
+.wx-dial-fig .wx-dial-band{font-size:12px;font-weight:700;stroke:none}
+.wx-dial-fig .wx-dial-ring{font-size:10px;font-weight:700}
+.wx-dial-fig .wx-dial-ring.thin{font-size:8px}
+.wx-dial-fig .wx-dial-big{font-size:22px;font-weight:800;fill:#ffffff}
+.wx-dial-fig .wx-dial-small{font-size:10px;fill:#9fb6c7}
+.wx-dial-slider{display:grid;gap:4px}
+.wx-dial-label{font-size:11px;font-weight:600;color:#dcebf5;font-variant-numeric:tabular-nums}
+.wx-dial-slider input{width:100%;accent-color:#a2d6ff;min-height:32px}
+.wx-dial-tablewrap{overflow-x:auto}
+.wx-dial-table{width:100%;border-collapse:collapse;font-size:11px}
+.wx-dial-table th,.wx-dial-table td{text-align:left;padding:4px 6px;border-bottom:1px solid #22394a;white-space:nowrap}
+.wx-dial-table th{font-weight:500;color:#8fa8ba}
+.wx-dial-table .n{text-align:right;font-variant-numeric:tabular-nums}
+.wx-dial-table td.past{color:#ffffff;font-weight:700}
+.wx-dial-note{margin:0;font-size:9px;color:#7f98ab}

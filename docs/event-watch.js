@@ -14,7 +14,8 @@
   // Only modes that passed the historical hindcast gate are shown; never counted in the "of 4" models.
   const ML_URL = "https://raw.githubusercontent.com/mrgillus/meyer-stormlab/main/data/event_ml/live/latest.json";
   const AI_URL = "https://raw.githubusercontent.com/mrgillus/meyer-stormlab/main/data/event_analysis/latest.json";
-  const state = {ml:null,index:null,catalog:null,selected:null,loadedAt:0,inFlight:null,catalogInFlight:null};
+  const DIALS_URL = RAW+"dials.json";
+  const state = {dials:{},ml:null,index:null,catalog:null,selected:null,loadedAt:0,inFlight:null,catalogInFlight:null};
   const titles = {snow:"Accumulating snowfall",precipitation:"Heavy precipitation",
     wind:"Strong winds",cold:"Unusual cold",heat:"Extreme heat"};
   const kinds = {snow:"❄",light_snow:"❄",precipitation:"◈",rain:"☂",showers:"☂",
@@ -627,6 +628,7 @@
         return '<span class="wx-chip wx-'+c.f.id+(c.pct<50?" low":"")+'" title="'+safe(tip)+'">'+weatherArt(c.f.id)+safe(c.name)+' <b>'+safe(c.t.upper?c.pct+"–"+c.t.upper:c.pct)+'%</b><i class="wx-trend '+c.trend.cls+'" aria-label="'+safe(c.trend.text)+'">'+safe(c.trend.sym)+'</i></span>';
       }).join("")+(extra>0?'<span class="wx-chip more">+'+extra+'</span>':"")+'</div>':
         '<p class="wx-glance-note">'+(faded?"Faded: no model shows it in the latest guidance.":"No model currently shows this weather.")+'</p>')+
+      (window.StormDials&&group.status==="in_latest_capture"?window.StormDials.html(state.dials[group.id],isCurrent):"")+
       (isCurrent?hourlyStrip(group,gm.filter(m=>m.status==="in_latest_capture")):"")+
       analysisBlock(group)+
       (faded&&shown.length?'<p class="wx-glance-note">'+safe(isCurrent?"Signal has faded in the latest guidance.":"Faded from the latest model guidance.")+'</p>':"")+
@@ -885,12 +887,19 @@
       }
     }catch(e){state.ml=state.ml||null;state.mlPrev=null}
   }
+  async function loadDials(){
+    // Event dials are optional: a missing or late dials.json never blocks the event cards.
+    try{const res=await fetch(DIALS_URL+"?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});
+      const d=res.ok?await res.json():null;
+      state.dials=d?.schema===1&&Array.isArray(d.events)?Object.fromEntries(d.events.map(e=>[e.group_id,e])):{};
+    }catch(e){state.dials={}}
+  }
   async function reload(force=false){
     if(state.inFlight)return state.inFlight;
     if(!force&&state.index&&Date.now()-state.loadedAt<5*60*1000){
       renderHorizon();renderArchiveList();return;
     }
-    state.inFlight=Promise.all([read("index.json"),loadML(),loadAnalysis()]).then(([d])=>{
+    state.inFlight=Promise.all([read("index.json"),loadML(),loadAnalysis(),loadDials()]).then(([d])=>{
       state.index=d;state.catalog=null;state.loadedAt=Date.now();
       renderHorizon();renderArchiveList();
     }).catch(e=>{

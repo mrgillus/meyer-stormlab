@@ -16,6 +16,8 @@ on:
       - 'scripts/event_watch.py'
       - 'scripts/import_climatology.py'
       - 'tests/test_event_watch.py'
+      - 'scripts/event_dials.py'
+      - 'tests/test_event_dials.py'
 
 permissions:
   contents: write
@@ -42,6 +44,10 @@ jobs:
         run: python scripts/import_climatology.py
       - name: Build persistent event catalog from archived forecast captures
         run: python scripts/event_watch.py
+      - name: Verify and build the event dials (per-model numbers for each capture)
+        run: |
+          python -m unittest discover -s tests -p 'test_event_dials.py' -v
+          python scripts/event_dials.py
       - name: Publish the event catalog without overwriting collector output
         shell: bash
         run: |
