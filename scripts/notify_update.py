@@ -16,6 +16,8 @@ import json
 import os
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -116,11 +118,22 @@ def ml_message(new, old):
                 tags="snowflake")
 
 
-def send(msg, topic, server):
-    req = urllib.request.Request(server.rstrip("/") + "/" + topic, data=msg["body"].encode(),
-                                 headers={"Title": msg["title"], "Tags": msg["tags"], "Click": SITE})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.status
+RETRY_WAITS = (15, 45)  # seconds; ntfy answered 429 once on 2026-12-15 and the next run went through
+
+
+def send(msg, topic, server, waits=RETRY_WAITS, sleep=time.sleep, opener=urllib.request.urlopen):
+    """Post once; on 429 (rate limit) or a 5xx, wait and try again, at most len(waits) more times."""
+    for attempt in range(len(waits) + 1):
+        req = urllib.request.Request(server.rstrip("/") + "/" + topic, data=msg["body"].encode(),
+                                     headers={"Title": msg["title"], "Tags": msg["tags"], "Click": SITE})
+        try:
+            with opener(req, timeout=20) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            if attempt == len(waits) or not (e.code == 429 or e.code >= 500):
+                raise
+            print(f"ntfy answered {e.code}; retrying in {waits[attempt]} s")
+            sleep(waits[attempt])
 
 
 def main(product, test=False):

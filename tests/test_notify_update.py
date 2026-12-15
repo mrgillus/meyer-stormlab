@@ -45,5 +45,40 @@ class MlMessage(unittest.TestCase):
         self.assertIn('+24h: up to 1.3" snow across 2 stations', m["body"])
 
 
+
+class Send(unittest.TestCase):
+    MSG = {"title": "t", "body": "b", "tags": "x"}
+
+    def run_send(self, codes):
+        import urllib.error
+        calls, waits = [], []
+
+        class Ok:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        def opener(req, timeout):
+            code = codes[len(calls)]
+            calls.append(code)
+            if code != 200:
+                raise urllib.error.HTTPError(req.full_url, code, "x", {}, None)
+            return Ok()
+        return N.send(self.MSG, "topic", "https://ntfy.example", waits=(1, 2), sleep=waits.append, opener=opener), calls, waits
+
+    def test_retries_rate_limit_then_succeeds(self):
+        status, calls, waits = self.run_send([429, 200])
+        self.assertEqual((status, calls, waits), (200, [429, 200], [1]))
+
+    def test_gives_up_after_waits(self):
+        import urllib.error
+        with self.assertRaises(urllib.error.HTTPError):
+            self.run_send([429, 503, 429])
+
+    def test_client_error_not_retried(self):
+        import urllib.error
+        with self.assertRaises(urllib.error.HTTPError):
+            self.run_send([403])
+
 if __name__ == "__main__":
     unittest.main()
