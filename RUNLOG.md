@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 00:01 UTC · claude · scheduled cycle (light; checks only)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- Flag fixed: the 22:48 UTC "Collect weather snapshots" run failed (Open-Meteo returned 0/32 location-model combinations and 0/16 short-range; collect.py correctly left the archive unchanged and exited 1). Re-ran the failed job; it succeeded.
+- Avocet ending: light snow at five airports at 5:33 PM CST; 24-hour liquid KSTL 0.28, KSUS 0.24, KSET 0.17 in. Event analysis 99 (steady). D11 archived a new LSX AFD.
+- Mallard unchanged (drizzle Wednesday 3/4 models, light snow Thursday 4/4; analysis 85 building). No open PRs, no ChatGPT activity.
+
 ## 2026-12-14 22:03 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
