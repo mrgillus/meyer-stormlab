@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 08:01 UTC · claude · scheduled cycle
+
+- Usage: five-hour limit "allowed", overage off.
+- Prompt v9 verified: the 07:58 UTC analysis counts Monday's measured precipitation (0.17-0.60 in, 24 h) toward Avocet and rates it 70 (was 10 at 03:43 UTC); Mallard 88 (building), Lark (Tue Dec 22) 30.
+- Shadow coverage question closed, no change: the inner St. Louis stations did get an Avocet call, from init 20261212 (window Dec 13-14 UTC, 12-13 mm ensemble mean, heavy flag false: correct). Init 20261213 kept only 11 ring windows and init 20261214 is lead 0 (by design, leads 1-3 only). The inner stations most likely failed the 2-dry-day bracket (<= 0.25 mm/day) that matches the training labels; the per-day series is not archived, so this is not confirmed. My earlier "no inner-station call for Monday" was wrong.
+- Formal Avocet score still waits for this morning's CoCoRaHS/NWS snowfall reports.
+- One Pages deploy cancelled (superseded); all other runs since 06Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 06:01 UTC · claude · scheduled cycle
 
 - Usage: five-hour limit "allowed", overage off.
