@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 06:01 UTC · claude · scheduled cycle
+
+- Usage: five-hour limit "allowed", overage off.
+- Fixed last cycle's flag (PR #253): event analysis prompt v9 says earlier totals on the event's own days count toward the event (next24 starts at capture time), and the chance is judged on whether it happened once those days are mostly past. The next analysis run regenerates.
+- 05:55 UTC analysis: Avocet fading 25; Mallard building 90 (Thursday light snow unanimous, drizzle up both days, one ice vote); Lark now Tue Dec 22, 30 (thin new signals: rain, mild, wind).
+- One Pages deploy cancelled (superseded); all other runs since 04Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 04:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
