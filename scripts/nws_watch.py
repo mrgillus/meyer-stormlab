@@ -2,7 +2,7 @@
 and push new ones to the owner's phone through ntfy.
 
 Every run (about 5 min): active alerts at the 8 page locations; the latest LSX AFD, HWO, SPS and WSW
-products; the LSX decision-support briefing PDF. Each new item is written once to $NWS_DATA (data branch
+products (plus PNS and LSR, archived but never pushed); the LSX decision-support briefing PDF. Each new item is written once to $NWS_DATA (data branch
 archive/nws-products, add-only, with NWS issue time and our fetch time) and, if NTFY_TOPIC is set, pushed.
 Items already archived are never re-sent. Items older than MAX_AGE_H are archived without a push, so a
 first run or a long outage does not flood the phone. Research archive only; nothing on the page.
@@ -26,6 +26,10 @@ PLACES = {"Wentzville": (38.8114, -90.8529), "St. Louis": (38.6270, -90.1994), "
           "Belleville": (38.5201, -89.9839), "Alton": (38.8906, -90.1843)}
 PRODUCTS = {"WSW": "Winter weather message", "SPS": "Special weather statement", "HWO": "Hazardous weather outlook",
             "AFD": "Forecast discussion"}
+# Archived for verification only, never pushed (2026-12-15): public information statements carry the
+# NWS snowfall and storm-total reports; local storm reports carry individual spotter reports.
+ARCHIVE_ONLY = {"PNS": "Public information statement", "LSR": "Local storm report"}
+ARCHIVE_ONLY_DEPTH = 10  # several PNS/LSR per storm; keep more than the newest 3
 WINTER = re.compile(r"\b(snow|sleet|freezing rain|ice|winter|wintry|blizzard)\b", re.I)
 MAX_AGE_H = 3
 
@@ -75,7 +79,7 @@ def alerts(now):
 def products(now):
     out = []
     office = None  # office-wide listing, fetched once only if a typed route lists nothing
-    for code, name in PRODUCTS.items():
+    for code, name in {**PRODUCTS, **ARCHIVE_ONLY}.items():
         graph = []
         for url in (f"{API}/products/types/{code}/locations/LSX", f"{API}/products?type={code}&office=KLSX",
                     f"{API}/products?type={code}&location=LSX"):
@@ -101,7 +105,7 @@ def products(now):
                 print("office listing codes:", dict(sorted(counts.items())))
             graph = [g for g in office if g.get("productCode") == code]
         print(code, "listed:", len(graph), (graph[0].get("issuanceTime") if graph else ""))
-        for item in graph[:3]:
+        for item in graph[:ARCHIVE_ONLY_DEPTH if code in ARCHIVE_ONLY else 3]:
             rel = f"products/{code}/{item['id']}.json"
             if (DATA / rel).exists():
                 continue
@@ -109,7 +113,7 @@ def products(now):
             text = full.get("productText") or ""
             save(rel, dict(kind="product", code=code, id=item["id"], issued=full.get("issuanceTime"),
                            fetched=now.isoformat(), text=text))
-            if code == "AFD" and not WINTER.search(text):
+            if code in ARCHIVE_ONLY or (code == "AFD" and not WINTER.search(text)):
                 continue
             first = next((l.strip() for l in text.splitlines()[8:40] if len(l.strip()) > 30), "")
             out.append(dict(title=f"NWS St. Louis: {name}", body=first[:240],
