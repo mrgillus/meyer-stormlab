@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_at": "2026-12-15T13:10:05.771189+00:00",
+ "generated_at": "2026-12-15T15:22:44.728498+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "a52e5c17c915ebc0ed39f42303deae01b7f13484188e5f1a2c7891cef121dbe7",
+ "input_sha256": "69b1911b4ef8649cfe59068dafff5bc01949e4d40206b6ad4c1971501ca8fae5",
  "stats": {
   "reports_today": {
    "tornado": 0,
@@ -13,14 +13,14 @@
   },
   "reports_yesterday": {
    "tornado": 1,
-   "wind": 13,
+   "wind": 17,
    "hail": 0
   },
   "warnings_now": {},
   "states_under": {
    "tornado_watch": 0,
-   "winter": 0,
-   "wind": 3,
+   "winter": 1,
+   "wind": 2,
    "fire": 1
   },
   "flagged_now": 0
@@ -29,6 +29,13 @@
  "social_unverified": {
   "accounts": 13,
   "posts": [
+   {
+    "handle": "weathermatrix.bsky.social",
+    "name": "WeatherMatrix",
+    "time_ct": "Tue Dec 15 7:29 AM CT",
+    "text": "Some reports of snow (and snow & rain & unknown precip) in Alabama this morning! @spann got a pic: www.facebook.com/spannwx/post...",
+    "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4pkmcqkhs2b"
+   },
    {
     "handle": "spann.bsky.social",
     "name": "James Spann",
@@ -91,73 +98,52 @@
     "time_ct": "Mon Dec 14 10:47 AM CT",
     "text": "BREAKING: @AccuRayno has identified the origins of a storm that will sweep the nation Christmas Week. Thank Mongolia in advance. www.youtube.com/watch?v=bDzz...",
     "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4nf7pomwk2d"
-   },
-   {
-    "handle": "weathermatrix.bsky.social",
-    "name": "WeatherMatrix",
-    "time_ct": "Mon Dec 14 8:25 AM CT",
-    "text": "Albany is 31 degrees higher at 7 am today than they were this time yesterday (52 vs. 21).",
-    "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4n5bmcln22d"
-   },
-   {
-    "handle": "weathermatrix.bsky.social",
-    "name": "WeatherMatrix",
-    "time_ct": "Mon Dec 14 8:21 AM CT",
-    "text": "Tampa radar is down in today's tornado watch... looks like they might be rebooting it now. Hopefully that works!",
-    "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4n52mr7gk2d"
    }
   ],
   "unavailable": []
  },
- "headline": "South Florida stays soggy, Charleston dries out, Juneau's 95 mph gust still leads",
+ "headline": "South Florida stays soggy, Charleston mops up, Juneau's 95 mph gust still leads",
  "situations": [
   {
    "kind": "flood",
    "status": "ongoing",
    "tone": "normal",
-   "title": "South Florida: more heavy rain, a few storms possible",
+   "title": "Florida: heavy rain lingers, a few storms possible in the south",
    "states": [
-    "FL"
+    "FL",
+    "GA"
    ],
-   "summary": "The cold front is crawling through Florida, so WPC keeps a Slight Risk (level 2 of 4) of excessive rainfall over South and southwest Florida for scattered flash flooding today. SPC adds a Marginal risk for damaging gusts and perhaps a couple of tornadoes in southeast Florida. Yesterday brought one tornado report near Port Orange in Volusia County around 10:40 AM CT, where county emergency management found minor roof and awning damage to several homes. Hudson saw stalled cars in floodwater, waves at Horseshoe Point pushed riprap onto Main Street, and flood warnings are still up in FL.",
-   "next": "Rain ends almost everywhere else by Wednesday, but WPC keeps South Florida wet, because of course it does."
+   "summary": "The cold front is moving slowly through Florida, and WPC has a Slight Risk (level 2 of 4) of excessive rainfall for South and southwest Florida, with scattered flash flooding possible today. North Florida is already soaked: Suwannee County reported widespread flooded and washed-out dirt roads, bad enough that schools closed today. Live Oak and Steinhatchee also had flooded streets. Flood warnings cover parts of FL and GA. A tornado report near Port Orange in Volusia County at 10:40 AM CT Monday described minor roof, awning and fence damage to several homes, so not exactly the apocalypse, but still worth noting.",
+   "next": "SPC has a Marginal Risk for damaging gusts and perhaps a couple of tornadoes in southeast Florida (and the Mid-Atlantic) today into this evening, and South Florida keeps its rain chances into Wednesday."
   },
   {
-   "kind": "flood",
+   "kind": "severe",
    "status": "aftermath",
    "tone": "sober",
    "title": "South Carolina: one injury, Charleston streets closed by flooding",
    "states": [
     "SC"
    ],
-   "summary": "Storms Monday brought 18 flash flood reports and 15 thunderstorm wind damage reports in South Carolina. In Charleston, emergency managers closed several streets and intersections, including parts of Meeting, Fishburne, Bull and Gordon streets, and city sensors rose above flood stage. Charleston Airport recorded a 70 mph gust. Near Mount Pleasant, a tree fell on a vehicle on Church Dawley Blvd and one person suffered a minor injury.",
-   "next": "Flood warnings are still in effect for parts of SC, and SPC expects no thunderstorms Wednesday or Thursday."
-  },
-  {
-   "kind": "severe",
-   "status": "aftermath",
-   "tone": "normal",
-   "title": "Northeast Alabama: Skyline damage, tornado still not settled",
-   "states": [
-    "AL"
-   ],
-   "summary": "A 911 call center southwest of Skyline in Jackson County reported a trailer over the roadway with debris scattered around it, one of five thunderstorm wind damage reports in Alabama. The NWS says it will do more analysis to determine whether a tornado was present. Private outlets like @myradar and @weathermatrix were already calling it a tornado Monday evening, but the official record hasn't caught up with them.",
-   "next": "Behind the front, per @spann, tonight will be Alabama's coldest night of the season so far."
+   "summary": "Monday's storms brought 12 SPC wind reports in South Carolina, and local storm reports list 31 thunderstorm wind damage reports in the state. Near Mount Pleasant, a tree fell on a vehicle on Church Dawley Blvd and one person suffered a minor injury. In Charleston, emergency managers reported that flash flooding closed several streets, including Meeting, Bull, Gordon, South Market and Morrison Drive.",
+   "next": "Flood warnings remain in effect for parts of SC as the front clears the coast."
   },
   {
    "kind": "wind",
    "status": "ongoing",
    "tone": "normal",
-   "title": "High wind from Juneau to the northern Rockies to Maine",
+   "title": "High wind from Juneau to the northern Rockies and New England",
    "states": [
     "AK",
     "MT",
     "WY",
-    "ME",
-    "NC"
+    "NY",
+    "VT",
+    "NC",
+    "MA",
+    "ME"
    ],
-   "summary": "A gust of 95 mph at a 2,200-foot site near Juneau still tops the board, with 82 mph near Gustavus, 73 mph at Juneau Airport, and a metal roof blown off a house in Kake. In Montana, Deep Creek RAWS hit 76 mph and Browning 70 mph, and a site near Arlington, WY, reached 68 mph. Coastal North Carolina had 11 non-thunderstorm wind damage reports, including hundreds of power outages near Piney Green and a damaged mobile home near Nakina.",
-   "next": "High wind warnings remain in effect for parts of ME, MT and WY."
+   "summary": "Southeast Alaska still has the top gust: 95 mph from a 2,200-foot site near Juneau, with 82 mph at Gustavus and 73 mph at Juneau Airport. In Kake, a metal roof came off a house. Out east, Whiteface Summit, NY hit 77 mph and Vermont filed 322 gust reports, while Deep Creek, MT reached 76 mph. Downed trees caused power outages in North Carolina, including 773 Duke Energy customers near Piney Green, and in Massachusetts.",
+   "next": "High wind warnings remain up for parts of MT and WY."
   },
   {
    "kind": "winter",
@@ -165,23 +151,36 @@
    "tone": "normal",
    "title": "Snow heads east while the western mountains keep piling it up",
    "states": [
+    "MI",
+    "MO",
+    "IL",
+    "MN",
+    "AR",
+    "IN",
     "NY",
-    "PA",
-    "VT",
-    "NH",
-    "ME",
     "MT",
     "ID",
     "NM",
     "AK"
    ],
-   "summary": "There have been 677 snow reports in 36 hours, led by MO with 135, then MN and IL. The top totals were 15 inches at Darkhorse Lake SNOTEL, MT, and near Girdwood, AK, 13.8 inches near Orogrande, ID, and 12 inches near Pecos, NM. WPC expects bands of snow to spread from the Lower Great Lakes and Appalachians today into Upstate New York and interior New England on Wednesday, and moderate to heavy snow to continue in the high terrain of the Pacific Northwest, Great Basin and Rockies.",
-   "next": "The snow moves into Upstate New York and interior New England on Wednesday as an upper low settles over the Great Lakes."
+   "summary": "There have been 928 snow reports in the last 36 hours, led by MI (220), MO (140) and IL (115). Darkhorse Lake SNOTEL, MT and Girdwood, AK each reported 15 inches, Orogrande, ID 13.8 and the Pecos area of NM 12. A snow squall warning is active in Montana, and a winter storm warning covers parts of Alaska.",
+   "next": "WPC expects bands of snow to spread from the Lower Great Lakes and Appalachians today into Upstate New York and interior New England on Wednesday, while heavy mountain snow continues across the Northwest and the Great Basin and Rockies."
+  },
+  {
+   "kind": "severe",
+   "status": "aftermath",
+   "tone": "normal",
+   "title": "Northeast Alabama: Skyline damage, tornado still unconfirmed",
+   "states": [
+    "AL"
+   ],
+   "summary": "Near Skyline in Jackson County, the 911 center reported a trailer blown over onto the roadway with debris around it, and the NWS still has to determine whether a tornado caused it. Alabama logged 3 SPC wind reports Monday. In the colder air behind the front, flurries reached Alabama this morning, and @spann expects tonight to be the coldest night of the season so far.",
+   "next": ""
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Tue Dec 15 7:09 AM CT",
+  "built_at_ct": "Tue Dec 15 9:22 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
@@ -203,7 +202,7 @@
     "convective_day": "yesterday",
     "counts": {
      "tornado": 1,
-     "wind": 13,
+     "wind": 17,
      "hail": 0
     },
     "by_state": {
@@ -211,7 +210,7 @@
       "FL": 1
      },
      "wind": {
-      "SC": 8,
+      "SC": 12,
       "AL": 3,
       "FL": 2
      },
@@ -221,61 +220,61 @@
      "1640Z Port Orange, Volusia Co. FL: A preliminary damage assessment conducted by our partners at Volusia County Emergency Management identified several homes in the subdivision with minor roof... awning.. (MLB)"
     ],
     "significant_wind_hail": [],
-    "casualty_remarks": [
-     "*** 1 INJ *** Media reported a downed tree on a vehicle along Church Dawley Blvd. One minor injury was reported. (CHS)"
-    ]
+    "casualty_remarks": []
    },
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 677,
+      "total": 928,
       "by_state": {
-       "MO": 135,
+       "MI": 220,
+       "MO": 140,
+       "IL": 115,
        "MN": 81,
-       "IL": 79,
-       "AR": 64,
-       "MI": 60,
+       "AR": 69,
+       "IN": 60,
        "ID": 49,
-       "NM": 47,
-       "MT": 39
+       "NM": 47
       }
      },
      "NON-TSTM WND GST": {
-      "total": 115,
+      "total": 599,
       "by_state": {
+       "VT": 322,
+       "NY": 140,
+       "MT": 34,
        "AK": 34,
-       "MT": 29,
-       "WY": 22,
-       "FL": 7,
-       "VA": 7,
-       "At": 5,
-       "WV": 3,
-       "Pa": 2
+       "WY": 25,
+       "At": 10,
+       "ME": 9,
+       "FL": 7
       }
      },
      "NON-TSTM WND DMG": {
-      "total": 32,
+      "total": 44,
       "by_state": {
        "NC": 11,
+       "MA": 9,
        "AK": 9,
-       "ME": 5,
+       "ME": 7,
        "FL": 4,
-       "WV": 3
+       "WV": 3,
+       "RI": 1
       }
      },
      "TSTM WND DMG": {
-      "total": 26,
+      "total": 43,
       "by_state": {
-       "SC": 15,
-       "FL": 6,
+       "SC": 31,
+       "FL": 7,
        "AL": 5
       }
      },
      "FLASH FLOOD": {
-      "total": 22,
+      "total": 23,
       "by_state": {
        "SC": 18,
-       "FL": 4
+       "FL": 5
       }
      },
      "RAIN": {
@@ -287,11 +286,11 @@
       }
      },
      "FLOOD": {
-      "total": 8,
+      "total": 15,
       "by_state": {
+       "FL": 9,
        "NJ": 3,
        "NC": 2,
-       "FL": 2,
        "PA": 1
       }
      },
@@ -309,6 +308,12 @@
        "SC": 1
       }
      },
+     "HIGH SURF": {
+      "total": 2,
+      "by_state": {
+       "SC": 2
+      }
+     },
      "COASTAL FLOOD": {
       "total": 2,
       "by_state": {
@@ -321,13 +326,13 @@
        "MT": 1
       }
      },
-     "HIGH SURF": {
+     "FUNNEL CLOUD": {
       "total": 1,
       "by_state": {
-       "SC": 1
+       "FL": 1
       }
      },
-     "FUNNEL CLOUD": {
+     "TORNADO": {
       "total": 1,
       "by_state": {
        "FL": 1
@@ -341,59 +346,67 @@
      "SNOW 14.0 Inch Haines Customs, AK: 24 hour snow total at Haines US Customs Station at 40 mile Haines Highway.",
      "SNOW 13.8 Inch 10 SE Orogrande, ID: ",
      "SNOW 13.0 Inch 3 NE Girdwood, AK: Elevation: 1500 feet Observation Site ID: COOPAYMA2 Data Provider: Synoptic (UCOOP)",
+     "SNOW 12.0 Inch 1 SW Pecos National His, NM: Observation Site ID: NM-SM-40 Data Provider: CoCoRaHS",
      "SNOW 12.0 Inch 28 N Paxson, AK: DOT reports between 2 and 12 inches of new snow in Isabel Pass.",
      "SNOW 12.0 Inch 1 NW Anchorage (Glen Al, AK: Fri night - Monday 12\" new snow. Liquid Equivalent for Fri night - Sun of 0.5\".",
-     "SNOW 12.0 Inch 1 SW Pecos National His, NM: Observation Site ID: NM-SM-40 Data Provider: CoCoRaHS",
-     "SNOW 11.0 Inch Santa Fe Ski Area, NM: "
+     "SNOW 11.0 Inch Big Sky Ski Area, MT: The period of the Snow report was 24 hours."
     ],
     "top_gusts": [
      "NON-TSTM WND GST 95.0 MPH 4 SW Juneau, AK: Site is at 2200 ft elevation. Observation Site ID: JECA2 Data Provider: Synoptic (AJKWFO)",
      "NON-TSTM WND GST 82.0 MPH 1 SE Gustavus, AK: Observation Site ID: NDBCGUXA2 Data Provider: Synoptic (NDBC)",
      "NON-TSTM WND GST 79.0 MPH 19 SE Douglas, AK: Peak gust at Grave Point.",
+     "NON-TSTM WND GST 77.0 MPH Whiteface Summit, NY: ",
+     "NON-TSTM WND GST 77.0 MPH Whiteface Summit, NY: &&",
+     "NON-TSTM WND GST 77.0 MPH Whiteface Summit, NY: ",
      "NON-TSTM WND GST 76.0 MPH Deep Creek RAWS, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
+     "NON-TSTM WND GST 73.0 MPH 1 SE Underhill State Pa, VT: Observation Site ID: MMNV1 Data Provider: Synoptic (HADS)",
      "NON-TSTM WND GST 73.0 MPH 1 SE Mendenhall Valley, AK: Peak wind gust so far at Juneau Airport. Gusts over 60 mph have been observed since 453 am. Observation Site ID: PAJN Data Provider: Synoptic (ASOS/AWOS)",
-     "NON-TSTM WND GST 71.0 MPH Dog Gun Lake, MT: Observation Site ID: DOGM8 Data Provider: Synoptic (UMT)",
-     "TSTM WND GST 70.0 MPH Charleston Airport, SC: 61 kt wind gust recorded at Charleston Airport ASOS.",
-     "NON-TSTM WND GST 70.0 MPH Browning MDT, MT: Observation Site ID: MTBWG Data Provider: Synoptic (MT DOT)",
-     "NON-TSTM WND GST 69.0 MPH 34 S Angoon, AK: Observation Site ID: NDBCPGXA2 Data Provider: Synoptic (NDBC)",
-     "NON-TSTM WND GST 68.0 MPH 3 NW Arlington, WY: Observation Site ID: WY22 Data Provider: Synoptic (WY DOT)"
+     "NON-TSTM WND GST 73.0 MPH 1 SE Underhill State Pa, VT: "
     ],
     "flood_reports": [
-     "FLASH FLOOD 1 NE Hudson, FL: Social media video of water covering the road with some vehicles stalled in the water.",
-     "FLASH FLOOD 1 NW Charleston, SC: Emergency Manager reported that the intersection of Fishburne Street and Ashley Avenue is closed due to flooding.",
-     "FLASH FLOOD 1 NW Charleston, SC: A City of Charleston flood inundation sensor at the intersection of King and Huger streets rose above the flood stage of 0.40\".",
-     "FLASH FLOOD 1 NW Charleston, SC: A City of Charleston inundation sensor at the intersection of Huger Street and King Street measured a peak inundation of 0.76 feet. Flash flooding typically begins at this location",
-     "FLASH FLOOD 1 NW Charleston, SC: Emergency Manager reported that the intersection of Fishburne Street and Hagood Avenue is closed due to flooding.",
+     "FLOOD Live Oak, FL: Numerous roads were either flooded or partially flooded in the Live Oak area including Santa Fe, Neighbor Avenue, White Ave, Westmoreland Ave, Helvenston St, Pearl Avenue North, Sc",
      "FLOOD 2 N Merchantville, NJ: Roadway flooding at National Hwy and Union Ave.",
      "FLASH FLOOD Charleston, SC: Emergency Manager reported Meeting Street between Ann Street and John Street is closed due to flooding.",
-     "FLASH FLOOD 1 NW Charleston, SC: Emergency Manager reported that the intersection of Fishburne Street and Line Street is closed due to flooding.",
-     "FLOOD 1 E Kendall Park, NJ: Flooding on US 1 Southbound Ramp To Raymond Rd (South Brunswick Twp), ramp lane closed.",
-     "COASTAL FLOOD Horseshoe Point, FL: Force of waves during coastal flooding pushed riprap onto Main Street.",
      "FLASH FLOOD 1 SW Charleston, SC: Emergency Manager reported that the intersection of Barre Street between Montagu Street and Broad Street is closed due to flooding.",
      "FLASH FLOOD 2 NW Charleston, SC: Emergency Manager reported that Gordon Street between Rutledge Avenue and 12th Avenue is closed due to flooding.",
-     "FLASH FLOOD Charleston, SC: A City of Charleston flood inundation sensor at the intersection of Ogier Street and Calhoun Street rose above the flood stage of 0.40 in.",
      "FLASH FLOOD 1 SW Charleston, SC: Emergency Manager reported that Bull Street between Halsey Boulevard and Ashley Avenue is closed due to flooding.",
-     "FLOOD 2 SW Rutherwood, NC: Bamboo Rd closed due to flooding."
+     "FLOOD 2 SW Rutherwood, NC: Bamboo Rd closed due to flooding.",
+     "FLASH FLOOD 1 NW Steinhatchee, FL: Water covered several roads in Steinhatchee, including at intersections of 1st and 1st, and at 3rd and 3rd.",
+     "FLOOD 4 NE Winfield, FL: District 1 County commissioner reported flooded roads along NE Drew Rd, NE Hunt Ln, portions of HWY 441N. Portions of Mayo Road were impassable. Also, portions of Dicks Road and Fa",
+     "FLASH FLOOD 2 N Branford, FL: Widespread flooded dirt roads across Suwannee County with many that were washed out. Schools were closed on December 15th due to the condition of the roads. Floodwaters went up to ",
+     "FLASH FLOOD 1 N Charleston, SC: Emergency Manager reported that Morrison Drive between Huger Street and Cooper Street is closed due to flooding.",
+     "FLASH FLOOD Charleston, SC: Emergency Manager reported that South Market Street between Meeting Street and Concord Street is closed due to flooding.",
+     "FLASH FLOOD 3 S Grady, FL: Portions of SE Badger Road went underwater.",
+     "FLOOD Live Oak, FL: Several county roads have standing water including Helvenston St and Georgia Ave in Live Oak. A couple of flooded yards along Liberty St are approaching homes.",
+     "FLASH FLOOD 1 NW Charleston, SC: Emergency Manager reported that the intersection of Fishburne Street and Ashley Avenue is closed due to flooding."
     ],
     "damage_reports": [
-     "TSTM WND DMG 3 SW Skyline, AL: 911 call center reported a trailer over the roadway with additional debris around it. Additional analysis will be done to assess if a tornado was present.",
      "NON-TSTM WND DMG Kake, AK: Report from Kake that a metal roof came off a house early Monday morning.",
-     "NON-TSTM WND DMG 2 N Peletier, NC: Carteret County Electric COOP reports 18 power outages due to limbs falling on equipment.",
      "TSTM WND DMG 1 NE Mount Pleasant, SC: *** 1 INJ *** Media reported a downed tree on a vehicle along Church Dawley Blvd. One minor injury was reported.",
      "NON-TSTM WND DMG 1 E Piney Green, NC: Duke Energy reports 773 power outages due to fallen trees or limbs damaging our equipment.",
      "NON-TSTM WND DMG 1 E Indian Beach, NC: 911 Center reported debris thrown around powerlines near Indian Beach and Bogue Banks. Time estimated by radar.",
+     "TSTM WND DMG 3 SW Skyline, AL: 911 call center reported a trailer over the roadway with additional debris around it. Additional analysis will be done to assess if a tornado was present.",
+     "NON-TSTM WND DMG 2 N Peletier, NC: Carteret County Electric COOP reports 18 power outages due to limbs falling on equipment.",
+     "NON-TSTM WND DMG Wareham, MA: In Wareham, MA, a tree was down on power lines in the area of Kingwood Street, causing a neighborhood power outage.",
      "NON-TSTM WND DMG 1 SE Auke Bay, AK: Power outage on Engineers Cutoff road due to a tree in the line.",
-     "NON-TSTM WND DMG 7 NE Nakina, NC: Photos show damage to the roof, stairs, and underskirt of a mobile home along Hallsboro Rd South near Cornerstone Church in Old Dock. Time estimated."
+     "NON-TSTM WND DMG 7 NE Nakina, NC: Photos show damage to the roof, stairs, and underskirt of a mobile home along Hallsboro Rd South near Cornerstone Church in Old Dock. Time estimated.",
+     "TORNADO Port Orange, FL: A preliminary damage assessment conducted by our partners at Volusia County Emergency Management identified several homes in the subdivision with minor roof, awning, and fence dama"
     ],
     "casualty_reports": [
      "TSTM WND DMG 1 NE Mount Pleasant, SC: *** 1 INJ *** Media reported a downed tree on a vehicle along Church Dawley Blvd. One minor injury was reported."
     ]
    },
    "active_alerts": {
-    "storm_based_warning_counts": {},
+    "storm_based_warning_counts": {
+     "Snow Squall Warning": {
+      "total": 1,
+      "by_state": {
+       "MT": 1
+      }
+     }
+    },
     "area_alerts_states_covered": {
      "Flood Warning": [
-      "AR",
       "FL",
       "GA",
       "IN",
@@ -404,12 +417,14 @@
       "WA"
      ],
      "High Wind Warning": [
-      "ME",
       "MT",
       "WY"
      ],
      "Red Flag Warning": [
       "HI"
+     ],
+     "Winter Storm Warning": [
+      "AK"
      ]
     },
     "flagged": []
@@ -441,6 +456,13 @@
   "social_unverified": {
    "accounts": 13,
    "posts": [
+    {
+     "handle": "weathermatrix.bsky.social",
+     "name": "WeatherMatrix",
+     "time_ct": "Tue Dec 15 7:29 AM CT",
+     "text": "Some reports of snow (and snow & rain & unknown precip) in Alabama this morning! @spann got a pic: www.facebook.com/spannwx/post...",
+     "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4pkmcqkhs2b"
+    },
     {
      "handle": "spann.bsky.social",
      "name": "James Spann",
@@ -503,20 +525,6 @@
      "time_ct": "Mon Dec 14 10:47 AM CT",
      "text": "BREAKING: @AccuRayno has identified the origins of a storm that will sweep the nation Christmas Week. Thank Mongolia in advance. www.youtube.com/watch?v=bDzz...",
      "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4nf7pomwk2d"
-    },
-    {
-     "handle": "weathermatrix.bsky.social",
-     "name": "WeatherMatrix",
-     "time_ct": "Mon Dec 14 8:25 AM CT",
-     "text": "Albany is 31 degrees higher at 7 am today than they were this time yesterday (52 vs. 21).",
-     "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4n5bmcln22d"
-    },
-    {
-     "handle": "weathermatrix.bsky.social",
-     "name": "WeatherMatrix",
-     "time_ct": "Mon Dec 14 8:21 AM CT",
-     "text": "Tampa radar is down in today's tornado watch... looks like they might be rebooting it now. Hopefully that works!",
-     "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n4n52mr7gk2d"
     }
    ],
    "unavailable": []
