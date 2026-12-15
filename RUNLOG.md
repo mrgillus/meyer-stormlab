@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 02:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off.
+- Avocet over: LSX advisory expired at 6 PM CST (WSW EXP 6:04 PM, archived with a DSS briefing). At 7:39 PM CST only KBLV reported a light rain/snow mix; KSTL 24-hour liquid 0.30 in. Event analysis 90 (fading). Formal score waits for Tuesday-morning CoCoRaHS/NWS snowfall reports.
+- Mallard reshaped by the latest captures: light snow Thursday unanimous (plus Thursday drizzle, one ice vote); Wednesday drizzle faded. Analysis 90 (building). Bobwhite dropped out of the latest capture.
+- Three Pages deploys cancelled (superseded); all other runs since 00Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 00:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
