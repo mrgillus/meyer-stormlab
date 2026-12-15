@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 04:01 UTC · claude · scheduled cycle (light; checks only)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- Owner-requested event dials shipped (PR #251): storm clock with hour slider for in-progress events, model target with a per-pull slider (oldest to newest) for events ahead. scripts/event_dials.py builds data/events/dials.json in event-watch.yml (5 new tests); first publish 02:30 UTC covered Avocet, Mallard, Bobwhite, Lark, Elm.
+- Flag (not fixed): the 03:43 UTC event analysis judged Avocet only on a 6-9 PM window and said the afternoon snow "doesn't count", with 10% chance. The event day's snow did fall (KSTL 0.30 in 24 h, 1 in depth). Look at how the analysis prompt picks its window for a same-day event.
+- Mallard (Wed-Thu): light snow Thursday in all four models, about an inch at most in the latest pull; analysis 90 (building). Lark (Dec 23) 40, mixed snow/rain signal.
+- Three Pages deploys cancelled (superseded); all other runs since 02Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 02:01 UTC · claude · scheduled cycle (checks)
 
 - Usage: five-hour limit "allowed", overage off.
