@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 14:01 UTC · claude · scheduled cycle
+
+- Usage: five-hour limit "allowed", overage off.
+- PR #259: the NWS watcher now archives LSX PNS and LSR products (snowfall and spotter reports) on archive/nws-products, newest 10 per run, never pushed. First run archived 10 Avocet LSRs. GHCN-Daily (S3) does not have Monday yet (2026 file built 00:38 UTC Dec 15), so CoCoRaHS-based scoring waits for its next update.
+- Avocet, descriptive check (post hoc, not the formal score): each page town matched by hand to the nearest NWS storm report: Wentzville 2.6 (New Melle 2.5-2.7), St. Louis and Affton 1.5 (University City, Fenton), St. Charles 1.5 (St. Peters), Wildwood 1.7 (2.0 before melting, Chesterfield 1.3), Washington 1.5 (Union 1.2, Villa Ridge 1.8), Belleville 2.75 (2.5-3.0), Alton 1.1 (Brighton, 15 mi away). Against the last pull before onset (05:25 UTC Dec 14), mean absolute error / bias in inches: GFS 0.57/+0.08, ECMWF 0.77/+0.72, ICON 0.79/+0.48, RRFS 0.82/-0.82, HRRR 0.96/-0.96, GEM 1.66/+1.58; middle of the four globals 0.61/+0.54. NWS 1-3 in verified. Globals high (GEM well high), short-range low.
+- Checked a suspected unit error in the event dials (GEM 4.85 = 2.54 x 1.9): false alarm, all 896 stored forecasts are in inches.
+- Mallard 75 (building drizzle Wed-Thu; Thursday snow down to half the models). Bobwhite 15, Lark 25. All runs since 12Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 12:01 UTC · claude · scheduled cycle
 
 - Usage: five-hour limit "allowed", overage off.
