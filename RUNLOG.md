@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 18:01 UTC · claude · scheduled cycle
+
+- Usage: five-hour limit "allowed", overage off.
+- Found and fixed (PR #262): event_verification.eligible_cases kept catalog order under its 30-case cap and dropped 29 of 59 cases, including Avocet's snow-20261214; light_snow cases had no measurement. Measurable kinds now sort first (newest first) and light snow is scored on station snowfall (method v1 unchanged). Dispatched verify-events: cases scored 3 -> 9.
+- Avocet formal score (clock-independent event totals, ACIS station reports, pre-event capture 05:25 UTC Dec 14): snow at 4 stations within 10 mi (Fenton 1.4, Cottleville 0.9, Weldon Spring 0.6, St. Louis 5.7 SW 0.5 in). MAE/bias in inches: GFS 1.14/+1.14, ICON 1.22/+1.22, ECMWF 1.55/+1.55, GEM 3.18/+3.18, 4-model mean 1.77. All high; gauges at 7 AM read below the evening spotter reports (wet snow melting and compacting). Liquid (precipitation-20261211, window Dec 12-14, capture Dec 11 17Z, 7 stations, 0.07-0.35 in): ECMWF 0.13/-0.10, ICON 0.18/-0.18, GFS 0.88/+0.88, GEM 1.37/+1.37. One storm at nearby points: a record, not a skill estimate.
+- D11 archived the 3:50 AM CST LSX AFD: Wed night-Thu system trending wetter (80-90% for measurable precipitation in the NWS ensembles), cold rain along and south of I-70, wet flakes north; under 20% for even 1 in of snow. Coldest night so far tonight (teens). Mallard analysis 55 (mixed), Lark 42, Elm (Dec 24) 13.
+- Two Pages deploys cancelled (superseded); all other runs since 16Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 16:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
