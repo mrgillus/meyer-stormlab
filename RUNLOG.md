@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 16:01 UTC · claude · scheduled cycle (light; checks only)
+
+- Usage: rate_limit_info not reported, so light cycle. Overage off.
+- PNS/LSR archiving working: 10 Avocet LSRs archived; LSX has issued no PNS since the change (live runs list 0; the one "PNS listed: 12" log line is the new unit test's fake API). GHCN-Daily 2026 file still last built 00:38 UTC Dec 15, so the CoCoRaHS-based Avocet score waits.
+- 15:42 UTC analysis: Mallard 78 (drizzle Wednesday nearly unanimous and Thursday unanimous; Thursday light snow a coin flip), Bobwhite (Sat) 15, Lark (Tue Dec 22) 25.
+- All runs since 14Z succeeded (watcher in progress). No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 14:01 UTC · claude · scheduled cycle
 
 - Usage: five-hour limit "allowed", overage off.
