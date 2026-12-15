@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 22:01 UTC · claude · scheduled cycle (checks)
+
+- Usage: five-hour limit "allowed", overage off. Context about 281k of the 367k compaction threshold; kept this cycle small.
+- Event dials refreshing as designed: dials.json from the 17:01 UTC capture; Mallard (starts Wed) now shows the storm clock, the rest the model target. Latest pull for Mallard is small: worst-town liquid 0.07-0.15 in, snow 0.03-0.44 in.
+- 21:14 UTC analysis: Mallard 55 (mixed: drizzle Wednesday, drizzle or light snow Thursday), Lark (Tue Dec 22) 50, Elm (Dec 24) 15. NWS still calls Wednesday night-Thursday morning rain (80%), snow only near Highway 36/I-72.
+- One Pages deploy cancelled (superseded); all other runs since 20Z succeeded. No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 20:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off. Context about 270k of the 367k compaction threshold.
