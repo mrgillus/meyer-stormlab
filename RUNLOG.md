@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-15 12:01 UTC · claude · scheduled cycle
+
+- Usage: five-hour limit "allowed", overage off.
+- Flag fixed: the 11:12 UTC "Forecast update notifications" run failed on one HTTP 429 from ntfy (next run at 11:49 succeeded). PR #257: send() retries 429/5xx after 15 s then 45 s; other errors still fail at once; 3 new tests.
+- Mallard turned: the 11:50 UTC analysis has drizzle firm on Wednesday and Thursday, Thursday light snow down from all four models to half, Wednesday snow gone; 70 (mixed). Avocet dropped off (day passed). Bobwhite (Sat) 15, Lark (Tue Dec 22) 25.
+- Formal Avocet score still waits for CoCoRaHS/NWS snowfall reports. Two Pages deploys cancelled (superseded). No open PRs, no ChatGPT activity.
+
 ## 2026-12-15 10:01 UTC · claude · scheduled cycle (light; checks only)
 
 - Usage: rate_limit_info not reported, so light cycle. Overage off.
