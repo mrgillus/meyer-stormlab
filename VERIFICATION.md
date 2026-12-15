@@ -70,6 +70,10 @@ event totals** (`scripts/event_totals.py`, method version 1):
   forecast totals, per-model MAE/bias/RMSE, and 1"/4" (snow) or 0.25"/1"
   (liquid) contingency counts. `cases_scored` counts events with such a record.
 
+Which cases are reviewed (2026-12-15): light-snow signals are scored on station snowfall, like snow.
+At most 30 cases are reviewed per run; snow, light snow and precipitation cases come first, newest first,
+then the rest. (Before, the cap kept catalog order and dropped measurable cases such as snow-20261214.)
+
 Limits: one event at correlated, nearby point stations is a record of that
 storm, not a skill estimate or calibrated probability. Station points are not
 area averages. The legacy fields `forecast_error_in`,

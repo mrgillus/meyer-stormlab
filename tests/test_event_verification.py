@@ -173,5 +173,19 @@ class VerificationTests(unittest.TestCase):
         self.assertIn("uid",url)
 
 
+    def test_case_cap_keeps_measurable_cases_newest_first(self):
+        import datetime as dt
+        today = dt.date(2026, 12, 15)
+        fog = [{"id": f"fog-{i}", "kind": "fog", "start_date": "2026-12-01", "end_date": "2026-12-01"} for i in range(40)]
+        snow = {"id": "snow-20261214", "kind": "snow", "start_date": "2026-12-14", "end_date": "2026-12-14"}
+        light = {"id": "light_snow-x", "kind": "light_snow", "start_date": "2026-12-10", "end_date": "2026-12-10"}
+        got = [c["id"] for c in v.eligible_cases({"events": fog + [light, snow]}, today)]
+        self.assertEqual(len(got), 30)
+        self.assertEqual(got[:2], ["snow-20261214", "light_snow-x"])
+
+    def test_light_snow_is_measured_as_snowfall(self):
+        self.assertEqual(v.MEASURED_KIND["light_snow"], "snow")
+        self.assertNotIn("fog", v.MEASURED_KIND)
+
 if __name__=="__main__":
     unittest.main()
