@@ -31,5 +31,30 @@ class NwsWatchTests(unittest.TestCase):
         self.assertEqual(calls[0][2]["Priority"], "high")
 
 
+    def test_pns_and_lsr_archived_never_pushed(self):
+        import json
+        now = dt.datetime(2026, 12, 15, 14, tzinfo=dt.timezone.utc)
+
+        def fake_get(url, accept=None):
+            if "/products/types/" in url:
+                code = url.split("/types/")[1].split("/")[0]
+                return json.dumps({"@graph": [{"id": f"{code}-{i}", "issuanceTime": "2026-12-15T13:30:00Z"}
+                                              for i in range(12)]})
+            pid = url.rsplit("/", 1)[1]
+            return json.dumps({"issuanceTime": "2026-12-15T13:30:00Z",
+                               "productText": "\n" * 9 + "Snowfall reports from the storm on Monday, several inches"})
+        with tempfile.TemporaryDirectory() as d:
+            W.DATA, old = Path(d), W.get
+            W.get = fake_get
+            try:
+                out = W.products(now)
+            finally:
+                W.get = old
+            self.assertEqual(len(list(Path(d, "products/PNS").glob("*.json"))), W.ARCHIVE_ONLY_DEPTH)
+            self.assertEqual(len(list(Path(d, "products/LSR").glob("*.json"))), W.ARCHIVE_ONLY_DEPTH)
+            self.assertEqual(len(list(Path(d, "products/WSW").glob("*.json"))), 3)
+            self.assertFalse([o for o in out if "Public information" in o["title"] or "Local storm" in o["title"]])
+            self.assertTrue([o for o in out if "Winter weather" in o["title"]])
+
 if __name__ == "__main__":
     unittest.main()
