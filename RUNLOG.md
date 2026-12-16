@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-16 22:01 UTC · claude · scheduled cycle (light: rate_limit_info not reported)
+
+- Usage: rate_limit_info missing from get_session, so a light cycle (checks only). No open PRs. No failed or cancelled runs since 20:00Z.
+- NWS AFD 2:18 PM CST Dec 16: light rain tonight into early Thursday (NWS states 90%), snow may mix in Thursday morning, at most a dusting on elevated surfaces; well above normal temperatures this weekend into early next week.
+- Event analysis 21:41Z: Mallard 70, Lark 65 (drizzly Tue Dec 22), Osprey 45 (rain Wed Dec 23).
+- No queue unit (light cycle).
+
 ## 2026-12-16 20:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. No failed or cancelled runs since 18:00Z. No new NWS products since 17:30Z.
