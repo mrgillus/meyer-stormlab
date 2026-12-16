@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T18:37:29.040690+00:00",
-  "source_latest_observation_capture": "2026-12-15T18:37:29.040690+00:00",
+  "generated_at": "2026-12-16T00:28:47.671864+00:00",
+  "source_latest_observation_capture": "2026-12-16T00:28:47.671864+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 87,
-  "reported_station_days": 1617,
+  "reported_station_days": 1619,
   "cases_reviewed": 58,
   "cases_with_daily_reports": 15,
   "cases_scored": 9,
@@ -237,6 +237,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:54819",
+          "station_name": "KIRKWOOD 1.6 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 4.8,
+          "reported_date": "2026-12-15",
+          "value_in": 1.7,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:11593",
           "station_name": "ST PETERS 2 SE",
           "near_town": "St. Charles",
@@ -413,8 +424,8 @@
           "measurement_interval_verified": false
         }
       ],
-      "station_count": 24,
-      "daily_report_count": 24,
+      "station_count": 25,
+      "daily_report_count": 25,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-15T05:15:41.472095+00:00",
@@ -647,7 +658,7 @@
       "title": "Drizzle",
       "forecast_dates": {
         "start": "2026-12-15",
-        "end": "2026-12-18"
+        "end": "2026-12-17"
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
@@ -722,7 +733,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 4,
+        "stations_scored": 5,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -881,10 +892,6 @@
             "reason": "flagged_2026-12-14"
           },
           {
-            "station_id": "ACIS:54819",
-            "reason": "missing_report_2026-12-15"
-          },
-          {
             "station_id": "ACIS:54822",
             "reason": "missing_report_2026-12-14"
           },
@@ -959,39 +966,39 @@
         ],
         "scores": {
           "GFS": {
-            "n": 4,
-            "mae_in": 1.135,
-            "bias_in": 1.135,
-            "rmse_in": 1.217
+            "n": 5,
+            "mae_in": 0.928,
+            "bias_in": 0.928,
+            "rmse_in": 1.089
           },
           "ECMWF": {
-            "n": 4,
-            "mae_in": 1.554,
-            "bias_in": 1.554,
-            "rmse_in": 1.61
+            "n": 5,
+            "mae_in": 1.418,
+            "bias_in": 1.418,
+            "rmse_in": 1.492
           },
           "GEM": {
-            "n": 4,
-            "mae_in": 3.181,
-            "bias_in": 3.181,
-            "rmse_in": 3.318
+            "n": 5,
+            "mae_in": 3.16,
+            "bias_in": 3.16,
+            "rmse_in": 3.272
           },
           "ICON": {
-            "n": 4,
-            "mae_in": 1.217,
-            "bias_in": 1.217,
-            "rmse_in": 1.276
+            "n": 5,
+            "mae_in": 1.016,
+            "bias_in": 1.016,
+            "rmse_in": 1.145
           },
           "model_mean": {
-            "n": 4,
-            "mae_in": 1.772,
-            "bias_in": 1.772,
-            "rmse_in": 1.826
+            "n": 5,
+            "mae_in": 1.63,
+            "bias_in": 1.63,
+            "rmse_in": 1.701
           }
         },
         "threshold_contingency": {
           "ECMWF@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -1000,10 +1007,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GEM@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -1011,11 +1018,11 @@
           "GEM@4.0": {
             "hits": 0,
             "misses": 0,
-            "false_alarms": 2,
+            "false_alarms": 3,
             "correct_nulls": 2
           },
           "GFS@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -1024,10 +1031,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "ICON@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -1036,10 +1043,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "model_mean@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -1048,7 +1055,7 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           }
         },
         "station_pairs": [
@@ -1138,6 +1145,51 @@
                 "forecast_in": 2.866,
                 "clock_ambiguity_in": 0.0,
                 "error_in": 2.366,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:54819",
+            "station_name": "KIRKWOOD 1.6 S",
+            "town": "Affton",
+            "distance_mi": 4.8,
+            "observed_in": 1.8,
+            "observed_upper_in": 1.8,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-14",
+              "2026-12-15"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 1.902,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.102,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 2.673,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.873,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 4.878,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 3.078,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 2.012,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.212,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 2.866,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 1.066,
                 "clock_independent": true
               }
             }
@@ -1395,6 +1447,17 @@
           "value_in": 0.1,
           "quantity": "daily snowfall",
           "raw_observation_clock": "9",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:54819",
+          "station_name": "KIRKWOOD 1.6 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 4.8,
+          "reported_date": "2026-12-15",
+          "value_in": 1.7,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
           "measurement_interval_verified": false
         },
         {
@@ -1718,7 +1781,7 @@
         }
       ],
       "station_count": 33,
-      "daily_report_count": 43,
+      "daily_report_count": 44,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-14T05:25:03.353751+00:00",
@@ -2002,7 +2065,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 7,
+        "stations_scored": 8,
         "stations_excluded": [
           {
             "station_id": "ACIS:101974",
@@ -2141,10 +2204,6 @@
             "reason": "missing_report_2026-12-12"
           },
           {
-            "station_id": "ACIS:54819",
-            "reason": "missing_report_2026-12-15"
-          },
-          {
             "station_id": "ACIS:54822",
             "reason": "missing_report_2026-12-12"
           },
@@ -2227,40 +2286,40 @@
         ],
         "scores": {
           "GFS": {
-            "n": 7,
-            "mae_in": 0.883,
-            "bias_in": 0.883,
-            "rmse_in": 0.907
+            "n": 8,
+            "mae_in": 0.877,
+            "bias_in": 0.877,
+            "rmse_in": 0.898
           },
           "ECMWF": {
-            "n": 7,
-            "mae_in": 0.126,
-            "bias_in": -0.095,
-            "rmse_in": 0.133
+            "n": 8,
+            "mae_in": 0.128,
+            "bias_in": -0.101,
+            "rmse_in": 0.134
           },
           "GEM": {
-            "n": 7,
-            "mae_in": 1.373,
-            "bias_in": 1.373,
-            "rmse_in": 1.392
+            "n": 8,
+            "mae_in": 1.369,
+            "bias_in": 1.369,
+            "rmse_in": 1.386
           },
           "ICON": {
-            "n": 7,
-            "mae_in": 0.177,
-            "bias_in": -0.177,
-            "rmse_in": 0.2
+            "n": 8,
+            "mae_in": 0.169,
+            "bias_in": -0.169,
+            "rmse_in": 0.191
           },
           "model_mean": {
-            "n": 7,
-            "mae_in": 0.496,
-            "bias_in": 0.496,
-            "rmse_in": 0.516
+            "n": 8,
+            "mae_in": 0.494,
+            "bias_in": 0.494,
+            "rmse_in": 0.512
           }
         },
         "threshold_contingency": {
           "ECMWF@0.25": {
             "hits": 0,
-            "misses": 4,
+            "misses": 5,
             "false_alarms": 0,
             "correct_nulls": 3
           },
@@ -2268,10 +2327,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 7
+            "correct_nulls": 8
           },
           "GEM@0.25": {
-            "hits": 4,
+            "hits": 5,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -2279,11 +2338,11 @@
           "GEM@1.0": {
             "hits": 0,
             "misses": 0,
-            "false_alarms": 7,
+            "false_alarms": 8,
             "correct_nulls": 0
           },
           "GFS@0.25": {
-            "hits": 4,
+            "hits": 5,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -2291,12 +2350,12 @@
           "GFS@1.0": {
             "hits": 0,
             "misses": 0,
-            "false_alarms": 6,
+            "false_alarms": 7,
             "correct_nulls": 1
           },
           "ICON@0.25": {
             "hits": 0,
-            "misses": 4,
+            "misses": 5,
             "false_alarms": 0,
             "correct_nulls": 3
           },
@@ -2304,10 +2363,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 7
+            "correct_nulls": 8
           },
           "model_mean@0.25": {
-            "hits": 4,
+            "hits": 5,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -2316,7 +2375,7 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 7
+            "correct_nulls": 8
           }
         },
         "station_pairs": [
@@ -2648,6 +2707,53 @@
                 "clock_independent": true
               }
             }
+          },
+          {
+            "station_id": "ACIS:54819",
+            "station_name": "KIRKWOOD 1.6 S",
+            "town": "Affton",
+            "distance_mi": 4.8,
+            "observed_in": 0.3,
+            "observed_upper_in": 0.3,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-12",
+              "2026-12-13",
+              "2026-12-14",
+              "2026-12-15"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 1.13,
+                "clock_ambiguity_in": 0.004,
+                "error_in": 0.83,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.158,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.142,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 1.646,
+                "clock_ambiguity_in": 0.004,
+                "error_in": 1.346,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 0.189,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.111,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.781,
+                "clock_ambiguity_in": 0.002,
+                "error_in": 0.481,
+                "clock_independent": true
+              }
+            }
           }
         ],
         "caveats": [
@@ -2859,6 +2965,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:54553",
+          "station_name": "WASHINGTON 2.7 ESE",
+          "near_town": "Washington",
+          "distance_to_near_town_mi": 2.8,
+          "reported_date": "2026-12-15",
+          "value_in": 0.22,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "8",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:110526",
           "station_name": "BELLEVILLE 1.9 WNW",
           "near_town": "Belleville",
@@ -2955,6 +3072,17 @@
           "value_in": 0.02,
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "9",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:54819",
+          "station_name": "KIRKWOOD 1.6 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 4.8,
+          "reported_date": "2026-12-15",
+          "value_in": 0.28,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "7",
           "measurement_interval_verified": false
         },
         {
@@ -3132,32 +3260,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:97399",
-          "station_name": "FENTON 4.1 S",
-          "near_town": "Affton",
-          "distance_to_near_town_mi": 8.4,
-          "reported_date": "2026-12-14",
-          "value_in": 0.04,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:51821",
-          "station_name": "GRANITE CITY 1.4 ENE",
-          "near_town": "St. Louis",
-          "distance_to_near_town_mi": 8.4,
-          "reported_date": "2026-12-15",
-          "value_in": 0.3,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "6",
-          "measurement_interval_verified": false
         }
       ],
-      "station_count": 52,
-      "daily_report_count": 76,
+      "station_count": 53,
+      "daily_report_count": 78,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-11T17:02:07.066905+00:00",
@@ -3393,7 +3499,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 3,
+        "stations_scored": 4,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -3552,10 +3658,6 @@
             "reason": "missing_2026-12-13"
           },
           {
-            "station_id": "ACIS:54819",
-            "reason": "missing_report_2026-12-15"
-          },
-          {
             "station_id": "ACIS:54822",
             "reason": "missing_report_2026-12-13"
           },
@@ -3634,34 +3736,34 @@
         ],
         "scores": {
           "GFS": {
-            "n": 3,
-            "mae_in": 3.054,
-            "bias_in": 3.054,
-            "rmse_in": 3.119
+            "n": 4,
+            "mae_in": 2.75,
+            "bias_in": 2.75,
+            "rmse_in": 2.853
           },
           "ECMWF": {
-            "n": 3,
-            "mae_in": 0.667,
-            "bias_in": -0.667,
-            "rmse_in": 0.688
+            "n": 4,
+            "mae_in": 0.95,
+            "bias_in": -0.95,
+            "rmse_in": 1.079
           },
           "GEM": {
-            "n": 3,
-            "mae_in": 0.667,
-            "bias_in": -0.667,
-            "rmse_in": 0.688
+            "n": 4,
+            "mae_in": 0.95,
+            "bias_in": -0.95,
+            "rmse_in": 1.079
           },
           "model_mean": {
-            "n": 3,
-            "mae_in": 0.574,
-            "bias_in": 0.574,
-            "rmse_in": 0.651
+            "n": 4,
+            "mae_in": 0.577,
+            "bias_in": 0.283,
+            "rmse_in": 0.636
           }
         },
         "threshold_contingency": {
           "ECMWF@1.0": {
             "hits": 0,
-            "misses": 0,
+            "misses": 1,
             "false_alarms": 0,
             "correct_nulls": 3
           },
@@ -3669,11 +3771,11 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 3
+            "correct_nulls": 4
           },
           "GEM@1.0": {
             "hits": 0,
-            "misses": 0,
+            "misses": 1,
             "false_alarms": 0,
             "correct_nulls": 3
           },
@@ -3681,10 +3783,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 3
+            "correct_nulls": 4
           },
           "GFS@1.0": {
-            "hits": 0,
+            "hits": 1,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -3693,10 +3795,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 1,
-            "correct_nulls": 2
+            "correct_nulls": 3
           },
           "model_mean@1.0": {
-            "hits": 0,
+            "hits": 1,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -3705,7 +3807,7 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 3
+            "correct_nulls": 4
           }
         },
         "station_pairs": [
@@ -3785,6 +3887,46 @@
                 "forecast_in": 1.213,
                 "clock_ambiguity_in": 0.0,
                 "error_in": 0.713,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:54819",
+            "station_name": "KIRKWOOD 1.6 S",
+            "town": "Affton",
+            "distance_mi": 4.8,
+            "observed_in": 1.8,
+            "observed_upper_in": 1.8,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-13",
+              "2026-12-14",
+              "2026-12-15"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 3.638,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 1.838,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -1.8,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -1.8,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 1.213,
+                "clock_ambiguity_in": 0.0,
+                "error_in": -0.587,
                 "clock_independent": true
               }
             }
@@ -4171,6 +4313,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:54819",
+          "station_name": "KIRKWOOD 1.6 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 4.8,
+          "reported_date": "2026-12-15",
+          "value_in": 1.7,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:11593",
           "station_name": "ST PETERS 2 SE",
           "near_town": "St. Charles",
@@ -4323,21 +4476,10 @@
           "quantity": "daily snowfall",
           "raw_observation_clock": "6",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:95209",
-          "station_name": "COTTLEVILLE",
-          "near_town": "St. Charles",
-          "distance_to_near_town_mi": 9.2,
-          "reported_date": "2026-12-14",
-          "value_in": 0.0,
-          "quantity": "daily snowfall",
-          "raw_observation_clock": "6",
-          "measurement_interval_verified": false
         }
       ],
       "station_count": 49,
-      "daily_report_count": 81,
+      "daily_report_count": 82,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-07T10:48:21.926970+00:00",
