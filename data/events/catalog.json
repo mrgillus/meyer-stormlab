@@ -11595,11 +11595,9 @@
       "primary_mode_id": "wind-20261219",
       "mode_ids": [
         "drizzle-20261222",
-        "light_snow-20261218",
         "light_snow-20261220",
         "precipitation-20261223",
         "rain-20261224",
-        "showers-20261223",
         "thunderstorm-20261222",
         "warm_day-20261223",
         "warm_night-20261221",
@@ -11612,6 +11610,12 @@
       "last_seen": "2026-12-17T04:18:51.419798+00:00",
       "status": "in_latest_capture",
       "priority": "notable",
+      "pending_window": {
+        "start_date": "2026-12-22",
+        "end_date": "2026-12-23",
+        "runs": 1,
+        "capture": "2026-12-17T04:18:51.419798+00:00"
+      },
       "forecast_modes": {
         "drizzle": {
           "daily": {
@@ -11726,37 +11730,6 @@
                 "models": {
                   "GFS": "clear",
                   "ECMWF": "supports",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T04:17:38.772407+00:00"
-          },
-          "hourly": null
-        },
-        "showers": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 0.25,
-            "direction": "gte",
-            "unit": "in",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-17T04:18:51.419798+00:00",
-            "points": [
-              {
-                "time": "2026-12-22",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.004,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
                   "GEM": "clear",
                   "ICON": "clear"
                 },
@@ -12600,7 +12573,7 @@
     "Zinnia"
   ],
   "schema": 1,
-  "updated_at": "2026-12-17T04:19:32.831746+00:00",
+  "updated_at": "2026-12-17T04:54:09.786826+00:00",
   "processed_captures": [
     "2026-11-24T18:57:10.943633+00:00",
     "2026-11-24T22:29:47.747629+00:00",
