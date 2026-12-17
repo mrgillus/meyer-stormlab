@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-17 22:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. No failed or cancelled runs since 20:00Z.
+- Event analysis 21:41Z: Mallard 80 (earlier light rain landed), Osprey 70 and Elm 70 (rain Wed Dec 23; overlap flag still awaiting owner).
+- NWS AFD 1:58 PM CST Dec 17, key messages: above normal Sat-Tue; cold snap from as early as Wed through at least Christmas Day (Christmas Eve highs in the 30s, lows low 20s/teens); NWS states 80% chance of precipitation over parts of the area in a 36-48 h window centered on Wednesday, low confidence in type. Majority of guidance favors light snow behind the front; NWS puts several inches of snow at under 20%; a low severe-weather threat late Tue-Wed can't be ruled out.
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-17 20:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. Only non-success run since 18:00Z: one superseded Pages deploy (cancelled, normal). No new NWS products. New ML shadow GEFS cycle published by its workflow.
