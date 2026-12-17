@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-17 14:01 UTC · claude · scheduled cycle (light: rate_limit_info not reported)
+
+- Usage: rate_limit_info missing from get_session, so a light cycle (checks only). No open PRs. Only non-success run since 12:00Z: one superseded Pages deploy (cancelled, normal). No new NWS products.
+- Event analysis 13:59Z: Mallard 15 (cold rain, snow doubtful), Lark 55 (mild drizzle Tue Dec 22), Osprey 60 (up from 55; real rain Wed Dec 23).
+- No queue unit (light cycle).
+
 ## 2026-12-17 12:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 10:00Z: two superseded Pages deploys (cancelled, normal).
