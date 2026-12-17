@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T19:29:18.335555+00:00",
+ "generated_at": "2026-12-17T20:20:32.406221+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "094bc7ba4e3d30b21f06a5acf43121dc15b83e8796fa41a2f5f0dd3a69bdddd8",
+ "input_sha256": "60b67548d7922dbd8eefa7b9643949e71f8d789db2d7ded2f0ce9ac0377d3f10",
  "stats": {
   "reports_today": {
    "tornado": 0,
@@ -16,12 +16,10 @@
    "wind": 0,
    "hail": 0
   },
-  "warnings_now": {
-   "Flash Flood Warning": 1
-  },
+  "warnings_now": {},
   "states_under": {
    "tornado_watch": 0,
-   "winter": 3,
+   "winter": 4,
    "wind": 3,
    "fire": 0
   },
@@ -97,24 +95,38 @@
   ],
   "unavailable": []
  },
- "headline": "Alaska still buried, Maine counts fallen trees, and the Northwest's river arrives tonight",
+ "headline": "The Northwest's river arrives tonight; Alaska and Maine are still cleaning up",
  "situations": [
+  {
+   "kind": "flood",
+   "status": "forecast",
+   "tone": "normal",
+   "title": "Pacific Northwest: the atmospheric river shows up tonight",
+   "states": [
+    "WA",
+    "OR",
+    "ID",
+    "MT"
+   ],
+   "summary": "WPC expects an atmospheric river to push into the Pacific Northwest tonight and stay through the weekend. Periods of heavy rain over Washington and Oregon raise the risk of flooding and landslides, especially on steep terrain. Several feet of snow could pile up at the highest elevations of the Cascades, the Idaho Panhandle and the northern Rockies, and Winter Storm Warnings already cover parts of WA, ID and MT. Mountain passes are about to become a very bad idea, and high surf and sneaker waves are expected on the coast.",
+   "next": "Heavy rain and mountain snow run Friday into the weekend, with snow possibly reaching the valleys of northwest Montana Friday night into Saturday."
+  },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Alaska: the Haines Highway blizzard won't quit",
+   "title": "Alaska: the Haines Highway blizzard still won't quit",
    "states": [
     "AK"
    ],
-   "summary": "A spotter at mile 26 of the Haines Highway near Mosquito Lake reports 20-plus inches since last night, and another spot nearby has 13 inches. Blizzard, Winter Storm and High Wind Warnings are all still up in Alaska. It's a fine time to admire the highway from somewhere indoors.",
+   "summary": "A Blizzard Warning remains in effect in Alaska. Near Mosquito Lake, a spotter at mile 26 of the Haines Highway reported 20 or more inches of snow since last night. In the southern Panhandle, gusts reached 88 mph near Metlakatla and 72 mph near Hydaburg. High Wind and Winter Storm Warnings are also posted in AK, in case one kind of warning wasn't enough.",
    "next": ""
   },
   {
    "kind": "winter",
    "status": "aftermath",
    "tone": "normal",
-   "title": "New England: over a foot of snow and a long list of downed trees",
+   "title": "New England: deep snow, downed trees and dark houses",
    "states": [
     "ME",
     "NH",
@@ -123,14 +135,14 @@
     "CT",
     "RI"
    ],
-   "summary": "Maine took the worst of it: 14 inches near Rangeley and 12.5 in Perham, plus 52 wind damage reports and 11 snow and ice damage reports. One tree fell on a moving car near Franklin and another landed on a house near Rumford, with no injuries reported in either case. Vermont had up to 12 inches near Walden, Massachusetts filed 125 wind gust reports, and Connecticut added 24 wind damage reports. Flood Warnings are still in effect for parts of CT and RI.",
-   "next": "WPC expects scattered snow showers to return to the interior Northeast on Friday as the Great Lakes system moves east."
+   "summary": "Snow totals reached 14 inches near Rangeley, ME, 13 inches near Mount Katahdin and 12 inches near Walden, VT. The storm produced 96 non-thunderstorm wind damage reports, 52 of them from Maine, plus 18 snow and ice damage reports in ME and NH. Near Franklin, ME, a large tree fell onto a moving car, and near Rumford one landed on a house; neither report lists injuries. Per @weathermatrix, Maine led the nation with about 43,000 customers without power this morning.",
+   "next": "Flood Warnings remain in effect for parts of CT and RI."
   },
   {
    "kind": "wind",
    "status": "ongoing",
    "tone": "normal",
-   "title": "High Plains: 70 mph gusts, and the wind moves north",
+   "title": "High Plains and Rockies: 70 mph gusts, and more to come",
    "states": [
     "KS",
     "CO",
@@ -139,28 +151,25 @@
     "WY",
     "MT"
    ],
-   "summary": "Gusts reached 71 mph near Kendall, KS, 70 mph near Campo, CO and Thomas, OK, and 68 mph near McLean, TX. Palo Duro Reservoir, TX logged a 66 mph gust at 8:32 AM CT. The southern Plains have calmed down a bit, but High Wind Warnings are still up for parts of WY and MT.",
-   "next": ""
+   "summary": "Non-thunderstorm wind gusts hit 71 mph near Kendall, KS, 70 mph near Campo, CO and Thomas, OK, and 68 mph near McLean, TX. High Wind Warnings now cover parts of WY and MT. WPC also expects temperatures to climb well above average across much of the West and Plains.",
+   "next": "WPC expects high winds over parts of the northern and central Rockies and the nearby High Plains as the western storm moves in."
   },
   {
    "kind": "flood",
-   "status": "forecast",
+   "status": "aftermath",
    "tone": "normal",
-   "title": "Pacific Northwest: the atmospheric river arrives tonight",
+   "title": "South Florida: the airport gets a water feature",
    "states": [
-    "WA",
-    "OR",
-    "ID",
-    "MT"
+    "FL"
    ],
-   "summary": "WPC says an atmospheric river starts reaching the Pacific Northwest this evening and lasts into the weekend. It should bring moderate to locally heavy rain to coastal areas and heavy mountain snow from the Cascades to the northern Rockies. Winter Storm Warnings are already up for parts of WA and ID.",
-   "next": "Rain and mountain snow begin this evening and keep going through the weekend."
+   "summary": "Rainfall at Fort Lauderdale/Hollywood International Airport ranged from 6 to 9 inches, and flooding closed roads there, including the Perimeter Road entrance. Hollywood officials closed a park and the Martin Luther King Jr. Community Center after water reached the buildings, and several roads in Dania Beach and Hollywood flooded. Flood Warnings remain in effect in FL.",
+   "next": ""
   },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Upper Midwest to the Great Lakes: snow showers and lake bands",
+   "title": "Upper Midwest to the Great Lakes: snow, finally",
    "states": [
     "MN",
     "WI",
@@ -169,24 +178,13 @@
     "NY",
     "KY"
    ],
-   "summary": "There were 1,308 snow reports in the last 36 hours, led by MN with 291 and WI with 191, plus dozens from IL, IA and KY. WPC expects lake-enhanced bands to add light to moderate amounts downwind of the Great Lakes, and a wintry mix in the Ohio and Tennessee Valleys. Per @weathermatrix, Milwaukee is getting steady snow, which leaves Buffalo as the last city on his list still waiting for its first measurable snow.",
-   "next": "On Friday, lake bands shift to the lower Great Lakes and snow showers move into the interior Northeast and Appalachians."
-  },
-  {
-   "kind": "flood",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "South Florida: thunderstorms and urban flooding again",
-   "states": [
-    "FL"
-   ],
-   "summary": "A front stalled south of Florida is moving back north today, bringing thunderstorms with locally heavy rain. One Flash Flood Warning is active in FL, along with Flood Warnings. WPC says isolated flooding is most likely in South Florida's cities.",
-   "next": "WPC says the thunderstorm and heavy rain chances continue today."
+   "summary": "There have been 1,328 snow reports in the past 36 hours, led by MN with 291 and WI with 191, with dozens more from IL, IA, NY and KY. Per @weathermatrix, Bismarck, Valentine, Minneapolis and Duluth all set records for their latest first snow, and Milwaukee is getting snow today. Totals here are modest compared with Maine's, but the season has finally shown up.",
+   "next": ""
   }
  ],
- "quiet_note": "SPC expects no severe thunderstorms today or Friday, and the thunderstorm chance looks low on Saturday. Per @spann and @myradar, forecasters are watching for possible severe storms in the Deep South around the middle of next week, but no official outlook covers that yet.",
+ "quiet_note": "SPC expects no severe thunderstorms through Saturday. WPC says chilly mornings with frost and freezing temperatures will continue across much of the South and Southeast into the weekend.",
  "digest": {
-  "built_at_ct": "Thu Dec 17 1:28 PM CT",
+  "built_at_ct": "Thu Dec 17 2:20 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
@@ -223,29 +221,29 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 1308,
+      "total": 1328,
       "by_state": {
        "MN": 291,
        "WI": 191,
-       "VT": 174,
+       "VT": 175,
        "NY": 95,
        "MA": 74,
        "IL": 67,
        "IA": 57,
-       "KY": 57
+       "KY": 55
       }
      },
      "NON-TSTM WND GST": {
-      "total": 348,
+      "total": 360,
       "by_state": {
        "MA": 125,
        "At": 76,
        "TX": 36,
        "RI": 30,
-       "CO": 14,
+       "AK": 18,
+       "CO": 13,
        "KS": 11,
-       "WY": 10,
-       "OK": 9
+       "WY": 10
       }
      },
      "NON-TSTM WND DMG": {
@@ -274,6 +272,12 @@
        "WY": 1
       }
      },
+     "FLOOD": {
+      "total": 3,
+      "by_state": {
+       "FL": 3
+      }
+     },
      "SNOW SQUALL": {
       "total": 2,
       "by_state": {
@@ -286,33 +290,44 @@
       "by_state": {
        "MD": 1
       }
+     },
+     "FLASH FLOOD": {
+      "total": 1,
+      "by_state": {
+       "FL": 1
+      }
      }
     },
     "top_snow_totals": [
      "SNOW 20.0 inch 2 S Mosquito Lake, AK: Report from 26 mile Haines Highway. 20+ inches since last night.",
      "SNOW 14.0 inch 6 SE Rangeley, ME: &&",
+     "SNOW 13.0 inch 9 S Mount Katahdin, ME: &&",
      "SNOW 13.0 inch 3 S Mosquito Lake, AK: &&",
      "SNOW 12.5 inch Perham, ME: ",
      "SNOW 12.0 inch 3 NW Walden, VT: &&",
      "SNOW 12.0 inch 3 NW Walden, VT: &&",
      "SNOW 12.0 inch 5 S Moosehead, ME: &&",
      "SNOW 12.0 inch 2 E Rangeley, ME: &&",
-     "SNOW 11.0 inch 4 NE North Bennington, VT: Elevation 1450 ft.",
-     "SNOW 11.0 inch 1 N Stannard, VT: &&"
+     "SNOW 11.0 inch 4 NE North Bennington, VT: Elevation 1450 ft."
     ],
     "top_gusts": [
+     "NON-TSTM WND GST 88.0 mph 2 S Metlakatla, AK: Observation Site ID: G4906 Data Provider: Synoptic (CWOP)",
+     "NON-TSTM WND GST 77.0 mph 10 S Meyers Chuck, PK: Observation Site ID: NDBCSPXA2 Data Provider: Synoptic (NDBC)",
+     "NON-TSTM WND GST 73.0 mph Metlakatla, PK: Observation Site ID: G5794 Data Provider: Synoptic (CWOP)",
+     "NON-TSTM WND GST 72.0 mph 1 SW Hydaburg, AK: Observation Site ID: PAHY Data Provider: Synoptic (ASOS/AWOS)",
      "NON-TSTM WND GST 71.0 mph 10 S Kendall, KS: Report was received from a public weather station.",
      "NON-TSTM WND GST 70.0 mph 4 SW Campo, CO: Observation Site ID: UCNC2 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 70.0 mph 6 SW Thomas, OK: Observation Site ID: D8253 Data Provider: Synoptic (CWOP)",
      "NON-TSTM WND GST 69.0 mph 4 N Springfield, CO: Measured wind gust from K8V7.",
      "NON-TSTM WND GST 68.0 mph 9 S Springfield, CO: Measured wind gust from KSPD.",
-     "NON-TSTM WND GST 68.0 mph 5 N Mclean, TX: Observation Site ID: XL317 Data Provider: Synoptic (XCEL)",
-     "NON-TSTM WND GST 67.0 mph 3 W Dozier, TX: Observation Site ID: DOZT2 Data Provider: Synoptic (WTEXAS)",
-     "NON-TSTM WND GST 66.0 mph 6 SE Wellington, TX: Observation Site ID: WGTT2 Data Provider: Synoptic (WTEXAS)",
-     "NON-TSTM WND GST 66.0 mph 10 NW Natural Fort, WY: Observation Site ID: UP226 Data Provider: Synoptic (UPR)",
-     "NON-TSTM WND GST 66.0 mph Palo Duro Reservoir 1NW, TX: First gust of 58 MPH at 8:02 AM, last gust of 60 MPH at 9:36 AM. Peak gust of 66 MPH at 8:32 AM."
+     "NON-TSTM WND GST 68.0 mph 5 N Mclean, TX: Observation Site ID: XL317 Data Provider: Synoptic (XCEL)"
     ],
-    "flood_reports": [],
+    "flood_reports": [
+     "FLOOD 2 S Dania Beach, FL: Road closures at Taft Street and N 14th Avenue, as well as Sheridan Street and N 14th Avenue due to flooding. Rainfall totals of 4-6 inches in the area, most of it falling between ",
+     "FLOOD Hollywood, FL: Water on roadways in Hollywood, mainly near and along N Park Road near Johnson Street, Sheridan Street, and Stirling Road. Rainfall totals in the area were between 3-5 inches, most",
+     "FLASH FLOOD 1 NE Hollywood, FL: Reports from city of Hollywood officials of water encroaching on facilities at Martin Luther King Jr. Community Center. Park and community center have been closed.",
+     "FLOOD 1 N Dania Beach, FL: Road closures at Fort Lauderdale/Hollywood International Airport due to flooding, including the Perimeter Road airport entrance. Rainfall at the airport ranged between 6-9 inches, "
+    ],
     "damage_reports": [
      "NON-TSTM WND DMG 6 NE Franklin, ME: Large tree has fallen on a car engine compartment while the car was in motion. No injuries.",
      "NON-TSTM WND DMG 1 NW Rumford, ME: Tree on house, no injuries confirmed."
@@ -323,14 +338,7 @@
     ]
    },
    "active_alerts": {
-    "storm_based_warning_counts": {
-     "Flash Flood Warning": {
-      "total": 1,
-      "by_state": {
-       "FL": 1
-      }
-     }
-    },
+    "storm_based_warning_counts": {},
     "area_alerts_states_covered": {
      "Blizzard Warning": [
       "AK"
@@ -351,6 +359,7 @@
      "Winter Storm Warning": [
       "AK",
       "ID",
+      "MT",
       "WA"
      ]
     },
@@ -373,7 +382,7 @@
    },
    "wpc_short_range": {
     "via": "wpc page",
-    "excerpt": "...Thunderstorms return to South Florida Thursday with heavy rainfall and isolated flooding possible... ...Lake enhanced snow showers will bring the chance for some light to moderate snow accumulations downwind of the Great Lakes the next couple of days... ...Atmospheric river to bring heavy rain to the Pacific Northwest along with heavy mountain snow from the Cascades to the northern Rockies... A lingering frontal boundary just south of Florida will move back north today (Thursday), bringing renewed chances for thunderstorms with locally heavy rainfall. Some isolated flooding will be possible, particularly through the urban areas of South Florida. Further north, an active split flow pattern over the Midwest will bring scattered snow showers to the Great Lakes with a wintry mix expected for the Ohio and Tennessee Valleys. Enhanced snowbands downwind of the Great Lakes may lead to some light to moderate accumulations, with little to no accumulations expected further south. The system through the Great Lakes will continue to the east on Friday, bringing scattered snow showers to the Interior Northeast/Appalachians. Again, some light to moderate snow accumulations will be possible where snowbands are enhanced downwind of the Lower Great Lakes. Meanwhile, precipitation chances will pick back up again in the Pacific Northwest as an Atmospheric River begins to impact the region later this evening and then into the weekend. Moderate to locally heavy rain can be expected for coastal/"
+    "excerpt": "...Atmospheric river to bring heavy rain and an increased risk of flooding and landslides to the Pacific Northwest Friday into the weekend, along with heavy snow from the Cascades to the northern Rockies... ...High winds expected over parts of the northern and central Rockies and adjacent High Plains, while temperatures climb well above average across much of the west and Plains... ...Chilly mornings with frost and freezing temperatures will persist across much of the South and Southeast into the weekend... A strong west-to-east jet stream between high pressure off California and deep low pressure over the Gulf of Alaska will direct an atmospheric river into the Pacific Northwest tonight through the weekend. Periods of heavy rain will spread across Washington and Oregon, raising the risk of flooding and landslides, especially in areas of steep terrain. Heavy snow is expected across the Cascades, the Idaho Panhandle, and the northern Rockies, where several feet may accumulate in the highest elevations and mountain pass travel will become dangerous. Snow may also reach the valleys of northwest Montana Friday night into Saturday. Gusty winds will accompany the storm across much of the interior Northwest, and high surf and sneaker waves are expected along the coast. Rising astronomical tides and long-period swell may also cause minor coastal flooding along parts of the California coast beginning Friday and Saturday. East of the Rockies, strong westerly winds aloft will produce a "
    },
    "nhc_active": []
   },
