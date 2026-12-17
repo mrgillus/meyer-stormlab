@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-17 18:01 UTC · claude · scheduled cycle (light: rate_limit_info not reported)
+
+- Usage: rate_limit_info missing from get_session, so a light cycle. Last cycle's RUNLOG PR could not be opened (GitHub returned HTTP 500 on POST /pulls six times at ~16:02Z); opened and merged now as #286. No open PRs. Only non-success run since 16:00Z: one superseded Pages deploy (cancelled, normal).
+- Event analysis 17:38Z: Mallard 90 (a few hundredths fell; drizzle until ~3 PM Thursday, snow did not materialize), Osprey 70 and Elm 70 (both rain Wed Dec 23).
+- Flag for the owner (no change made): three named events now overlap on Wed Dec 23. Osprey is anchored on ice-20261223, Elm on snow-20261223, Lark on wind-20261219 / thunderstorm-20261222 / precipitation-20261223; the shared drizzle/light_snow/showers/rain modes ride along with each. This follows the 2026-12-11 rule that named groups never merge, but the analysis now reads "filed twice". A merge rule for same-day named events would be an owner design decision.
+- NWS: only an 11:09 AM CST aviation update since the 2:54 AM AFD.
+- No queue unit (light cycle).
+
 ## 2026-12-17 16:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 14:00Z: one superseded Pages deploy and one superseded NWS watcher run (cancelled, normal). No new NWS products.
