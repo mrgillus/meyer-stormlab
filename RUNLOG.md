@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-17 00:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 22:00Z: two superseded Pages deploys and one superseded NWS watcher run (cancelled, normal).
+- Event analysis 23:37Z: Mallard 75 (overnight rain to light snow Thursday morning), Lark 50 (now real rain Tue Dec 22, was drizzle 65), Osprey 20 (was 45; Wed Dec 23).
+- NWS AFD (2:18 PM CST short/long term, 5:30 PM aviation update): dusting at most on elevated surfaces Thursday morning; ridge and well above normal temperatures Sat-Tue; strong cold front likely Wednesday Dec 23 with large timing spread (~30 F spread in highs) and uncertain precipitation type; NWS notes roughly 30 of 100 combined global ensemble members give measurable snow somewhere in the CWA leading up to Christmas.
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-16 22:01 UTC · claude · scheduled cycle (light: rate_limit_info not reported)
 
 - Usage: rate_limit_info missing from get_session, so a light cycle (checks only). No open PRs. No failed or cancelled runs since 20:00Z.
