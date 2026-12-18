@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T11:56:31.533222+00:00",
-  "source_latest_observation_capture": "2026-12-18T11:56:31.533222+00:00",
+  "generated_at": "2026-12-18T17:50:04.607252+00:00",
+  "source_latest_observation_capture": "2026-12-18T17:50:04.607252+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 87,
-  "reported_station_days": 1813,
+  "reported_station_days": 1851,
   "cases_reviewed": 69,
   "cases_with_daily_reports": 17,
-  "cases_scored": 10,
+  "cases_scored": 12,
   "verification_policy": "daily errors fail closed; snow/precipitation events scored only as clock-independent event totals (event_totals.py)",
   "events": [
     {
@@ -186,7 +186,7 @@
       "title": "Drizzle",
       "forecast_dates": {
         "start": "2026-12-18",
-        "end": "2026-12-18"
+        "end": "2026-12-19"
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
@@ -237,8 +237,8 @@
         "end": "2026-12-17"
       },
       "observation_status": "observations_available_timing_review_required",
-      "verification_status": "not_scored",
-      "verification_reason": "Daily station observation windows have not been verified against model calendar-day windows. Event-total check: no_complete_station_reports_within_10_mi.",
+      "verification_status": "scored_event_total",
+      "verification_reason": "Scored as a clock-independent event total; daily errors remain unscored.",
       "event_total_verification": {
         "method": "clock_independent_event_total",
         "method_version": 1,
@@ -259,9 +259,9 @@
           "captured_at": "2026-12-10T05:21:17.832130+00:00",
           "snapshot_path": "data/snapshots/2026-12/20261210T052117Z.json"
         },
-        "status": "not_scored",
-        "reason": "no_complete_station_reports_within_10_mi",
-        "stations_scored": 0,
+        "status": "scored",
+        "reason": null,
+        "stations_scored": 3,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -324,12 +324,8 @@
             "reason": "missing_2026-12-17"
           },
           {
-            "station_id": "ACIS:11391",
-            "reason": "missing_report_2026-12-18"
-          },
-          {
             "station_id": "ACIS:11398",
-            "reason": "missing_2026-12-17"
+            "reason": "flagged_2026-12-17"
           },
           {
             "station_id": "ACIS:11400",
@@ -349,7 +345,7 @@
           },
           {
             "station_id": "ACIS:11593",
-            "reason": "missing_report_2026-12-18"
+            "reason": "flagged_2026-12-18"
           },
           {
             "station_id": "ACIS:116537",
@@ -402,10 +398,6 @@
           {
             "station_id": "ACIS:34085",
             "reason": "missing_report_2026-12-17"
-          },
-          {
-            "station_id": "ACIS:34380",
-            "reason": "missing_report_2026-12-18"
           },
           {
             "station_id": "ACIS:47",
@@ -496,17 +488,213 @@
             "reason": "missing_2026-12-17"
           },
           {
-            "station_id": "ACIS:97399",
+            "station_id": "ACIS:97417",
+            "reason": "missing_2026-12-17"
+          },
+          {
+            "station_id": "ACIS:98264",
             "reason": "missing_report_2026-12-17"
           },
           {
-            "station_id": "ACIS:97417",
+            "station_id": "ACIS:98525",
             "reason": "missing_2026-12-17"
           }
         ],
-        "scores": {},
-        "threshold_contingency": {},
-        "station_pairs": [],
+        "scores": {
+          "GFS": {
+            "n": 3,
+            "mae_in": 0.0,
+            "bias_in": 0.0,
+            "rmse_in": 0.0
+          },
+          "ECMWF": {
+            "n": 3,
+            "mae_in": 4.869,
+            "bias_in": 4.869,
+            "rmse_in": 4.874
+          },
+          "GEM": {
+            "n": 3,
+            "mae_in": 0.0,
+            "bias_in": 0.0,
+            "rmse_in": 0.0
+          },
+          "model_mean": {
+            "n": 3,
+            "mae_in": 1.623,
+            "bias_in": 1.623,
+            "rmse_in": 1.625
+          }
+        },
+        "threshold_contingency": {
+          "ECMWF@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 3,
+            "correct_nulls": 0
+          },
+          "ECMWF@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 3,
+            "correct_nulls": 0
+          },
+          "GEM@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "GEM@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "GFS@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "GFS@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "model_mean@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 3,
+            "correct_nulls": 0
+          },
+          "model_mean@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          }
+        },
+        "station_pairs": [
+          {
+            "station_id": "ACIS:11391",
+            "station_name": "WELDON SPRING NWS",
+            "town": "Wildwood",
+            "distance_mi": 10.0,
+            "observed_in": 0.0,
+            "observed_upper_in": 0.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-17",
+              "2026-12-18"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 5.181,
+                "clock_ambiguity_in": 0.11,
+                "error_in": 5.181,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 1.727,
+                "clock_ambiguity_in": 0.037,
+                "error_in": 1.727,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:34380",
+            "station_name": "ST. LOUIS 5.7 SW",
+            "town": "Affton",
+            "distance_mi": 3.2,
+            "observed_in": 0.0,
+            "observed_upper_in": 0.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-17",
+              "2026-12-18"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 4.713,
+                "clock_ambiguity_in": 0.083,
+                "error_in": 4.713,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 1.571,
+                "clock_ambiguity_in": 0.028,
+                "error_in": 1.571,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:97399",
+            "station_name": "FENTON 4.1 S",
+            "town": "Affton",
+            "distance_mi": 8.4,
+            "observed_in": 0.0,
+            "observed_upper_in": 0.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-17",
+              "2026-12-18"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 4.713,
+                "clock_ambiguity_in": 0.083,
+                "error_in": 4.713,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 1.571,
+                "clock_ambiguity_in": 0.028,
+                "error_in": 1.571,
+                "clock_independent": true
+              }
+            }
+          }
+        ],
         "caveats": [
           "Station point reports compared with the forecast for the nearest town (<= 10 mi); not an area average.",
           "Clock independence relies on near-zero forecast on the adjacent days; residual bound is reported per pair.",
@@ -551,6 +739,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:34380",
+          "station_name": "ST. LOUIS 5.7 SW",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 3.2,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:54819",
           "station_name": "KIRKWOOD 1.6 S",
           "near_town": "Affton",
@@ -584,6 +783,61 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:97417",
+          "station_name": "CLAYTON 1.2 NW",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 6.7,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "8",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:115193",
+          "station_name": "BETHALTO 0.9 NW",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 7.0,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "8",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:118225",
+          "station_name": "FLORISSANT 1.9 NW",
+          "near_town": "St. Charles",
+          "distance_to_near_town_mi": 8.0,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:97399",
+          "station_name": "FENTON 4.1 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 8.4,
+          "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:97399",
+          "station_name": "FENTON 4.1 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 8.4,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:95209",
           "station_name": "COTTLEVILLE",
           "near_town": "St. Charles",
@@ -606,11 +860,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:11391",
+          "station_name": "WELDON SPRING NWS",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 10.0,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "6",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:81985",
           "station_name": "MASCOUTAH 1.5 SSE",
           "near_town": "Belleville",
           "distance_to_near_town_mi": 10.4,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:81985",
+          "station_name": "MASCOUTAH 1.5 SSE",
+          "near_town": "Belleville",
+          "distance_to_near_town_mi": 10.4,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
@@ -628,6 +904,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:113662",
+          "station_name": "LEBANON 0.3 NE",
+          "near_town": "Belleville",
+          "distance_to_near_town_mi": 11.1,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:5762",
           "station_name": "EDWARDSVILLE 2 W",
           "near_town": "Alton",
@@ -639,11 +926,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:5762",
+          "station_name": "EDWARDSVILLE 2 W",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 11.2,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:103813",
           "station_name": "ARNOLD 2.3 S",
           "near_town": "Affton",
           "distance_to_near_town_mi": 11.5,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:103813",
+          "station_name": "ARNOLD 2.3 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 11.5,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
@@ -661,11 +970,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:76988",
+          "station_name": "CEDAR HILL 2.6 N",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 14.4,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:96180",
           "station_name": "MARYVILLE 1.4 ENE",
           "near_town": "Belleville",
           "distance_to_near_town_mi": 14.8,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:96180",
+          "station_name": "MARYVILLE 1.4 ENE",
+          "near_town": "Belleville",
+          "distance_to_near_town_mi": 14.8,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
@@ -683,11 +1014,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:5779",
+          "station_name": "JERSEYVILLE 2 SW",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 16.9,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:100694",
           "station_name": "CATAWISSA 3.0 SSE",
           "near_town": "Wildwood",
           "distance_to_near_town_mi": 17.7,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:100694",
+          "station_name": "CATAWISSA 3.0 SSE",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 17.7,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
@@ -714,10 +1067,21 @@
           "quantity": "daily snowfall",
           "raw_observation_clock": "8",
           "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:115570",
+          "station_name": "EDWARDSVILLE 5.5 E",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 18.7,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "8",
+          "measurement_interval_verified": false
         }
       ],
-      "station_count": 18,
-      "daily_report_count": 18,
+      "station_count": 23,
+      "daily_report_count": 34,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-10T05:21:17.832130+00:00",
@@ -881,8 +1245,8 @@
         "end": "2026-12-17"
       },
       "observation_status": "observations_available_timing_review_required",
-      "verification_status": "not_scored",
-      "verification_reason": "Daily station observation windows have not been verified against model calendar-day windows. Event-total check: no_complete_station_reports_within_10_mi.",
+      "verification_status": "scored_event_total",
+      "verification_reason": "Scored as a clock-independent event total; daily errors remain unscored.",
       "event_total_verification": {
         "method": "clock_independent_event_total",
         "method_version": 1,
@@ -903,9 +1267,9 @@
           "captured_at": "2026-12-17T04:18:51.419798+00:00",
           "snapshot_path": "data/snapshots/2026-12/20261217T041851Z.json"
         },
-        "status": "not_scored",
-        "reason": "no_complete_station_reports_within_10_mi",
-        "stations_scored": 0,
+        "status": "scored",
+        "reason": null,
+        "stations_scored": 3,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -968,12 +1332,8 @@
             "reason": "missing_2026-12-17"
           },
           {
-            "station_id": "ACIS:11391",
-            "reason": "missing_report_2026-12-18"
-          },
-          {
             "station_id": "ACIS:11398",
-            "reason": "missing_2026-12-17"
+            "reason": "flagged_2026-12-17"
           },
           {
             "station_id": "ACIS:11400",
@@ -993,7 +1353,7 @@
           },
           {
             "station_id": "ACIS:11593",
-            "reason": "missing_report_2026-12-18"
+            "reason": "flagged_2026-12-18"
           },
           {
             "station_id": "ACIS:116537",
@@ -1046,10 +1406,6 @@
           {
             "station_id": "ACIS:34085",
             "reason": "missing_report_2026-12-17"
-          },
-          {
-            "station_id": "ACIS:34380",
-            "reason": "missing_report_2026-12-18"
           },
           {
             "station_id": "ACIS:47",
@@ -1140,17 +1496,249 @@
             "reason": "missing_2026-12-17"
           },
           {
-            "station_id": "ACIS:97399",
+            "station_id": "ACIS:97417",
+            "reason": "missing_2026-12-17"
+          },
+          {
+            "station_id": "ACIS:98264",
             "reason": "missing_report_2026-12-17"
           },
           {
-            "station_id": "ACIS:97417",
+            "station_id": "ACIS:98525",
             "reason": "missing_2026-12-17"
           }
         ],
-        "scores": {},
-        "threshold_contingency": {},
-        "station_pairs": [],
+        "scores": {
+          "GFS": {
+            "n": 3,
+            "mae_in": 0.028,
+            "bias_in": 0.028,
+            "rmse_in": 0.028
+          },
+          "ECMWF": {
+            "n": 3,
+            "mae_in": 0.018,
+            "bias_in": 0.018,
+            "rmse_in": 0.032
+          },
+          "GEM": {
+            "n": 3,
+            "mae_in": 0.0,
+            "bias_in": 0.0,
+            "rmse_in": 0.0
+          },
+          "ICON": {
+            "n": 3,
+            "mae_in": 0.0,
+            "bias_in": 0.0,
+            "rmse_in": 0.0
+          },
+          "model_mean": {
+            "n": 3,
+            "mae_in": 0.012,
+            "bias_in": 0.012,
+            "rmse_in": 0.013
+          }
+        },
+        "threshold_contingency": {
+          "ECMWF@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "ECMWF@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "GEM@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "GEM@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "GFS@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "GFS@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "ICON@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "ICON@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "model_mean@1.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          },
+          "model_mean@4.0": {
+            "hits": 0,
+            "misses": 0,
+            "false_alarms": 0,
+            "correct_nulls": 3
+          }
+        },
+        "station_pairs": [
+          {
+            "station_id": "ACIS:11391",
+            "station_name": "WELDON SPRING NWS",
+            "town": "Wildwood",
+            "distance_mi": 10.0,
+            "observed_in": 0.0,
+            "observed_upper_in": 0.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-17",
+              "2026-12-18"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.028,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.028,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.055,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.055,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.021,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.021,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:34380",
+            "station_name": "ST. LOUIS 5.7 SW",
+            "town": "Affton",
+            "distance_mi": 3.2,
+            "observed_in": 0.0,
+            "observed_upper_in": 0.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-17",
+              "2026-12-18"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.028,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.028,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.007,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.007,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:97399",
+            "station_name": "FENTON 4.1 S",
+            "town": "Affton",
+            "distance_mi": 8.4,
+            "observed_in": 0.0,
+            "observed_upper_in": 0.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-17",
+              "2026-12-18"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.028,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.028,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.007,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.007,
+                "clock_independent": true
+              }
+            }
+          }
+        ],
         "caveats": [
           "Station point reports compared with the forecast for the nearest town (<= 10 mi); not an area average.",
           "Clock independence relies on near-zero forecast on the adjacent days; residual bound is reported per pair.",
@@ -1195,6 +1783,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:34380",
+          "station_name": "ST. LOUIS 5.7 SW",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 3.2,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:54819",
           "station_name": "KIRKWOOD 1.6 S",
           "near_town": "Affton",
@@ -1228,6 +1827,61 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:97417",
+          "station_name": "CLAYTON 1.2 NW",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 6.7,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "8",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:115193",
+          "station_name": "BETHALTO 0.9 NW",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 7.0,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "8",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:118225",
+          "station_name": "FLORISSANT 1.9 NW",
+          "near_town": "St. Charles",
+          "distance_to_near_town_mi": 8.0,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:97399",
+          "station_name": "FENTON 4.1 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 8.4,
+          "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:97399",
+          "station_name": "FENTON 4.1 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 8.4,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:95209",
           "station_name": "COTTLEVILLE",
           "near_town": "St. Charles",
@@ -1250,11 +1904,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:11391",
+          "station_name": "WELDON SPRING NWS",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 10.0,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "6",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:81985",
           "station_name": "MASCOUTAH 1.5 SSE",
           "near_town": "Belleville",
           "distance_to_near_town_mi": 10.4,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:81985",
+          "station_name": "MASCOUTAH 1.5 SSE",
+          "near_town": "Belleville",
+          "distance_to_near_town_mi": 10.4,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
@@ -1272,6 +1948,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:113662",
+          "station_name": "LEBANON 0.3 NE",
+          "near_town": "Belleville",
+          "distance_to_near_town_mi": 11.1,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:5762",
           "station_name": "EDWARDSVILLE 2 W",
           "near_town": "Alton",
@@ -1283,11 +1970,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:5762",
+          "station_name": "EDWARDSVILLE 2 W",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 11.2,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:103813",
           "station_name": "ARNOLD 2.3 S",
           "near_town": "Affton",
           "distance_to_near_town_mi": 11.5,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:103813",
+          "station_name": "ARNOLD 2.3 S",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 11.5,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
@@ -1305,11 +2014,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:76988",
+          "station_name": "CEDAR HILL 2.6 N",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 14.4,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:96180",
           "station_name": "MARYVILLE 1.4 ENE",
           "near_town": "Belleville",
           "distance_to_near_town_mi": 14.8,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:96180",
+          "station_name": "MARYVILLE 1.4 ENE",
+          "near_town": "Belleville",
+          "distance_to_near_town_mi": 14.8,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
@@ -1327,11 +2058,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:5779",
+          "station_name": "JERSEYVILLE 2 SW",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 16.9,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:100694",
           "station_name": "CATAWISSA 3.0 SSE",
           "near_town": "Wildwood",
           "distance_to_near_town_mi": 17.7,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:100694",
+          "station_name": "CATAWISSA 3.0 SSE",
+          "near_town": "Wildwood",
+          "distance_to_near_town_mi": 17.7,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
@@ -1358,10 +2111,21 @@
           "quantity": "daily snowfall",
           "raw_observation_clock": "8",
           "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:115570",
+          "station_name": "EDWARDSVILLE 5.5 E",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 18.7,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "8",
+          "measurement_interval_verified": false
         }
       ],
-      "station_count": 18,
-      "daily_report_count": 18,
+      "station_count": 23,
+      "daily_report_count": 34,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-17T04:18:51.419798+00:00",
@@ -1741,7 +2505,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 4,
+        "stations_scored": 5,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -1960,10 +2724,6 @@
             "reason": "missing_report_2026-12-14"
           },
           {
-            "station_id": "ACIS:97399",
-            "reason": "missing_report_2026-12-16"
-          },
-          {
             "station_id": "ACIS:97417",
             "reason": "flagged_2026-12-14"
           },
@@ -1978,39 +2738,39 @@
         ],
         "scores": {
           "GFS": {
-            "n": 4,
-            "mae_in": 1.17,
-            "bias_in": 1.17,
-            "rmse_in": 1.343
+            "n": 5,
+            "mae_in": 1.036,
+            "bias_in": 1.036,
+            "rmse_in": 1.222
           },
           "ECMWF": {
-            "n": 4,
-            "mae_in": 1.714,
-            "bias_in": 1.714,
-            "rmse_in": 1.791
+            "n": 5,
+            "mae_in": 1.626,
+            "bias_in": 1.626,
+            "rmse_in": 1.7
           },
           "GEM": {
-            "n": 4,
-            "mae_in": 3.512,
-            "bias_in": 3.512,
-            "rmse_in": 3.581
+            "n": 5,
+            "mae_in": 3.505,
+            "bias_in": 3.505,
+            "rmse_in": 3.561
           },
           "ICON": {
-            "n": 4,
-            "mae_in": 1.239,
-            "bias_in": 1.239,
-            "rmse_in": 1.448
+            "n": 5,
+            "mae_in": 1.113,
+            "bias_in": 1.113,
+            "rmse_in": 1.323
           },
           "model_mean": {
-            "n": 4,
-            "mae_in": 1.909,
-            "bias_in": 1.909,
-            "rmse_in": 1.974
+            "n": 5,
+            "mae_in": 1.82,
+            "bias_in": 1.82,
+            "rmse_in": 1.884
           }
         },
         "threshold_contingency": {
           "ECMWF@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -2019,10 +2779,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GEM@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -2030,11 +2790,11 @@
           "GEM@4.0": {
             "hits": 0,
             "misses": 0,
-            "false_alarms": 3,
+            "false_alarms": 4,
             "correct_nulls": 1
           },
           "GFS@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -2043,10 +2803,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "ICON@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -2055,10 +2815,10 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "model_mean@1.0": {
-            "hits": 1,
+            "hits": 2,
             "misses": 0,
             "false_alarms": 3,
             "correct_nulls": 0
@@ -2067,7 +2827,7 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           }
         },
         "station_pairs": [
@@ -2251,6 +3011,52 @@
                 "forecast_in": 2.866,
                 "clock_ambiguity_in": 0.0,
                 "error_in": 1.066,
+                "clock_independent": true
+              }
+            }
+          },
+          {
+            "station_id": "ACIS:97399",
+            "station_name": "FENTON 4.1 S",
+            "town": "Affton",
+            "distance_mi": 8.4,
+            "observed_in": 1.4,
+            "observed_upper_in": 1.4,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-14",
+              "2026-12-15",
+              "2026-12-16"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 1.902,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.502,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 2.673,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 1.273,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 4.878,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 3.478,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 2.012,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.612,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 2.866,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 1.466,
                 "clock_independent": true
               }
             }
@@ -2763,7 +3569,7 @@
         }
       ],
       "station_count": 60,
-      "daily_report_count": 105,
+      "daily_report_count": 108,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-15T05:15:41.472095+00:00",
@@ -4188,7 +4994,7 @@
         }
       ],
       "station_count": 62,
-      "daily_report_count": 107,
+      "daily_report_count": 109,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-14T05:25:03.353751+00:00",
@@ -5756,7 +6562,7 @@
         }
       ],
       "station_count": 70,
-      "daily_report_count": 161,
+      "daily_report_count": 163,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-11T17:02:07.066905+00:00",
