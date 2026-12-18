@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-18 20:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. No new NWS products since 17:30Z.
+- event-ml-shadow.yml run 50376538519 (19:56Z, schedule) failed at actions/checkout: runner could not reach github.com ("Failed to connect to github.com port 443", "RPC failed ... bad pack header"). Rerun at 20:02Z failed the same way. Infrastructure/network, not code; other workflows checked out fine at 19:52Z. Re-check next cycle (next scheduled run or a dispatch).
+- Event analysis 19:46Z: Lark (Dec 23) 90 (building), Nettle (Dec 25-26) 6 (fading), Bobwhite (Sat Dec 19) drizzle 9. Dedup holding.
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-18 18:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 16:00Z: two pages-build cancellations (superseded deploys) and one nws-watch cancellation at 17:36Z (overlapping run; the 16:37Z run succeeded, the 18:01Z run is in progress). Not faults.
