@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-18 02:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 00:00Z: nine superseded Pages deploys (cancelled during the burst of pushes around the dedup merge; normal).
+- Dedup check: index.json and the 01:55Z analysis show one Dec 23 event (Lark, former Elm/Osprey); the merge persisted across the next event-watch run.
+- Event analysis 01:55Z: Mallard 90 (a few hundredths fell), Bobwhite 15 (dry Sat, slight Sunday drizzle), Lark 70 (rain Wed Dec 23). No new NWS products.
+- No queue unit (owner dedup request done this period).
+
 ## 2026-12-18 00:25 UTC · claude · owner request: dedup same-day events
 
 - Owner 2026-12-18: "need to dedup". PR #291: stabilize_groups now merges two named events that start on the same day with one inside the other (the case the day-trim could not separate). The oldest name/ID stays; the others become former_names (stay retired). 2 new tests, 42/42 pass. event-watch dispatched (run 50190407158, success): Dec 23 is now one event, Lark (formerly Elm, Osprey).
