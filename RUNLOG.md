@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-18 16:01 UTC · claude · scheduled cycle
+
+- Usage: rate_limit_info absent from get_session, so light cycle. No open PRs. One cancelled pages-build run at 15:25Z (superseded by a later deploy; not mine, no action). No new NWS products since 13:30Z.
+- Event analysis unchanged since 10:19Z (Lark 75 for Dec 23, formerly Elm/Osprey; Nettle 15 for Dec 25): next collect due ~16:13Z. Dedup holding.
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-18 14:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. No failed or cancelled runs since 12:00Z. No new NWS products.
