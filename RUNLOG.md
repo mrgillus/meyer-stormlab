@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-18 22:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs.
+- event-ml-shadow.yml run 50376538519 rerun (attempt 3) succeeded; the earlier failures were the GitHub checkout outage. Two other runs failed at checkout in the same 20:03Z window (GEFS 48h backfill 50377696794, pages build 50377780640); both workflows have since succeeded (21:57Z, 21:55Z). Nothing outstanding.
+- Event analysis 21:39Z: Lark (Dec 23) 90, Nettle (Dec 25-26) 6, Bobwhite (Sat Dec 19) drizzle 8. Dedup holding.
+- NWS AFD 2:13 PM CST: dry through Monday night, highs in the 60s Tuesday; strong cold front Tue night-Wed with ~90% precip chance Tue night and 40-60% Wed behind the front; mostly rain, possibly mixing with or ending as a little snow; highs low-mid 30s Thu-Fri (Christmas Eve cold, slight rebound Christmas Day).
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-18 20:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. No new NWS products since 17:30Z.
