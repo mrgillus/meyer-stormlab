@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-18 18:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 16:00Z: two pages-build cancellations (superseded deploys) and one nws-watch cancellation at 17:36Z (overlapping run; the 16:37Z run succeeded, the 18:01Z run is in progress). Not faults.
+- Collect ran 16:12Z; event analysis refreshed 17:39Z: Lark (Dec 23) 88, up from 75 (all four global models now show Wednesday rain); Nettle (Dec 25-26) 7, down from 15 (fading); new Bobwhite (Sat Dec 19) drizzle 10 (one global model only). Dedup holding (Lark formerly Elm/Osprey).
+- NWS AFD 11:08 AM CST (aviation update; key messages unchanged): mild Sat-Tue, cold front Wednesday with 80-90% precip chance, type behind it uncertain.
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-18 16:01 UTC · claude · scheduled cycle
 
 - Usage: rate_limit_info absent from get_session, so light cycle. No open PRs. One cancelled pages-build run at 15:25Z (superseded by a later deploy; not mine, no action). No new NWS products since 13:30Z.
