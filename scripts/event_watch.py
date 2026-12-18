@@ -992,7 +992,9 @@ def stabilize_groups(summaries, previous, retired, today, pending=(), capture=No
     groups.sort(key=lambda g: (g["start_date"], g["end_date"], g["id"]))
     # Two named groups never claim the same day: the earlier group keeps a shared day, unless that would swallow
     # the later group whole; then the earlier group ends the day before the later one starts.
-    prev = None
+    # Owner 2026-12-18 ("need to dedup"): when trimming would erase one of them (same start, one inside the other),
+    # the two are the same weather: merge them. The older name (and its ID) stays; the other becomes a former name.
+    prev, merged = None, set()
     for g in groups:
         if g["status"] == "forecast_window_passed":
             continue
@@ -1001,8 +1003,26 @@ def stabilize_groups(summaries, previous, retired, today, pending=(), capture=No
                 g["start_date"] = _day(prev["end_date"], 1)
             elif _day(g["start_date"], -1) >= prev["start_date"]:
                 prev["end_date"] = _day(g["start_date"], -1)
+            else:
+                keep, gone = sorted((prev, g), key=lambda x: (x["first_seen"], x["id"]))
+                keep.update({
+                    "start_date": prev["start_date"], "end_date": prev["end_date"],
+                    "mode_ids": sorted(set(keep["mode_ids"]) | set(gone["mode_ids"])),
+                    "former_names": sorted((set(keep["former_names"]) | set(gone["former_names"])
+                                            | {gone["name"]}) - {keep["name"]}),
+                    "first_seen": min(keep["first_seen"], gone["first_seen"]),
+                    "last_seen": max(keep["last_seen"], gone["last_seen"]),
+                    "priority": "notable" if "notable" in (keep["priority"], gone["priority"]) else "routine",
+                })
+                if gone["status"] == "in_latest_capture":
+                    keep["status"] = "in_latest_capture"
+                keep.pop("pending_window", None)
+                merged.add(id(gone))
+                prev = keep
+                continue
         if not prev or g["end_date"] > prev["end_date"]:
             prev = g
+    groups = [g for g in groups if id(g) not in merged]
     return sorted(groups, key=lambda g: (g["start_date"], g["end_date"], g["id"])), held
 
 
