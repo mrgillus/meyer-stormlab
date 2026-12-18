@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-18 00:01 UTC · claude · scheduled cycle (light: rate_limit_info not reported)
+
+- Usage: rate_limit_info missing from get_session, so a light cycle. No open PRs.
+- Collect weather snapshots run 50169274934 (22:07Z Dec 17) failed: collect.py retrieved 0/32 location-model combinations and 0/16 short-range ("No valid guidance; archive unchanged"), so the source returned nothing; no data written. Reran failed jobs at ~00:03Z: success.
+- Event analysis 23:36Z: Mallard 85, Osprey 70 and Elm 70 (rain Wed Dec 23; overlap flag still awaiting owner). NWS: only a 5:25 PM CST aviation update since the 1:58 PM AFD.
+- No queue unit (light cycle).
+
 ## 2026-12-17 22:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. No failed or cancelled runs since 20:00Z.
