@@ -549,6 +549,33 @@ class StableGroupTests(unittest.TestCase):
         self.assertEqual([(g["name"], g["start_date"], g["end_date"]) for g in gs],
                          [("Elm", "2026-12-21", "2026-12-21"), ("Lark", "2026-12-22", "2026-12-22")])
 
+    def test_same_day_events_merge_under_the_oldest_name(self):
+        # Owner 2026-12-18 ("need to dedup"): Osprey, Elm and Lark all sat on Dec 23 as separate events.
+        prev = [self.group("g-ice", "Osprey", ["ice"], "2026-12-23", "2026-12-23"),
+                self.group("g-snow", "Elm", ["snow2"], "2026-12-23", "2026-12-23"),
+                self.group("g-wind", "Lark", ["wind"], "2026-12-23", "2026-12-23")]
+        prev[2]["first_seen"] = "2026-12-06T00:00:00+00:00"        # Lark is the oldest
+        ms = [self.mode("ice", "2026-12-23", "2026-12-23", "ice"),
+              self.mode("snow2", "2026-12-23", "2026-12-23"),
+              self.mode("wind", "2026-12-23", "2026-12-23", "wind")]
+        ms[2]["first_seen"] = "2026-12-06T00:00:00+00:00"
+        gs, _ = watch.stabilize_groups(ms, prev, {"Osprey", "Elm", "Lark"}, self.today, (), "c")
+        self.assertEqual(len(gs), 1)
+        g = gs[0]
+        self.assertEqual((g["id"], g["name"]), ("g-wind", "Lark"))
+        self.assertEqual(g["former_names"], ["Elm", "Osprey"])
+        self.assertEqual(set(g["mode_ids"]), {"ice", "snow2", "wind"})
+        self.assertEqual((g["start_date"], g["end_date"]), ("2026-12-23", "2026-12-23"))
+        again, _ = watch.stabilize_groups(ms, gs, {"Osprey", "Elm", "Lark"}, self.today, (), "c2")
+        self.assertEqual([(x["name"], x["former_names"]) for x in again], [("Lark", ["Elm", "Osprey"])])
+
+    def test_merge_never_fires_when_trimming_separates_them(self):
+        prev = [self.group("g1", "Elm", ["a"], "2026-12-21", "2026-12-22"),
+                self.group("g2", "Lark", ["b"], "2026-12-22", "2026-12-23")]
+        ms = [self.mode("a", "2026-12-21", "2026-12-22"), self.mode("b", "2026-12-22", "2026-12-23")]
+        gs, _ = watch.stabilize_groups(ms, prev, {"Elm", "Lark"}, self.today, (), "c")
+        self.assertEqual([g["name"] for g in gs], ["Elm", "Lark"])
+
     def test_no_event_spans_more_than_two_days(self):
         prev = [self.group("g1", "Avocet", ["a", "b"], "2026-12-12", "2026-12-17")]
         ms = [self.mode("a", "2026-12-14", "2026-12-14"), self.mode("b", "2026-12-17", "2026-12-17"),
