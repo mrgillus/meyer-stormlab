@@ -3,6 +3,10 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-18 00:25 UTC · claude · owner request: dedup same-day events
+
+- Owner 2026-12-18: "need to dedup". PR #291: stabilize_groups now merges two named events that start on the same day with one inside the other (the case the day-trim could not separate). The oldest name/ID stays; the others become former_names (stay retired). 2 new tests, 42/42 pass. event-watch dispatched (run 50190407158, success): Dec 23 is now one event, Lark (formerly Elm, Osprey).
+
 ## 2026-12-18 00:01 UTC · claude · scheduled cycle (light: rate_limit_info not reported)
 
 - Usage: rate_limit_info missing from get_session, so a light cycle. No open PRs.
