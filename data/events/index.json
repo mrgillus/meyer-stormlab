@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T00:03:44.535650+00:00",
+  "generated_at": "2026-12-18T00:14:27.603593+00:00",
   "source_latest_capture": "2026-12-18T00:02:29.390110+00:00",
-  "capture_age_hours": 0.02,
+  "capture_age_hours": 0.2,
   "capture_count_processed": 97,
   "climatology": {
     "status": "available",
@@ -10645,20 +10645,27 @@
       }
     },
     {
-      "id": "event-ice-20261223",
-      "name": "Osprey",
-      "primary_mode_id": "ice-20261223",
+      "id": "event-wind-20261219-group-3",
+      "name": "Lark",
+      "primary_mode_id": "wind-20261219",
       "mode_ids": [
         "drizzle-20261220",
         "ice-20261223",
         "light_snow-20261220",
+        "precipitation-20261223",
         "rain-20261224",
-        "showers-20261223"
+        "showers-20261223",
+        "snow-20261223",
+        "thunderstorm-20261222",
+        "wind-20261219"
       ],
-      "former_names": [],
+      "former_names": [
+        "Elm",
+        "Osprey"
+      ],
       "start_date": "2026-12-23",
       "end_date": "2026-12-23",
-      "first_seen": "2026-12-07T04:49:11.493662+00:00",
+      "first_seen": "2026-12-06T16:24:11.168797+00:00",
       "last_seen": "2026-12-18T00:02:29.390110+00:00",
       "status": "in_latest_capture",
       "priority": "notable",
@@ -10718,425 +10725,6 @@
                   "ICON": "clear"
                 },
                 "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "light_snow": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 1,
-            "direction": "gte",
-            "unit": "signal",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "rain": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 0.25,
-            "direction": "gte",
-            "unit": "in",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 75.0,
-                "possible_support_pct": 75.0,
-                "unknown_models": 0,
-                "supporting_models": 3,
-                "quantity": 0.415,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "supports",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "showers": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 0.25,
-            "direction": "gte",
-            "unit": "in",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.074,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "wet": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 1,
-            "direction": "gte",
-            "unit": "level",
-            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "level": "rain",
-                "level_rank": 2,
-                "support_pct": 75.0,
-                "possible_support_pct": 75.0,
-                "unknown_models": 0,
-                "supporting_models": 3,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "supports",
-                  "ICON": "clear"
-                },
-                "model_levels": {
-                  "GFS": "rain",
-                  "ECMWF": "rain",
-                  "GEM": "rain",
-                  "ICON": null
-                },
-                "quantity": 0.628,
-                "quantity_models": 4,
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              }
-            ],
-            "levels": {
-              "1": "drizzle",
-              "2": "rain",
-              "3": "heavy_rain",
-              "4": "thunderstorm"
-            },
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        }
-      }
-    },
-    {
-      "id": "event-wind-20261219-group-2",
-      "name": "Elm",
-      "primary_mode_id": "snow-20261223",
-      "mode_ids": [
-        "drizzle-20261220",
-        "light_snow-20261220",
-        "rain-20261224",
-        "showers-20261223",
-        "snow-20261223"
-      ],
-      "former_names": [],
-      "start_date": "2026-12-23",
-      "end_date": "2026-12-23",
-      "first_seen": "2026-12-07T04:49:11.493662+00:00",
-      "last_seen": "2026-12-18T00:02:29.390110+00:00",
-      "status": "in_latest_capture",
-      "priority": "notable",
-      "pending_window": {
-        "start_date": "2026-12-23",
-        "end_date": "2026-12-24",
-        "runs": 1,
-        "capture": "2026-12-18T00:02:29.390110+00:00"
-      },
-      "forecast_modes": {
-        "drizzle": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 1,
-            "direction": "gte",
-            "unit": "signal",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 50.0,
-                "possible_support_pct": 50.0,
-                "unknown_models": 0,
-                "supporting_models": 2,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "light_snow": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 1,
-            "direction": "gte",
-            "unit": "signal",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "rain": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 0.25,
-            "direction": "gte",
-            "unit": "in",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 75.0,
-                "possible_support_pct": 75.0,
-                "unknown_models": 0,
-                "supporting_models": 3,
-                "quantity": 0.415,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "supports",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "showers": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 0.25,
-            "direction": "gte",
-            "unit": "in",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 0.0,
-                "possible_support_pct": 0.0,
-                "unknown_models": 0,
-                "supporting_models": 0,
-                "quantity": 0.074,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "snow": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 2.0,
-            "direction": "gte",
-            "unit": "in",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 25.0,
-                "possible_support_pct": 25.0,
-                "unknown_models": 0,
-                "supporting_models": 1,
-                "quantity": 0.0,
-                "quantity_models": 4,
-                "models": {
-                  "GFS": "clear",
-                  "ECMWF": "clear",
-                  "GEM": "supports",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 0,
-                "prior_unknown_models": 1
-              }
-            ],
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        },
-        "wet": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 1,
-            "direction": "gte",
-            "unit": "level",
-            "quantity_stat": "heavy-rain amount (regional model-extrema median)",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "level": "rain",
-                "level_rank": 2,
-                "support_pct": 75.0,
-                "possible_support_pct": 75.0,
-                "unknown_models": 0,
-                "supporting_models": 3,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "supports",
-                  "ICON": "clear"
-                },
-                "model_levels": {
-                  "GFS": "rain",
-                  "ECMWF": "rain",
-                  "GEM": "rain",
-                  "ICON": null
-                },
-                "quantity": 0.628,
-                "quantity_models": 4,
-                "prior_supporting_models": 1,
-                "prior_unknown_models": 1
-              }
-            ],
-            "levels": {
-              "1": "drizzle",
-              "2": "rain",
-              "3": "heavy_rain",
-              "4": "thunderstorm"
-            },
-            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
-          },
-          "hourly": null
-        }
-      }
-    },
-    {
-      "id": "event-wind-20261219-group-3",
-      "name": "Lark",
-      "primary_mode_id": "wind-20261219",
-      "mode_ids": [
-        "drizzle-20261220",
-        "light_snow-20261220",
-        "precipitation-20261223",
-        "rain-20261224",
-        "showers-20261223",
-        "thunderstorm-20261222",
-        "wind-20261219"
-      ],
-      "former_names": [],
-      "start_date": "2026-12-23",
-      "end_date": "2026-12-23",
-      "first_seen": "2026-12-06T16:24:11.168797+00:00",
-      "last_seen": "2026-12-18T00:02:29.390110+00:00",
-      "status": "in_latest_capture",
-      "priority": "notable",
-      "forecast_modes": {
-        "drizzle": {
-          "daily": {
-            "resolution": "daily",
-            "threshold": 1,
-            "direction": "gte",
-            "unit": "signal",
-            "quantity_stat": "regional model-extrema median",
-            "captured_at": "2026-12-18T00:02:29.390110+00:00",
-            "points": [
-              {
-                "time": "2026-12-23",
-                "support_pct": 50.0,
-                "possible_support_pct": 50.0,
-                "unknown_models": 0,
-                "supporting_models": 2,
-                "quantity": null,
-                "quantity_models": 0,
-                "models": {
-                  "GFS": "supports",
-                  "ECMWF": "supports",
-                  "GEM": "clear",
-                  "ICON": "clear"
-                },
-                "prior_supporting_models": 1,
                 "prior_unknown_models": 1
               }
             ],
@@ -11258,6 +10846,37 @@
                   "GFS": "clear",
                   "ECMWF": "clear",
                   "GEM": "clear",
+                  "ICON": "clear"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 1
+              }
+            ],
+            "prior_captured_at": "2026-12-16T22:13:03.709420+00:00"
+          },
+          "hourly": null
+        },
+        "snow": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 2.0,
+            "direction": "gte",
+            "unit": "in",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-18T00:02:29.390110+00:00",
+            "points": [
+              {
+                "time": "2026-12-23",
+                "support_pct": 25.0,
+                "possible_support_pct": 25.0,
+                "unknown_models": 0,
+                "supporting_models": 1,
+                "quantity": 0.0,
+                "quantity_models": 4,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "clear",
+                  "GEM": "supports",
                   "ICON": "clear"
                 },
                 "prior_supporting_models": 0,
