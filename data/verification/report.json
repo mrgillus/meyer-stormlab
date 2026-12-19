@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T23:49:20.050147+00:00",
-  "source_latest_observation_capture": "2026-12-18T23:49:20.050147+00:00",
+  "generated_at": "2026-12-19T05:53:05.549784+00:00",
+  "source_latest_observation_capture": "2026-12-19T05:53:05.549784+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 87,
-  "reported_station_days": 1856,
+  "reported_station_days": 1865,
   "cases_reviewed": 71,
   "cases_with_daily_reports": 18,
   "cases_scored": 12,
@@ -215,6 +215,28 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:110795",
+          "station_name": "ARNOLD 0.3 E",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 9.1,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:95209",
+          "station_name": "COTTLEVILLE",
+          "near_town": "St. Charles",
+          "distance_to_near_town_mi": 9.2,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "6",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:11391",
           "station_name": "WELDON SPRING NWS",
           "near_town": "Wildwood",
@@ -267,6 +289,17 @@
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:97773",
+          "station_name": "EDWARDSVILLE 1.1 ENE",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 14.1,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "5",
           "measurement_interval_verified": false
         },
         {
@@ -325,8 +358,8 @@
           "measurement_interval_verified": false
         }
       ],
-      "station_count": 16,
-      "daily_report_count": 16,
+      "station_count": 19,
+      "daily_report_count": 19,
       "forecast_reference": {
         "status": "no_prior_capture",
         "daily_forecasts": [],
@@ -412,7 +445,7 @@
       "title": "Drizzle",
       "forecast_dates": {
         "start": "2026-12-18",
-        "end": "2026-12-20"
+        "end": "2026-12-19"
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
@@ -487,7 +520,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 4,
+        "stations_scored": 5,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -694,10 +727,6 @@
             "reason": "missing_2026-12-17"
           },
           {
-            "station_id": "ACIS:95209",
-            "reason": "missing_report_2026-12-18"
-          },
-          {
             "station_id": "ACIS:96000",
             "reason": "missing_2026-12-17"
           },
@@ -724,78 +753,78 @@
         ],
         "scores": {
           "GFS": {
-            "n": 4,
+            "n": 5,
             "mae_in": 0.0,
             "bias_in": 0.0,
             "rmse_in": 0.0
           },
           "ECMWF": {
-            "n": 4,
-            "mae_in": 5.03,
-            "bias_in": 5.03,
-            "rmse_in": 5.041
+            "n": 5,
+            "mae_in": 4.994,
+            "bias_in": 4.994,
+            "rmse_in": 5.003
           },
           "GEM": {
-            "n": 4,
+            "n": 5,
             "mae_in": 0.0,
             "bias_in": 0.0,
             "rmse_in": 0.0
           },
           "model_mean": {
-            "n": 4,
-            "mae_in": 1.676,
-            "bias_in": 1.676,
-            "rmse_in": 1.68
+            "n": 5,
+            "mae_in": 1.665,
+            "bias_in": 1.665,
+            "rmse_in": 1.668
           }
         },
         "threshold_contingency": {
           "ECMWF@1.0": {
             "hits": 0,
             "misses": 0,
-            "false_alarms": 4,
+            "false_alarms": 5,
             "correct_nulls": 0
           },
           "ECMWF@4.0": {
             "hits": 0,
             "misses": 0,
-            "false_alarms": 4,
+            "false_alarms": 5,
             "correct_nulls": 0
           },
           "GEM@1.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GEM@4.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GFS@1.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GFS@4.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "model_mean@1.0": {
             "hits": 0,
             "misses": 0,
-            "false_alarms": 4,
+            "false_alarms": 5,
             "correct_nulls": 0
           },
           "model_mean@4.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           }
         },
         "station_pairs": [
@@ -917,6 +946,45 @@
             }
           },
           {
+            "station_id": "ACIS:95209",
+            "station_name": "COTTLEVILLE",
+            "town": "St. Charles",
+            "distance_mi": 9.2,
+            "observed_in": 0.0,
+            "observed_upper_in": 0.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-17",
+              "2026-12-18"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 4.85,
+                "clock_ambiguity_in": 0.111,
+                "error_in": 4.85,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 1.617,
+                "clock_ambiguity_in": 0.037,
+                "error_in": 1.617,
+                "clock_independent": true
+              }
+            }
+          },
+          {
             "station_id": "ACIS:97399",
             "station_name": "FENTON 4.1 S",
             "town": "Affton",
@@ -966,6 +1034,17 @@
       "forecast_error_in": null,
       "model_skill": null,
       "station_daily_reports": [
+        {
+          "station_id": "ACIS:95210",
+          "station_name": "DARDENNE PRAIRIE 4 SE",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 10.6,
+          "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
         {
           "station_id": "ACIS:11439",
           "station_name": "CAP AU GRIS LOCK & DAM 25",
@@ -1110,11 +1189,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:110795",
+          "station_name": "ARNOLD 0.3 E",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 9.1,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:95209",
           "station_name": "COTTLEVILLE",
           "near_town": "St. Charles",
           "distance_to_near_town_mi": 9.2,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "6",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:95209",
+          "station_name": "COTTLEVILLE",
+          "near_town": "St. Charles",
+          "distance_to_near_town_mi": 9.2,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "6",
@@ -1242,6 +1343,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:97773",
+          "station_name": "EDWARDSVILLE 1.1 ENE",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 14.1,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "5",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:76988",
           "station_name": "CEDAR HILL 2.6 N",
           "near_town": "Wildwood",
@@ -1352,8 +1464,8 @@
           "measurement_interval_verified": false
         }
       ],
-      "station_count": 23,
-      "daily_report_count": 35,
+      "station_count": 26,
+      "daily_report_count": 39,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-10T05:21:17.832130+00:00",
@@ -1541,7 +1653,7 @@
         },
         "status": "scored",
         "reason": null,
-        "stations_scored": 4,
+        "stations_scored": 5,
         "stations_excluded": [
           {
             "station_id": "ACIS:101694",
@@ -1748,10 +1860,6 @@
             "reason": "missing_2026-12-17"
           },
           {
-            "station_id": "ACIS:95209",
-            "reason": "missing_report_2026-12-18"
-          },
-          {
             "station_id": "ACIS:96000",
             "reason": "missing_2026-12-17"
           },
@@ -1778,34 +1886,34 @@
         ],
         "scores": {
           "GFS": {
-            "n": 4,
-            "mae_in": 0.021,
-            "bias_in": 0.021,
-            "rmse_in": 0.024
+            "n": 5,
+            "mae_in": 0.017,
+            "bias_in": 0.017,
+            "rmse_in": 0.022
           },
           "ECMWF": {
-            "n": 4,
-            "mae_in": 0.028,
-            "bias_in": 0.028,
-            "rmse_in": 0.039
+            "n": 5,
+            "mae_in": 0.039,
+            "bias_in": 0.039,
+            "rmse_in": 0.051
           },
           "GEM": {
-            "n": 4,
+            "n": 5,
             "mae_in": 0.0,
             "bias_in": 0.0,
             "rmse_in": 0.0
           },
           "ICON": {
-            "n": 4,
+            "n": 5,
             "mae_in": 0.0,
             "bias_in": 0.0,
             "rmse_in": 0.0
           },
           "model_mean": {
-            "n": 4,
-            "mae_in": 0.012,
-            "bias_in": 0.012,
-            "rmse_in": 0.014
+            "n": 5,
+            "mae_in": 0.014,
+            "bias_in": 0.014,
+            "rmse_in": 0.015
           }
         },
         "threshold_contingency": {
@@ -1813,61 +1921,61 @@
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "ECMWF@4.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GEM@1.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GEM@4.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GFS@1.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "GFS@4.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "ICON@1.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "ICON@4.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "model_mean@1.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           },
           "model_mean@4.0": {
             "hits": 0,
             "misses": 0,
             "false_alarms": 0,
-            "correct_nulls": 4
+            "correct_nulls": 5
           }
         },
         "station_pairs": [
@@ -2007,6 +2115,51 @@
             }
           },
           {
+            "station_id": "ACIS:95209",
+            "station_name": "COTTLEVILLE",
+            "town": "St. Charles",
+            "distance_mi": 9.2,
+            "observed_in": 0.0,
+            "observed_upper_in": 0.0,
+            "trace_days": 0,
+            "reported_dates": [
+              "2026-12-17",
+              "2026-12-18"
+            ],
+            "forecasts": {
+              "GFS": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ECMWF": {
+                "forecast_in": 0.083,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.083,
+                "clock_independent": true
+              },
+              "GEM": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "ICON": {
+                "forecast_in": 0.0,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.0,
+                "clock_independent": true
+              },
+              "model_mean": {
+                "forecast_in": 0.021,
+                "clock_ambiguity_in": 0.0,
+                "error_in": 0.021,
+                "clock_independent": true
+              }
+            }
+          },
+          {
             "station_id": "ACIS:97399",
             "station_name": "FENTON 4.1 S",
             "town": "Affton",
@@ -2062,6 +2215,17 @@
       "forecast_error_in": null,
       "model_skill": null,
       "station_daily_reports": [
+        {
+          "station_id": "ACIS:95210",
+          "station_name": "DARDENNE PRAIRIE 4 SE",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 10.6,
+          "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
         {
           "station_id": "ACIS:11439",
           "station_name": "CAP AU GRIS LOCK & DAM 25",
@@ -2206,11 +2370,33 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:110795",
+          "station_name": "ARNOLD 0.3 E",
+          "near_town": "Affton",
+          "distance_to_near_town_mi": 9.1,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:95209",
           "station_name": "COTTLEVILLE",
           "near_town": "St. Charles",
           "distance_to_near_town_mi": 9.2,
           "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "6",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:95209",
+          "station_name": "COTTLEVILLE",
+          "near_town": "St. Charles",
+          "distance_to_near_town_mi": 9.2,
+          "reported_date": "2026-12-18",
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "6",
@@ -2338,6 +2524,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:97773",
+          "station_name": "EDWARDSVILLE 1.1 ENE",
+          "near_town": "Alton",
+          "distance_to_near_town_mi": 14.1,
+          "reported_date": "2026-12-18",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "5",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:76988",
           "station_name": "CEDAR HILL 2.6 N",
           "near_town": "Wildwood",
@@ -2448,8 +2645,8 @@
           "measurement_interval_verified": false
         }
       ],
-      "station_count": 23,
-      "daily_report_count": 35,
+      "station_count": 26,
+      "daily_report_count": 39,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-17T04:18:51.419798+00:00",
@@ -3463,6 +3660,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:95210",
+          "station_name": "DARDENNE PRAIRIE 4 SE",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 10.6,
+          "reported_date": "2026-12-17",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:11439",
           "station_name": "CAP AU GRIS LOCK & DAM 25",
           "near_town": "Wentzville",
@@ -3879,21 +4087,10 @@
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:97417",
-          "station_name": "CLAYTON 1.2 NW",
-          "near_town": "Affton",
-          "distance_to_near_town_mi": 6.7,
-          "reported_date": "2026-12-15",
-          "value_in": 0.5,
-          "quantity": "daily snowfall",
-          "raw_observation_clock": "9",
-          "measurement_interval_verified": false
         }
       ],
       "station_count": 60,
-      "daily_report_count": 108,
+      "daily_report_count": 109,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-15T05:15:41.472095+00:00",
@@ -6471,6 +6668,17 @@
           "station_name": "DARDENNE PRAIRIE 4 SE",
           "near_town": "Wentzville",
           "distance_to_near_town_mi": 10.6,
+          "reported_date": "2026-12-15",
+          "value_in": 0.28,
+          "quantity": "daily liquid precipitation",
+          "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:95210",
+          "station_name": "DARDENNE PRAIRIE 4 SE",
+          "near_town": "Wentzville",
+          "distance_to_near_town_mi": 10.6,
           "reported_date": "2026-12-16",
           "value_in": 0.0,
           "quantity": "daily liquid precipitation",
@@ -6872,21 +7080,10 @@
           "quantity": "daily liquid precipitation",
           "raw_observation_clock": "7",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:34380",
-          "station_name": "ST. LOUIS 5.7 SW",
-          "near_town": "Affton",
-          "distance_to_near_town_mi": 3.2,
-          "reported_date": "2026-12-16",
-          "value_in": 0.0,
-          "quantity": "daily liquid precipitation",
-          "raw_observation_clock": "7",
-          "measurement_interval_verified": false
         }
       ],
       "station_count": 70,
-      "daily_report_count": 163,
+      "daily_report_count": 164,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-11T17:02:07.066905+00:00",
