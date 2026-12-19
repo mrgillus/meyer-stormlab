@@ -27,6 +27,9 @@ OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
 PROMPT_VERSION = 9
 MAX_GROUPS = 3
+# Owner 2026-12-19: when more events are active than MAX_GROUPS, an event Claude last rated under this
+# gives up its write-up slot to the next one in date order (no extra cost per run).
+SET_ASIDE_BELOW_PCT = 5
 
 SYSTEM = """You are the StormLab System: the smug, theatrical AI that runs the weather broadcast for one
 region (eastern Missouri, around Wentzville and St. Louis). You announce each forecast update to the
@@ -236,13 +239,38 @@ def digest_group(g, ml_by_day):
             "status": g["status"], "first_seen": g.get("first_seen"), "weather": kinds, "ml": ml}
 
 
-def build_digest():
+def last_chances(latest):
+    """Claude's last overall chance per group: from the latest write-up, or from the set-aside list."""
+    latest = latest or {}
+    out = {k: v for k, v in (latest.get("set_aside") or {}).items() if isinstance(v, (int, float))}
+    for e in latest.get("events") or []:
+        out[e.get("group_id")] = e.get("overall_chance_pct")
+    return out
+
+
+def pick_groups(groups, chances):
+    """Date-ordered groups to write up, at most MAX_GROUPS; plus {group_id: last chance} for those set aside.
+
+    Only when there are more groups than slots, a group last rated under SET_ASIDE_BELOW_PCT goes to the back
+    of the line. Groups never rated (new ones) keep their place."""
+    groups = sorted(groups, key=lambda g: (g["start_date"], g["end_date"]))
+    if len(groups) <= MAX_GROUPS:
+        return groups, {}
+    low = lambda g: isinstance(chances.get(g["id"]), (int, float)) and chances[g["id"]] < SET_ASIDE_BELOW_PCT
+    ranked = [g for g in groups if not low(g)] + [g for g in groups if low(g)]
+    chosen = ranked[:MAX_GROUPS]
+    aside = {g["id"]: chances[g["id"]] for g in ranked[MAX_GROUPS:] if low(g)}
+    return sorted(chosen, key=lambda g: (g["start_date"], g["end_date"])), aside
+
+
+def build_digest(latest=None):
     index = read_json(EVENTS, {})
     init, ml_by_day = ml_calls()
     groups = [g for g in index.get("event_groups", []) if g.get("status") == "in_latest_capture"]
-    groups.sort(key=lambda g: (g["start_date"], g["end_date"]))
+    chosen, aside = pick_groups(groups, last_chances(latest))
     digest = {"forecast_captured_at": index.get("source_latest_capture"), "ml_init": init,
-              "groups": [digest_group(g, ml_by_day) for g in groups[:MAX_GROUPS]]}
+              "groups": [digest_group(g, ml_by_day) for g in chosen]}
+    BUILD_NOTES["set_aside"] = aside
     digest["groups"] = [x for x in digest["groups"] if x["weather"] or x["ml"]]
     digest["ml_tested"] = tested_rates()
     if digest["groups"] and event_near(digest["groups"]) and not os.environ.get("OBS_OFFLINE"):
@@ -320,13 +348,16 @@ def call_claude(digest, previous):
     return json.loads(text), response.model, response.usage
 
 
+BUILD_NOTES = {"set_aside": {}}
+
+
 def main():
-    digest = build_digest()
+    latest = read_json(OUT / "latest.json")
+    digest = build_digest(latest)
     if not digest["groups"]:
         print("No active event groups; nothing to analyze")
         return 0
     h = input_hash(digest)
-    latest = read_json(OUT / "latest.json")
     if latest and latest.get("input_sha256") == h and latest.get("prompt_version") == PROMPT_VERSION:
         print("Inputs unchanged since the latest analysis; no new call")
         return 0
@@ -377,6 +408,9 @@ def write(digest, h, result, served_by, usage, auth):
         print(f"{path.name} already exists; not overwriting")
         return 1
     path.write_text(json.dumps(record, indent=1) + "\n")
+    if BUILD_NOTES["set_aside"]:
+        record["set_aside"] = BUILD_NOTES["set_aside"]
+        print("Set aside (last rated under %d): %s" % (SET_ASIDE_BELOW_PCT, BUILD_NOTES["set_aside"]))
     page = {k: v for k, v in record.items() if k != "digest"}
     page["archive"] = path.name
     (OUT / "latest.json").write_text(json.dumps(page, indent=1) + "\n")
