@@ -3,6 +3,11 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-19 02:25 UTC · claude · owner request: write-up slots
+
+- Owner said "Yes" to fixing the 3-event write-up cap crowding out Christmas. PR #306 (merged): with more than MAX_GROUPS (3) active events, an event Claude last rated under 5 gives up its slot; never-rated events keep their place; set-aside events are recorded in latest.json (`set_aside`) so they don't flip back in. Cap unchanged, so no extra cost per run. Tests 7/7.
+- Dispatched event-analysis.yml (run 50431087072, success): Quince (2) set aside; Bobwhite 12, Lark 82, Nettle 12 ("Christmas looks dry").
+
 ## 2026-12-19 02:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. One pages-build cancellation (superseded). No new NWS products since 23:30Z.
