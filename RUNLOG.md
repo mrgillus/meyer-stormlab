@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-19 18:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 16:00Z: four pages-build cancellations (superseded). Collect 16:01Z succeeded.
+- 16:01Z capture dropped Bobwhite, Plover (Dec 31) and Robin (Jan 1) (not_in_latest_capture). Only Lark and Nettle remain, so no set_aside this time. Event analysis 16:04Z: Lark (Wed Dec 23 rain) 70, down from 75 (one model slipped to drizzle; Christmas Eve rain hint gone); Nettle 15 (one model light snow Christmas Day, one drizzle Dec 26).
+- NWS AFD 11:52 AM CST: aviation update; key messages unchanged.
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-19 16:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. One pages-build cancellation (superseded). No new NWS products since 13:30Z.
