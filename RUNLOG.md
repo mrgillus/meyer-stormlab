@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-19 00:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 22:00Z: three pages-build cancellations (superseded deploys). Collect 22:05Z succeeded.
+- Event analysis 23:32Z: new Quince (Fri Dec 18 evening freezing drizzle) 4; Bobwhite (Sat-Sun drizzle) 10; Lark now Dec 22-23 (Tue drizzle, Wed rain) 85, down from 90, Wednesday snow signal faded to an outlier. Dedup holding.
+- Nettle (Dec 25-26) got no write-up this update: scripts/event_analysis.py MAX_GROUPS = 3 (since #98, Dec 4) analyses only the first three groups by date, and Quince took a slot. Flagged to owner; not changed.
+- NWS AFD 5:21 PM CST: key messages unchanged (dry through Mon night, warm Tue, strong front Wed, rain Tue night-Wed, type uncertain behind the front).
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-18 22:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs.
