@@ -16,6 +16,28 @@ class DigestTests(unittest.TestCase):
         b = {"y": [1, 2], "x": 1}
         self.assertEqual(ea.input_hash(a), ea.input_hash(b))
 
+    def test_near_zero_event_gives_up_its_slot_only_when_slots_are_short(self):
+        g = lambda i, d: {"id": i, "start_date": d, "end_date": d}
+        groups = [g("quince", "2026-12-18"), g("bob", "2026-12-19"), g("lark", "2026-12-22"), g("nettle", "2026-12-25")]
+        latest = {"events": [{"group_id": "quince", "overall_chance_pct": 2}, {"group_id": "bob", "overall_chance_pct": 10},
+                             {"group_id": "lark", "overall_chance_pct": 85}]}
+        chosen, aside = ea.pick_groups(groups, ea.last_chances(latest))
+        self.assertEqual([x["id"] for x in chosen], ["bob", "lark", "nettle"])
+        self.assertEqual(aside, {"quince": 2})
+        # Next run: quince is only in set_aside; it stays aside rather than flip-flopping back in.
+        latest2 = {"events": [{"group_id": "bob", "overall_chance_pct": 10}, {"group_id": "lark", "overall_chance_pct": 85},
+                              {"group_id": "nettle", "overall_chance_pct": 6}], "set_aside": aside}
+        chosen2, aside2 = ea.pick_groups(groups, ea.last_chances(latest2))
+        self.assertEqual([x["id"] for x in chosen2], ["bob", "lark", "nettle"])
+        self.assertEqual(aside2, {"quince": 2})
+        # Enough slots: nothing is set aside, however low.
+        chosen3, aside3 = ea.pick_groups(groups[:3], ea.last_chances(latest))
+        self.assertEqual([x["id"] for x in chosen3], ["quince", "bob", "lark"])
+        self.assertEqual(aside3, {})
+        # A never-rated (new) event keeps its date-order place.
+        chosen4, _ = ea.pick_groups(groups, {})
+        self.assertEqual([x["id"] for x in chosen4], ["quince", "bob", "lark"])
+
     def test_digest_from_repo_data(self):
         d = ea.build_digest()
         self.assertIn("groups", d)
