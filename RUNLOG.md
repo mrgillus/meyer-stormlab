@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-19 12:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. Non-success runs since 10:00Z: three pages-build cancellations (superseded). Collect 10:07Z succeeded.
+- Quince moved to forecast_window_passed at the 10:07Z capture (as expected) and left set_aside. Lark now Dec 23-24. New Robin (Jan 1; GFS-only rain at the edge of range, other models not yet in range) - not written up this round (four eligible groups, cap 3; it is not near-zero, just last by date).
+- Event analysis 11:36Z: Lark 75 (light snow behind the front slipped: Wed 2 to 1 model, Christmas Eve 3 to 1), Plover (Dec 30-31) 12, Bobwhite 5; Nettle 4 set aside.
+- NWS AFD 5:17 AM CST: key messages unchanged (record-threatening warmth Tue; front Wed; 90%+ rain Tue night-Wed; 30+ degree drop by Thu).
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-19 10:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. No failed or cancelled runs since 08:00Z. No new NWS products since 07:50Z.
