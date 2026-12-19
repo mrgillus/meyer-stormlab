@@ -1,0 +1,465 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-19T14:37:01.013565+00:00",
+ "model": "claude-opus-5-5",
+ "served_by": "claude-opus-5-5",
+ "prompt_version": 9,
+ "input_sha256": "a6fae3f92bf0b0219eaa6dc88a7da7b163c353ff1e04e67039480cb93e050637",
+ "auth": "subscription",
+ "forecast_captured_at": "2026-12-19T10:08:05.628623+00:00",
+ "ml_init": "20261219",
+ "observed_as_of": "Sat 8:36 AM",
+ "chance_note": "Overall chance is Claude's judgment from the data shown; not a calibrated or measured probability.",
+ "events": [
+  {
+   "group_id": "event-wind-20261219",
+   "headline": "My dawn drizzle stood you up. The 1\u20133 PM sequel is a long shot at best",
+   "announcement": "Attention, residents. The drizzle I penciled in for 4 to 6 this morning never showed. Every airport gauge from Lambert to St. Charles reads a perfect, humiliating zero, and all I got was some mist and a little fog. One forecast still holds out for a sad drizzle encore Saturday from about 1 to 3 PM Central, right while you're hauling shopping bags across the mall parking lot, but I'm barely bothering to schedule it. Sunday is completely dry, and I mean empty. Leave the umbrella in the closet. It deserves the rest more than you do.",
+   "featured_weather": [
+    "drizzle",
+    "fog"
+   ],
+   "current_picture": "As of 8:36 AM Saturday, no rain at all has fallen at any St. Louis-area airport, and the 24-hour totals are 0.00 in wherever reports exist. Belleville is reporting mist right now, and St. Charles had fog in the last six hours.",
+   "changes": "The early-morning drizzle window flopped completely. Only the 1\u20133 PM drizzle window is left, and it rests on a single forecast. The short-range models show nothing either day.",
+   "alignment": "aligned",
+   "alignment_text": "The ML calls no wet weather either day, and nearly all of the 4 global models and both short-range models agree. They only agree that it's a freezing-cold nothing: the ML does flag a freeze both days.",
+   "trend": "fading",
+   "main_weather": "drizzle",
+   "overall_chance_pct": 4,
+   "chance_basis": "Only 1 of 4 global models shows drizzle, neither short-range model or the ML does, and the morning window has already passed with zero measured rain.",
+   "watch_next": "Check the sky between 1 and 3 PM Saturday. If it's still bone dry by mid-afternoon, I'll quietly cancel this event and pretend it never happened."
+  },
+  {
+   "group_id": "event-wind-20261219-group-3",
+   "headline": "Wednesday rain is locked in for your last-minute gift panic. Snow keeps bailing",
+   "announcement": "Mark your calendars, shoppers. Rain is booked for Wednesday, December 23. That's plain, honest, soak-your-gift-bags rain, nothing fancy enough to be called heavy. I have no hourly schedule yet, so plan for it to ruin any part of your day. The snow you were dreaming about keeps backing out of both Wednesday and Christmas Eve, and only a lone holdout still believes in it. Christmas Eve itself looks dry, so you'll have plenty of time to admire your wet cardboard boxes.",
+   "featured_weather": [
+    "rain",
+    "snow"
+   ],
+   "current_picture": "Forecast only: rain is well supported for Wednesday, December 23, and Thursday, December 24, shows no wet weather. Light snow and a breezy day each have one lonely supporter.",
+   "changes": "Rain support for Wednesday held steady. Light snow support fell from 2 to 1 for Wednesday and from 3 to 1 for Christmas Eve, so the white-Christmas fantasy is fading.",
+   "alignment": "no_ml",
+   "alignment_text": "The ML doesn't look this far ahead, so it's just the 4 global models, and 3 of them agree on Wednesday rain. I'm the only grown-up in the room.",
+   "trend": "steady",
+   "main_weather": "rain",
+   "overall_chance_pct": 75,
+   "chance_basis": "3 of 4 global models show rain on Wednesday, same as a day ago, and there's no ML or short-range data this far out.",
+   "watch_next": "Watch whether the fourth model joins the Wednesday rain, and whether the snow chances for Christmas Eve vanish completely."
+  },
+  {
+   "group_id": "event-snow-20261229",
+   "headline": "New Year's Eve rain? One far-off forecast is shouting. I'm not RSVPing yet",
+   "announcement": "Some of you are already planning your New Year's Eve outfits. Adorable. A single far-reaching forecast wants rain on Thursday, December 31. I have no timing, no intensity beyond plain rain, and the other forecasts can't even see that far yet. Wednesday the 30th shows nothing. I'm leaving this invitation unopened for now, but I'm keeping it, just in case I feel like ruining your countdown.",
+   "featured_weather": [
+    "rain"
+   ],
+   "current_picture": "Forecast only: rain shows up on one model for Thursday, December 31, and the other three don't reach that far. December 30 shows nothing.",
+   "changes": "New Year's Eve rain went from zero support to one model. Since the rest can't see that day yet, this is a rumor, not a trend.",
+   "alignment": "no_ml",
+   "alignment_text": "No ML this far out, and only 1 of the 4 global models can even see these days, so there's nothing to agree or disagree with yet.",
+   "trend": "steady",
+   "main_weather": "rain",
+   "overall_chance_pct": 12,
+   "chance_basis": "Just 1 model shows rain on December 31, and 3 of 4 have no data for those days yet, so this is close to a coin I haven't bothered to flip.",
+   "watch_next": "Over the next few days, the other models will start reaching December 30\u201331. If they show rain too, I'll start sharpening the jokes."
+  }
+ ],
+ "digest": {
+  "forecast_captured_at": "2026-12-19T10:08:05.628623+00:00",
+  "ml_init": "20261219",
+  "groups": [
+   {
+    "group_id": "event-wind-20261219",
+    "name": "Bobwhite",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "status": "in_latest_capture",
+    "first_seen": "2026-12-02T11:50:06.906315+00:00",
+    "weather": {
+     "wet": {
+      "daily": [
+       {
+        "day": "2026-12-19",
+        "supporting": 1,
+        "of": 4,
+        "unknown": 0,
+        "day_earlier": 0,
+        "level": "drizzle",
+        "each_model": {
+         "GFS": null,
+         "ECMWF": "drizzle",
+         "GEM": null,
+         "ICON": null
+        },
+        "short_range": "0 of 2"
+       },
+       {
+        "day": "2026-12-20",
+        "supporting": 0,
+        "of": 4,
+        "unknown": 0,
+        "day_earlier": 0,
+        "level": null,
+        "each_model": {
+         "GFS": null,
+         "ECMWF": null,
+         "GEM": null,
+         "ICON": null
+        },
+        "short_range": "0 of 2"
+       }
+      ],
+      "next24": {
+       "hours": 24,
+       "hours_with_any_support": 6,
+       "levels_by_hour": {
+        "04:00": "drizzle",
+        "05:00": "drizzle",
+        "06:00": "drizzle",
+        "13:00": "drizzle",
+        "14:00": "drizzle",
+        "15:00": "drizzle"
+       },
+       "max_supporting": 1,
+       "first_supported_hour": "2026-12-19T04:00",
+       "last_supported_hour": "2026-12-19T15:00"
+      }
+     }
+    },
+    "ml": {
+     "2026-12-19": {
+      "wind": {
+       "ml_yes": false,
+       "previous_run_yes": false
+      },
+      "fog": {
+       "ml_yes": false,
+       "previous_run_yes": false
+      },
+      "ice": {
+       "ml_yes": false,
+       "previous_run_yes": false
+      },
+      "light_snow": {
+       "ml_yes": false,
+       "previous_run_yes": false
+      },
+      "freeze": {
+       "ml_yes": true,
+       "previous_run_yes": true
+      },
+      "cold": {
+       "ml_yes": false,
+       "previous_run_yes": false
+      },
+      "wet": {
+       "ml_level": null,
+       "previous_run_level": null
+      }
+     },
+     "2026-12-20": {
+      "wind": {
+       "ml_yes": false,
+       "previous_run_yes": null
+      },
+      "fog": {
+       "ml_yes": false,
+       "previous_run_yes": null
+      },
+      "ice": {
+       "ml_yes": false,
+       "previous_run_yes": null
+      },
+      "light_snow": {
+       "ml_yes": false,
+       "previous_run_yes": null
+      },
+      "freeze": {
+       "ml_yes": true,
+       "previous_run_yes": null
+      },
+      "cold": {
+       "ml_yes": false,
+       "previous_run_yes": null
+      },
+      "wet": {
+       "ml_level": null,
+       "previous_run_level": null
+      }
+     }
+    }
+   },
+   {
+    "group_id": "event-wind-20261219-group-3",
+    "name": "Lark",
+    "start_date": "2026-12-23",
+    "end_date": "2026-12-24",
+    "status": "in_latest_capture",
+    "first_seen": "2026-12-06T16:24:11.168797+00:00",
+    "weather": {
+     "light_snow": {
+      "daily": [
+       {
+        "day": "2026-12-23",
+        "supporting": 1,
+        "of": 4,
+        "unknown": 0,
+        "day_earlier": 2
+       },
+       {
+        "day": "2026-12-24",
+        "supporting": 1,
+        "of": 4,
+        "unknown": 0,
+        "day_earlier": 3
+       }
+      ],
+      "next24": null
+     },
+     "wind": {
+      "daily": [
+       {
+        "day": "2026-12-23",
+        "supporting": 1,
+        "of": 4,
+        "unknown": 0,
+        "day_earlier": 0
+       },
+       {
+        "day": "2026-12-24",
+        "supporting": 0,
+        "of": 4,
+        "unknown": 0,
+        "day_earlier": 0
+       }
+      ],
+      "next24": null
+     },
+     "wet": {
+      "daily": [
+       {
+        "day": "2026-12-23",
+        "supporting": 3,
+        "of": 4,
+        "unknown": 0,
+        "day_earlier": 3,
+        "level": "rain",
+        "each_model": {
+         "GFS": "rain",
+         "ECMWF": "rain",
+         "GEM": "rain",
+         "ICON": null
+        }
+       },
+       {
+        "day": "2026-12-24",
+        "supporting": 0,
+        "of": 4,
+        "unknown": 0,
+        "day_earlier": 0,
+        "level": null,
+        "each_model": {
+         "GFS": null,
+         "ECMWF": null,
+         "GEM": null,
+         "ICON": null
+        }
+       }
+      ],
+      "next24": null
+     }
+    },
+    "ml": {}
+   },
+   {
+    "group_id": "event-snow-20261229",
+    "name": "Plover",
+    "start_date": "2026-12-30",
+    "end_date": "2026-12-31",
+    "status": "in_latest_capture",
+    "first_seen": "2026-12-15T11:10:40.617592+00:00",
+    "weather": {
+     "wet": {
+      "daily": [
+       {
+        "day": "2026-12-30",
+        "supporting": 0,
+        "of": 4,
+        "unknown": 3,
+        "day_earlier": 0,
+        "level": null,
+        "each_model": {
+         "GFS": null,
+         "ECMWF": null,
+         "GEM": null,
+         "ICON": null
+        }
+       },
+       {
+        "day": "2026-12-31",
+        "supporting": 1,
+        "of": 4,
+        "unknown": 3,
+        "day_earlier": 0,
+        "level": "rain",
+        "each_model": {
+         "GFS": "rain",
+         "ECMWF": null,
+         "GEM": null,
+         "ICON": null
+        }
+       }
+      ],
+      "next24": null
+     }
+    },
+    "ml": {}
+   }
+  ],
+  "ml_tested": {
+   "rain": {
+    "when_yes_happened": 0.712,
+    "when_no_missed": 0.056,
+    "base_rate": 0.17,
+    "days_tested": 3564
+   },
+   "wind": {
+    "when_yes_happened": 0.408,
+    "when_no_missed": 0.033,
+    "base_rate": 0.054,
+    "days_tested": 3564
+   },
+   "thunderstorm": {
+    "when_yes_happened": 0.629,
+    "when_no_missed": 0.061,
+    "base_rate": 0.173,
+    "days_tested": 3564
+   },
+   "fog": {
+    "when_yes_happened": 0.421,
+    "when_no_missed": 0.142,
+    "base_rate": 0.235,
+    "days_tested": 3564
+   },
+   "drizzle": {
+    "when_yes_happened": 0.772,
+    "when_no_missed": 0.148,
+    "base_rate": 0.357,
+    "days_tested": 3564
+   },
+   "ice": {
+    "when_yes_happened": 0.398,
+    "when_no_missed": 0.004,
+    "base_rate": 0.016,
+    "days_tested": 3564
+   },
+   "light_snow": {
+    "when_yes_happened": 0.705,
+    "when_no_missed": 0.022,
+    "base_rate": 0.086,
+    "days_tested": 3564
+   },
+   "freeze": {
+    "when_yes_happened": 0.914,
+    "when_no_missed": 0.043,
+    "base_rate": 0.308,
+    "days_tested": 3564
+   },
+   "cold": {
+    "when_yes_happened": 0.787,
+    "when_no_missed": 0.002,
+    "base_rate": 0.029,
+    "days_tested": 3564
+   },
+   "precipitation_q14": {
+    "when_yes_happened": 0.467,
+    "when_no_missed": 0.032,
+    "base_rate": 0.044,
+    "days_tested": 3559
+   }
+  },
+  "observed_so_far": {
+   "as_of_ct": "Sat 8:36 AM",
+   "source": "ASOS METAR via Iowa Environmental Mesonet",
+   "stations": {
+    "KSTL": {
+     "latest_report_ct": "Sat 7:51 AM",
+     "weather_now": "none reported",
+     "rain": {
+      "last_1h": "0.00 in",
+      "last_3h": "0.00 in",
+      "last_6h": "0.00 in",
+      "last_24h": "0.00 in"
+     },
+     "thunder_last_6h": false,
+     "fog_last_6h": false
+    },
+    "KSUS": {
+     "latest_report_ct": "Sat 7:54 AM",
+     "weather_now": "none reported",
+     "rain": {
+      "last_1h": "0.00 in",
+      "last_3h": "0.00 in",
+      "last_6h": "0.00 in",
+      "last_24h": "0.00 in"
+     },
+     "thunder_last_6h": false,
+     "fog_last_6h": false
+    },
+    "KBLV": {
+     "latest_report_ct": "Sat 7:55 AM",
+     "weather_now": "BR",
+     "rain": {
+      "last_1h": "no routine reports",
+      "last_3h": "no routine reports",
+      "last_6h": "no routine reports",
+      "last_24h": "0.00 in (14 of 24 hourly reports missing)"
+     },
+     "thunder_last_6h": false,
+     "fog_last_6h": false
+    },
+    "KSET": {
+     "latest_report_ct": "Sat 7:54 AM",
+     "weather_now": "none reported",
+     "rain": {
+      "last_1h": "0.00 in",
+      "last_3h": "0.00 in",
+      "last_6h": "0.00 in (1 of 6 hourly reports missing)",
+      "last_24h": "0.00 in (1 of 24 hourly reports missing)"
+     },
+     "thunder_last_6h": false,
+     "fog_last_6h": true
+    },
+    "KALN": {
+     "latest_report_ct": "Sat 7:50 AM",
+     "weather_now": "none reported",
+     "rain": {
+      "last_1h": "0.00 in",
+      "last_3h": "0.00 in (1 of 3 hourly reports missing)",
+      "last_6h": "0.00 in (4 of 6 hourly reports missing)",
+      "last_24h": "0.00 in (9 of 24 hourly reports missing)"
+     },
+     "thunder_last_6h": false,
+     "fog_last_6h": false
+    },
+    "KCPS": {
+     "latest_report_ct": "Sat 7:53 AM",
+     "weather_now": "none reported",
+     "rain": {
+      "last_1h": "0.00 in",
+      "last_3h": "0.00 in",
+      "last_6h": "0.00 in",
+      "last_24h": "0.00 in (1 of 24 hourly reports missing)"
+     },
+     "thunder_last_6h": false,
+     "fog_last_6h": false
+    }
+   }
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 2526
+ }
+}
