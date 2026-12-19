@@ -1,5 +1,5 @@
 {
- "init": "20261218",
+ "init": "20261219",
  "archive": "operational",
  "shard_fingerprint": "77b2c09188b39ae8fda3ed529b49d57fb2f14b3085d02019aac145ef4dedce1a",
  "frozen_models": {
@@ -19,110 +19,18 @@
  "note": "Shadow run, not displayed. model_output is model support, not a calibrated probability.",
  "days": [
   {
-   "valid": "2026-12-18",
+   "valid": "2026-12-19",
    "lead": 1,
    "calls": {
     "rain": {
-     "model_output": 0.0008,
+     "model_output": 0.0016,
      "ml_yes": false,
      "members_yes": false,
      "members": 0,
      "passed_gate": true
     },
     "precipitation": {
-     "model_output": 0.0003,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": false
-    },
-    "wind": {
-     "model_output": 0.0012,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true
-    },
-    "thunderstorm": {
-     "model_output": 0.0024,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true
-    },
-    "fog": {
-     "model_output": 0.118,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true
-    },
-    "drizzle": {
-     "model_output": 0.0423,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true
-    },
-    "ice": {
-     "model_output": 0.0033,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true
-    },
-    "light_snow": {
-     "model_output": 0.0773,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true
-    },
-    "freeze": {
-     "model_output": 0.9763,
-     "ml_yes": true,
-     "members_yes": true,
-     "members": 5,
-     "passed_gate": true
-    },
-    "cold": {
-     "model_output": 0.0014,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true
-    },
-    "heat": {
-     "model_output": 0.0002,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": false
-    },
-    "precipitation_q14": {
-     "model_output": 0.0002,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true,
-     "label_mode": "precipitation",
-     "gate": "data/event_ml/q14/test_report.json"
-    }
-   }
-  },
-  {
-   "valid": "2026-12-19",
-   "lead": 2,
-   "calls": {
-    "rain": {
-     "model_output": 0.0014,
-     "ml_yes": false,
-     "members_yes": false,
-     "members": 0,
-     "passed_gate": true
-    },
-    "precipitation": {
-     "model_output": 0.0009,
+     "model_output": 0.0004,
      "ml_yes": false,
      "members_yes": false,
      "members": 0,
@@ -136,45 +44,137 @@
      "passed_gate": true
     },
     "thunderstorm": {
-     "model_output": 0.0027,
+     "model_output": 0.0028,
      "ml_yes": false,
      "members_yes": false,
      "members": 0,
      "passed_gate": true
     },
     "fog": {
-     "model_output": 0.0604,
+     "model_output": 0.0589,
      "ml_yes": false,
      "members_yes": false,
      "members": 0,
      "passed_gate": true
     },
     "drizzle": {
-     "model_output": 0.033,
+     "model_output": 0.0461,
      "ml_yes": false,
      "members_yes": false,
      "members": 0,
      "passed_gate": true
     },
     "ice": {
-     "model_output": 0.004,
+     "model_output": 0.0052,
      "ml_yes": false,
      "members_yes": false,
      "members": 0,
      "passed_gate": true
     },
     "light_snow": {
-     "model_output": 0.0189,
+     "model_output": 0.0245,
      "ml_yes": false,
      "members_yes": false,
      "members": 0,
      "passed_gate": true
     },
     "freeze": {
-     "model_output": 0.9515,
+     "model_output": 0.9525,
      "ml_yes": true,
      "members_yes": true,
      "members": 5,
+     "passed_gate": true
+    },
+    "cold": {
+     "model_output": 0.0008,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true
+    },
+    "heat": {
+     "model_output": 0.0003,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": false
+    },
+    "precipitation_q14": {
+     "model_output": 0.0001,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true,
+     "label_mode": "precipitation",
+     "gate": "data/event_ml/q14/test_report.json"
+    }
+   }
+  },
+  {
+   "valid": "2026-12-20",
+   "lead": 2,
+   "calls": {
+    "rain": {
+     "model_output": 0.0016,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true
+    },
+    "precipitation": {
+     "model_output": 0.0017,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": false
+    },
+    "wind": {
+     "model_output": 0.0012,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true
+    },
+    "thunderstorm": {
+     "model_output": 0.0042,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true
+    },
+    "fog": {
+     "model_output": 0.1628,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true
+    },
+    "drizzle": {
+     "model_output": 0.0324,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true
+    },
+    "ice": {
+     "model_output": 0.0007,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true
+    },
+    "light_snow": {
+     "model_output": 0.005,
+     "ml_yes": false,
+     "members_yes": false,
+     "members": 0,
+     "passed_gate": true
+    },
+    "freeze": {
+     "model_output": 0.8638,
+     "ml_yes": true,
+     "members_yes": false,
+     "members": 0,
      "passed_gate": true
     },
     "cold": {
