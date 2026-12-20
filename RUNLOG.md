@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-20 06:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour status allowed, overage off. No open PRs. One pages-build cancellation (superseded). Collect 04:15Z succeeded.
+- Event analysis 04:18Z: Lark (Wed Dec 23 rain) 70 steady (wind threat dropped; faint Christmas Eve light-snow hint); Nettle now Sat Dec 26 drizzle only, 10; new Sparrow (Mon Dec 28 light snow, two models) 30. Robin (Jan 1) dropped from the capture.
+- NWS AFD 10:57 PM CST: aviation update; key messages unchanged (little or no snow favoured Wednesday).
+- No queue unit (no unclaimed items; standing Q4 monitoring only).
+
 ## 2026-12-20 04:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour status allowed, overage off. No open PRs. No failed or cancelled runs since 02:00Z. No new NWS products.
