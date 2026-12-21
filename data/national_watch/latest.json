@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T14:34:27.232392+00:00",
+ "generated_at": "2026-12-21T15:32:35.029225+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "5be63f693cefe6f5ddc53864cd1bdd1c86f4c46a583f72457a2d1c2a3e72250c",
+ "input_sha256": "5af21ff28516ff268fa08f03acabbcdb11b92eba9149d4508a9321581b4d6149",
  "stats": {
   "reports_today": {
    "tornado": 0,
@@ -20,12 +20,14 @@
   "states_under": {
    "tornado_watch": 0,
    "winter": 8,
-   "wind": 8,
+   "wind": 6,
    "fire": 1
   },
   "flagged_now": 0
  },
- "unavailable": [],
+ "unavailable": [
+  "Local storm reports: URLError"
+ ],
  "social_unverified": {
   "accounts": 13,
   "posts": [
@@ -53,19 +55,8 @@
   ],
   "unavailable": []
  },
- "headline": "NorCal tallies outages and a trapped car, the West gusts to 97 mph, and the South is up Tuesday",
+ "headline": "The West blows and buries itself while the South gets ready for Tuesday's severe storms",
  "situations": [
-  {
-   "kind": "wind",
-   "status": "ongoing",
-   "tone": "sober",
-   "title": "Wind damage and widespread power outages in far northern California",
-   "states": [
-    "CA"
-   ],
-   "summary": "California accounts for 44 of the 47 non-thunderstorm wind damage reports in the last 36 hours, nearly all of them on the North Coast. Near Fort Dick, a large tree fell on a car on Route 197 and the passengers were trapped. More than 12,000 customers lost power in Del Norte County and about 9,000 homes in McKinleyville. Outages also hit Hoopa, Orleans, Weitchpec, Redway and Miranda, and debris blocked roads, including Highway 101 near Arcata.",
-   "next": "High Wind Warnings are still in effect for parts of California."
-  },
   {
    "kind": "severe",
    "status": "forecast",
@@ -81,79 +72,84 @@
     "IL",
     "IN"
    ],
-   "summary": "SPC has a Slight Risk for Tuesday afternoon and night from the central and southern Plains into the lower Mississippi Valley and central Gulf Coast. Large hail, damaging winds and a few tornadoes are possible, and a couple of those could be strong. WPC also has a Slight Risk (level 2 of 4) for excessive rainfall on the central Gulf Coast Tuesday, so the storms may bring flooding rain as well.",
-   "next": "On Wednesday the threat shifts to the Gulf Coast states plus parts of Illinois and Indiana, with a marginal risk reaching from the Great Lakes and Tennessee Valley to the Carolinas and southern Mid-Atlantic."
+   "summary": "SPC has a Slight Risk for Tuesday afternoon through Tuesday night from parts of the central and southern Plains into the lower Mississippi Valley and central Gulf Coast. Large hail, damaging winds and a few tornadoes are possible, and SPC says a couple of those could be strong. On Wednesday the Slight Risk moves to the Gulf Coast states and parts of Illinois and Indiana. WPC also has a Slight Risk (level 2 of 4) of excessive rainfall over parts of the central Gulf Coast on Tuesday, so the flooding risk comes along too.",
+   "next": "Storms are expected Tuesday afternoon and night, then the Gulf Coast and Illinois-Indiana are up Wednesday, with a lower-end risk reaching the Great Lakes, Tennessee Valley, Carolinas and southern Mid-Atlantic."
+  },
+  {
+   "kind": "winter",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Heavy snow, snow squalls and avalanche danger across the West",
+   "states": [
+    "WA",
+    "OR",
+    "CA",
+    "NV",
+    "ID",
+    "MT",
+    "NM"
+   ],
+   "summary": "Winter Storm Warnings are up in parts of WA, OR, CA, NV, ID, MT and NM, and WPC expects heavy snow in the Cascades and Northern Rockies this evening. Four snow squall warnings are active right now, three in Montana and one in Nevada. Avalanche Warnings cover parts of Idaho and Montana. Per @myradar, Seattle got a surprise burst of significant snow overnight, which shows that a forecast can still miss, just not very often.",
+   "next": "The snow reaches the Central Rockies this evening and the Southern Rockies overnight, then spreads into the southern High Plains and central Plains on Tuesday."
   },
   {
    "kind": "wind",
    "status": "ongoing",
    "tone": "normal",
-   "title": "The interior West keeps gusting into the 80s and 90s",
+   "title": "High winds from the Pacific coast to the Rockies",
    "states": [
     "CA",
     "OR",
-    "NV",
-    "ID",
-    "WY",
-    "MT",
-    "CO",
-    "UT",
-    "WA"
-   ],
-   "summary": "There have been 406 non-thunderstorm gust reports in 36 hours, led by Idaho with 135 and Wyoming with 93. The top gust was 97 mph at Mammoth Mountain, followed by 94 mph near Atlantic City, WY, and 89 mph near Wagontire, OR. Pocatello lost power for about 1,000 customers, which suggests the wind is not just showing off on mountaintops.",
-   "next": "High Wind Warnings remain in effect from California and Washington east to Montana, Wyoming, Colorado and Utah."
-  },
-  {
-   "kind": "winter",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Heavy snow piles up in the Cascades and Northern Rockies",
-   "states": [
-    "MT",
     "WA",
-    "ID",
-    "OR",
-    "NV",
-    "CA",
-    "NM"
+    "MT",
+    "WY",
+    "CO"
    ],
-   "summary": "Near Cooke City, MT, 19 inches has fallen. Lost Trail Pass picked up 18 inches in 24 hours and 26 inches in 48, and Leavenworth, WA, has 10.5 inches and is still going. Avalanche Warnings cover parts of Idaho and Montana, and Snow Squall Warnings are active in Nevada and Montana. Seattle also got a surprise accumulation from dynamic cooling, a forecast miss that @myradar was gracious enough to admit.",
-   "next": "WPC expects more heavy snow in the Cascades and Northern Rockies Monday evening, with the snow spreading into the Central Rockies Monday night and the Southern Rockies by Tuesday."
+   "summary": "High Wind Warnings cover parts of CA, OR, WA, MT, WY and CO, and WPC notes wind alerts across the Great Basin as the storm system moves east. Colorado also has a Red Flag Warning, so the wind is drying things out on top of everything else.",
+   "next": "The front moves east to the Mississippi Valley and southern Plains by Tuesday, and the wind goes with it."
   },
   {
    "kind": "winter",
    "status": "forecast",
    "tone": "normal",
-   "title": "Snow heads for the Plains and Mississippi Valley midweek",
+   "title": "Wednesday snow for the Plains and Mississippi Valley",
    "states": [
-    "NM",
     "KS",
     "NE",
+    "IA",
     "MO",
-    "IA"
+    "MN",
+    "WI"
    ],
-   "summary": "After crossing the Rockies, the western storm's snow reaches the Southern High Plains and Central Plains on Tuesday. WPC expects heavy snow from the Southern and Central Plains into the Middle and Upper Mississippi Valley on Wednesday, on the cold side of the same system that sets up the southern severe weather.",
-   "next": "Heavy snow is expected Wednesday from the Plains into the Middle and Upper Mississippi Valley."
+   "summary": "WPC expects heavy snow on Wednesday over parts of the southern and central Plains into the middle and upper Mississippi Valley. This is the cold side of the same storm that brings the severe risk farther south.",
+   "next": "Heavy snow is expected on Wednesday."
+  },
+  {
+   "kind": "winter",
+   "status": "forecast",
+   "tone": "normal",
+   "title": "Lake-effect snow off Lake Ontario tonight",
+   "states": [
+    "NY"
+   ],
+   "summary": "WPC says lake-effect snow develops downwind of Lake Ontario this evening and moves into the higher ground of the Northeast. A front is also bringing generally light snow to parts of the Northeast today. Per @myradar, the lake has already produced thundersnow, apparently because plain snow wasn't enough.",
+   "next": "The lake-effect snow should end by Tuesday."
   },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Upper Midwest snow, plus more lake-effect snow off Lake Ontario",
+   "title": "Blizzard Warning in Alaska",
    "states": [
-    "MN",
-    "WI",
-    "MI",
-    "NY",
-    "VT"
+    "AK"
    ],
-   "summary": "There have been 119 snow reports from Minnesota, 46 from Vermont and more from Wisconsin, Michigan and New York, though no total cracked the top ten. Lake Ontario put on another round of thundersnow on Sunday, per @myradar.",
-   "next": "WPC says light snow in the Northeast ends Monday evening, while lake-effect snow off Lake Ontario develops Monday evening and ends by Tuesday."
+   "summary": "A Blizzard Warning is in effect for part of Alaska. The digest gives no details on where or how much.",
+   "next": ""
   }
  ],
- "quiet_note": "",
+ "quiet_note": "There were no severe storm reports today or yesterday, and SPC expects no severe storms today. Local storm reports couldn't be loaded, so earlier damage reports aren't repeated here. Flood Warnings remain in effect in parts of AR, FL, GA and SC.",
  "digest": {
-  "built_at_ct": "Mon Dec 21 8:33 AM CT",
+  "built_at_ct": "Mon Dec 21 9:31 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
@@ -187,103 +183,13 @@
     "significant_wind_hail": [],
     "casualty_remarks": []
    },
-   "local_storm_reports_36h": {
-    "counts_by_type": {
-     "NON-TSTM WND GST": {
-      "total": 406,
-      "by_state": {
-       "ID": 135,
-       "WY": 93,
-       "OR": 72,
-       "CA": 40,
-       "NV": 28,
-       "MT": 17,
-       "CO": 8,
-       "MI": 7
-      }
-     },
-     "SNOW": {
-      "total": 357,
-      "by_state": {
-       "MN": 119,
-       "MT": 86,
-       "VT": 46,
-       "WI": 25,
-       "WA": 22,
-       "ID": 18,
-       "NY": 13,
-       "MI": 13
-      }
-     },
-     "NON-TSTM WND DMG": {
-      "total": 47,
-      "by_state": {
-       "CA": 44,
-       "OR": 1,
-       "ID": 1,
-       "NV": 1
-      }
-     },
-     "HIGH SUST WINDS": {
-      "total": 5,
-      "by_state": {
-       "WY": 3,
-       "OR": 1,
-       "NV": 1
-      }
-     },
-     "HAIL": {
-      "total": 3,
-      "by_state": {
-       "CA": 3
-      }
-     }
-    },
-    "top_snow_totals": [
-     "SNOW 19.0 inch 2 N Cooke City, MT: White Mill SNOTEL SWE 1.6 inches SLR 12:1.",
-     "SNOW 18.0 inch 1 SW Lost Trail Pass, MT: Total snowfall in the last 24 hours at Lost Trail Pass. 26 inches has fallen in the last 48 hours. 35 inches snow depth at the base.",
-     "SNOW 10.5 inch 2 SW Leavenworth, WA: Still snowing.",
-     "SNOW 10.0 inch 4 NW Cooke City, MT: Fisher Creek SNOTEL SWE 0.8 inches SLR 12:1.",
-     "SNOW 9.0 inch Plain, WA: &&",
-     "SNOW 9.0 inch 5 SW Carlton, WA: Still snowing.",
-     "SNOW 9.0 inch 11 NE Bozeman, MT: Estimated 9 inches of new snow at Bridger Bowl Ski area via web cam since about 4 PM Saturday. The period of the Snow report was 9 hours 30 minutes.",
-     "SNOW 8.5 inch 2 W Moyie Springs, ID: ",
-     "SNOW 8.3 inch 3 S Leavenworth, WA: &&",
-     "SNOW 8.0 inch 1 N Boyds, WA: Still snowing hard."
-    ],
-    "top_gusts": [
-     "NON-TSTM WND GST 97.0 mph Mammoth Mountain Ski Su, CA: Mesonet station MTH03. Elevation: 11033 feet",
-     "NON-TSTM WND GST 94.0 mph 10 NE Atlantic City, WY: Elevation: 6581 feet Observation Site ID: KREC Data Provider: Synoptic (WYDOT)",
-     "NON-TSTM WND GST 89.0 mph 6 N Wagontire, OR: Elevation: 6420 feet Observation Site ID: WTFO3 Data Provider: Synoptic (RAWS)",
-     "NON-TSTM WND GST 86.0 mph Burns Junction, OR: Elevation: 3930 feet Observation Site ID: OD205 Data Provider: Synoptic (ODOT)",
-     "NON-TSTM WND GST 85.0 mph 13 N Halfway, OR: Observation Site ID: F4318 Data Provider: Synoptic (CWOP)",
-     "NON-TSTM WND GST 83.0 mph 8 SW Nixon, NV: Elevation: 8299 feet Observation Site ID: RGX Data Provider: Synoptic (CNRFC)",
-     "NON-TSTM WND GST 81.0 mph 7 S Big Sky, MT: Observation Site ID: YLWM8 Data Provider: Synoptic (RAWS)",
-     "NON-TSTM WND GST 80.0 mph 7 S Big Sky, MT: Observation Site ID: YLWM8 Data Provider: Synoptic (RAWS)",
-     "NON-TSTM WND GST 79.0 mph 4 W Muddy Gap, WY: Camp Creek RAWS site.",
-     "NON-TSTM WND GST 78.0 mph 4 W Muddy Gap, WY: Camp Creek RAWS (CAMW4)."
-    ],
-    "flood_reports": [],
-    "damage_reports": [
-     "NON-TSTM WND DMG 4 S Ft Dick, CA: Debris blocking road.",
-     "NON-TSTM WND DMG 2 N Trinidad, CA: All lanes blocked by debris.",
-     "NON-TSTM WND DMG 1 NW McKinleyville, CA: Widespread power outages in McKinleyville, about 9,000 homes affected.",
-     "NON-TSTM WND DMG 4 N Hoopa, CA: Widespread power outages in Hoopa, Orleans, and Weitchpec. Around 1,200 households impacted.",
-     "NON-TSTM WND DMG 2 SE Ft Dick, CA: Large tree hit car on route 197. Passengers trapped in car.",
-     "NON-TSTM WND DMG Pocatello, ID: Power outage in Pocatello Old Town area impacting approximately 1000 Idaho Power customers.",
-     "NON-TSTM WND DMG Redway, CA: Large scale power outages in southern Humboldt including most of Redway and Miranda.",
-     "NON-TSTM WND DMG 2 NE Crescent City, CA: Updated power outage numbers show over 12,000 customers without power in Del Norte.",
-     "NON-TSTM WND DMG 3 S Arcata, CA: Large debris reported and removed over Highway 101."
-    ],
-    "casualty_reports": []
-   },
    "active_alerts": {
     "storm_based_warning_counts": {
      "Snow Squall Warning": {
-      "total": 2,
+      "total": 4,
       "by_state": {
-       "NV": 1,
-       "MT": 1
+       "MT": 3,
+       "NV": 1
       }
      }
     },
@@ -305,9 +211,7 @@
       "CA",
       "CO",
       "MT",
-      "NV",
       "OR",
-      "UT",
       "WA",
       "WY"
      ],
@@ -351,7 +255,9 @@
    },
    "nhc_active": []
   },
-  "unavailable": [],
+  "unavailable": [
+   "Local storm reports: URLError"
+  ],
   "social_unverified": {
    "accounts": 13,
    "posts": [
