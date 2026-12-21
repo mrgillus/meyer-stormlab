@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-21 12:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off. Light cycle.
+- Completed runs since 09:30Z green apart from superseded pages deploys (5 cancelled, routine); two NWS watcher runs in progress/pending. No open PRs; ChatGPT paused.
+- Event analysis 10:28Z: Lark (Wed Dec 23 wet, thunder or drizzle, light snow; Christmas Eve light snow) 80 steady; Nettle (Sat Dec 26) and Sparrow (Mon Dec 28) dropped out of the latest capture; new Plover (Dec 30-31 possible wintry mix) 20 and Thistle (Sat Jan 2 rain) 15.
+- NWS AFD 5:30 AM CST (aviation update): key messages unchanged from 2:42 AM.
+
 ## 2026-12-21 10:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off. Light cycle.
