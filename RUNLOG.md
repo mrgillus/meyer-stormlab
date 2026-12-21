@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-21 22:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off. Light cycle.
+- Completed runs since 19:40Z green apart from one superseded pages deploy (cancelled, routine); one NWS watcher run in progress. No open PRs; ChatGPT paused.
+- Event analysis unchanged since 16:22Z (Lark Wed Dec 23 75 mixed; Sat Dec 26 drizzle 15; Plover Dec 30-31 20); the ~22Z collect not yet analysed.
+- NWS AFD 3:04 PM CST Mon: key messages changed to a severe-weather focus. Strong to severe storms with damaging gusts possible overnight Tue into Wed over central/southern Missouri; better chance Wed afternoon across Illinois (damaging winds, brief tornado, large hail), exiting by early evening. ~30-degree drop Wed to Thu. Any snowflakes favour central Missouri with next-to-no impact.
+- Flagged to owner (severe-storm wording is new; StormLab's own support for thunder on Wednesday has been rising since Dec 20).
+
 ## 2026-12-21 20:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off. Light, quiet cycle.
