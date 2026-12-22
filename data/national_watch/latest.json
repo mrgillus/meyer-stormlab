@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T22:24:56.284626+00:00",
+ "generated_at": "2026-12-22T23:20:39.166951+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "e1fddb9813d80bca469ccce5ee399c2bf20cfac76882849c3364191530c4cfa1",
+ "input_sha256": "30827a8c2de4e5ec3da8404d04c5ff1483ef96a40db7d8f618c48000666ed915",
  "stats": {
   "reports_today": {
    "tornado": 0,
-   "wind": 26,
+   "wind": 28,
    "hail": 2
   },
   "reports_yesterday": {
@@ -17,17 +17,20 @@
    "hail": 0
   },
   "warnings_now": {
-   "Severe Thunderstorm Warning": 3
+   "Tornado Warning": 1,
+   "Severe Thunderstorm Warning": 7
   },
   "states_under": {
    "tornado_watch": 5,
-   "winter": 9,
+   "winter": 10,
    "wind": 7,
    "fire": 1
   },
   "flagged_now": 0
  },
- "unavailable": [],
+ "unavailable": [
+  "WPC short-range discussion: wpc page: HTTPError; fxus01.kwnh.pmd.spd.txt: HTTPError; fxus10.kwnh.pmd.spd.txt: HTTPError; api: ValueError"
+ ],
  "social_unverified": {
   "accounts": 13,
   "posts": [
@@ -118,73 +121,75 @@
   ],
   "unavailable": []
  },
- "headline": "Texas clocks a 90 mph gust, the Plains brace for snow, and the Gulf gets soaked. Charming.",
+ "headline": "Texas gusts to 90 mph, tornado watches go up, and winter barges into the Midwest",
  "situations": [
   {
    "kind": "severe",
    "status": "ongoing",
    "tone": "normal",
-   "title": "West Texas winds peak at 90 mph as tornado threat shifts east",
+   "title": "West Texas hits 90 mph as the tornado threat moves east",
    "states": [
     "TX",
     "OK",
     "KS",
     "LA"
    ],
-   "summary": "West Texas has 26 preliminary wind reports so far today. The worst was a 90 mph gust 2 SW of Turkey at 2:32 PM CT, with 79 mph near Northfield, 76 mph at Lubbock International Airport and 75 mph near Estelline. There are also hail reports from TX and OK, and four thunderstorm wind damage reports from TX. Tornado watches cover parts of TX, OK, KS and LA, and SPC warns that a few tornadoes are possible from the southern and central Plains into the lower Mississippi Valley and central Gulf Coast this afternoon and tonight, a couple of them possibly strong. Per @myradar, the tornado threat around Houston may run well into the overnight.",
-   "next": "On Wednesday the severe risk moves to the Gulf Coast states and parts of Illinois and Indiana, then to isolated storms from the Mid-Atlantic into Florida on Thursday."
-  },
-  {
-   "kind": "flood",
-   "status": "forecast",
-   "tone": "normal",
-   "title": "Moderate flash flood risk for the Florida Panhandle, Alabama and Georgia",
-   "states": [
-    "FL",
-    "AL",
-    "GA"
-   ],
-   "summary": "WPC has a Moderate Risk (level 3 of 4) of flash flooding for parts of the Florida Panhandle, southern Alabama and Georgia on Wednesday, with widespread rain totals of 2 to 4 inches. Flash flooding is also possible tonight from the lower Mississippi Valley into southern Alabama as the storms move through. Flood warnings are already up in parts of AR, FL, GA, NC and SC, so the ground there has already had plenty.",
-   "next": "The heaviest rain targets the Florida Panhandle, southern Alabama and Georgia on Wednesday."
+   "summary": "Today's preliminary SPC log has 28 wind reports, all from Texas, plus 2 hail reports from TX and OK. Nobody filed a tornado report. The top gust was 90 mph 2 SW of Turkey, TX, around 2:32 PM CT per @myradar.bsky.social, with 79 mph near Northfield, 76 mph at Lubbock's airport and 75 mph near Estelline, and some of those outflows kicked up dust storms. Tornado watches now cover parts of TX, OK, KS and LA, a tornado warning is active in OK, and SPC says a couple of tonight's tornadoes could be strong, which for once is not a theory.",
+   "next": "SPC moves the Slight risk to the Gulf Coast states and parts of Illinois and Indiana on Wednesday, with a Marginal risk from the Mid-Atlantic into Florida on Thursday."
   },
   {
    "kind": "winter",
-   "status": "forecast",
+   "status": "ongoing",
    "tone": "normal",
-   "title": "Winter storm brings snow from the Texas Panhandle to the Upper Midwest",
+   "title": "Winter storm and blizzard warnings from the Plains to the Great Lakes",
    "states": [
-    "NM",
-    "KS",
     "NE",
+    "KS",
+    "OK",
+    "NM",
     "MO",
     "IA",
     "MN",
     "WI",
     "MI"
    ],
-   "summary": "WPC expects a surface low to cross the Texas Panhandle this evening and strengthen as it heads northeast into Missouri by Wednesday morning. On its cold side, 3 to 6 inches of snow (locally more) is expected from the northern Texas Panhandle into northeastern Kansas. Winter storm warnings cover parts of NM, KS, NE, MO, IA, MN, WI and MI, and a blizzard warning is up in parts of Iowa. Holiday travel, as @tornatrix notes, will not enjoy it.",
-   "next": "Snow spreads northeast through Wednesday, and WPC says a blast of cold air follows across the central and southern U.S."
+   "summary": "Winter storm warnings cover parts of NE, KS, OK, NM, MO, IA, MN, WI and MI, and Iowa has a blizzard warning. Per @tornatrix.bsky.social, an arctic blast follows right behind the storms and will make holiday travel miserable for millions in the Midwest and South. Apparently a mild December was asking too much.",
+   "next": ""
   },
   {
    "kind": "wind",
    "status": "aftermath",
    "tone": "normal",
-   "title": "Hurricane-force gusts hit the Rockies and knock out power in Idaho",
+   "title": "Hurricane-force gusts hit the Rockies and cut power in Idaho",
    "states": [
     "CO",
     "WY",
     "MT",
-    "ID",
-    "SD"
+    "ID"
    ],
-   "summary": "In the last 36 hours there have been 424 non-thunderstorm wind gust reports, led by WY with 161 and CO and ID with 75 each. The top gusts were 89 mph near Stove Prairie, CO; 85 mph at Vedauwoo, WY, and south of Colorado Springs; and 83 mph near Big Sky, MT. In Idaho, outages hit about 1,000 customers in Pocatello's Old Town and more than 500 around Newdale. Smaller outages were reported near St. Anthony and Acequia.",
-   "next": "High wind warnings remain in parts of AK, CA, NM, NY, TN, TX and VT."
+   "summary": "Non-thunderstorm gusts reached 89 mph near Stove Prairie, CO, 85 mph at Vedauwoo, WY and south of Colorado Springs, and 83 mph near Big Sky, MT. In Idaho, wind knocked out power to about 1,000 customers in Pocatello's Old Town, more than 500 around Newdale and 92 near St. Anthony. Wyoming alone sent in 157 gust reports, so at least the anemometers are busy.",
+   "next": ""
   },
   {
-   "kind": "cold",
+   "kind": "flood",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Western mountains pile up snow while extreme cold sets in",
+   "title": "Flood warnings run across the Southeast",
+   "states": [
+    "FL",
+    "GA",
+    "SC",
+    "NC",
+    "AR"
+   ],
+   "summary": "Flood warnings are in effect for parts of FL, GA, SC, NC and AR after a soggy stretch along and inland from the Gulf. @spann.bsky.social has also been flagging a severe storm and flood threat for South Alabama. More rain on ground that's already soaked rarely ends well.",
+   "next": "SPC expects more severe storms across the Gulf Coast states on Wednesday, which means more rain where nobody needs it."
+  },
+  {
+   "kind": "winter",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Big Western mountain snow while extreme cold sets in",
    "states": [
     "WA",
     "OR",
@@ -194,25 +199,25 @@
     "NM",
     "WY"
    ],
-   "summary": "The Cascades lead the snow totals: 29 inches near Mount Saint Helens, 24 near Upper Lewis River and 19 near Mount Hood, all over 55 hours. Heavenly Ski Base, CA, picked up 18 inches in 24 hours, and De Borgia, MT, got 18 inches over two days. Extreme cold warnings cover parts of CA, NM, NV and WY.",
-   "next": "WPC says another Pacific storm will bring heavy mountain snow and coastal rain to Washington, Oregon and northern California Wednesday night into Thursday."
+   "summary": "The highest snow totals include 29 inches near Mount St. Helens, WA and 24 inches near Upper Lewis River, WA, both over about 55 hours, plus 19 inches near Mount Hood, OR. Heavenly Ski Base, CA picked up 18 inches in 24 hours, and De Borgia, MT has 18 inches over two days. Extreme cold warnings cover parts of CA, NV, NM and WY, so the ski resorts get their snow and everyone else gets the frostbite.",
+   "next": ""
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Tue Dec 22 4:24 PM CT",
+  "built_at_ct": "Tue Dec 22 5:19 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 0,
-     "wind": 26,
+     "wind": 28,
      "hail": 2
     },
     "by_state": {
      "tornado": {},
      "wind": {
-      "TX": 26
+      "TX": 28
      },
      "hail": {
       "TX": 1,
@@ -247,35 +252,36 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 754,
+      "total": 757,
       "by_state": {
-       "CO": 191,
-       "VT": 154,
+       "CO": 193,
+       "VT": 150,
        "WA": 89,
        "NM": 61,
-       "NY": 45,
+       "NY": 44,
        "CA": 44,
        "AZ": 42,
        "ME": 42
       }
      },
      "NON-TSTM WND GST": {
-      "total": 424,
+      "total": 375,
       "by_state": {
-       "WY": 161,
-       "CO": 75,
-       "ID": 75,
-       "MT": 48,
+       "WY": 157,
+       "CO": 74,
+       "MT": 45,
+       "ID": 36,
        "AZ": 17,
-       "AK": 17,
+       "AK": 16,
        "SD": 13,
-       "CA": 9
+       "CA": 8
       }
      },
      "TSTM WND GST": {
-      "total": 38,
+      "total": 41,
       "by_state": {
-       "TX": 38
+       "TX": 39,
+       "OK": 2
       }
      },
      "HIGH SUST WINDS": {
@@ -285,6 +291,14 @@
        "WY": 6
       }
      },
+     "HAIL": {
+      "total": 5,
+      "by_state": {
+       "CA": 2,
+       "OK": 2,
+       "TX": 1
+      }
+     },
      "COASTAL FLOOD": {
       "total": 5,
       "by_state": {
@@ -292,25 +306,17 @@
        "CA": 2
       }
      },
-     "NON-TSTM WND DMG": {
-      "total": 5,
-      "by_state": {
-       "ID": 4,
-       "SD": 1
-      }
-     },
-     "HAIL": {
-      "total": 4,
-      "by_state": {
-       "CA": 2,
-       "OK": 1,
-       "TX": 1
-      }
-     },
      "TSTM WND DMG": {
       "total": 4,
       "by_state": {
        "TX": 4
+      }
+     },
+     "NON-TSTM WND DMG": {
+      "total": 4,
+      "by_state": {
+       "ID": 3,
+       "SD": 1
       }
      },
      "BLIZZARD": {
@@ -374,7 +380,6 @@
     "damage_reports": [
      "NON-TSTM WND DMG 1 SE St. Anthony, ID: Fall River Power Company reports 92 customers affected from power outages.",
      "NON-TSTM WND DMG Pocatello, ID: Power outage in Pocatello Old Town area impacting approximately 1000 Idaho Power customers.",
-     "NON-TSTM WND DMG 10 N Acequia, ID: Power outage affecting 95 customers.",
      "NON-TSTM WND DMG Newdale, ID: Widespread power outages affecting over 500 customers. Madison, Fremont, Bonneville, and Caribou counites from Rocky Mountain Power."
     ],
     "casualty_reports": []
@@ -382,10 +387,17 @@
    "active_alerts": {
     "storm_based_warning_counts": {
      "Severe Thunderstorm Warning": {
-      "total": 3,
+      "total": 7,
       "by_state": {
-       "OK": 2,
-       "TX": 1
+       "OK": 3,
+       "TX": 3,
+       "KS": 1
+      }
+     },
+     "Tornado Warning": {
+      "total": 1,
+      "by_state": {
+       "OK": 1
       }
      }
     },
@@ -435,6 +447,7 @@
       "MO",
       "NE",
       "NM",
+      "OK",
       "WI"
      ]
     },
@@ -461,13 +474,11 @@
     ],
     "summary": "Isolated severe storms appear possible on Thursday from the Mid-Atlantic into Florida."
    },
-   "wpc_short_range": {
-    "via": "wpc page",
-    "excerpt": "...Significant winter storm to bring widespread hazardous weather to the central and eastern U.S. including snow, wind, rain, severe thunderstorms and flash flooding... ...Record breaking warmth expected across portions of the Midwest to Northeast Through Thursday, followed by a blast of cold air across the central and southern U.S... ...Pacific storm system to bring heavy mountain snow and coastal rain to Washington, Oregon and northern California Wednesday night into Thursday... As a powerful upper level trough ejects eastward from the central and southern Rockies tonight, thunderstorms are expected to erupt over portions of the southern Plains to the central Gulf Coast. These storms will carry a risk for severe weather including tornadoes, large hail and wind. A risk for flash flooding will accompany the storms from the lower Mississippi Valley into southern Alabama and the Florida Panhandle. A surface low associated with the storm system is forecast to track across the Texas Panhandle this evening and organize as it tracks northeastward into Missouri by Wednesday morning. Cold air to the northwest of the surface low will allow for accumulating snowfall to impact locations from the northern Texas Panhandle into northeastern KS with accumulations of 3 to 6 inches (locally higher). Heavy rain with a Moderate Risk (level 3 of 4) of flash flooding will focus across portions of the Florida Panhandle into southern Alabama and Georgia tomorrow where widespread 2 to 4 inch totals "
-   },
    "nhc_active": []
   },
-  "unavailable": [],
+  "unavailable": [
+   "WPC short-range discussion: wpc page: HTTPError; fxus01.kwnh.pmd.spd.txt: HTTPError; fxus10.kwnh.pmd.spd.txt: HTTPError; api: ValueError"
+  ],
   "social_unverified": {
    "accounts": 13,
    "posts": [
