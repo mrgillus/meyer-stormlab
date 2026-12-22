@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T18:24:58.667198+00:00",
+ "generated_at": "2026-12-22T19:36:19.147562+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "c4310229d211bc6e60dd5a576941318889df7356a13d962a61df26b13bf4078e",
+ "input_sha256": "d7f5c1732fa8b8c69520c44ab66f2f7297b43bed6ddfa3859349da15fd7b00c6",
  "stats": {
   "reports_today": {
    "tornado": 0,
-   "wind": 0,
+   "wind": 8,
    "hail": 0
   },
   "reports_yesterday": {
@@ -16,19 +16,30 @@
    "wind": 0,
    "hail": 0
   },
-  "warnings_now": {},
+  "warnings_now": {
+   "Severe Thunderstorm Warning": 3
+  },
   "states_under": {
    "tornado_watch": 0,
    "winter": 9,
    "wind": 7,
-   "fire": 0
+   "fire": 1
   },
   "flagged_now": 0
  },
- "unavailable": [],
+ "unavailable": [
+  "Local storm reports: URLError"
+ ],
  "social_unverified": {
   "accounts": 13,
   "posts": [
+   {
+    "handle": "myradar.bsky.social",
+    "name": "MyRadar",
+    "time_ct": "Tue Dec 22 12:30 PM CT",
+    "text": "A severe thunderstorm warning has been issued for Bailey, Cochran, Hockley, Lamb, Parmer, Terry and Yoakum counties in Texas until 1:15 PM CST. Wind gusts up to 70 mph can be expected. Storms may be producing very little lightning, but are \u201cpower showers\u201d with damaging gusts!",
+    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5bopolhb22k"
+   },
    {
     "handle": "myradar.bsky.social",
     "name": "MyRadar",
@@ -79,13 +90,6 @@
     "url": "https://bsky.app/profile/tornatrix.bsky.social/post/3n5bc33qwjk2c"
    },
    {
-    "handle": "myradar.bsky.social",
-    "name": "MyRadar",
-    "time_ct": "Tue Dec 22 8:24 AM CT",
-    "text": "A few tornadoes are possible Tuesday evening in Oklahoma, Arkansas, Louisiana and East Texas. On Wednesday, the risk shifts into Mississippi, Alabama and Georgia. @matthewcappucci.bsky.social has an update. myradar.com/videos/6916",
-    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5baxs7ed22g"
-   },
-   {
     "handle": "wxfront.bsky.social",
     "name": "WeatherFront",
     "time_ct": "Tue Dec 22 7:36 AM CT",
@@ -126,36 +130,25 @@
     "time_ct": "Mon Dec 21 2:47 PM CT",
     "text": "Near-record-low pressure in Newfoundland",
     "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n57fwc7mfc2p"
-   },
-   {
-    "handle": "bhensonweather.bsky.social",
-    "name": "Bob Henson",
-    "time_ct": "Mon Dec 21 12:38 PM CT",
-    "text": "Having one of the biggest U.S. holiday-week travel snarls of 2026 occur in the Seattle area wasn't on my bingo card. Neither was the way in which December may pump up this year's virtually certain U.S. heat record. yaleclimateconnections.org/2026/12/the-...",
-    "url": "https://bsky.app/profile/bhensonweather.bsky.social/post/3n576pmngsk2y"
    }
   ],
   "unavailable": []
  },
- "headline": "Southern storms fire tonight, the Midwest gets plowable snow, the Southeast braces for a soak",
+ "headline": "Texas gusts kick off the severe show, the Southeast braces for a soak, the Midwest gets snow",
  "situations": [
   {
    "kind": "severe",
-   "status": "forecast",
+   "status": "ongoing",
    "tone": "normal",
-   "title": "Severe storms target the southern Plains and Gulf Coast tonight",
+   "title": "Severe storms roll from the southern Plains toward the Gulf Coast",
    "states": [
-    "OK",
     "TX",
-    "AR",
     "LA",
     "MS",
-    "AL",
-    "IL",
-    "IN"
+    "AL"
    ],
-   "summary": "SPC has a Slight Risk from the southern and central Plains into the lower Mississippi Valley and central Gulf Coast this afternoon through tonight. Large hail, damaging winds and a few tornadoes are possible, and a couple of those tornadoes could be strong. Per @myradar.bsky.social, tonight's tornado threat centers on Oklahoma, Arkansas, Louisiana and East Texas. No storm reports so far today, so the atmosphere is apparently still warming up for its December encore.",
-   "next": "On Wednesday the Slight Risk moves to the Gulf Coast states and parts of Illinois and Indiana, with a lower-end risk for the Great Lakes, Tennessee Valley and Carolinas, then isolated severe storms from the Mid-Atlantic into Florida on Thursday."
+   "summary": "Texas has 8 wind reports so far today, and severe thunderstorm warnings plus a dust storm warning are active there. Per @myradar, some of these are low-lightning power showers, which apparently don't need thunder to knock things over. SPC's Day 1 Slight Risk covers the southern and central Plains into the lower Mississippi Valley and central Gulf Coast, with large hail, damaging winds and a few tornadoes possible, a couple of which could be strong.",
+   "next": "The threat runs this afternoon through tonight, then shifts to the Gulf Coast states on Wednesday under another Slight Risk."
   },
   {
    "kind": "flood",
@@ -166,13 +159,12 @@
     "GA",
     "SC",
     "NC",
-    "TN",
     "AL",
     "FL",
     "AR"
    ],
-   "summary": "WPC has a Moderate Risk (level 3 of 4) of excessive rainfall over parts of the Southeast and southern Appalachians on Wednesday, with a Slight Risk for the central Gulf Coast through Wednesday morning. Flood warnings are already up in parts of AR, FL, GA and SC. Per @myradar.bsky.social, 2 to 4 inches of rain is likely across a wide area, with isolated 5-inch totals, as tropical moisture gets hosed up the East Coast in late December, which apparently is a thing now.",
-   "next": "On Thursday the heavy rain moves to the Northeast and Mid-Atlantic, where WPC has a Slight Risk of excessive rainfall."
+   "summary": "WPC has a Moderate Risk (level 3 of 4) of excessive rainfall over parts of the Southeast and southern Appalachians on Wednesday, after a Slight Risk over the central Gulf Coast today. Flood warnings are already up in parts of AR, FL, GA and SC. Per @myradar, a widespread 2 to 4 inches is likely, with isolated 5-inch totals. December, apparently, has mistaken itself for hurricane season.",
+   "next": "WPC's Slight Risk of excessive rainfall moves from the Northeast into the Mid-Atlantic on Thursday."
   },
   {
    "kind": "winter",
@@ -186,61 +178,73 @@
     "IA",
     "MN",
     "WI",
-    "MI"
+    "MI",
+    "NM"
    ],
-   "summary": "WPC shows a band of snow stretching from the Upper Mississippi Valley into the central Plains today. Winter storm warnings cover parts of KS, NE, MO, IA, MN, WI and MI. Per @myradar.bsky.social, a strip of plowable snow is likely from Kansas to Minnesota and Wisconsin, timed nicely for holiday travel.",
-   "next": "WPC expects heavy snow over the Upper Midwest on Wednesday, and forecasters are flagging an arctic blast right behind it."
+   "summary": "WPC says a band of snow stretches from the Upper Mississippi Valley into the central Plains today, with heavy snow over the Upper Midwest on Wednesday. Winter storm warnings cover parts of IA, KS, MI, MN, MO, NE, NM and WI. Per @myradar, a strip of plowable snow is likely from Kansas to Minnesota and Wisconsin, timed perfectly for holiday travel, as these things always are.",
+   "next": "Heavy snow moves into the Upper Midwest on Wednesday."
+  },
+  {
+   "kind": "severe",
+   "status": "forecast",
+   "tone": "normal",
+   "title": "Illinois and Indiana get a December severe weather chance Wednesday",
+   "states": [
+    "IL",
+    "IN"
+   ],
+   "summary": "SPC's Day 2 Slight Risk includes parts of Illinois and Indiana along with the Gulf Coast states. A more marginal risk reaches the Great Lakes, Tennessee Valley and Carolinas. Per @myradar, the tornado risk depends heavily on whether morning downpours use up the available moisture before afternoon.",
+   "next": "On Thursday, SPC has a Marginal Risk for isolated severe storms from the Mid-Atlantic into Florida."
   },
   {
    "kind": "wind",
-   "status": "aftermath",
-   "tone": "normal",
-   "title": "Rockies wind gusts reach 89 mph and knock out power in Idaho",
-   "states": [
-    "CO",
-    "WY",
-    "MT",
-    "ID",
-    "SD"
-   ],
-   "summary": "There were 514 non-thunderstorm wind gust reports in the last 36 hours, led by WY, ID, CO and MT. The top gusts were 89 mph near Stove Prairie, CO, 85 mph at Vedauwoo, WY and south of Colorado Springs, and 83 mph near Big Sky, MT. In Idaho the wind cut power to about 1,000 customers in Pocatello and more than 500 around Newdale, plus smaller outages elsewhere.",
-   "next": "High wind warnings are still up in parts of NM, TX, CA, TN, NY, VT and AK."
-  },
-  {
-   "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Western mountains buried as blizzard and extreme cold warnings go up",
+   "title": "High winds and fire danger from the Southwest to New England",
+   "states": [
+    "TX",
+    "NM",
+    "CA",
+    "TN",
+    "NY",
+    "VT",
+    "AK"
+   ],
+   "summary": "High wind warnings cover parts of AK, CA, NM, NY, TN, TX and VT, which takes some effort to arrange. Texas also has a red flag warning and an active dust storm warning, so the wind is moving the landscape around as well as the air.",
+   "next": ""
+  },
+  {
+   "kind": "cold",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Extreme cold grips the West, blizzard warnings in Alaska",
    "states": [
     "CA",
     "NV",
-    "MT",
-    "OR",
-    "WA",
-    "CO",
     "NM",
-    "AZ",
     "WY",
     "AK"
    ],
-   "summary": "There were 705 snow reports in the last 36 hours, with Colorado leading at 177. Totals reached 18 inches at Heavenly Ski Base, CA and near De Borgia, MT, with 13 to 15 inches at Kirkwood, Sugar Bowl, Mt. Rose and Libby, MT. Snow squalls hit Arizona, and per @wxfront.bsky.social one near Flagstaff came with thundersnow. Blizzard warnings cover parts of NM and AK, and extreme cold warnings are up in CA, NV, NM and WY.",
+   "summary": "Extreme cold warnings are in effect for parts of CA, NM, NV and WY, and blizzard warnings cover parts of Alaska. Per @tornatrix, an arctic blast is right behind this week's warm, stormy pattern, so the mild air is on its way out.",
    "next": ""
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Tue Dec 22 12:24 PM CT",
+  "built_at_ct": "Tue Dec 22 1:34 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 0,
-     "wind": 0,
+     "wind": 8,
      "hail": 0
     },
     "by_state": {
      "tornado": {},
-     "wind": {},
+     "wind": {
+      "TX": 8
+     },
      "hail": {}
     },
     "tornado_remarks": [],
@@ -263,121 +267,24 @@
     "significant_wind_hail": [],
     "casualty_remarks": []
    },
-   "local_storm_reports_36h": {
-    "counts_by_type": {
-     "SNOW": {
-      "total": 705,
-      "by_state": {
-       "CO": 177,
-       "VT": 155,
-       "WA": 90,
-       "NY": 45,
-       "CA": 44,
-       "ME": 42,
-       "NM": 38,
-       "AZ": 34
-      }
-     },
-     "NON-TSTM WND GST": {
-      "total": 514,
-      "by_state": {
-       "WY": 181,
-       "ID": 125,
-       "CO": 77,
-       "MT": 54,
-       "AZ": 17,
-       "AK": 17,
-       "SD": 13,
-       "CA": 11
-      }
-     },
-     "NON-TSTM WND DMG": {
-      "total": 6,
-      "by_state": {
-       "ID": 5,
-       "SD": 1
-      }
-     },
-     "HIGH SUST WINDS": {
-      "total": 6,
-      "by_state": {
-       "WY": 6
-      }
-     },
-     "COASTAL FLOOD": {
-      "total": 5,
-      "by_state": {
-       "PR": 3,
-       "CA": 2
-      }
-     },
-     "HAIL": {
+   "active_alerts": {
+    "storm_based_warning_counts": {
+     "Severe Thunderstorm Warning": {
       "total": 3,
       "by_state": {
-       "CA": 3
+       "TX": 3
       }
      },
-     "BLIZZARD": {
-      "total": 3,
+     "Dust Storm Warning": {
+      "total": 1,
       "by_state": {
-       "AK": 2,
-       "PK": 1
-      }
-     },
-     "SNOW SQUALL": {
-      "total": 3,
-      "by_state": {
-       "AZ": 2,
-       "MT": 1
+       "TX": 1
       }
      }
     },
-    "top_snow_totals": [
-     "SNOW 18.0 inch 1 N De Borgia, MT: Fell in the last 2 days.",
-     "SNOW 18.0 inch Heavenly Ski Base, CA: 18 inches of snowfall reported in 24 hours. Elevation: 7508 feet",
-     "SNOW 15.0 inch 6 S Libby, MT: Said the snow stopped after this report.",
-     "SNOW 15.0 inch 1 S Kirkwood Meadows, CA: 24-hour snowfall report of 15.0 inches at Kirkwood, elevation of 7690 feet.",
-     "SNOW 15.0 inch 23 S Dayton, OR: &&",
-     "SNOW 14.2 inch Mineral, WA: Observation Site ID: COCOWALW15 Data Provider: CoCoRaHS",
-     "SNOW 14.0 inch 1 W Donner Peak, CA: 24-hour snowfall report of 14.0 inches at Sugar Bowl, elevation of 8383 feet.",
-     "SNOW 13.0 inch 8 N Logan Pass, MT: Estimated 13 inches of new snow in the past 24 hours at Many Glacier Snotel.",
-     "SNOW 13.0 inch Mt. Rose Ski Base, NV: 13-15 inches of snowfall reported in 24 hours. Elevation: 8544 feet",
-     "SNOW 13.0 inch 1 NE Soda Springs, CA: 24hr snow report of 13.0 inches at Soda Springs ski resort. Elevation 7300ft."
-    ],
-    "top_gusts": [
-     "NON-TSTM WND GST 89.0 mph 1 NE Stove Prairie, CO: PWS-KCOBELLV54.",
-     "NON-TSTM WND GST 85.0 mph Vedauwoo, WY: Observation Site ID: KVDW Data Provider: Synoptic (WYDOT)",
-     "NON-TSTM WND GST 85.0 mph Vedauwoo, WY: Observation Site ID: KVDW Data Provider: Synoptic (WYDOT)",
-     "NON-TSTM WND GST 85.0 mph 6 S Colorado Springs, CO: Observation Site ID: AU923 Data Provider: Synoptic (CWOP)",
-     "NON-TSTM WND GST 84.0 mph 5 E Pennock Pass, CO: Ambient Weather Station.",
-     "NON-TSTM WND GST 84.0 mph 7 NW Cuchara, CO: Relayed via Ham Radio Network.",
-     "NON-TSTM WND GST 83.0 mph 6 W Big Sky, MT: 83 mph wind gust at Yellowstone Club - Timber Station.",
-     "NON-TSTM WND GST 82.0 mph 2 SW Estes Park, CO: PWS-KCOESTES271.",
-     "NON-TSTM WND GST 82.0 mph 5 SW La Veta, CO: Elevation: 7848 feet",
-     "NON-TSTM WND GST 82.0 mph 5 SW La Veta, CO: Observation Site ID: F8680 Data Provider: Synoptic (CWOP)"
-    ],
-    "flood_reports": [
-     "COASTAL FLOOD 1 W Imperial Beach, CA: Flooding on Seacoast Drive and Cortez Road from the Tijuana Slough Estuary.",
-     "COASTAL FLOOD 1 S Oceanside, CA: Waves crashing over the Strand in Oceanside. Some water seen coming over the rocks and splashing the residences along the Strand. 4-6 surf. MLLW: 7.3 ft.",
-     "COASTAL FLOOD 1 S Aguadilla, PR: Coastal flooding was reported along Paseo Real Marina in Aguadilla. At 7:30 PM AST, the Rincon buoy reported a significant wave height of 8.86 feet. Additionally, estimated predict",
-     "COASTAL FLOOD 1 N Aguada, PR: Photos show debris along PR-441 near the Balneario Municipal de Aguada and a boat ramp, along with signs of coastal flooding from last night. At 1:00 AM AST, the Rincon buoy report",
-     "COASTAL FLOOD 3 SW Mayaguez, PR: Evidence of coastal flooding from last night was observed along the coastal area of Guanajibo (PR-102), from Cabo Rojo to Mayaguez. Large and small saltwater puddles, vegetation an"
-    ],
-    "damage_reports": [
-     "NON-TSTM WND DMG 1 SE St. Anthony, ID: Fall River Power Company reports 92 customers affected from power outages.",
-     "NON-TSTM WND DMG Pocatello, ID: Power outage in Pocatello Old Town area impacting approximately 1000 Idaho Power customers.",
-     "NON-TSTM WND DMG 8 N Churchill, ID: Power outage affecting 55 customers.",
-     "NON-TSTM WND DMG 10 N Acequia, ID: Power outage affecting 95 customers.",
-     "NON-TSTM WND DMG Newdale, ID: Widespread power outages affecting over 500 customers. Madison, Fremont, Bonneville, and Caribou counites from Rocky Mountain Power."
-    ],
-    "casualty_reports": []
-   },
-   "active_alerts": {
-    "storm_based_warning_counts": {},
     "area_alerts_states_covered": {
      "Blizzard Warning": [
-      "AK",
-      "NM"
+      "AK"
      ],
      "Extreme Cold Warning": [
       "CA",
@@ -399,6 +306,9 @@
       "TN",
       "TX",
       "VT"
+     ],
+     "Red Flag Warning": [
+      "TX"
      ],
      "Winter Storm Warning": [
       "AK",
@@ -441,10 +351,19 @@
    },
    "nhc_active": []
   },
-  "unavailable": [],
+  "unavailable": [
+   "Local storm reports: URLError"
+  ],
   "social_unverified": {
    "accounts": 13,
    "posts": [
+    {
+     "handle": "myradar.bsky.social",
+     "name": "MyRadar",
+     "time_ct": "Tue Dec 22 12:30 PM CT",
+     "text": "A severe thunderstorm warning has been issued for Bailey, Cochran, Hockley, Lamb, Parmer, Terry and Yoakum counties in Texas until 1:15 PM CST. Wind gusts up to 70 mph can be expected. Storms may be producing very little lightning, but are \u201cpower showers\u201d with damaging gusts!",
+     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5bopolhb22k"
+    },
     {
      "handle": "myradar.bsky.social",
      "name": "MyRadar",
@@ -495,13 +414,6 @@
      "url": "https://bsky.app/profile/tornatrix.bsky.social/post/3n5bc33qwjk2c"
     },
     {
-     "handle": "myradar.bsky.social",
-     "name": "MyRadar",
-     "time_ct": "Tue Dec 22 8:24 AM CT",
-     "text": "A few tornadoes are possible Tuesday evening in Oklahoma, Arkansas, Louisiana and East Texas. On Wednesday, the risk shifts into Mississippi, Alabama and Georgia. @matthewcappucci.bsky.social has an update. myradar.com/videos/6916",
-     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5baxs7ed22g"
-    },
-    {
      "handle": "wxfront.bsky.social",
      "name": "WeatherFront",
      "time_ct": "Tue Dec 22 7:36 AM CT",
@@ -542,13 +454,6 @@
      "time_ct": "Mon Dec 21 2:47 PM CT",
      "text": "Near-record-low pressure in Newfoundland",
      "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n57fwc7mfc2p"
-    },
-    {
-     "handle": "bhensonweather.bsky.social",
-     "name": "Bob Henson",
-     "time_ct": "Mon Dec 21 12:38 PM CT",
-     "text": "Having one of the biggest U.S. holiday-week travel snarls of 2026 occur in the Seattle area wasn't on my bingo card. Neither was the way in which December may pump up this year's virtually certain U.S. heat record. yaleclimateconnections.org/2026/12/the-...",
-     "url": "https://bsky.app/profile/bhensonweather.bsky.social/post/3n576pmngsk2y"
     }
    ],
    "unavailable": []
