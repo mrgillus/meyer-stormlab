@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-22 12:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off. Light cycle. Session context ~331k of 367k compaction threshold.
+- Completed runs since 09:45Z green apart from two superseded pages deploys (cancelled, routine); one NWS watcher run in progress. No open PRs; ChatGPT paused.
+- Event analysis: the 10:22Z forecast capture was analysed four times as hourly observations updated (10:24, 10:51, 10:55, 11:46Z; prompt v9, input hashes differ only by observed_as_of). Wed Dec 23 chance went 84 (04:25Z capture) -> 78 -> 72 -> 65 -> 60 with the same forecast; text says the Wednesday wind dropped out and Wednesday light snow is shakier, thunderstorm call unchanged. Sat Dec 26 drizzle 40 (up from 12; now half the models); Mon Dec 28 light rain/snow 25. Noted as judgment drift on one capture, not a pipeline fault; watching.
+- NWS AFD 5:43 AM CST (aviation update): severe-storm key messages unchanged from 3:17 AM.
+
 ## 2026-12-22 10:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off. Light cycle.
