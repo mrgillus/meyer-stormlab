@@ -1,15 +1,15 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T00:19:30.163264+00:00",
+ "generated_at": "2026-12-23T01:48:40.502052+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "56e7a1406385ab10077ce6d8d2d7548006c3320d1eca4131ba3913bb226071d4",
+ "input_sha256": "1cf9c1bd71ec878050f0d568c58741fd160d4869314c9c11bfc5b61305cd11cb",
  "stats": {
   "reports_today": {
-   "tornado": 0,
-   "wind": 29,
-   "hail": 5
+   "tornado": 1,
+   "wind": 36,
+   "hail": 13
   },
   "reports_yesterday": {
    "tornado": 0,
@@ -17,12 +17,12 @@
    "hail": 0
   },
   "warnings_now": {
-   "Tornado Warning": 4,
-   "Severe Thunderstorm Warning": 11
+   "Tornado Warning": 1,
+   "Severe Thunderstorm Warning": 5
   },
   "states_under": {
-   "tornado_watch": 5,
-   "winter": 10,
+   "tornado_watch": 7,
+   "winter": 11,
    "wind": 7,
    "fire": 1
   },
@@ -32,6 +32,13 @@
  "social_unverified": {
   "accounts": 13,
   "posts": [
+   {
+    "handle": "myradar.bsky.social",
+    "name": "MyRadar",
+    "time_ct": "Tue Dec 22 6:24 PM CT",
+    "text": "In true Oklahoma and Kansas fashion, some counties are under a winter weather advisory and a tornado watch simultaneously. The tornado watch touches a winter storm warning south of Woodward. All the seasons are happening today.",
+    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5ccht4wj224"
+   },
    {
     "handle": "myradar.bsky.social",
     "name": "MyRadar",
@@ -66,13 +73,6 @@
     "time_ct": "Tue Dec 22 3:09 PM CT",
     "text": "A DUST STORM WARNING has been issued for Childress County in Texas until 3:30 PM CST. Thunderstorm outflow (exhaust) is kicking up dust, reducing visibility to below a quarter mile. PULL ASIDE and STAY ALIVE! This includes US 62, US 83, US 287 and TX 256.",
     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5bxlsu5lk27"
-   },
-   {
-    "handle": "myradar.bsky.social",
-    "name": "MyRadar",
-    "time_ct": "Tue Dec 22 2:52 PM CT",
-    "text": "A DESTRUCTIVE thunderstorm warning has been issued for Childress, Cottle, Hall and Motley counties in Texas until 3:45 PM CST. Dangerous winds up to 80 mph are expected! Locations impacted include Childress, Memphis, Tell, Cee Vee, Kirkland, Northfield, Estelline and Plaska Community.",
-    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5bwnhr47s2h"
    },
    {
     "handle": "weathermatrix.bsky.social",
@@ -119,27 +119,29 @@
   ],
   "unavailable": []
  },
- "headline": "Oklahoma gets tornado warnings while blizzards and Gulf flooding line up behind them",
+ "headline": "Tornado watches from Texas to Missouri while a winter storm and an arctic blast follow",
  "situations": [
   {
-   "kind": "tornado",
+   "kind": "severe",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Oklahoma tornado warnings after 90 mph gusts in West Texas",
+   "title": "Severe storms run from West Texas toward the Gulf Coast",
    "states": [
-    "OK",
     "TX",
+    "OK",
     "KS",
+    "MO",
+    "AR",
     "LA"
    ],
-   "summary": "Tornado warnings are active in Oklahoma, and tornado watches cover parts of OK, KS, TX and LA. Per @myradar.bsky.social, a likely tornado near Tuttle was moving toward Mustang and the Oklahoma City metro around 6:15 PM CT. SPC shows no tornado reports so far today, but it does list 29 wind reports, 28 of them from Texas, topped by a 90 mph gust near Turkey, 79 mph near Northfield and 76 mph at Lubbock's airport. Severe thunderstorm warnings are active in OK, TX, KS and LA, and SPC has 5 hail reports. If you're in that path, stop reading the internet and take shelter now.",
-   "next": "SPC expects hail, damaging winds and a few tornadoes, a couple possibly strong, to spread into the lower Mississippi Valley and central Gulf Coast tonight, then reach the Gulf Coast states and parts of IL and IN on Wednesday."
+   "summary": "Today's preliminary tally is 1 tornado report, 36 wind reports and 13 hail reports. The tornado report came near Buna in Jasper County, TX, at 6:54 PM CT. West Texas got hammered by wind: a 90 mph gust near Turkey, 76 mph at Lubbock airport, and 6 RVs blown over at Lake Stamford RV Park, with no injuries reported. Tornado watches cover parts of TX, OK, KS, MO, AR and LA, a tornado warning is active in LA, and per @myradar, warned storms crossed the Oklahoma City area earlier this evening.",
+   "next": "SPC keeps a slight risk going tonight from the southern Plains into the lower Mississippi Valley, and on Wednesday it shifts to the Gulf Coast states and parts of Illinois and Indiana."
   },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Blizzard and winter storm warnings from the Plains to the Lakes",
+   "title": "Snow and blizzard warnings on the storm's cold side",
    "states": [
     "IA",
     "KS",
@@ -149,92 +151,98 @@
     "WI",
     "MI",
     "OK",
+    "TX",
     "NM",
     "AK"
    ],
-   "summary": "Blizzard warnings cover parts of IA and AK. Winter storm warnings cover parts of KS, MO, NE, MN, WI, MI, OK, NM, IA and AK. WPC expects 3 to 6 inches of snow, locally more, from the northern Texas Panhandle into northeastern Kansas on the cold side of a low that reaches Missouri by Wednesday morning. Holiday travelers, consider this your invitation to cancel.",
-   "next": "WPC says the warm spell ends after Thursday, when a blast of cold air spreads across the central and southern U.S."
+   "summary": "Winter storm warnings stretch from NM and TX up to MI, and blizzard warnings cover parts of IA and AK. WPC expects 3 to 6 inches, locally more, from the northern Texas Panhandle into northeastern Kansas as the surface low heads toward Missouri. Yes, some Oklahoma and Kansas counties are under winter alerts and a tornado watch at the same time, as @myradar points out. Pick a season and commit.",
+   "next": "WPC says the low reaches Missouri by Wednesday morning, and a blast of cold air then spreads across the central and southern U.S. right in the middle of holiday travel."
   },
   {
    "kind": "flood",
    "status": "forecast",
    "tone": "normal",
-   "title": "Moderate flash flood risk for the Florida Panhandle and Alabama",
+   "title": "Moderate flash flood risk for the Florida Panhandle, AL and GA",
    "states": [
     "FL",
     "AL",
-    "GA",
-    "LA",
-    "MS"
+    "GA"
    ],
-   "summary": "WPC has a Moderate Risk (level 3 of 4) of flash flooding for Wednesday from the Florida Panhandle into southern Alabama and Georgia, with widespread rain totals of 2 to 4 inches. The flash flood threat starts tonight in the lower Mississippi Valley as storms move east. Flood warnings are already active in parts of AR, FL, GA, NC and SC.",
-   "next": "The heaviest rain comes Wednesday, and SPC shows isolated severe storms from the Mid-Atlantic into Florida on Thursday."
+   "summary": "WPC has a Moderate Risk (level 3 of 4) of flash flooding from the Florida Panhandle into southern Alabama and Georgia, with widespread 2 to 4 inch rain totals. Flood warnings are already active in parts of AR, FL, GA, NC and SC.",
+   "next": "The heaviest rain falls Wednesday, along with a slight severe risk along the Gulf Coast."
   },
   {
    "kind": "wind",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Gusts in the 80s mph hit the Rockies and the Southwest",
+   "title": "Gusts in the 80s mph across the Rockies and Southwest",
    "states": [
     "CO",
     "WY",
     "ID",
     "TX",
-    "NM",
-    "MT"
+    "NM"
    ],
-   "summary": "Local storm reports include gusts of 89 mph near Stove Prairie, CO, 85 mph at Vedauwoo, WY, and 85 mph south of Colorado Springs. Wyoming alone filed 147 non-thunderstorm gust reports. In Idaho, outages hit more than 500 customers across several counties, and part of an apartment building's roof blew off near Fort Bliss, TX. High wind warnings remain in effect for parts of AK, CA, NM, NY, TN, TX and VT.",
+   "summary": "Gusts hit 89 mph near Stove Prairie, CO, 85 mph at Vedauwoo, WY and 85 mph south of Colorado Springs. Near Fort Bliss, TX, part of an apartment building's roof blew off, and wind knocked out power to hundreds of customers in eastern Idaho. High wind warnings remain up in places including NM, TX and CA, and a red flag warning covers part of TX.",
    "next": ""
   },
   {
-   "kind": "winter",
+   "kind": "cold",
    "status": "forecast",
    "tone": "normal",
-   "title": "Big Western snow, extreme cold, and another Pacific storm coming",
+   "title": "Deep Northwest snow, extreme cold, and another Pacific storm",
    "states": [
     "WA",
     "OR",
     "CA",
-    "MT",
     "NV",
     "NM",
     "WY"
    ],
-   "summary": "Reports include 29 inches near Mount Saint Helens over 55 hours and 18 inches in 24 hours at Heavenly in California. Extreme cold warnings cover parts of CA, NM, NV and WY. Meanwhile, WPC says parts of the Midwest and Northeast could see record warmth through Thursday.",
-   "next": "WPC expects a Pacific storm to bring heavy mountain snow and coastal rain to WA, OR and northern CA Wednesday night into Thursday."
+   "summary": "Cascade snow totals reached 29 inches near Mount Saint Helens and 24 inches near Upper Lewis River, WA, and 19 inches near Mount Hood, OR. Heavenly, CA picked up 18 inches in 24 hours. Extreme cold warnings cover parts of CA, NV, NM and WY.",
+   "next": "WPC says another Pacific storm brings heavy mountain snow and coastal rain to Washington, Oregon and northern California Wednesday night into Thursday."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Tue Dec 22 6:19 PM CT",
+  "built_at_ct": "Tue Dec 22 7:48 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
-     "tornado": 0,
-     "wind": 29,
-     "hail": 5
+     "tornado": 1,
+     "wind": 36,
+     "hail": 13
     },
     "by_state": {
-     "tornado": {},
+     "tornado": {
+      "TX": 1
+     },
      "wind": {
-      "TX": 28,
-      "OK": 1
+      "TX": 31,
+      "OK": 4,
+      "MO": 1
      },
      "hail": {
-      "OK": 3,
-      "TX": 1,
-      "KS": 1
+      "KS": 6,
+      "OK": 4,
+      "MO": 2,
+      "TX": 1
      }
     },
-    "tornado_remarks": [],
+    "tornado_remarks": [
+     "0054Z 4 E Buna, Jasper Co. TX: Tornado on the ground. (LCH)"
+    ],
     "significant_wind_hail": [
      "76 Lubbock Int. Airport TX: KLBB. (LUB)",
      "90 2 SW Turkey TX: West Texas Mesonet. Peak gust at this location. (LUB)",
      "79 1 S Northfield TX: West Texas Mesonet. (LUB)",
      "75 4 S Estelline TX: West Texas Mesonet. (LUB)"
     ],
-    "casualty_remarks": []
+    "casualty_remarks": [
+     "Large dead/diseased tree blown down. (LUB)",
+     "Haskell FD reported 6 RVs blown over with 8 total moved at Lake Stamford RV Park. No injuries. (SJT)"
+    ]
    },
    "spc_reports_yesterday": {
     "convective_day": "yesterday",
@@ -255,25 +263,25 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 696,
+      "total": 659,
       "by_state": {
-       "CO": 193,
-       "VT": 107,
-       "WA": 89,
+       "CO": 203,
+       "WA": 87,
+       "VT": 80,
        "NM": 61,
-       "CA": 44,
-       "AZ": 42,
-       "ME": 42,
-       "NY": 27
+       "AZ": 43,
+       "ME": 41,
+       "CA": 40,
+       "MT": 22
       }
      },
      "NON-TSTM WND GST": {
-      "total": 351,
+      "total": 319,
       "by_state": {
-       "WY": 147,
-       "CO": 73,
-       "MT": 38,
-       "ID": 31,
+       "WY": 136,
+       "CO": 62,
+       "ID": 28,
+       "MT": 25,
        "AZ": 17,
        "AK": 16,
        "SD": 12,
@@ -281,26 +289,34 @@
       }
      },
      "TSTM WND GST": {
-      "total": 41,
+      "total": 46,
       "by_state": {
        "TX": 39,
-       "OK": 2
-      }
-     },
-     "HIGH SUST WINDS": {
-      "total": 13,
-      "by_state": {
-       "TX": 7,
-       "WY": 6
+       "OK": 6,
+       "MO": 1
       }
      },
      "HAIL": {
-      "total": 10,
+      "total": 23,
       "by_state": {
-       "KS": 4,
-       "OK": 3,
+       "KS": 11,
+       "OK": 5,
+       "MO": 4,
        "CA": 2,
        "TX": 1
+      }
+     },
+     "HIGH SUST WINDS": {
+      "total": 12,
+      "by_state": {
+       "TX": 7,
+       "WY": 5
+      }
+     },
+     "TSTM WND DMG": {
+      "total": 7,
+      "by_state": {
+       "TX": 7
       }
      },
      "COASTAL FLOOD": {
@@ -308,12 +324,6 @@
       "by_state": {
        "PR": 3,
        "CA": 2
-      }
-     },
-     "TSTM WND DMG": {
-      "total": 4,
-      "by_state": {
-       "TX": 4
       }
      },
      "NON-TSTM WND DMG": {
@@ -344,7 +354,19 @@
        "TX": 2
       }
      },
+     "FUNNEL CLOUD": {
+      "total": 1,
+      "by_state": {
+       "CA": 1
+      }
+     },
      "BLOWING DUST": {
+      "total": 1,
+      "by_state": {
+       "TX": 1
+      }
+     },
+     "TORNADO": {
       "total": 1,
       "by_state": {
        "TX": 1
@@ -358,10 +380,10 @@
      "SNOW 18.0 inch 1 N De Borgia, MT: Fell in the last 2 days.",
      "SNOW 18.0 inch Heavenly Ski Base, CA: 18 inches of snowfall reported in 24 hours. Elevation: 7508 feet",
      "SNOW 17.0 inch 1 W Santiam Pass, OR: The period of the Snow report was 79 hours.",
-     "SNOW 15.0 inch 6 S Libby, MT: Said the snow stopped after this report.",
      "SNOW 15.0 inch 8 SE Three Lynx, OR: The period of the Snow report was 55 hours.",
-     "SNOW 15.0 inch 1 S Kirkwood Meadows, CA: 24-hour snowfall report of 15.0 inches at Kirkwood, elevation of 7690 feet.",
-     "SNOW 15.0 inch 4 W Willamette Pass, OR: The period of the Snow report was 55 hours."
+     "SNOW 15.0 inch 4 W Willamette Pass, OR: The period of the Snow report was 55 hours.",
+     "SNOW 14.2 inch Mineral, WA: Observation Site ID: COCOWALW15 Data Provider: CoCoRaHS",
+     "SNOW 14.0 inch 6 SE Tombstone Summit, OR: The period of the Snow report was 55 hours."
     ],
     "top_gusts": [
      "TSTM WND GST 90.0 mph 2 SW Turkey, TX: West Texas Mesonet. Peak gust at this location.",
@@ -369,11 +391,11 @@
      "NON-TSTM WND GST 85.0 mph Vedauwoo, WY: Observation Site ID: KVDW Data Provider: Synoptic (WYDOT)",
      "NON-TSTM WND GST 85.0 mph Vedauwoo, WY: Observation Site ID: KVDW Data Provider: Synoptic (WYDOT)",
      "NON-TSTM WND GST 85.0 mph 6 S Colorado Springs, CO: Observation Site ID: AU923 Data Provider: Synoptic (CWOP)",
-     "NON-TSTM WND GST 84.0 mph 5 E Pennock Pass, CO: Ambient Weather Station.",
      "NON-TSTM WND GST 84.0 mph 7 NW Cuchara, CO: Relayed via Ham Radio Network.",
      "NON-TSTM WND GST 82.0 mph 2 SW Estes Park, CO: PWS-KCOESTES271.",
      "NON-TSTM WND GST 82.0 mph 5 SW La Veta, CO: Elevation: 7848 feet",
-     "NON-TSTM WND GST 82.0 mph 5 SW La Veta, CO: Observation Site ID: F8680 Data Provider: Synoptic (CWOP)"
+     "NON-TSTM WND GST 82.0 mph 5 SW La Veta, CO: Observation Site ID: F8680 Data Provider: Synoptic (CWOP)",
+     "NON-TSTM WND GST 80.0 mph 4 W Pinewood Springs, CO: PWS-KCOLYONS20."
     ],
     "flood_reports": [
      "COASTAL FLOOD 1 W Imperial Beach, CA: Flooding on Seacoast Drive and Cortez Road from the Tijuana Slough Estuary.",
@@ -384,26 +406,31 @@
     ],
     "damage_reports": [
      "NON-TSTM WND DMG 1 W Fort Bliss, TX: 911 reports and social media reports show part of an apartment building's roof blew off in the winds.",
+     "TSTM WND DMG 1 S Reese Center, TX: Large dead/diseased tree blown down.",
      "NON-TSTM WND DMG 1 SE St. Anthony, ID: Fall River Power Company reports 92 customers affected from power outages.",
+     "TSTM WND DMG 8 SW Irby, TX: Haskell FD reported 6 RVs blown over with 8 total moved at Lake Stamford RV Park. No injuries.",
      "NON-TSTM WND DMG Newdale, ID: Widespread power outages affecting over 500 customers. Madison, Fremont, Bonneville, and Caribou counites from Rocky Mountain Power."
     ],
-    "casualty_reports": []
+    "casualty_reports": [
+     "TSTM WND DMG 1 S Reese Center, TX: Large dead/diseased tree blown down.",
+     "TSTM WND DMG 8 SW Irby, TX: Haskell FD reported 6 RVs blown over with 8 total moved at Lake Stamford RV Park. No injuries."
+    ]
    },
    "active_alerts": {
     "storm_based_warning_counts": {
      "Severe Thunderstorm Warning": {
-      "total": 11,
+      "total": 5,
       "by_state": {
-       "OK": 6,
        "TX": 2,
-       "KS": 2,
-       "LA": 1
+       "MO": 1,
+       "LA": 1,
+       "OK": 1
       }
      },
      "Tornado Warning": {
-      "total": 4,
+      "total": 1,
       "by_state": {
-       "OK": 4
+       "LA": 1
       }
      }
     },
@@ -438,9 +465,11 @@
       "TX"
      ],
      "Tornado Watch": [
+      "AR",
       "GM",
       "KS",
       "LA",
+      "MO",
       "OK",
       "TX"
      ],
@@ -454,6 +483,7 @@
       "NE",
       "NM",
       "OK",
+      "TX",
       "WI"
      ]
     },
@@ -464,7 +494,7 @@
     "risk_lines": [
      "SLIGHT"
     ],
-    "summary": "Severe thunderstorms capable of producing large hail, damaging winds, and a few tornadoes, a couple of which could be strong, will be possible from parts of the southern/central Plains into the lower Mississippi Valley and central Gulf Coast states this afternoon through tonight."
+    "summary": "Severe thunderstorms capable of producing large hail, damaging winds, and a few tornadoes, remain possible from parts of the southern/central Plains into the lower Mississippi Valley and central Gulf Coast states tonight."
    },
    "spc_day2": {
     "issued": null,
@@ -490,6 +520,13 @@
   "social_unverified": {
    "accounts": 13,
    "posts": [
+    {
+     "handle": "myradar.bsky.social",
+     "name": "MyRadar",
+     "time_ct": "Tue Dec 22 6:24 PM CT",
+     "text": "In true Oklahoma and Kansas fashion, some counties are under a winter weather advisory and a tornado watch simultaneously. The tornado watch touches a winter storm warning south of Woodward. All the seasons are happening today.",
+     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5ccht4wj224"
+    },
     {
      "handle": "myradar.bsky.social",
      "name": "MyRadar",
@@ -524,13 +561,6 @@
      "time_ct": "Tue Dec 22 3:09 PM CT",
      "text": "A DUST STORM WARNING has been issued for Childress County in Texas until 3:30 PM CST. Thunderstorm outflow (exhaust) is kicking up dust, reducing visibility to below a quarter mile. PULL ASIDE and STAY ALIVE! This includes US 62, US 83, US 287 and TX 256.",
      "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5bxlsu5lk27"
-    },
-    {
-     "handle": "myradar.bsky.social",
-     "name": "MyRadar",
-     "time_ct": "Tue Dec 22 2:52 PM CT",
-     "text": "A DESTRUCTIVE thunderstorm warning has been issued for Childress, Cottle, Hall and Motley counties in Texas until 3:45 PM CST. Dangerous winds up to 80 mph are expected! Locations impacted include Childress, Memphis, Tell, Cee Vee, Kirkland, Northfield, Estelline and Plaska Community.",
-     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5bwnhr47s2h"
     },
     {
      "handle": "weathermatrix.bsky.social",
