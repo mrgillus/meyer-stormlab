@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T22:13:59.574715+00:00",
+  "generated_at": "2026-12-23T22:47:23.925883+00:00",
   "source_latest_capture": "2026-12-23T22:13:12.123533+00:00",
-  "capture_age_hours": 0.01,
+  "capture_age_hours": 0.57,
   "capture_count_processed": 121,
   "climatology": {
     "status": "available",
@@ -13715,7 +13715,8 @@
       "mode_ids": [
         "precipitation-20270105",
         "rain-20270105-2",
-        "snow-20270105"
+        "snow-20270105",
+        "wind-20270106"
       ],
       "former_names": [],
       "start_date": "2027-01-05",
@@ -13857,6 +13858,54 @@
                 "quantity_models": 1,
                 "models": {
                   "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 4
+              }
+            ],
+            "prior_captured_at": "2026-12-22T22:12:16.257067+00:00"
+          },
+          "hourly": null
+        },
+        "wind": {
+          "daily": {
+            "resolution": "daily",
+            "threshold": 45.0,
+            "direction": "gte",
+            "unit": "mph",
+            "quantity_stat": "regional model-extrema median",
+            "captured_at": "2026-12-23T22:13:12.123533+00:00",
+            "points": [
+              {
+                "time": "2027-01-05",
+                "support_pct": null,
+                "possible_support_pct": 75.0,
+                "unknown_models": 3,
+                "supporting_models": 0,
+                "quantity": 27.3,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "clear",
+                  "ECMWF": "unknown",
+                  "GEM": "unknown",
+                  "ICON": "unknown"
+                },
+                "prior_supporting_models": 0,
+                "prior_unknown_models": 3
+              },
+              {
+                "time": "2027-01-06",
+                "support_pct": 25.0,
+                "possible_support_pct": 100.0,
+                "unknown_models": 3,
+                "supporting_models": 1,
+                "quantity": 53.0,
+                "quantity_models": 1,
+                "models": {
+                  "GFS": "supports",
                   "ECMWF": "unknown",
                   "GEM": "unknown",
                   "ICON": "unknown"
@@ -21212,6 +21261,94 @@
         "min_triggering_value": 1.138,
         "max_triggering_value": 1.138,
         "median_triggering_value": 1.138,
+        "note": "Only threshold-triggering daily forecasts, not a storm total."
+      },
+      "observation_status": "not_connected",
+      "verification_status": "not_verified",
+      "source": "Open-Meteo stitched daily guidance, not model-cycle provenance"
+    },
+    {
+      "id": "wind-20270106",
+      "kind": "wind",
+      "title": "Strong wind signal",
+      "name": "Strong wind signal 2027-01-06",
+      "priority": "notable",
+      "assessments": [
+        {
+          "captured_at": "2026-12-23T22:13:12.123533+00:00",
+          "start_date": "2027-01-06",
+          "end_date": "2027-01-06",
+          "models": {
+            "GFS": "supports",
+            "ECMWF": "unknown",
+            "GEM": "unknown",
+            "ICON": "unknown"
+          },
+          "supporting_models": 1,
+          "unknown_models": 3,
+          "total_models": 4,
+          "support_pct": 25.0,
+          "possible_support_pct": 100.0
+        }
+      ],
+      "daily_assessments": [
+        {
+          "captured_at": "2026-12-23T22:13:12.123533+00:00",
+          "start_date": "2027-01-06",
+          "end_date": "2027-01-06",
+          "models": {
+            "GFS": "supports",
+            "ECMWF": "unknown",
+            "GEM": "unknown",
+            "ICON": "unknown"
+          },
+          "supporting_models": 1,
+          "unknown_models": 3,
+          "total_models": 4,
+          "support_pct": 25.0,
+          "possible_support_pct": 100.0
+        }
+      ],
+      "start_date": "2027-01-06",
+      "end_date": "2027-01-06",
+      "first_seen": "2026-12-23T22:13:12.123533+00:00",
+      "last_seen": "2026-12-23T22:13:12.123533+00:00",
+      "snapshots_seen": 1,
+      "status": "in_latest_capture",
+      "lead_days": 14,
+      "models": [
+        "GFS"
+      ],
+      "locations": [
+        "Affton",
+        "Alton",
+        "Belleville",
+        "St. Charles",
+        "St. Louis",
+        "Washington",
+        "Wentzville",
+        "Wildwood"
+      ],
+      "same_place_day_support": 1,
+      "peak": {
+        "date": "2027-01-06",
+        "place": "Alton",
+        "model": "GFS",
+        "value": 53.0
+      },
+      "threshold": {
+        "value": 45.0,
+        "unit": "mph",
+        "test": "gte"
+      },
+      "wentzville": {
+        "models": [
+          "GFS"
+        ],
+        "triggering_samples": 1,
+        "min_triggering_value": 47.9,
+        "max_triggering_value": 47.9,
+        "median_triggering_value": 47.9,
         "note": "Only threshold-triggering daily forecasts, not a storm total."
       },
       "observation_status": "not_connected",
