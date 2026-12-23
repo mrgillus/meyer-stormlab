@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T05:34:45.410902+00:00",
+ "generated_at": "2026-12-23T06:34:56.814079+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "c2ac431faa963d77dabe03f3a022ddcef3a7b52e7eed2b84ab4b9f3a2c359269",
+ "input_sha256": "9eff7fbda40bd309b2fe3553e81558c8992baca7d0ea35f9a52924ad06620d84",
  "stats": {
   "reports_today": {
    "tornado": 3,
-   "wind": 42,
+   "wind": 43,
    "hail": 19
   },
   "reports_yesterday": {
@@ -17,14 +17,14 @@
    "hail": 0
   },
   "warnings_now": {
-   "Tornado Warning": 2,
-   "Severe Thunderstorm Warning": 9,
+   "Tornado Warning": 3,
+   "Severe Thunderstorm Warning": 5,
    "Flash Flood Warning": 3
   },
   "states_under": {
    "tornado_watch": 9,
-   "winter": 11,
-   "wind": 6,
+   "winter": 14,
+   "wind": 7,
    "fire": 1
   },
   "flagged_now": 0
@@ -113,112 +113,115 @@
   ],
   "unavailable": []
  },
- "headline": "Tornado warnings in MO and AR, a 90 mph gust in Texas, and a blizzard warning in Iowa",
+ "headline": "Tornado warnings in Missouri, baseball hail in Texas, and a blizzard warning in Iowa",
  "situations": [
   {
    "kind": "severe",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Severe storms march from the southern Plains to the Gulf Coast",
+   "title": "Severe storms roll from the southern Plains toward the Gulf Coast",
    "states": [
     "TX",
     "OK",
-    "KS",
     "MO",
     "AR",
     "LA",
     "MS",
     "AL",
-    "FL"
+    "FL",
+    "KS"
    ],
-   "summary": "Today's preliminary tally is 3 tornado reports, all in Texas, plus 42 wind reports and 19 hail reports. One of the tornado reports is a debris signature on radar 4 miles north of Evadale in Jasper County, TX, around 6:38 PM CT. The hail ran to baseball size in Aubrey, TX, and larger than golf balls near Harrisonville, MO. At Lake Stamford RV Park, wind blew over 6 RVs and moved 8 in total, with no injuries. Tornado warnings are up in MO and AR right now, and tornado watches cover parts of AL, AR, FL, LA, MO, MS, OK and TX, so this evening isn't done yet.",
-   "next": "SPC has a slight risk Wednesday for the Gulf Coast states and parts of Illinois and Indiana, then a marginal risk Thursday from the Mid-Atlantic into Florida."
+   "summary": "The convective day so far has 3 tornado reports, all in Texas, plus 43 wind and 19 hail reports. KLCH radar caught a tornado debris signature 4 N Evadale, TX, and local reports add another debris signature near Halltown, MO. The hail was large: baseball-sized stones in Aubrey, TX and 2-inch hail near Harrisonville, MO. Right now 3 tornado warnings are up in Missouri, and tornado watches cover parts of AL, AR, FL, LA, MO, MS, OK and TX. Per @myradar, Oklahoma got the full calendar earlier, with tornado watches and winter headlines side by side, plus a possible tornado that sent the OKC metro to shelter.",
+   "next": "SPC keeps a slight risk on Wednesday for the Gulf Coast states and parts of Illinois and Indiana, then a marginal risk Thursday from the Mid-Atlantic into Florida."
+  },
+  {
+   "kind": "wind",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "90 mph in west Texas, and roofs that didn't hold on",
+   "states": [
+    "TX",
+    "NM",
+    "CO",
+    "WY"
+   ],
+   "summary": "A thunderstorm gust of 90 mph hit 2 SW Turkey, TX, and Lubbock's airport clocked 76 mph. Outside of storms, gusts reached 82 mph near La Veta, CO and 76 mph at Pine Springs, TX and near Jal, NM. At Lake Stamford RV Park, 6 RVs were blown over and 8 moved in total, with no injuries. Near Fort Bliss, part of an apartment building's roof blew off. A red flag warning is up in Texas.",
+   "next": "High wind warnings cover parts of AK, MA, MT, NY, RI, TN and VT as the system's wind field spreads out."
   },
   {
    "kind": "winter",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Snow and a blizzard warning on the storm's cold side",
+   "title": "Snow and blizzard warnings on the storm's cold side",
    "states": [
     "IA",
+    "MT",
     "KS",
-    "MO",
     "NE",
+    "MO",
     "OK",
     "TX",
-    "NM",
     "MN",
     "WI",
-    "MI"
+    "MI",
+    "NM",
+    "CO"
    ],
-   "summary": "A blizzard warning covers parts of Iowa, and winter storm warnings stretch across IA, KS, MI, MN, MO, NE, NM, OK, TX and WI. WPC expects 3 to 6 inches, locally more, from the northern Texas Panhandle into northeastern Kansas. Per @myradar.bsky.social, some Oklahoma and Kansas counties sat under a winter weather advisory and a tornado watch at the same time, which is December on the Plains for you.",
-   "next": "The surface low should reach Missouri by Wednesday morning, and the snow and wind will follow it northeast."
+   "summary": "Blizzard warnings cover parts of IA, MT and AK. Winter storm warnings stretch across parts of KS, NE, MO, OK, TX, IA, MN, WI, MI, NM, ID and WA. WPC expects 3 to 6 inches, locally more, from the northern Texas Panhandle into northeastern Kansas as the low tracks into Missouri by Wednesday morning. Colorado has filed 212 snow reports in 36 hours, apparently treating it as a group project.",
+   "next": "Per @tornatrix, holiday travel across the Midwest and South will get messy this week as cold air follows the storms."
   },
   {
    "kind": "flood",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Flash flooding in New Orleans, and a moderate risk next door",
+   "title": "New Orleans streets flood, with a moderate risk next door",
    "states": [
     "LA",
-    "FL",
+    "MS",
     "AL",
+    "FL",
     "GA"
    ],
-   "summary": "Three flash flood warnings are in effect in Louisiana. Streets flooded in New Orleans around Gentilly Blvd, Paris Ave and Hollygrove, as well as in Metairie and in Destrehan and St Rose. Flood warnings also cover parts of AR, FL, GA, NC and SC.",
-   "next": "On Wednesday WPC has a moderate risk (level 3 of 4) of flash flooding from the Florida Panhandle into southern Alabama and Georgia, with widespread 2 to 4 inch totals."
-  },
-  {
-   "kind": "wind",
-   "status": "aftermath",
-   "tone": "normal",
-   "title": "90 mph gusts in west Texas, 85 mph in the Rockies",
-   "states": [
-    "TX",
-    "WY",
-    "CO",
-    "NM"
-   ],
-   "summary": "A thunderstorm gust of 90 mph hit near Turkey, TX, and Lubbock's airport recorded 76 mph. Away from the storms, gusts reached 85 mph at Vedauwoo, WY, and 82 mph near La Veta, CO. In the Fort Bliss area, wind tore part of the roof off an apartment building. A red flag warning is up in Texas.",
-   "next": "High wind warnings now cover parts of AK, MA, NY, RI, TN and VT as the system moves east."
+   "summary": "Flash flooding put water on streets in New Orleans (Gentilly, Hollygrove), Metairie, Slidell and Destrehan/St. Rose. Flash flood warnings are active in Louisiana and Mississippi. Flood warnings also cover parts of AR, FL, GA, NC and SC.",
+   "next": "WPC has a moderate risk (level 3 of 4) for flash flooding from the Florida Panhandle into southern Alabama and Georgia tomorrow, with widespread totals of 2 to 4 inches."
   },
   {
    "kind": "cold",
    "status": "forecast",
    "tone": "normal",
-   "title": "Record warmth first, then an arctic blast",
+   "title": "Record warmth first, then the arctic correction",
    "states": [
-    "CA",
     "NM",
     "NV",
-    "WY"
+    "WY",
+    "CA"
    ],
-   "summary": "WPC expects record warmth from the Midwest to the Northeast through Thursday, and then a blast of cold air across the central and southern U.S. Extreme cold warnings are already up in parts of CA, NM, NV and WY. Per @tornatrix.bsky.social, the warmth shouldn't fool anyone traveling for the holidays.",
-   "next": "The cold air sweeps into the central and southern U.S. after Thursday."
+   "summary": "WPC expects record warmth from parts of the Midwest to the Northeast through Thursday. After that, a blast of cold air moves across the central and southern U.S. Extreme cold warnings are already up in parts of CA, NM, NV and WY.",
+   "next": "The cold pushes in behind the storm late this week, per WPC, just in time for Christmas."
   },
   {
    "kind": "winter",
    "status": "forecast",
    "tone": "normal",
-   "title": "Deep Northwest mountain snow, with another Pacific storm lined up",
+   "title": "Deep Northwest mountain snow, with another Pacific storm coming",
    "states": [
     "WA",
     "OR",
     "MT"
    ],
-   "summary": "Near Mount Saint Helens, WA, 29 inches of snow fell over 55 hours. Upper Lewis River had 24 inches and Mount Hood, OR, had 19. In Montana, about 13 inches fell near Logan Pass in 24 hours.",
+   "summary": "Cascade snow totals over about 55 hours reached 29 inches near Mount St. Helens, 24 inches near Upper Lewis River and 19 inches near Mount Hood. Many Glacier in Montana picked up an estimated 13 inches in 24 hours.",
    "next": "WPC says another Pacific storm brings heavy mountain snow and coastal rain to Washington, Oregon and northern California Wednesday night into Thursday."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Tue Dec 22 11:34 PM CT",
+  "built_at_ct": "Wed Dec 23 12:34 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 3,
-     "wind": 42,
+     "wind": 43,
      "hail": 19
     },
     "by_state": {
@@ -227,7 +230,7 @@
      },
      "wind": {
       "TX": 33,
-      "OK": 4,
+      "OK": 5,
       "MO": 3,
       "LA": 2
      },
@@ -278,24 +281,24 @@
       "by_state": {
        "CO": 212,
        "NM": 67,
-       "VT": 65,
+       "VT": 64,
        "AZ": 43,
-       "ME": 30,
-       "NY": 17,
+       "ME": 29,
+       "NY": 16,
        "MN": 15,
-       "MT": 9
+       "OR": 9
       }
      },
      "NON-TSTM WND GST": {
-      "total": 212,
+      "total": 162,
       "by_state": {
-       "WY": 90,
-       "CO": 35,
-       "AK": 15,
-       "AZ": 14,
-       "MT": 13,
+       "WY": 56,
+       "CO": 21,
+       "AK": 16,
+       "AZ": 13,
        "TX": 13,
-       "SD": 9,
+       "MT": 11,
+       "SD": 8,
        "CA": 7
       }
      },
@@ -318,19 +321,26 @@
        "LA": 1
       }
      },
-     "HIGH SUST WINDS": {
-      "total": 12,
-      "by_state": {
-       "TX": 7,
-       "WY": 5
-      }
-     },
      "TSTM WND DMG": {
-      "total": 12,
+      "total": 13,
       "by_state": {
        "TX": 8,
        "LA": 2,
-       "MO": 2
+       "MO": 2,
+       "OK": 1
+      }
+     },
+     "HIGH SUST WINDS": {
+      "total": 11,
+      "by_state": {
+       "TX": 7,
+       "WY": 4
+      }
+     },
+     "FLASH FLOOD": {
+      "total": 5,
+      "by_state": {
+       "LA": 5
       }
      },
      "COASTAL FLOOD": {
@@ -340,10 +350,11 @@
        "CA": 2
       }
      },
-     "FLASH FLOOD": {
+     "TORNADO": {
       "total": 4,
       "by_state": {
-       "LA": 4
+       "TX": 3,
+       "MO": 1
       }
      },
      "BLIZZARD": {
@@ -351,12 +362,6 @@
       "by_state": {
        "AK": 2,
        "PK": 1
-      }
-     },
-     "TORNADO": {
-      "total": 3,
-      "by_state": {
-       "TX": 3
       }
      },
      "DUST STORM": {
@@ -411,17 +416,18 @@
     ],
     "top_gusts": [
      "TSTM WND GST 90.0 mph 2 SW Turkey, TX: West Texas Mesonet. Peak gust at this location.",
-     "NON-TSTM WND GST 85.0 mph Vedauwoo, WY: Observation Site ID: KVDW Data Provider: Synoptic (WYDOT)",
-     "NON-TSTM WND GST 85.0 mph Vedauwoo, WY: Observation Site ID: KVDW Data Provider: Synoptic (WYDOT)",
      "NON-TSTM WND GST 82.0 mph 5 SW La Veta, CO: Elevation: 7848 feet",
      "NON-TSTM WND GST 82.0 mph 5 SW La Veta, CO: Observation Site ID: F8680 Data Provider: Synoptic (CWOP)",
-     "NON-TSTM WND GST 80.0 mph 4 W Pinewood Springs, CO: PWS-KCOLYONS20.",
      "TSTM WND GST 79.0 mph 1 S Northfield, TX: West Texas Mesonet.",
      "NON-TSTM WND GST 78.0 mph 12 SE Oynx, CA: Observation Site ID: BIJC1 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 76.0 mph Pine Springs, TX: Observation Site ID: PSST2 Data Provider: Synoptic (WTEXAS)",
-     "NON-TSTM WND GST 76.0 mph 18 NW Jal, NM: Observation Site ID: JLNN5 Data Provider: Synoptic (WTEXAS)"
+     "NON-TSTM WND GST 76.0 mph 18 NW Jal, NM: Observation Site ID: JLNN5 Data Provider: Synoptic (WTEXAS)",
+     "TSTM WND GST 76.0 mph Lubbock Int. Airport, TX: KLBB.",
+     "NON-TSTM WND GST 75.0 mph 7 NW Maljamar, NM: Observation Site ID: CPPN5 Data Provider: Synoptic (RAWS)",
+     "TSTM WND GST 75.0 mph 4 S Estelline, TX: West Texas Mesonet."
     ],
     "flood_reports": [
+     "FLASH FLOOD 3 E Slidell, LA: Public reported street flooding at the intersection of Gause Blvd. and Cross Gates Blvd.",
      "FLASH FLOOD 2 N New Orleans, LA: reports of street flooding near Gentilly Blvd and Paris Ave via Streetwise.",
      "COASTAL FLOOD 1 W Imperial Beach, CA: Flooding on Seacoast Drive and Cortez Road from the Tijuana Slough Estuary.",
      "FLASH FLOOD 2 W New Orleans, LA: street flooding covering most of the road in the hollygrove neighborhood. Time estimated by radar.",
@@ -435,9 +441,11 @@
     ],
     "damage_reports": [
      "TSTM WND DMG 8 SW Irby, TX: Haskell FD reported 6 RVs blown over with 8 total moved at Lake Stamford RV Park. No injuries.",
+     "TSTM WND DMG 2 SW Liberty, OK: Damage to a large metal roof. Time estimated from Radar.",
      "NON-TSTM WND DMG 1 W Fort Bliss, TX: 911 reports and social media reports show part of an apartment building's roof blew off in the winds.",
      "TSTM WND DMG 1 S Reese Center, TX: Large dead/diseased tree blown down.",
      "TORNADO 4 N Evadale, TX: Tornadic debris signature observed on KLCH radar.",
+     "TORNADO 4 N Halltown, MO: Tornado debris signature occurred near this location and continued northeast a few miles.",
      "TSTM WND DMG 3 N Marceline, MO: EM relayed reports of power outage, a power line down, and a semi knocked over near Marceline. Time estimated from radar."
     ],
     "casualty_reports": [
@@ -448,32 +456,33 @@
    "active_alerts": {
     "storm_based_warning_counts": {
      "Severe Thunderstorm Warning": {
-      "total": 9,
+      "total": 5,
       "by_state": {
-       "AR": 3,
-       "OK": 3,
-       "MO": 2,
-       "TX": 1
+       "AR": 2,
+       "TX": 1,
+       "MO": 1,
+       "LA": 1
+      }
+     },
+     "Tornado Warning": {
+      "total": 3,
+      "by_state": {
+       "MO": 3
       }
      },
      "Flash Flood Warning": {
       "total": 3,
       "by_state": {
-       "LA": 3
-      }
-     },
-     "Tornado Warning": {
-      "total": 2,
-      "by_state": {
-       "MO": 1,
-       "AR": 1
+       "LA": 2,
+       "MS": 1
       }
      }
     },
     "area_alerts_states_covered": {
      "Blizzard Warning": [
       "AK",
-      "IA"
+      "IA",
+      "MT"
      ],
      "Extreme Cold Warning": [
       "CA",
@@ -491,6 +500,7 @@
      "High Wind Warning": [
       "AK",
       "MA",
+      "MT",
       "NY",
       "RI",
       "TN",
@@ -513,6 +523,7 @@
      "Winter Storm Warning": [
       "AK",
       "IA",
+      "ID",
       "KS",
       "MI",
       "MN",
@@ -521,6 +532,7 @@
       "NM",
       "OK",
       "TX",
+      "WA",
       "WI"
      ]
     },
@@ -531,7 +543,7 @@
     "risk_lines": [
      "SLIGHT"
     ],
-    "summary": "Severe thunderstorms capable of producing large hail, damaging winds, and a few tornadoes, remain possible from parts of the southern/central Plains into the lower Mississippi Valley and central Gulf Coast states tonight."
+    "summary": "Several severe storms are expected across the Midwest, Ohio, and Tennessee Valley today into early tonight. Multiple rounds of severe storms are also expected across the Gulf Coast States into the Carolinas. Severe gusts and tornadoes are the main threats over all regions with a severe risk."
    },
    "spc_day2": {
     "issued": null,
