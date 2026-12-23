@@ -1,27 +1,28 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T11:27:16.687158+00:00",
+ "generated_at": "2026-12-23T12:27:21.236219+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "3b543335dfa7ed123cf0f5f17438727ee275b0a1a0313d4017b4d8f616035f22",
+ "input_sha256": "fc201a8e7ddb76f66e6bd013fa6421aae863dd479c6baa30a9829154a06f37cf",
  "stats": {
   "reports_today": {
-   "tornado": 5,
-   "wind": 55,
-   "hail": 22
-  },
-  "reports_yesterday": {
    "tornado": 0,
    "wind": 0,
    "hail": 0
   },
+  "reports_yesterday": {
+   "tornado": 5,
+   "wind": 57,
+   "hail": 22
+  },
   "warnings_now": {
-   "Severe Thunderstorm Warning": 1,
-   "Flash Flood Warning": 7
+   "Tornado Warning": 2,
+   "Severe Thunderstorm Warning": 6,
+   "Flash Flood Warning": 12
   },
   "states_under": {
-   "tornado_watch": 0,
+   "tornado_watch": 4,
    "winter": 14,
    "wind": 11,
    "fire": 1
@@ -32,6 +33,13 @@
  "social_unverified": {
   "accounts": 13,
   "posts": [
+   {
+    "handle": "myradar.bsky.social",
+    "name": "MyRadar",
+    "time_ct": "Wed Dec 23 6:00 AM CT",
+    "text": "A tornado watch has been issued for portions of Alabama, Florida and Georgia until 1 p.m. EST. An isolated EF2+ tornado is possible. Keep abreast of the weather! Track in MyRadar!",
+    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5djfau2gc2g"
+   },
    {
     "handle": "myradar.bsky.social",
     "name": "MyRadar",
@@ -66,13 +74,6 @@
     "time_ct": "Tue Dec 22 5:33 PM CT",
     "text": "Tornado warning for parts of Caddo, Comanche and Grady Counties, Oklahoma. A rain-wrapped \u201ckink in the line\u201d circulation with a possible tornado is moving up the H. E. Bailey Turnpike toward Ninnekah.",
     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5c7o6fel22k"
-   },
-   {
-    "handle": "myradar.bsky.social",
-    "name": "MyRadar",
-    "time_ct": "Tue Dec 22 5:20 PM CT",
-    "text": "A tornado warning has been issued for Caddo and Grady counties in Oklahoma until 5:45 PM CST. Radar indicates strong rotation. Locations impacted include Anadarko, Apache, Verden, Cement, Boone, Stecker and Laverty. Track in MyRadar!",
-    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5c6wb4zmk2e"
    },
    {
     "handle": "weathermatrix.bsky.social",
@@ -112,29 +113,8 @@
   ],
   "unavailable": []
  },
- "headline": "Gulf Coast storms and floods, Upper Midwest blizzard, and the West turns to ice",
+ "headline": "Southeast floods and tornado watches, Upper Midwest blizzard, the West freezes",
  "situations": [
-  {
-   "kind": "severe",
-   "status": "forecast",
-   "tone": "normal",
-   "title": "Another day, another round of severe storms from the Gulf to the Ohio Valley",
-   "states": [
-    "LA",
-    "MS",
-    "AL",
-    "GA",
-    "FL",
-    "SC",
-    "NC",
-    "TN",
-    "KY",
-    "OH",
-    "IN"
-   ],
-   "summary": "SPC has a Slight Risk out today. It calls for several severe storms across the Midwest and the Ohio and Tennessee Valleys, plus multiple rounds from the Gulf Coast States into the Carolinas. Damaging gusts and tornadoes are the main threats. Early this morning, one severe thunderstorm warning was still active in Louisiana.",
-   "next": "Storms continue into early tonight, and SPC's Thursday outlook keeps a Marginal Risk for isolated severe storms from the lower Great Lakes into Florida."
-  },
   {
    "kind": "flood",
    "status": "ongoing",
@@ -143,17 +123,32 @@
    "states": [
     "AL",
     "FL",
-    "LA",
     "GA",
+    "LA",
     "NC",
     "SC",
     "AR"
    ],
-   "summary": "WPC has a Moderate Risk (level 3 of 4) for excessive rainfall today over the Central Gulf Coast and Southeast and over the Southern Appalachians. It warns of numerous flash floods, rising rivers and possible debris flows near recent burn scars. Seven flash flood warnings are active, four in Alabama and three in Florida, and flood warnings cover parts of AL, AR, FL, GA, NC and SC. Overnight, streets flooded in New Orleans, Metairie, Slidell and Destrehan, and water ran over a road in Mobile.",
-   "next": "The heavy rain shifts north, and WPC has a Moderate Risk for parts of the Northeast on Thursday."
+   "summary": "WPC has a Moderate Risk (level 3/4) of excessive rainfall today over the Central Gulf Coast and Southeast, plus the Southern Appalachians, and says numerous flash floods are possible. Some streams could push into larger rivers, and recently burned areas could see debris flows. Twelve flash flood warnings are active: six in AL, five in FL and one in GA. Flood warnings also cover parts of AL, AR, FL, GA, NC and SC. Overnight, streets flooded in New Orleans, Metairie, Slidell and Destrehan, and water ran over Demetropolis Rd. in Mobile. Apparently the Gulf Coast mistook the holidays for monsoon season.",
+   "next": "The Moderate Risk moves to parts of the Northeast on Thursday."
   },
   {
    "kind": "severe",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Tornado watches cover the Gulf Coast, with severe storms up to the Ohio Valley",
+   "states": [
+    "AL",
+    "FL",
+    "GA",
+    "LA",
+    "MS"
+   ],
+   "summary": "Tornado watches cover parts of AL, FL and GA and nearby Gulf waters. Two tornado warnings are active in FL, and severe thunderstorm warnings are up in LA, MS and FL. SPC has a Slight Risk today for the Midwest and the Ohio and Tennessee Valleys, plus repeated rounds of storms from the Gulf Coast States into the Carolinas, mainly bringing damaging gusts and tornadoes. Per @myradar.bsky.social, the watch runs until noon CT and an isolated strong tornado is possible.",
+   "next": "On Thursday SPC drops to a Marginal Risk for isolated severe storms from the lower Great Lakes to Florida, and Friday looks quiet."
+  },
+  {
+   "kind": "tornado",
    "status": "aftermath",
    "tone": "normal",
    "title": "Tornado reports in Texas and Missouri, plus baseball-sized hail",
@@ -165,7 +160,7 @@
     "KS",
     "AR"
    ],
-   "summary": "SPC logged 5 tornado reports (3 in TX, 2 in MO), 55 wind reports and 22 hail reports. Radar picked up tornado debris signatures near Evadale, TX, around 6:38 PM CT and near Halltown and Goodhope, MO, just after midnight CT. Baseball-sized 2.75-inch hail hit Aubrey, TX, and golf-ball-plus 2-inch hail fell near Harrisonville, MO. Wind damage included a semi knocked over near Marceline, MO, and roof damage in Oklahoma and Arkansas. All of these reports are preliminary until the NWS surveys them.",
+   "summary": "Yesterday SPC logged 5 tornado reports (3 in TX, 2 in MO), 57 wind reports and 22 hail reports. Radar showed debris signatures near Evadale, TX around 6:38 PM CT and near Halltown and Goodhope, MO between about midnight and 1 AM CT. Hail reached 2.75 inches (baseball size) in Aubrey, TX and 2 inches near Harrisonville, MO. In Missouri, wind knocked over a semi near Marceline, and wind also damaged roofs in AR and OK. Ratings, if any, have to wait for NWS surveys.",
    "next": ""
   },
   {
@@ -177,8 +172,8 @@
     "TX",
     "NM"
    ],
-   "summary": "A West Texas Mesonet station near Turkey, TX, recorded a 90 mph gust. Northfield hit 79 mph and Lubbock's airport hit 76 mph, with gusts of 65 to 76 mph around Lubbock per @weathermatrix. At Lake Stamford RV Park, 6 RVs were blown over and 8 were moved in total, with no injuries. Near Fort Bliss, part of an apartment building's roof blew off, and Pine Springs, TX, and Jal, NM, each hit 76 mph.",
-   "next": "A Red Flag Warning remains up for parts of Texas."
+   "summary": "A West Texas Mesonet station near Turkey, TX recorded a 90 mph gust, and Lubbock airport hit 76 mph. At Lake Stamford RV Park, wind blew over 6 RVs and moved 8 in total. No one was hurt. Part of an apartment roof blew off near Fort Bliss, and non-thunderstorm gusts reached 76 mph at Pine Springs, TX and near Jal, NM.",
+   "next": "Red flag warnings remain in effect for parts of TX."
   },
   {
    "kind": "winter",
@@ -189,6 +184,7 @@
     "IA",
     "MN",
     "MT",
+    "AK",
     "WI",
     "MI",
     "NE",
@@ -196,10 +192,12 @@
     "MO",
     "OK",
     "TX",
-    "NM"
+    "NM",
+    "ID",
+    "WA"
    ],
-   "summary": "Blizzard warnings cover parts of IA, MN and MT, along with Alaska. WPC expects heavy snow over the Upper Midwest today as low pressure tracks from the Middle Mississippi Valley toward Hudson Bay. Winter storm warnings stretch from the southern Plains to Michigan, just in time for holiday travel, as @tornatrix put it delicately.",
-   "next": "The low reaches the Hudson Bay area by Thursday evening, with an arctic blast following behind it."
+   "summary": "WPC expects heavy snow over the Upper Midwest today as the low tracks north toward Hudson Bay. Blizzard warnings cover parts of IA, MN, MT and AK. Winter storm warnings stretch across 13 states, from the Plains and Upper Midwest to WA and AK. Per @tornatrix.bsky.social, an arctic blast is right behind the warm, stormy air, just in time to wreck holiday travel.",
+   "next": "The low should reach the Hudson Bay area by Thursday evening."
   },
   {
    "kind": "cold",
@@ -207,28 +205,43 @@
    "tone": "normal",
    "title": "Western cold and yet more mountain snow",
    "states": [
+    "WA",
+    "OR",
     "CA",
     "NV",
     "NM",
     "WY",
-    "WA",
-    "OR",
-    "ID",
     "MT"
    ],
-   "summary": "Extreme cold warnings cover parts of CA, NV, NM and WY. Over about 55 hours, 29 inches of snow piled up near Mount Saint Helens, WA, and 19 inches fell near Mount Hood, OR. Many Glacier, MT, added an estimated 13 inches in 24 hours.",
-   "next": "WPC expects heavy snow over the Cascades, the Sierra and the Northern Intermountain Region on Thursday."
+   "summary": "Extreme cold warnings cover parts of CA, NM, NV and WY. Snow totals over about 55 hours reached 29 inches near Mount Saint Helens, WA, 24 inches near Upper Lewis River, WA and 19 inches near Mount Hood, OR. A gust of 78 mph was recorded near Onyx, CA, and high wind warnings cover parts of 11 states.",
+   "next": "WPC expects more heavy snow Thursday in the Cascades, the Sierra and the Northern Intermountain region."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Wed Dec 23 5:26 AM CT",
+  "built_at_ct": "Wed Dec 23 6:26 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
+     "tornado": 0,
+     "wind": 0,
+     "hail": 0
+    },
+    "by_state": {
+     "tornado": {},
+     "wind": {},
+     "hail": {}
+    },
+    "tornado_remarks": [],
+    "significant_wind_hail": [],
+    "casualty_remarks": []
+   },
+   "spc_reports_yesterday": {
+    "convective_day": "yesterday",
+    "counts": {
      "tornado": 5,
-     "wind": 55,
+     "wind": 57,
      "hail": 22
     },
     "by_state": {
@@ -237,8 +250,8 @@
       "MO": 2
      },
      "wind": {
-      "TX": 36,
-      "MO": 8,
+      "TX": 37,
+      "MO": 9,
       "OK": 5,
       "LA": 5,
       "AR": 1
@@ -269,41 +282,34 @@
      "Haskell FD reported 6 RVs blown over with 8 total moved at Lake Stamford RV Park. No injuries. (SJT)"
     ]
    },
-   "spc_reports_yesterday": {
-    "convective_day": "yesterday",
-    "counts": {
-     "tornado": 0,
-     "wind": 0,
-     "hail": 0
-    },
-    "by_state": {
-     "tornado": {},
-     "wind": {},
-     "hail": {}
-    },
-    "tornado_remarks": [],
-    "significant_wind_hail": [],
-    "casualty_remarks": []
-   },
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 477,
+      "total": 485,
       "by_state": {
-       "CO": 213,
+       "CO": 214,
        "NM": 67,
        "VT": 63,
        "AZ": 43,
-       "KS": 17,
+       "KS": 28,
        "MN": 15,
-       "NY": 14,
+       "NY": 13,
        "OR": 9
       }
      },
-     "NON-TSTM WND GST": {
-      "total": 60,
+     "TSTM WND GST": {
+      "total": 62,
       "by_state": {
-       "AK": 15,
+       "TX": 45,
+       "LA": 8,
+       "OK": 6,
+       "MO": 3
+      }
+     },
+     "NON-TSTM WND GST": {
+      "total": 57,
+      "by_state": {
+       "AK": 14,
        "TX": 13,
        "KS": 7,
        "NM": 6,
@@ -311,15 +317,6 @@
        "LS": 4,
        "SD": 3,
        "PK": 3
-      }
-     },
-     "TSTM WND GST": {
-      "total": 57,
-      "by_state": {
-       "TX": 44,
-       "OK": 6,
-       "LA": 4,
-       "MO": 3
       }
      },
      "HAIL": {
@@ -333,10 +330,10 @@
       }
      },
      "TSTM WND DMG": {
-      "total": 20,
+      "total": 21,
       "by_state": {
+       "MO": 8,
        "TX": 8,
-       "MO": 7,
        "LA": 3,
        "OK": 1,
        "AR": 1
@@ -358,8 +355,9 @@
      "COASTAL FLOOD": {
       "total": 6,
       "by_state": {
-       "PR": 4,
-       "CA": 2
+       "PR": 3,
+       "CA": 2,
+       "SC": 1
       }
      },
      "TORNADO": {
@@ -439,11 +437,11 @@
     ],
     "flood_reports": [
      "FLASH FLOOD 3 E Slidell, LA: Public reported street flooding at the intersection of Gause Blvd. and Cross Gates Blvd.",
+     "COASTAL FLOOD 1 E Charleston, SC: A maximum tide level of 7.10 ft MLLW (1.34 ft MHHW) was observed at the Charleston Harbor tide gage. Shallow coastal flooding typically begins along the coasts of Charleston and Co",
      "FLASH FLOOD 2 N New Orleans, LA: reports of street flooding near Gentilly Blvd and Paris Ave via Streetwise.",
      "COASTAL FLOOD 1 W Imperial Beach, CA: Flooding on Seacoast Drive and Cortez Road from the Tijuana Slough Estuary.",
      "FLASH FLOOD 2 W New Orleans, LA: street flooding covering most of the road in the hollygrove neighborhood. Time estimated by radar.",
      "COASTAL FLOOD 1 S Oceanside, CA: Waves crashing over the Strand in Oceanside. Some water seen coming over the rocks and splashing the residences along the Strand. 4-6 surf. MLLW: 7.3 ft.",
-     "COASTAL FLOOD 1 S Aguadilla, PR: Coastal flooding was reported along Paseo Real Marina in Aguadilla. At 7:30 PM AST, the Rincon buoy reported a significant wave height of 8.86 feet. Additionally, estimated predict",
      "COASTAL FLOOD 3 N San Juan, PR: Coastal flooding was reported along the Park Boulevard at Playa del Ultimo Trolley, with saltwater and sand intrusion due to high breaking waves and beach erosion.",
      "FLASH FLOOD 2 N Tillmans Corner, AL: Public relayed report via broadcast media: Water flowing over Demotropolis Rd. in Mobile while water is up to the banks on Halls Mill creek.",
      "COASTAL FLOOD 3 SW Mayaguez, PR: Evidence of coastal flooding from last night was observed along the coastal area of Guanajibo (PR-102), from Cabo Rojo to Mayaguez. Large and small saltwater puddles, vegetation an",
@@ -471,16 +469,25 @@
    "active_alerts": {
     "storm_based_warning_counts": {
      "Flash Flood Warning": {
-      "total": 7,
+      "total": 12,
       "by_state": {
-       "AL": 4,
-       "FL": 3
+       "AL": 6,
+       "FL": 5,
+       "GA": 1
       }
      },
      "Severe Thunderstorm Warning": {
-      "total": 1,
+      "total": 6,
       "by_state": {
-       "LA": 1
+       "LA": 3,
+       "MS": 2,
+       "FL": 1
+      }
+     },
+     "Tornado Warning": {
+      "total": 2,
+      "by_state": {
+       "FL": 2
       }
      }
     },
@@ -523,6 +530,12 @@
      ],
      "Red Flag Warning": [
       "TX"
+     ],
+     "Tornado Watch": [
+      "AL",
+      "FL",
+      "GA",
+      "GM"
      ],
      "Winter Storm Warning": [
       "AK",
@@ -574,6 +587,13 @@
     {
      "handle": "myradar.bsky.social",
      "name": "MyRadar",
+     "time_ct": "Wed Dec 23 6:00 AM CT",
+     "text": "A tornado watch has been issued for portions of Alabama, Florida and Georgia until 1 p.m. EST. An isolated EF2+ tornado is possible. Keep abreast of the weather! Track in MyRadar!",
+     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5djfau2gc2g"
+    },
+    {
+     "handle": "myradar.bsky.social",
+     "name": "MyRadar",
      "time_ct": "Tue Dec 22 9:30 PM CT",
      "text": "A severe thunderstorm warning has been issued for the greater New Orleans metro until 10 p.m. CST. Hail up to 1 inch in diameter and/or wind gusts up to 60 mph can be expected. There is some rotation in the cell; be prepared to shelter if a tornado warning is issued:",
      "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5cmv23wfc2d"
@@ -605,13 +625,6 @@
      "time_ct": "Tue Dec 22 5:33 PM CT",
      "text": "Tornado warning for parts of Caddo, Comanche and Grady Counties, Oklahoma. A rain-wrapped \u201ckink in the line\u201d circulation with a possible tornado is moving up the H. E. Bailey Turnpike toward Ninnekah.",
      "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5c7o6fel22k"
-    },
-    {
-     "handle": "myradar.bsky.social",
-     "name": "MyRadar",
-     "time_ct": "Tue Dec 22 5:20 PM CT",
-     "text": "A tornado warning has been issued for Caddo and Grady counties in Oklahoma until 5:45 PM CST. Radar indicates strong rotation. Locations impacted include Anadarko, Apache, Verden, Cement, Boone, Stecker and Laverty. Track in MyRadar!",
-     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5c6wb4zmk2e"
     },
     {
      "handle": "weathermatrix.bsky.social",
