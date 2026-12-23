@@ -1,38 +1,45 @@
 {
  "schema": 1,
- "generated_at": "2026-12-23T16:31:29.178847+00:00",
+ "generated_at": "2026-12-23T17:31:06.459291+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "1bfef0b3febdc0bd14caba2e98a5d8fd113cc98a574394ff0e09b404910437d2",
+ "input_sha256": "80d2fb5509f3fcdbde7639a1789a2bd417e9d6e386ff9d1519d3329a6116a5a7",
  "stats": {
   "reports_today": {
    "tornado": 0,
-   "wind": 3,
-   "hail": 0
+   "wind": 5,
+   "hail": 2
   },
   "reports_yesterday": {
    "tornado": 6,
-   "wind": 61,
+   "wind": 62,
    "hail": 27
   },
   "warnings_now": {
-   "Tornado Warning": 2,
-   "Severe Thunderstorm Warning": 3,
-   "Flash Flood Warning": 16
+   "Tornado Warning": 1,
+   "Severe Thunderstorm Warning": 6,
+   "Flash Flood Warning": 22
   },
   "states_under": {
    "tornado_watch": 8,
-   "winter": 12,
+   "winter": 13,
    "wind": 13,
    "fire": 1
   },
-  "flagged_now": 5
+  "flagged_now": 8
  },
  "unavailable": [],
  "social_unverified": {
   "accounts": 13,
   "posts": [
+   {
+    "handle": "myradar.bsky.social",
+    "name": "MyRadar",
+    "time_ct": "Wed Dec 23 11:12 AM CT",
+    "text": "Some of these GEFS ensemble simulations are exceptional for December. This is an average of 31 tweaked versions of the same American GFS model. Some places in southern New England have a 60% chance (or greater) of 4+ inches of rain!",
+    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5e2tqlvg22p"
+   },
    {
     "handle": "weathermatrix.bsky.social",
     "name": "WeatherMatrix",
@@ -90,13 +97,6 @@
     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5djfau2gc2g"
    },
    {
-    "handle": "myradar.bsky.social",
-    "name": "MyRadar",
-    "time_ct": "Tue Dec 22 9:30 PM CT",
-    "text": "A severe thunderstorm warning has been issued for the greater New Orleans metro until 10 p.m. CST. Hail up to 1 inch in diameter and/or wind gusts up to 60 mph can be expected. There is some rotation in the cell; be prepared to shelter if a tornado warning is issued:",
-    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5cmv23wfc2d"
-   },
-   {
     "handle": "weathermatrix.bsky.social",
     "name": "WeatherMatrix",
     "time_ct": "Tue Dec 22 2:01 PM CT",
@@ -106,27 +106,27 @@
   ],
   "unavailable": []
  },
- "headline": "Gulf Coast floods and tornado watches, Tuesday's tornado reports, Midwest blizzard",
+ "headline": "Gulf Coast drowns under flash floods, tornado watches, Tuesday's tornado reports, blizzards",
  "situations": [
   {
    "kind": "flood",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Florida Panhandle flash floods, with 7 inches and still raining",
+   "title": "Florida Panhandle, Alabama and Georgia flash flooding",
    "states": [
     "FL",
-    "GA",
     "AL",
+    "GA",
     "LA"
    ],
-   "summary": "There are 16 flash flood warnings in effect: 10 in FL, 4 in GA and 2 in AL. Several carry the CONSIDERABLE tag from NWS Mobile and Tallahassee. Reports include 7 inches of rain near Pine Log FL, 6.39 inches at Choctaw Beach, a half-submerged vehicle near Wausau, water inside a home in Funston GA, and street flooding around New Orleans and Metairie. Per @myradar, Chattahoochee FL got 3.72 inches in a single hour this morning, which is less rain and more of the sky giving up on its job.",
-   "next": "WPC has a Moderate Risk (level 3/4) of excessive rainfall for the Southeast and Southern Appalachians today and for parts of the Northeast on Thursday, with numerous flash floods and rising streams possible."
+   "summary": "22 flash flood warnings are active across FL, AL and GA, and several carry the Considerable tag. Viewers reported 7 inches of rain near Pine Log, FL and 6.39 inches at Choctaw Beach. There was a half-submerged vehicle near Wausau, FL and water inside a home in Funston, GA, and New Orleans and Slidell reported street flooding. Chattahoochee, FL got 3.72 inches in a single hour per @myradar.bsky.social, which is not a pace drainage ditches are built for.",
+   "next": "WPC has a Moderate Risk (level 3/4) of excessive rainfall for the Southeast and Southern Appalachians today, and the heavy rain moves to parts of the Northeast on Thursday."
   },
   {
    "kind": "tornado",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Gulf Coast tornado watches, plus severe storms into the Ohio Valley",
+   "title": "Tornado watches on the Gulf Coast, severe storms into Ohio Valley",
    "states": [
     "AL",
     "FL",
@@ -135,32 +135,20 @@
     "MS",
     "SC"
    ],
-   "summary": "Tornado watches cover parts of AL, FL, GA, LA, MS and SC. Two tornado warnings are active in GA, and severe thunderstorm warnings are up in MS, LA and GA. SPC expects scattered severe storms across the Ohio Valley and Midwest, and several rounds from the Gulf Coast into the Carolinas, with damaging gusts and tornadoes, some of which could be strong. Per @myradar, a real supercell crossed Franklin and Wakulla counties in the Florida Panhandle this morning.",
-   "next": "Storms continue into early tonight, then SPC has a Marginal risk Thursday from the lower Great Lakes into Florida."
+   "summary": "Tornado watches cover parts of AL, FL, GA, LA, MS and SC. One tornado warning is active in GA, along with 6 severe thunderstorm warnings in GA and FL. Today's preliminary reports have 5 wind and 2 hail reports so far, from FL, LA and GA. SPC expects several rounds of severe storms from the Gulf Coast into the Carolinas, plus scattered severe storms across the Ohio Valley and Midwest. Damaging gusts and tornadoes are the main threats, and some tornadoes could be strong.",
+   "next": "Storms continue into early tonight, and SPC has a Marginal Risk on Thursday for gusty storms from the lower Great Lakes into Florida."
   },
   {
    "kind": "tornado",
    "status": "aftermath",
-   "tone": "sober",
-   "title": "Tornado reports in Texas and Missouri from Tuesday night",
+   "tone": "normal",
+   "title": "Tuesday night tornado reports in Texas and Missouri",
    "states": [
     "TX",
     "MO"
    ],
-   "summary": "SPC logged 6 preliminary tornado reports on Tuesday, 3 in TX and 3 in MO, along with 61 wind reports and 27 hail reports. Radar showed debris signatures near Evadale TX around 6:38 PM CT, and near Halltown and Goodhope MO between about 12:04 and 12:57 AM CT. An NWS report rates the Halltown tornado EF-0, with a 4.41-mile path up to 150 yards wide. Hail reached baseball size in Aubrey TX and larger than golf balls near Harrisonville MO.",
+   "summary": "Tuesday brought 6 preliminary tornado reports (3 in TX, 3 in MO), plus 62 wind and 27 hail reports. Radar showed tornado debris signatures near Evadale, TX around 6:38 PM CT and near Halltown and Goodhope, MO shortly after midnight CT. An NWS survey rated the Halltown-area tornado EF-0, with a path 4.41 miles long and 150 yards wide. Hail the size of baseballs fell in Aubrey, TX.",
    "next": ""
-  },
-  {
-   "kind": "wind",
-   "status": "aftermath",
-   "tone": "normal",
-   "title": "West Texas winds hit 90 mph, and the RVs lost again",
-   "states": [
-    "TX",
-    "NM"
-   ],
-   "summary": "A West Texas Mesonet station near Turkey TX recorded a 90 mph gust, and Lubbock airport reached 76 mph. Pine Springs TX and Jal NM also topped 75 mph. At Lake Stamford RV Park, 6 RVs were blown over and 8 were moved in total, with no injuries reported. In Fort Bliss, part of an apartment building's roof blew off.",
-   "next": "A Red Flag Warning remains in effect for parts of TX."
   },
   {
    "kind": "winter",
@@ -172,51 +160,66 @@
     "IA",
     "MT",
     "WI",
-    "MI",
     "NE",
     "KS",
-    "MO"
+    "MO",
+    "MI"
    ],
-   "summary": "Blizzard warnings cover parts of MN, IA, MT and AK. Winter storm warnings stretch from KS and MO up through NE, WI and MI. There are 730 snow reports from the last 36 hours, including 102 from MN alone, so the Upper Midwest is getting an early Christmas present nobody asked for.",
-   "next": "WPC expects heavy snow over the Upper Midwest today as low pressure moves north toward Hudson Bay by Thursday evening."
+   "summary": "Blizzard warnings cover parts of MN, IA and MT, and winter storm warnings stretch from KS and NE into WI and MI. Snow reports are piling up: 123 from KS, 109 from MN and 42 from IA over 36 hours. WPC expects heavy snow over the Upper Midwest today as the low lifts north.",
+   "next": "The low moves north toward Hudson Bay by Thursday evening, taking the snow with it."
+  },
+  {
+   "kind": "wind",
+   "status": "aftermath",
+   "tone": "normal",
+   "title": "West Texas winds hit 90 mph, and the RVs lost again",
+   "states": [
+    "TX",
+    "NM"
+   ],
+   "summary": "A West Texas Mesonet station near Turkey, TX measured a 90 mph gust, and Lubbock airport hit 76 mph. At Lake Stamford RV Park, 6 RVs were blown over and 8 were moved in total, with no injuries reported. Part of an apartment roof blew off near Fort Bliss, and gusts reached 76 mph in southeast NM.",
+   "next": "A red flag warning remains in effect for parts of Texas."
   },
   {
    "kind": "winter",
-   "status": "ongoing",
+   "status": "forecast",
    "tone": "normal",
-   "title": "Western mountain snow piles up, with extreme cold on the side",
+   "title": "Northwest mountain snow piles up, extreme cold nearby",
    "states": [
     "WA",
     "OR",
-    "MT",
     "CA",
-    "NV",
-    "NM",
-    "WY"
+    "ID",
+    "MT",
+    "WY",
+    "NM"
    ],
-   "summary": "Mount Saint Helens has 29 inches of snow over 55 hours, the Upper Lewis River area has 24 inches, Mount Hood has 19 inches, and Many Glacier in MT added an estimated 13 inches in 24 hours. Extreme cold warnings cover parts of CA, NM, NV and WY. In southeast Alaska, a gust of 109 mph near Metlakatla knocked out power to most of Ketchikan's island.",
-   "next": "WPC expects more heavy snow in the Cascades, the Sierra and the Northern Intermountain region on Thursday."
+   "summary": "Over 55 hours, 29 inches of snow fell near Mount Saint Helens, 24 inches near Upper Lewis River, WA and 19 inches near Mount Hood. Winter storm warnings cover parts of WA, CA and ID, and high wind warnings span much of the West. Extreme cold warnings are in effect for parts of NM and WY.",
+   "next": "WPC expects more heavy snow in the Cascades, the Sierra and the northern Intermountain region on Thursday."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Wed Dec 23 10:30 AM CT",
+  "built_at_ct": "Wed Dec 23 11:30 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 0,
-     "wind": 3,
-     "hail": 0
+     "wind": 5,
+     "hail": 2
     },
     "by_state": {
      "tornado": {},
      "wind": {
+      "FL": 3,
       "LA": 1,
-      "FL": 1,
       "GA": 1
      },
-     "hail": {}
+     "hail": {
+      "LA": 1,
+      "GA": 1
+     }
     },
     "tornado_remarks": [],
     "significant_wind_hail": [],
@@ -226,7 +229,7 @@
     "convective_day": "yesterday",
     "counts": {
      "tornado": 6,
-     "wind": 61,
+     "wind": 62,
      "hail": 27
     },
     "by_state": {
@@ -237,7 +240,7 @@
      "wind": {
       "TX": 38,
       "MO": 10,
-      "LA": 7,
+      "LA": 8,
       "OK": 5,
       "AR": 1
      },
@@ -270,39 +273,40 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 730,
+      "total": 801,
       "by_state": {
-       "CO": 215,
-       "MN": 102,
-       "KS": 93,
+       "CO": 237,
+       "KS": 123,
+       "MN": 109,
        "NM": 76,
        "VT": 62,
        "AZ": 44,
-       "WI": 38,
-       "IA": 37
+       "IA": 42,
+       "WI": 38
       }
      },
      "NON-TSTM WND GST": {
-      "total": 86,
+      "total": 96,
       "by_state": {
-       "AK": 23,
+       "AK": 24,
        "TX": 13,
+       "NE": 12,
        "PK": 9,
-       "NE": 7,
+       "KS": 8,
+       "SD": 8,
        "LS": 7,
-       "KS": 7,
-       "NM": 6,
-       "SD": 6
+       "NM": 6
       }
      },
      "HAIL": {
-      "total": 68,
+      "total": 71,
       "by_state": {
        "MO": 30,
        "TX": 20,
        "KS": 12,
        "OK": 5,
-       "LA": 1
+       "LA": 3,
+       "GA": 1
       }
      },
      "TSTM WND GST": {
@@ -315,24 +319,24 @@
       }
      },
      "TSTM WND DMG": {
-      "total": 28,
+      "total": 32,
       "by_state": {
        "TX": 9,
        "MO": 9,
-       "LA": 6,
-       "FL": 1,
+       "LA": 7,
+       "FL": 4,
        "GA": 1,
        "AR": 1,
        "OK": 1
       }
      },
      "FLASH FLOOD": {
-      "total": 27,
+      "total": 29,
       "by_state": {
-       "FL": 13,
+       "FL": 14,
        "AL": 6,
        "LA": 5,
-       "GA": 2,
+       "GA": 3,
        "GM": 1
       }
      },
@@ -344,17 +348,17 @@
        "GM": 2
       }
      },
+     "TORNADO": {
+      "total": 7,
+      "by_state": {
+       "MO": 4,
+       "TX": 3
+      }
+     },
      "HIGH SUST WINDS": {
       "total": 7,
       "by_state": {
        "TX": 7
-      }
-     },
-     "TORNADO": {
-      "total": 6,
-      "by_state": {
-       "MO": 3,
-       "TX": 3
       }
      },
      "COASTAL FLOOD": {
@@ -365,17 +369,18 @@
        "SC": 1
       }
      },
+     "NON-TSTM WND DMG": {
+      "total": 5,
+      "by_state": {
+       "KS": 3,
+       "TX": 1,
+       "PK": 1
+      }
+     },
      "DUST STORM": {
       "total": 2,
       "by_state": {
        "TX": 2
-      }
-     },
-     "NON-TSTM WND DMG": {
-      "total": 2,
-      "by_state": {
-       "TX": 1,
-       "PK": 1
       }
      },
      "BLIZZARD": {
@@ -441,18 +446,19 @@
      "FLASH FLOOD Choctaw Beach, FL: 6.39\" rainfall in Choctaw Beach reported by media via viewer.",
      "COASTAL FLOOD 1 S Oceanside, CA: Waves crashing over the Strand in Oceanside. Some water seen coming over the rocks and splashing the residences along the Strand. 4-6 surf. MLLW: 7.3 ft.",
      "FLASH FLOOD Funston, GA: Flooding in a residence in the town of Funston, west of Moultrie.",
+     "FLASH FLOOD 2 NE Coolidge, GA: Spotter reporting water covering HWY 319 near Coolidge.",
      "FLASH FLOOD Marianna, FL: 5-6 inches deep localized flooding crossing the road.",
      "FLASH FLOOD Wausau, FL: Social media report from Greenhead Volunteer Fire Department of a half-submerged vehicle near Wausau.",
      "FLASH FLOOD 2 W Pine Log, FL: 7\" of rainfall in the Pine Log/Seminole Hill area reported by media via viewer.",
      "COASTAL FLOOD 3 N San Juan, PR: Coastal flooding was reported along the Park Boulevard at Playa del Ultimo Trolley, with saltwater and sand intrusion due to high breaking waves and beach erosion.",
      "FLASH FLOOD Cairo, GA: Grady County, City of Cairo into North Grady County Fire reports of water across roads in several locations.",
      "FLASH FLOOD 2 NW Loxley, AL: US 90 EB/WB at Greenwood Cemetery Rd flooded both directions. Report via ALDOT.",
-     "FLASH FLOOD 1 E Metairie, LA: street flooding up to the curb by the I-10 Service Rd and Arnoult Rd.",
-     "FLOOD 1 SW Destrehan, LA: street flooding reported in parts of Destrehan and St Rose by emergency management. Time estimated by radar."
+     "FLASH FLOOD 1 E Metairie, LA: street flooding up to the curb by the I-10 Service Rd and Arnoult Rd."
     ],
     "damage_reports": [
      "TORNADO 3 NW Halltown, MO: EF-0 tornado started at approximately 3 NW Halltown and moved north-northeast and ended southwest of Ash Grove. The tornado had a path width of 150 yards and path length of 4.41 mi",
      "NON-TSTM WND DMG 1 W Fort Bliss, TX: 911 reports and social media reports show part of an apartment building's roof blew off in the winds.",
+     "TORNADO 3 NW HALLTOWN, MO: EF-0 TORNADO STARTED AT APPROXIMATELY 3 NW HALLTOWN AND MOVED NORTH-NORTHEAST AND ENDED SOUTHWEST OF ASH GROVE. THE TORNADO HAD A PATH WIDTH OF 150 YARDS AND PATH LENGTH OF 4.41 MI",
      "TSTM WND DMG 1 S Reese Center, TX: Large dead/diseased tree blown down.",
      "TSTM WND DMG 3 N Marceline, MO: EM relayed reports of power outage, a power line down, and a semi knocked over near Marceline. Time estimated from radar.",
      "TSTM WND DMG 3 W Ethel, MO: Roof lifted off a barn and house damage.",
@@ -462,6 +468,7 @@
      "TSTM WND DMG 2 SW Liberty, OK: Damage to a large metal roof. Time estimated from Radar.",
      "TORNADO 4 N Goodhope, MO: Likely tornado debris signature in the area of Highway O and county road 529 area.",
      "TORNADO 4 N Evadale, TX: Tornadic debris signature observed on KLCH radar.",
+     "NON-TSTM WND DMG Troy, KS: Several reports of downed power poles and wires in Doniphan County, including near the Troy area. Time based on utility outage reports.",
      "NON-TSTM WND DMG 1 SE Ketchikan, PK: Ketchikan Power Utility reported a power outage for most of the island around 230 am."
     ],
     "casualty_reports": [
@@ -472,25 +479,24 @@
    "active_alerts": {
     "storm_based_warning_counts": {
      "Flash Flood Warning": {
-      "total": 16,
+      "total": 22,
       "by_state": {
-       "FL": 10,
-       "GA": 4,
-       "AL": 2
+       "FL": 13,
+       "GA": 5,
+       "AL": 4
       }
      },
      "Severe Thunderstorm Warning": {
-      "total": 3,
+      "total": 6,
       "by_state": {
-       "MS": 1,
-       "LA": 1,
-       "GA": 1
+       "GA": 4,
+       "FL": 2
       }
      },
      "Tornado Warning": {
-      "total": 2,
+      "total": 1,
       "by_state": {
-       "GA": 2
+       "GA": 1
       }
      }
     },
@@ -502,14 +508,11 @@
       "MT"
      ],
      "Extreme Cold Warning": [
-      "CA",
       "NM",
-      "NV",
       "WY"
      ],
      "Flood Warning": [
       "AL",
-      "AR",
       "FL",
       "GA",
       "MS",
@@ -549,6 +552,7 @@
      ],
      "Winter Storm Warning": [
       "AK",
+      "CA",
       "IA",
       "ID",
       "KS",
@@ -562,11 +566,14 @@
      ]
     },
     "flagged": [
-     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 9:49AM CST until December 23 at 12:00PM CST by NWS Mobile AL",
+     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 11:26AM CST until December 23 at 5:30PM CST by NWS Mobile AL",
+     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 12:14PM EST until December 23 at 3:15PM EST by NWS Tallahassee FL",
+     "Flash Flood Warning [CONSIDERABLE] AL: Flash Flood Warning issued December 23 at 12:05PM EST until December 23 at 4:00PM EST by NWS Tallahassee FL",
+     "Flash Flood Warning [CONSIDERABLE] AL, FL: Flash Flood Warning issued December 23 at 11:40AM EST until December 23 at 2:45PM EST by NWS Tallahassee FL",
+     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 10:39AM CST until December 23 at 12:00PM CST by NWS Mobile AL",
+     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 11:34AM EST until December 23 at 3:30PM EST by NWS Tallahassee FL",
      "Flash Flood Warning [CONSIDERABLE] FL, GA: Flash Flood Warning issued December 23 at 10:26AM EST until December 23 at 1:30PM EST by NWS Tallahassee FL",
-     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 9:39AM EST until December 23 at 12:45PM EST by NWS Tallahassee FL",
-     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 9:16AM EST until December 23 at 12:15PM EST by NWS Tallahassee FL",
-     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 8:47AM EST until December 23 at 11:45AM EST by NWS Tallahassee FL"
+     "Flash Flood Warning [CONSIDERABLE] FL: Flash Flood Warning issued December 23 at 9:39AM EST until December 23 at 12:45PM EST by NWS Tallahassee FL"
     ]
    },
    "spc_day1": {
@@ -581,7 +588,7 @@
     "risk_lines": [
      "MARGINAL"
     ],
-    "summary": "Isolated severe storms appear possible on Thursday from the lower Great Lakes into Florida."
+    "summary": "Isolated severe storms with gusty winds appear possible on Thursday from the lower Great Lakes into Florida."
    },
    "spc_day3": {
     "issued": null,
@@ -598,6 +605,13 @@
   "social_unverified": {
    "accounts": 13,
    "posts": [
+    {
+     "handle": "myradar.bsky.social",
+     "name": "MyRadar",
+     "time_ct": "Wed Dec 23 11:12 AM CT",
+     "text": "Some of these GEFS ensemble simulations are exceptional for December. This is an average of 31 tweaked versions of the same American GFS model. Some places in southern New England have a 60% chance (or greater) of 4+ inches of rain!",
+     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5e2tqlvg22p"
+    },
     {
      "handle": "weathermatrix.bsky.social",
      "name": "WeatherMatrix",
@@ -653,13 +667,6 @@
      "time_ct": "Wed Dec 23 6:00 AM CT",
      "text": "A tornado watch has been issued for portions of Alabama, Florida and Georgia until 1 p.m. EST. An isolated EF2+ tornado is possible. Keep abreast of the weather! Track in MyRadar!",
      "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5djfau2gc2g"
-    },
-    {
-     "handle": "myradar.bsky.social",
-     "name": "MyRadar",
-     "time_ct": "Tue Dec 22 9:30 PM CT",
-     "text": "A severe thunderstorm warning has been issued for the greater New Orleans metro until 10 p.m. CST. Hail up to 1 inch in diameter and/or wind gusts up to 60 mph can be expected. There is some rotation in the cell; be prepared to shelter if a tornado warning is issued:",
-     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5cmv23wfc2d"
     },
     {
      "handle": "weathermatrix.bsky.social",
