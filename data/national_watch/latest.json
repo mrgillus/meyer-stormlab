@@ -1,27 +1,28 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T18:21:29.496845+00:00",
+ "generated_at": "2026-12-24T19:30:16.479732+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "f616de3e20f77887e10ff232904589a6da90e2cc054797781db4e3b4aae896dc",
+ "input_sha256": "c9f0a0f8a6f56ab3e07d0470f7bcc7c5f79da148066e4a373d6a5ab67fbe2518",
  "stats": {
   "reports_today": {
    "tornado": 0,
-   "wind": 0,
+   "wind": 1,
    "hail": 0
   },
   "reports_yesterday": {
    "tornado": 0,
-   "wind": 17,
+   "wind": 18,
    "hail": 2
   },
   "warnings_now": {
-   "Flash Flood Warning": 9
+   "Severe Thunderstorm Warning": 1,
+   "Flash Flood Warning": 8
   },
   "states_under": {
    "tornado_watch": 0,
-   "winter": 8,
+   "winter": 9,
    "wind": 10,
    "fire": 0
   },
@@ -135,25 +136,11 @@
     "time_ct": "Wed Dec 23 2:11 PM CT",
     "text": "Not a chasable setup in Indiana today. Zipper squall line, fast storm motions, early sunset. Hard pass. #inwx",
     "url": "https://bsky.app/profile/tornatrix.bsky.social/post/3n5eetb4atc2y"
-   },
-   {
-    "handle": "wxfront.bsky.social",
-    "name": "WeatherFront",
-    "time_ct": "Wed Dec 23 1:20 PM CT",
-    "text": "MRMS Rotation Tracks clearly illustrate the path of multiple rotating storms last night across TX and LA. You can see the teal colors north of Beaumont where rotation tightened and a tornado occurred in the town of Buna, TX.",
-    "url": "https://bsky.app/profile/wxfront.bsky.social/post/3n5ebxjucik2x"
-   },
-   {
-    "handle": "weathermatrix.bsky.social",
-    "name": "WeatherMatrix",
-    "time_ct": "Wed Dec 23 1:10 PM CT",
-    "text": "Honestly, a pretty active 4K Weather Map today!",
-    "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n5ebfaybfs2o"
    }
   ],
   "unavailable": []
  },
- "headline": "Christmas Eve flash flood emergencies in NC and New York, with snow and gales elsewhere",
+ "headline": "Christmas Eve flash flood emergencies in NC and NY metro, plus snow and gales",
  "situations": [
   {
    "kind": "flood",
@@ -163,8 +150,8 @@
    "states": [
     "NC"
    ],
-   "summary": "NWS Wilmington issued a Flash Flood Warning with the emergency tag at 11:52 AM CT. It runs until 2:15 PM CT. NWS Newport/Morehead City also has a considerable-tag flash flood warning, and North Carolina has 19 flash flood reports in the last 36 hours. Forecasters on social media put rainfall at roughly 3 to 8 inches along the coast from Oak Island to Emerald Isle (per @weathermatrix and @myradar).",
-   "next": "WPC expects the rain over the Southeast to end by Christmas morning."
+   "summary": "NWS Wilmington NC has a Flash Flood Warning in effect with an emergency tag until 2:15 PM CT. NWS Newport/Morehead City has a separate warning in effect until 3 PM CT, tagged considerable. Local storm reports include 24 flash flood reports from North Carolina, including rapidly flowing water on Winery Road in Sneads Ferry. Per @weathermatrix, 6 to 8 inches of rain fell in 12 hours between Oak Island and Emerald Isle.",
+   "next": "The warnings run into mid-afternoon CT, and WPC expects the rain along the East Coast to end by Christmas morning."
   },
   {
    "kind": "flood",
@@ -174,14 +161,28 @@
    "states": [
     "NY",
     "NJ",
-    "CT",
-    "PA",
-    "DE",
-    "MD",
-    "VA"
+    "CT"
    ],
-   "summary": "NWS Upton issued a Flash Flood Warning with the emergency tag for parts of CT, NJ and NY at 10:41 AM CT. It runs until 12:45 PM CT. Flooding closed all lanes of the Taconic State Parkway near Mount Pleasant, NY, and US 22 westbound in Scotch Plains, NJ. Farther south, rivers and creeks are flooding in PA, NJ, MD and VA, and a landslide blocked VA-56 near Tyro, VA. There are also 28 non-thunderstorm wind damage reports in New York and tidal flooding that closed Route 9 near Port Penn, DE.",
-   "next": "WPC has a Moderate Risk (level 3 of 4) for excessive rain over the Northeast through Christmas morning, and that threat ends on Christmas Day."
+   "summary": "NWS Upton NY has a Flash Flood Warning with an emergency tag covering parts of CT, NJ and NY until 2:45 PM CT. Another warning tagged considerable covers part of Connecticut until 3 PM CT. There are 10 flash flood reports from NY, 8 from CT and 5 from NJ, with closures on US 22 in Scotch Plains, NJ, and on CT-146 in Branford. Wind damage adds to the trouble, with 31 non-thunderstorm wind damage reports from NY and 15 from CT.",
+   "next": "WPC has a Moderate Risk (level 3 of 4) for excessive rainfall over the Northeast through Christmas morning, and the threat ends on Christmas."
+  },
+  {
+   "kind": "flood",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "Floods, landslides and mountaintop gales from Virginia to Vermont",
+   "states": [
+    "VA",
+    "MD",
+    "PA",
+    "NJ",
+    "WV",
+    "VT",
+    "NH",
+    "MA"
+   ],
+   "summary": "The same atmospheric river has produced 26 flood reports in NJ, 23 in VA and 17 in PA. Eight intersections near Thurmont, MD, were still closed, and a landslide left boulders and mud across VA-56 near Tyro. The Bridesburg tide gauge in Philadelphia reached moderate flood stage. On the wind side, a 136 mph gust was reported near Underhill State Park, VT, and Whiteface Mountain reached 89 mph, so the mountains are clearly not trying to be festive.",
+   "next": "Flood Warnings and High Wind Warnings stay up across much of the region as the front pushes offshore by Christmas morning."
   },
   {
    "kind": "winter",
@@ -189,14 +190,27 @@
    "tone": "normal",
    "title": "Upper Midwest snow turns into Great Lakes lake-effect snow",
    "states": [
-    "WI",
     "MN",
+    "WI",
     "IA",
     "MI",
     "NY"
    ],
-   "summary": "The storm buried the Upper Midwest, and Minnesota alone filed 537 snow reports. Totals reached 17 inches near Cornucopia, WI, 14.8 inches near Ely, MN, and 14.7 inches near Winterset, IA, where blizzard conditions were also reported. Winter Storm Warnings cover MI, MN and WI, and a Lake Effect Snow Warning is up in New York for those who thought the shovel could retire.",
-   "next": "WPC expects heavy lake-effect snow downwind of the Great Lakes, lightening a little on Christmas Day and ending by Saturday morning."
+   "summary": "There were 1,423 snow reports in 36 hours, led by MN with 573 and WI with 216. The top totals were 17 inches near Cornucopia, WI, 15 inches at Ely, MN, and 14.7 inches near Winterset, IA. Iowa also logged blizzard reports. Winter Storm Warnings cover MI, MN and WI, and a Lake Effect Snow Warning is up in NY.",
+   "next": "WPC expects heavy lake-effect snow downwind of the Great Lakes to ease slightly on Christmas and end by Saturday morning."
+  },
+  {
+   "kind": "flood",
+   "status": "aftermath",
+   "tone": "normal",
+   "title": "South Georgia and the Gulf Coast mop up after flash flooding",
+   "states": [
+    "GA",
+    "FL",
+    "AL"
+   ],
+   "summary": "There were 67 flash flood reports in Georgia, 27 in Florida and 13 in Alabama. Choctaw Beach, FL, recorded 6.39 inches of rain, and Cedar Haw Road in Tattnall County, GA, washed out while damage assessments continue. SPC logged 18 wind reports yesterday. In Leon County, FL, those included trees down and one damaged home, with no injuries reported.",
+   "next": "Flood Warnings remain in AL, FL and GA, and SPC has a Marginal risk for isolated gusty storms in Florida today before the front clears."
   },
   {
    "kind": "wind",
@@ -209,51 +223,29 @@
     "CA",
     "OR",
     "WA",
-    "ID"
+    "ID",
+    "NV"
    ],
-   "summary": "Gusts reached 89 mph near East Glacier Park, MT, and 73 mph near Arlington, WY. Wyoming filed 95 wind gust reports and 35 extreme cold reports. A Blizzard Warning covers Montana, High Wind Warnings cover MT, WY, CA and OR, and Winter Storm Warnings are up in CA, ID and WA. The Rockies are clearly in a mood.",
-   "next": "WPC expects heavy snow in the Cascades, Sierra and northern Intermountain region on Thursday, with lighter amounts Friday."
-  },
-  {
-   "kind": "flood",
-   "status": "aftermath",
-   "tone": "normal",
-   "title": "South Georgia and the Gulf Coast mop up after flash flooding",
-   "states": [
-    "GA",
-    "FL",
-    "AL",
-    "LA"
-   ],
-   "summary": "Repeated rounds of rain left 67 flash flood reports in Georgia, 27 in Florida and 13 in Alabama. Choctaw Beach, FL, reported 6.39 inches, and a road near Highway 178 in Tattnall County, GA, washed out overnight. Wednesday's storms also produced 17 wind reports, mostly in FL and GA, including a damaged home in Leon County, FL, with no injuries reported.",
-   "next": "Flood Warnings remain up across parts of GA, FL and AL, and WPC expects the Southeast rain to end by Christmas morning."
-  },
-  {
-   "kind": "wind",
-   "status": "aftermath",
-   "tone": "normal",
-   "title": "109 mph gust and two feet of snow in southeast Alaska",
-   "states": [
-    "AK"
-   ],
-   "summary": "A gust of 109 mph was measured at Chester Lake dam near Metlakatla, and another reached 93 mph nearby. In Metlakatla, a large section of metal roof was peeled off a house, and a power outage hit most of Ketchikan's island. Haines Customs estimated 24 inches of snow in 24 hours. Alaska also has an avalanche report and a Blizzard Warning.",
-   "next": ""
+   "summary": "A gust of 89 mph was measured near East Glacier Park, MT, along with 84 mph near Livingston and 73 mph near Arlington, WY. Wyoming filed 35 extreme cold reports. Blizzard Warnings are up in MT, High Wind Warnings cover CA, MT, OR and WY, and Winter Storm Warnings cover CA, ID, NV and WA.",
+   "next": "WPC expects heavy snow in the Cascades, the Sierra and the Northern Intermountain region today, with lighter amounts on Friday."
   }
  ],
  "quiet_note": "",
  "digest": {
-  "built_at_ct": "Thu Dec 24 12:20 PM CT",
+  "built_at_ct": "Thu Dec 24 1:29 PM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
     "counts": {
      "tornado": 0,
-     "wind": 0,
+     "wind": 1,
      "hail": 0
     },
     "by_state": {
      "tornado": {},
-     "wind": {},
+     "wind": {
+      "NY": 1
+     },
      "hail": {}
     },
     "tornado_remarks": [],
@@ -264,7 +256,7 @@
     "convective_day": "yesterday",
     "counts": {
      "tornado": 0,
-     "wind": 17,
+     "wind": 18,
      "hail": 2
     },
     "by_state": {
@@ -276,7 +268,8 @@
       "MS": 1,
       "TN": 1,
       "AL": 1,
-      "IL": 1
+      "IL": 1,
+      "PA": 1
      },
      "hail": {
       "LA": 1,
@@ -292,29 +285,29 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "SNOW": {
-      "total": 1360,
+      "total": 1423,
       "by_state": {
-       "MN": 537,
-       "WI": 207,
+       "MN": 573,
+       "WI": 216,
        "KS": 176,
-       "CO": 115,
-       "IA": 114,
-       "NM": 79,
+       "IA": 123,
+       "CO": 112,
+       "NM": 86,
        "MO": 56,
        "TX": 31
       }
      },
      "NON-TSTM WND GST": {
-      "total": 453,
+      "total": 560,
       "by_state": {
-       "WY": 95,
+       "WY": 121,
        "MI": 90,
-       "NE": 59,
-       "AK": 32,
+       "NE": 58,
+       "VT": 55,
+       "NY": 32,
        "LM": 32,
-       "MT": 22,
-       "AN": 15,
-       "SD": 13
+       "MT": 30,
+       "AK": 28
       }
      },
      "RAIN": {
@@ -331,55 +324,55 @@
       }
      },
      "FLASH FLOOD": {
-      "total": 153,
+      "total": 166,
       "by_state": {
        "GA": 67,
        "FL": 27,
-       "NC": 19,
+       "NC": 24,
        "AL": 13,
+       "NY": 10,
        "VA": 8,
-       "NY": 6,
-       "CT": 5,
-       "NJ": 4
-      }
-     },
-     "FLOOD": {
-      "total": 83,
-      "by_state": {
-       "VA": 23,
-       "NJ": 22,
-       "PA": 16,
-       "MD": 9,
-       "GA": 6,
-       "NC": 5,
-       "DE": 1,
-       "WV": 1
+       "CT": 8,
+       "NJ": 5
       }
      },
      "NON-TSTM WND DMG": {
-      "total": 81,
+      "total": 99,
       "by_state": {
-       "NY": 28,
+       "NY": 31,
+       "CT": 15,
        "VA": 13,
-       "NH": 8,
-       "MA": 5,
-       "CT": 5,
-       "MD": 5,
-       "WV": 3,
-       "PA": 3
+       "NH": 11,
+       "MA": 6,
+       "MD": 6,
+       "NJ": 3,
+       "WV": 3
+      }
+     },
+     "FLOOD": {
+      "total": 92,
+      "by_state": {
+       "NJ": 26,
+       "VA": 23,
+       "PA": 17,
+       "MD": 9,
+       "GA": 6,
+       "NC": 5,
+       "CT": 4,
+       "DE": 1
       }
      },
      "COASTAL FLOOD": {
-      "total": 49,
+      "total": 56,
       "by_state": {
-       "AN": 16,
-       "NJ": 10,
+       "AN": 17,
+       "NJ": 11,
        "NY": 6,
-       "DE": 3,
+       "PA": 5,
        "PR": 3,
+       "DE": 3,
        "NH": 2,
-       "ME": 2,
-       "NC": 2
+       "ME": 2
       }
      },
      "EXTREME COLD": {
@@ -390,21 +383,22 @@
       }
      },
      "TSTM WND DMG": {
-      "total": 28,
+      "total": 29,
       "by_state": {
        "FL": 8,
-       "LA": 7,
-       "MO": 4,
+       "LA": 6,
        "GA": 4,
+       "PA": 4,
        "TX": 3,
-       "TN": 1,
-       "MS": 1
+       "NY": 1,
+       "MO": 1,
+       "TN": 1
       }
      },
      "TSTM WND GST": {
-      "total": 25,
+      "total": 24,
       "by_state": {
-       "LA": 11,
+       "LA": 10,
        "TX": 7,
        "FL": 4,
        "AL": 2,
@@ -412,22 +406,14 @@
       }
      },
      "HIGH SUST WINDS": {
-      "total": 17,
+      "total": 18,
       "by_state": {
-       "MT": 5,
+       "MT": 6,
        "VA": 4,
        "MD": 3,
        "MI": 2,
        "WY": 2,
        "NE": 1
-      }
-     },
-     "HAIL": {
-      "total": 14,
-      "by_state": {
-       "TX": 9,
-       "LA": 3,
-       "GA": 2
       }
      },
      "MARINE TSTM WIND": {
@@ -439,6 +425,14 @@
        "LA": 1,
        "LO": 1,
        "FL": 1
+      }
+     },
+     "HAIL": {
+      "total": 8,
+      "by_state": {
+       "TX": 3,
+       "LA": 3,
+       "GA": 2
       }
      },
      "FREEZING RAIN": {
@@ -456,9 +450,9 @@
       }
      },
      "TORNADO": {
-      "total": 3,
+      "total": 2,
       "by_state": {
-       "MO": 3
+       "MO": 2
       }
      },
      "LANDSLIDE": {
@@ -485,32 +479,27 @@
      "SNOW 17.0 inch 4 S Cornucopia, WI: Snow still falling at observation. Lots of wind with limited visibility.",
      "SNOW 16.0 inch 6 S Cornucopia, WI: Still snowing hard at observation.",
      "SNOW 16.0 inch 1 E Maple, WI: Observation Site ID: COCOWIDG48 Data Provider: CoCoRaHS",
+     "SNOW 15.0 inch 1 E Ely, MN: Observation Site ID: COOPELYM5 Data Provider: Synoptic (COOP)",
      "SNOW 14.8 inch 6 NW Ely, MN: Observation Site ID: COCOMNSL382 Data Provider: CoCoRaHS",
      "SNOW 14.8 inch 6 S Ely, MN: Observation Site ID: COCOMNSL198 Data Provider: CoCoRaHS",
      "SNOW 14.7 inch 1 SE Winterset, IA: &&",
      "SNOW 14.3 inch Winterset, IA: Event total through 1200pm/1800z.",
-     "SNOW 14.0 inch 4 W Washburn, WI: Report from social media with photo from trained spotter.",
-     "SNOW 13.9 inch 2 E Winterset, IA: Was measured in a low area out of the wind."
+     "SNOW 14.0 inch 4 W Washburn, WI: Report from social media with photo from trained spotter."
     ],
     "top_gusts": [
-     "NON-TSTM WND GST 109.0 mph 2 E Metlakatla, AK: Peak gust at Chester Lake dam. Elevation 900 ft. Observation Site ID: G6670 Data Provider: Synoptic (CWOP)",
+     "NON-TSTM WND GST 136.0 mph 1 SE Underhill State Pa, VT: ",
      "NON-TSTM WND GST 93.0 mph 2 S Metlakatla, AK: Peak gust at Yellow Hill. Elevation 470 ft. Observation Site ID: G4906 Data Provider: Synoptic (CWOP)",
      "NON-TSTM WND GST 89.0 mph 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
+     "NON-TSTM WND GST 89.0 mph Whiteface Mountain Summ, NY: &&",
+     "NON-TSTM WND GST 88.0 mph Whiteface Summit, NY: &&",
      "NON-TSTM WND GST 85.0 mph 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
+     "NON-TSTM WND GST 84.0 mph 6 NE Livingston, MT: ",
      "NON-TSTM WND GST 75.0 mph 19 W Edna Bay, PK: Peak gust at Cape Decision Marine Exchange observation site. Observation Site ID: NDBCCDXA2 Data Provider: Synoptic (NDBC)",
      "NON-TSTM WND GST 73.0 mph 3 NW Arlington, WY: Observation Site ID: WY22 Data Provider: Synoptic (WYDOT)",
-     "NON-TSTM WND GST 72.0 mph 2 W Malone, NY: Observation Site ID: NYSMALO Data Provider: Synoptic (NYSM)",
-     "NON-TSTM WND GST 72.0 mph 2 S Rowayton, AN: Mesonet site at Greens Ledge Light. 67 ft AGL.",
-     "NON-TSTM WND GST 72.0 mph 9 SE East Glacier Park, MT: Observation Site ID: DOGM8 Data Provider: Synoptic (UMT)",
-     "NON-TSTM WND GST 72.0 mph 1 NW Arlington, WY: Observation Site ID: KARL Data Provider: Synoptic (WYDOT)"
+     "NON-TSTM WND GST 72.0 mph 2 W Malone, NY: Observation Site ID: NYSMALO Data Provider: Synoptic (NYSM)"
     ],
     "flood_reports": [
-     "FLASH FLOOD Valhalla, NY: Flooding and road closure on Taconic State Parkway both directions between Commerce Street in Mount Pleasant and Stevens Avenue in Mount Pleasant. All lanes of 4 lanes closed.",
-     "FLOOD 1 E Prices Corner, DE: Marion Avenue at Brackin Avenue was closed due to flooding.",
-     "FLOOD 1 S Chestnut Hill, PA: The Wissahickon Creek in Wissahickon Park (PHAP1) went into flood stage.",
-     "COASTAL FLOOD Port Penn, DE: Route 9 is impassable and closed in several areas south of Port Penn due to tidal flooding. Time from report.",
      "COASTAL FLOOD 3 SE Hampton, NH: Hampton PD reported areas of Ashworth Ave and Brown Ave flooded during high tide.",
-     "FLOOD 2 NE Princeton, NJ: Stony Brook at Princeton (PCTN4) went into flood stage.",
      "FLASH FLOOD Choctaw Beach, FL: 6.39\" rainfall in Choctaw Beach reported by media via viewer.",
      "FLASH FLOOD 5 S Mitchell Co a/P, GA: Flooding on SR 65 Eastbound at SR 112. All lanes closed.",
      "FLOOD 3 SW Arrington, VA: Tye River has risen to the point that S Powells Island Rd at Walkers Mountain Rd is impassable. Elevation: 490 feet",
@@ -519,14 +508,18 @@
      "FLASH FLOOD 1 NW Fanwood, NJ: Flooding on US 22 Westbound East of CR 655/Bonnie Burn Rd/Park Ave in Scotch Plains Twp. All lanes closed.",
      "FLOOD 1 N Mcmullen, VA: Taylor Mountain Rd blocked by flooding just off of S River Rd. Elevation: 912 feet",
      "FLOOD Thurmont, MD: Eight intersections between Thurmont and Rocky Ridge remain closed due to high water.",
-     "FLASH FLOOD 3 E Altamaha, GA: Tattnall County Emergency Management indicates damage assessments across the county are ongoing. Cedar Haw Road near Highway 178 was washed out overnight. Exact time unknown. This "
+     "FLASH FLOOD 3 E Altamaha, GA: Tattnall County Emergency Management indicates damage assessments across the county are ongoing. Cedar Haw Road near Highway 178 was washed out overnight. Exact time unknown. This ",
+     "FLOOD High Bridge, NJ: South Branch Raritan River at High Bridge (HBRN4) went into flood stage.",
+     "FLASH FLOOD Branford, CT: CT-146 Both Directions CLOSED at Pine Orchard Road because of Flooding.",
+     "FLASH FLOOD 2 E Folkstone, NC: Flooding, and rapidly flowing water, reported along Winery Road near Buddy Lane in Sneads Ferry.",
+     "FLOOD 4 N Barrett, VA: Four to six inches of water on the road near the intersection of Edmonds Road and Red River Lane.",
+     "COASTAL FLOOD 1 SE Bridesburg, PA: The Bridesburg (BDSP1) tidal gauge went into moderate flood stage."
     ],
     "damage_reports": [
      "TORNADO 3 NW HALLTOWN, MO: EF-0 TORNADO STARTED AT APPROXIMATELY 3 NW HALLTOWN AND MOVED NORTH-NORTHEAST AND ENDED SOUTHWEST OF ASH GROVE. THE TORNADO HAD A PATH WIDTH OF 150 YARDS AND PATH LENGTH OF 4.41 MI",
      "TSTM WND DMG 2 SW Scotland, FL: Several trees and vegetative debris down on Lanier Rd between US90 and Shady Rest Rd. Also, along Shady Rest Rd from Lanier Rd to US27.",
      "TSTM WND DMG 2 W Lake Iamonia, FL: Leon County EM reporting multiple trees down in the area of North Meridian Road. One damaged home reported. No injuries per LCSO; one damaged home just north of Earls Slough Ct.",
      "TSTM WND DMG 2 NW Littman, FL: Power outage caused by tree down.",
-     "TORNADO 4 N Goodhope, MO: Likely tornado debris signature in the area of Highway O and county road 529 area.",
      "NON-TSTM WND DMG Metlakatla, PK: A large sections of metal roof covering to residence peeled back by high winds.",
      "TORNADO 3 NW Halltown, MO: EF-0 tornado started at approximately 3 NW Halltown and moved north-northeast and ended southwest of Ash Grove. The tornado had a path width of 150 yards and path length of 4.41 mi",
      "LANDSLIDE 3 NW Tyro, VA: Big boulders, mud, stumps, and other debris on VA-56 Crabtree Falls Hwy between North Fork Rd and Fish Hatchery Ln. Plow is needed, barely accessible with four-wheel drive. Elevati",
@@ -536,22 +529,29 @@
      "TSTM WND DMG 1 NE Cypress, TX: A member of the public reports a concentrated area of wind damage including multiple downed residential fences, snapped large tree limbs, a toppled small tree, downed basketball go",
      "TSTM WND DMG 1 W Woodlawn, TN: Emergency Manager reports damage from a thunderstorm. Grain silo and barn had metal roofing off. A few trees with branches broken.",
      "LIGHTNING 2 NE Ludowici, GA: Long County Emergency Management reported lightning hit a house on McClelland Loop near Ludowici causing significant roof damage. Time estimated based on emergency management repor",
+     "NON-TSTM WND DMG 1 NE Wilbraham, MA: Tree downed on occupied vehicle, no injuries. Relayed via amateur radio.",
      "LANDSLIDE 3 NW Tyro, VA: Big boulders, mud, stumps, and other debris on VA-56 Crabtree Falls Hwy between North Fork Rd and Fish Hatchery Ln. Plow is needed, barely accessible with four-wheel drive. Elevati"
     ],
     "casualty_reports": [
-     "TSTM WND DMG 2 W Lake Iamonia, FL: Leon County EM reporting multiple trees down in the area of North Meridian Road. One damaged home reported. No injuries per LCSO; one damaged home just north of Earls Slough Ct."
+     "TSTM WND DMG 2 W Lake Iamonia, FL: Leon County EM reporting multiple trees down in the area of North Meridian Road. One damaged home reported. No injuries per LCSO; one damaged home just north of Earls Slough Ct.",
+     "NON-TSTM WND DMG 1 NE Wilbraham, MA: Tree downed on occupied vehicle, no injuries. Relayed via amateur radio."
     ]
    },
    "active_alerts": {
     "storm_based_warning_counts": {
      "Flash Flood Warning": {
-      "total": 9,
+      "total": 8,
       "by_state": {
-       "NC": 3,
        "CT": 3,
+       "NC": 3,
        "NJ": 1,
-       "NY": 1,
-       "VA": 1
+       "NY": 1
+      }
+     },
+     "Severe Thunderstorm Warning": {
+      "total": 1,
+      "by_state": {
+       "FL": 1
       }
      }
     },
@@ -603,15 +603,16 @@
       "ID",
       "MI",
       "MN",
+      "NV",
       "WA",
       "WI"
      ]
     },
     "flagged": [
-     "Flash Flood Warning [EMERGENCY] NC: Flash Flood Warning issued December 24 at 12:52PM EST until December 24 at 3:15PM EST by NWS Wilmington NC",
-     "Flash Flood Warning [CONSIDERABLE] NC: Flash Flood Warning issued December 24 at 11:54AM EST until December 24 at 2:00PM EST by NWS Newport/Morehead City NC",
-     "Flash Flood Warning [EMERGENCY] CT, NJ, NY: Flash Flood Warning issued December 24 at 11:41AM EST until December 24 at 1:45PM EST by NWS Upton NY",
-     "Flash Flood Warning [CONSIDERABLE] CT: Flash Flood Warning issued December 24 at 11:04AM EST until December 24 at 2:00PM EST by NWS Upton NY"
+     "Flash Flood Warning [CONSIDERABLE] NC: Flash Flood Warning issued December 24 at 1:56PM EST until December 24 at 4:00PM EST by NWS Newport/Morehead City NC",
+     "Flash Flood Warning [CONSIDERABLE] CT: Flash Flood Warning issued December 24 at 1:50PM EST until December 24 at 4:00PM EST by NWS Upton NY",
+     "Flash Flood Warning [EMERGENCY] CT, NJ, NY: Flash Flood Warning issued December 24 at 1:39PM EST until December 24 at 3:45PM EST by NWS Upton NY",
+     "Flash Flood Warning [EMERGENCY] NC: Flash Flood Warning issued December 24 at 12:52PM EST until December 24 at 3:15PM EST by NWS Wilmington NC"
     ]
    },
    "spc_day1": {
@@ -745,20 +746,6 @@
      "time_ct": "Wed Dec 23 2:11 PM CT",
      "text": "Not a chasable setup in Indiana today. Zipper squall line, fast storm motions, early sunset. Hard pass. #inwx",
      "url": "https://bsky.app/profile/tornatrix.bsky.social/post/3n5eetb4atc2y"
-    },
-    {
-     "handle": "wxfront.bsky.social",
-     "name": "WeatherFront",
-     "time_ct": "Wed Dec 23 1:20 PM CT",
-     "text": "MRMS Rotation Tracks clearly illustrate the path of multiple rotating storms last night across TX and LA. You can see the teal colors north of Beaumont where rotation tightened and a tornado occurred in the town of Buna, TX.",
-     "url": "https://bsky.app/profile/wxfront.bsky.social/post/3n5ebxjucik2x"
-    },
-    {
-     "handle": "weathermatrix.bsky.social",
-     "name": "WeatherMatrix",
-     "time_ct": "Wed Dec 23 1:10 PM CT",
-     "text": "Honestly, a pretty active 4K Weather Map today!",
-     "url": "https://bsky.app/profile/weathermatrix.bsky.social/post/3n5ebfaybfs2o"
     }
    ],
    "unavailable": []
