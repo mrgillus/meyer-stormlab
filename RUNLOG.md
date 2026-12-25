@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-25 10:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off. Light cycle. Context ~248k.
+- Scheduler recovering: since 08:02Z scheduled runs fired for shadow, GEFS learning/inference, archive, NWS watcher, watchdog, hi-res blend. The 09:37Z collect.yml run was dropped (watchdog max age 6.5 h would not catch it until ~12:30Z), so dispatched collect.yml; it chained compile -> event analysis, all success. New capture 10:02Z (first since 22:11Z Thu). All runs green. No open PRs; ChatGPT paused.
+- Event analysis 10:05Z (10:02Z capture; obs to 4:04 AM: all six airports dry, 0.00 in 24 h, two with gaps): Sat Dec 26 drizzle 65 (building, up from 55). Monday Dec 28 drizzle no longer listed. New: Wed Dec 30 fog / Thu Dec 31 drizzle 15; Sun Jan 3 rain 30 (ECMWF rain, GFS drizzle; GEM/ICON not that far).
+- NWS AFD 3:14 AM CST Fri (new key messages): elevated fire danger this afternoon along/south of the Missouri River; next light rain Saturday night mainly along/south of I-44 (MO) and I-55 (IL); warmup today, above-average temperatures into next week. No WSW/LSR.
+
 ## 2026-12-25 08:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off. Light cycle. Context ~237k.
