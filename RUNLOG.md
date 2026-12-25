@@ -3,6 +3,14 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-25 18:01 UTC · claude · scheduled cycle + homepage redesign
+
+- Usage: five_hour allowed, overage off; context ~138k after compaction.
+- Owner request 2026-12-25 done: homepage is now a vertical day-by-day forecast (PR #387). Events only when 2+ of 4 global models cross a dial line; light weather shows as day conditions only; names only after 2+ consecutive forecast days (registry data/events/daily_names.json, add-only); hourly clock at top during a named event. New scripts/daily_outlook.py -> data/events/daily.json, built in event-watch.yml; 8 tests. Seed data PR #388.
+- The push-triggered event-watch run sat queued 12 min and was cancelled; dispatched by hand at 18:01, success, daily.json published (10 days, 0 events).
+- Event analysis 18:03: Sat drizzle steady; Mon light snow/drizzle one model; Wed fog/Thu drizzle one model each. None reach the event bar, so none show on the new homepage.
+- NWS: no new products since 4:51 AM AFD (archive last 16:53Z). No ChatGPT PRs.
+
 ## 2026-12-25 16:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off. Light cycle. Context ~283k.
