@@ -47,6 +47,18 @@ class DigestTests(unittest.TestCase):
             self.assertLessEqual(r["when_yes_happened"], 1)
 
 
+    def test_only_groups_overlapping_a_homepage_event_are_written_up(self):
+        groups = [{"id": "drizzle-sat", "start_date": "2026-12-26", "end_date": "2026-12-26"},
+                  {"id": "snow-tue", "start_date": "2026-12-29", "end_date": "2026-12-30"}]
+        daily = {"events": [{"id": "day-2026-12-30-snow", "name": None, "label": "Heavy snow",
+                             "start_date": "2026-12-30", "end_date": "2026-12-30", "hazards": ["snow"]}]}
+        keep, links = ea.bar_events(groups, daily)
+        self.assertEqual([g["id"] for g in keep], ["snow-tue"])
+        self.assertEqual(links["snow-tue"]["id"], "day-2026-12-30-snow")
+        self.assertEqual(ea.bar_events(groups, {"events": []}), ([], {}))
+        self.assertEqual(ea.bar_events(groups, {}), ([], {}))
+
+
 class RunTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

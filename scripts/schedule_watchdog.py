@@ -20,6 +20,7 @@ WATCH = {
     "event-ml-shadow.yml": 8,      # 01:23 06:23 13:23 19:23
     "nws-watch.yml": 0.75,         # :07 and :37, each run polls ~30 min
     "storm-total-shadow.yml": 25,  # 07:17 daily
+    "event-analysis.yml": 2.5,     # :12 hourly, plus after each event-watch run
 }
 ACTIVE = {"queued", "in_progress", "waiting", "requested", "pending"}
 
