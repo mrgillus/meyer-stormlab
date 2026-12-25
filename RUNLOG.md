@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-25 12:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off. Light cycle. Context ~260k.
+- Scheduler back to normal: since 10:10Z scheduled runs fired for event analysis, NWS watcher, watchdog, ASOS live, shadow, GEFS inference, collect (10:59Z, new capture 11:00Z), compile, paired-window eval, rapid-refresh learning. Only non-success: two superseded pages deploys (cancelled, routine). No manual dispatches needed. No open PRs; ChatGPT paused.
+- Event analysis 11:32Z (11:00Z capture; obs to 5:31 AM: all six airports dry; KBLV/KALN gaps): Sat Dec 26 drizzle 75 (building, from 65), temperatures at or below freezing but no ice in the guidance. Wed Dec 30 fog / Thu Dec 31 drizzle 15; Sun Jan 3 rain 30, possibly breezy, drizzle lingering Mon.
+- No new AFD since 3:14 AM CST; no WSW/LSR.
+
 ## 2026-12-25 10:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off. Light cycle. Context ~248k.
