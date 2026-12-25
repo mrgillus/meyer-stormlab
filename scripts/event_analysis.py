@@ -22,6 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENTS = ROOT / "data" / "events" / "index.json"
+# Owner 2026-12-25: write up only weather that reaches the homepage event bar (2+ of 4 models past a dial line).
+DAILY = ROOT / "data" / "events" / "daily.json"
 ML_DIR = ROOT / "data" / "event_ml"
 OUT = ROOT / "data" / "event_analysis"
 MODEL = "claude-opus-5-5"
@@ -267,10 +269,13 @@ def build_digest(latest=None):
     index = read_json(EVENTS, {})
     init, ml_by_day = ml_calls()
     groups = [g for g in index.get("event_groups", []) if g.get("status") == "in_latest_capture"]
+    groups, links = bar_events(groups, read_json(DAILY, {}))
     chosen, aside = pick_groups(groups, last_chances(latest))
     digest = {"forecast_captured_at": index.get("source_latest_capture"), "ml_init": init,
               "groups": [digest_group(g, ml_by_day) for g in chosen]}
     BUILD_NOTES["set_aside"] = aside
+    for x in digest["groups"]:
+        x["homepage_event"] = links[x["group_id"]]
     digest["groups"] = [x for x in digest["groups"] if x["weather"] or x["ml"]]
     digest["ml_tested"] = tested_rates()
     if digest["groups"] and event_near(digest["groups"]) and not os.environ.get("OBS_OFFLINE"):
@@ -281,6 +286,22 @@ def build_digest(latest=None):
             print(f"::warning::Observations unavailable this run: {type(e).__name__}: {e}")
             digest["observed_so_far"] = {"unavailable": True}
     return digest
+
+
+def bar_events(groups, daily):
+    """Groups whose days overlap a homepage event (data/events/daily.json), with {group_id: homepage event}.
+
+    A group under the event bar (light weather only) is not written up at all."""
+    events = [e for e in (daily or {}).get("events") or [] if e.get("start_date") and e.get("end_date")]
+    keep, links = [], {}
+    for g in groups:
+        hit = next((e for e in events if g["start_date"] <= e["end_date"] and g["end_date"] >= e["start_date"]), None)
+        if hit:
+            keep.append(g)
+            links[g["id"]] = {"id": hit["id"], "name": hit.get("name"), "label": hit.get("label"),
+                              "start_date": hit["start_date"], "end_date": hit["end_date"],
+                              "hazards": hit.get("hazards")}
+    return keep, links
 
 
 def event_near(groups, today=None):
@@ -355,7 +376,7 @@ def main():
     latest = read_json(OUT / "latest.json")
     digest = build_digest(latest)
     if not digest["groups"]:
-        print("No active event groups; nothing to analyze")
+        print("No forecast weather reaches the event bar; nothing to analyze")
         return 0
     h = input_hash(digest)
     if latest and latest.get("input_sha256") == h and latest.get("prompt_version") == PROMPT_VERSION:
@@ -390,8 +411,10 @@ def main():
 def write(digest, h, result, served_by, usage, auth):
     ids = {g["group_id"] for g in digest["groups"]}
     events = [e for e in result["events"] if e["group_id"] in ids]
+    links = {g["group_id"]: (g.get("homepage_event") or {}).get("id") for g in digest["groups"]}
     for e in events:
         e["overall_chance_pct"] = max(0, min(100, int(e["overall_chance_pct"])))
+        e["homepage_event_id"] = links.get(e["group_id"])
     stamp = dt.datetime.now(dt.timezone.utc)
     record = {
         "schema": 1, "generated_at": stamp.isoformat(), "model": MODEL, "served_by": served_by,

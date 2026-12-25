@@ -7,13 +7,14 @@
 (function () {
   "use strict";
   const URL = "https://raw.githubusercontent.com/mrgillus/meyer-stormlab/main/data/events/daily.json";
+  const AI_URL = "https://raw.githubusercontent.com/mrgillus/meyer-stormlab/main/data/event_analysis/latest.json";
   const CT = "America/Chicago";
   const q = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   const num = x => typeof x === "number" && Number.isFinite(x);
   const ICON = {thunder:"ϟ", freezing:"◇", snow:"❄", rain:"☂", drizzle:"☂", fog:"≋"};
   const HZ_ICON = {snow:"❄", ice:"◇", rain:"☂", thunder:"ϟ", wind:"〰", cold:"◇", heat:"☀"};
-  const state = {data:null, open:null, loadedAt:0};
+  const state = {data:null, ai:null, open:null, loadedAt:0};
 
   const todayCT = () => new Intl.DateTimeFormat("en-CA", {timeZone:CT}).format(new Date());
   const dayName = d => new Intl.DateTimeFormat("en-US", {timeZone:"UTC", weekday:"short"}).format(new Date(d+"T12:00:00Z"));
@@ -48,12 +49,20 @@
     return Object.entries(ev.support).map(([d, hz]) =>
       Object.entries(hz).map(([h, s]) => dayName(d)+": "+s.models.length+" of "+s.of+" models past the "+h+" line").join("; ")).join(". ");
   }
+  function writeUp(ev) {
+    const a = state.ai, e = a?.events?.find(x => x.homepage_event_id === ev.id);
+    if (!e) return "";
+    const pct = Math.max(0, Math.min(100, Number(e.overall_chance_pct) || 0));
+    return '<div class="day-ai"><p class="day-ai-head">StormLab announcement · AI write-up (Claude) · '+esc(stamp(a.generated_at))+'</p>'+
+      '<p class="day-ai-headline">'+esc(e.headline)+'</p>'+(e.announcement ? '<p>'+esc(e.announcement)+'</p>' : "")+
+      '<p class="day-ai-chance"><b>'+pct+'%</b> chance of '+esc(e.main_weather)+', in Claude\'s judgment, not a measured probability.</p></div>';
+  }
   function eventPanel(ev) {
     const dial = window.StormDials ? window.StormDials.html(ev.dial, false) : "";
     const naming = ev.name ? "Named after holding in forecasts for "+ev.streak_days+" days in a row." :
       "Unnamed: an event gets a name after it holds in forecasts 2 days in a row ("+ev.streak_days+" so far).";
     return '<div class="day-event-panel"><p class="day-event-meta"><b>'+esc(eventTitle(ev))+'</b> · '+esc(span(ev))+'</p>'+
-      '<p class="day-event-meta">'+esc(supportText(ev))+'. '+esc(naming)+'</p>'+dial+'</div>';
+      '<p class="day-event-meta">'+esc(supportText(ev))+'. '+esc(naming)+'</p>'+writeUp(ev)+dial+'</div>';
   }
   function row(r, today, events) {
     const ev = r.event_id ? events[r.event_id] : null;
@@ -80,7 +89,7 @@
     if (nowBox) {
       nowBox.hidden = !current;
       nowBox.innerHTML = current ? '<div class="story-heading"><div><span class="eyebrow">HAPPENING NOW</span><h2>'+esc(current.name)+'</h2></div>'+
-        '<span class="outline-tag">'+esc(current.label)+'</span></div><p class="event-intro">'+esc(span(current))+'. Hour by hour at St. Louis, one ring per model.</p>'+
+        '<span class="outline-tag">'+esc(current.label)+'</span></div><p class="event-intro">'+esc(span(current))+'. Hour by hour at St. Louis, one ring per model.</p>'+writeUp(current)+
         (window.StormDials ? window.StormDials.html(current.dial, true) : "") : "";
     }
     const rows = d.days.filter(r => r.date >= today);
@@ -98,6 +107,10 @@
       const d = res.ok ? await res.json() : null;
       state.data = d?.schema === 1 && Array.isArray(d.days) ? d : null;
     } catch (e) { state.data = null; }
+    try {
+      const res = await fetch(AI_URL+"?t="+Date.now(), {cache:"no-store", signal:AbortSignal.timeout(20000)});
+      state.ai = res.ok ? await res.json() : null;
+    } catch (e) { state.ai = null; }  // the write-up is optional; the day list never waits on it
     state.loadedAt = Date.now();
     render();
   }
