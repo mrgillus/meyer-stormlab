@@ -268,3 +268,22 @@ body.events-only #view-now > :not(.section-entrance):not(.event-chronicle){displ
 .wx-dial-table .n{text-align:right;font-variant-numeric:tabular-nums}
 .wx-dial-table td.past{color:#ffffff;font-weight:700}
 .wx-dial-note{margin:0;font-size:9px;color:#7f98ab}
+
+/* Day-by-day homepage (owner 2026-12-25). Events only when 2+ models cross an event line. */
+.legacy-events{display:none!important}
+.day-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--glass)}
+.day-row{display:grid;grid-template-columns:92px 34px 72px 1fr;align-items:center;gap:6px 12px;padding:13px 16px;border-top:1px solid rgba(49,74,94,.6)}
+.day-row:first-child{border-top:0}
+.day-row.is-today{background:rgba(48,167,201,.08)}
+.day-row.is-event{background:rgba(241,185,126,.07)}
+.day-when b{display:block;font-size:14px;color:var(--ink)}.day-when span{font-size:11px;color:var(--muted)}
+.day-icon{font-size:20px;text-align:center;color:var(--ice)}.day-row.is-event .day-icon{color:var(--warm)}
+.day-temps b{font-size:17px;color:var(--ink);margin-right:6px}.day-temps span{color:var(--muted);font-size:14px}
+.day-text{font-size:13px;color:var(--soft);line-height:1.45}
+.day-event-badge{margin-top:6px;border:1px solid #8a6a45;background:rgba(241,185,126,.12);color:#f6d3ab;border-radius:99px;padding:4px 11px;font:600 12px/1.3 inherit;cursor:pointer}
+.day-event-badge.named{border-color:var(--warm);color:#ffe2c0}
+.day-event-badge:hover{background:rgba(241,185,126,.22)}
+.day-panel-wrap{grid-column:1/-1}
+.day-event-panel{padding:4px 0 2px}.day-event-meta{margin:6px 0;font-size:12px;color:var(--soft)}
+.daily-now{border:1px solid var(--warm);border-radius:14px;padding:16px 18px;background:rgba(241,185,126,.06)}
+@media(max-width:650px){.day-row{grid-template-columns:70px 26px 62px 1fr;padding:11px 12px;gap:4px 8px}.day-temps b{font-size:15px}}

@@ -18,6 +18,8 @@ on:
       - 'tests/test_event_watch.py'
       - 'scripts/event_dials.py'
       - 'tests/test_event_dials.py'
+      - 'scripts/daily_outlook.py'
+      - 'tests/test_daily_outlook.py'
 
 permissions:
   contents: write
@@ -48,6 +50,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_event_dials.py' -v
           python scripts/event_dials.py
+      - name: Verify and build the day-by-day homepage forecast
+        run: |
+          python -m unittest discover -s tests -p 'test_daily_outlook.py' -v
+          python scripts/daily_outlook.py
       - name: Publish the event catalog without overwriting collector output
         shell: bash
         run: |

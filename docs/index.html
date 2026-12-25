@@ -6,11 +6,12 @@
 <meta name="theme-color" content="#081525">
 <meta name="description" content="Meyer StormLab — follow the atmosphere from early signals to the final storm verdict. An independent, data-driven weather observatory for Greater St. Louis.">
 <title>StormLab — The Atmosphere Has a Story</title>
-<link rel="stylesheet" href="./app.css?v=23">
+<link rel="stylesheet" href="./app.css?v=24">
 <script src="./changefeed.js?v=2" defer></script>
 <script src="./verification.js?v=1" defer></script>
 <script src="./event-dials.js?v=1" defer></script>
 <script src="./event-watch.js?v=22" defer></script>
+<script src="./daily.js?v=1" defer></script>
 <script src="./beyond.js?v=3" defer></script>
 <script src="./weather-scene.js?v=1" defer></script>
 <script src="./app.js?v=14" defer></script>
@@ -51,12 +52,19 @@
 <main id="main">
 <section id="view-now" class="view active" aria-labelledby="currentEventTitle">
   <div class="section-entrance"><span class="eyebrow"><i class="signal-line"></i> THE STORY RIGHT NOW</span><span class="small-note" id="sourceAge">Awaiting verified model feed</span></div>
-  <section class="event-chronicle current-event-section" aria-labelledby="currentEventTitle">
+  <section class="event-chronicle daily-now" id="dailyNow" aria-live="polite" hidden></section>
+  <section class="event-chronicle daily-outlook" aria-labelledby="dailyTitle">
+    <div class="story-heading"><div><span class="eyebrow">DAY BY DAY · ST. LOUIS</span><h2 id="dailyTitle">The days ahead.</h2></div><span class="outline-tag" id="dailyStatus">Reading the forecast</span></div>
+    <div id="dailyList" aria-live="polite"><div class="blank-state">Reading the day-by-day forecast…</div></div>
+    <p class="fine-print" id="dailySource">Raw model forecasts, not observations or probabilities.</p>
+    <p class="fine-print">For warnings and official hazard information, use <a href="https://www.weather.gov/lsx/">NWS St. Louis</a>.</p>
+  </section>
+  <section class="event-chronicle current-event-section legacy-events" hidden aria-labelledby="currentEventTitle">
     <div class="story-heading"><div><span class="eyebrow">CURRENT EVENT WINDOW</span><h2 id="currentEventTitle">In progress.</h2></div><span class="outline-tag" id="currentEventStatus">Checking event catalog</span></div>
     <div id="currentEventList" class="event-watch-list current-event-list" aria-live="polite"><div class="blank-state">Reading the current regional event window…</div></div>
     <p class="fine-print" id="currentEventSource">A forecast window includes today; actual conditions require independent observations.</p>
   </section>
-  <section class="event-chronicle" aria-labelledby="eventWatchTitle">
+  <section class="event-chronicle legacy-events" hidden aria-labelledby="eventWatchTitle">
     <div class="story-heading"><div><span class="eyebrow">THE HORIZON TRACKER</span><h2 id="eventWatchTitle">On our radar.</h2></div><span class="outline-tag" id="eventWatchStatus">Checking event archive</span></div>
     <p class="event-intro">Upcoming regional named events for rain, winter weather, thunderstorms, temperature extremes and wind. When the forecast window begins, the event moves to the current-event section above. Percentages are the share of forecast models showing that weather in the latest run (not yet a calibrated probability). A range means some models do not reach that far ahead. Arrows compare with the forecast about a day earlier.</p>
     <p class="fine-print">Severe weather and flood probabilities require dedicated official outlooks. Consult <a href="https://www.spc.noaa.gov/products/outlook/">NOAA SPC severe weather outlooks</a>, <a href="https://www.wpc.ncep.noaa.gov/#page=ero">WPC excessive rainfall outlooks</a> and <a href="https://www.weather.gov/lsx/">NWS St. Louis alerts</a> for authoritative hazard information.</p>
