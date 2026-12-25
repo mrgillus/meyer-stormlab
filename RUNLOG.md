@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-25 06:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off. Light cycle. Context ~224k.
+- GitHub scheduler near-silent overnight (Christmas): between 03:02Z and 06:00Z only one scheduled run fired (rapid-refresh learning 03:46Z); no event analysis since 02:59Z, NWS watcher since 02:58Z, watchdog since 03:01Z, and the ~04:26Z collector run was dropped. Dispatched schedule-watchdog.yml (it re-dispatched collect + event-watch, both success), nws-watch.yml, and event-analysis.yml (51736724168, success). The collector run published a watch and archived a guidance snapshot but the event analysis still shows the 22:11Z capture. No failures; no open PRs; ChatGPT paused.
+- Event analysis 06:07Z (obs to 12:06 AM Fri: all reporting airports dry, 0 in 24 h): Christmas Eve event dropped. Sat Dec 26 drizzle 40; Mon Dec 28 drizzle 40 (building); new Fri Jan 1 drizzle 15 (no snow in any model).
+- No new AFD since 5:40 PM CST; no WSW/LSR.
+
 ## 2026-12-25 04:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off. Light cycle. Context ~214k.
