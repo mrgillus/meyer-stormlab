@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-25 20:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~171k.
+- Owner "do whatever you think" (18:2x): PR #390 merged. Write-ups only for forecast groups overlapping a homepage event (daily.json); write-up shown in the event panel; watchdog now covers event-analysis.yml (2.5 h). Dropped the Lark->Osprey rename and the write-up cap (moot).
+- Scheduler dropped runs after 18:10 again; dispatched schedule-watchdog, nws-watch, event-analysis (all success). Event analysis: "No forecast weather reaches the event bar; nothing to analyze", as intended; latest.json keeps the 18:03 write-ups, which the new page does not show.
+- Day list unchanged (16:02 capture, 0 events). New NWS AFD 1:31 PM CST: light rain Saturday night (80%), mainly SE MO / SW IL; warmer than normal through next week, very little chance of hazardous weather. No ChatGPT PRs.
+
 ## 2026-12-25 18:01 UTC · claude · scheduled cycle + homepage redesign
 
 - Usage: five_hour allowed, overage off; context ~138k after compaction.
