@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-25 22:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~183k.
+- Collect 20:48 (scheduled, late) -> compile -> analysis chain ran; event-watch 21:18 rebuilt daily.json (20:49 capture): 10 days, 0 events. Analysis: nothing reaches the bar.
+- Sat rain support eased: max 0.12 in (was 0.21), rain 2 of 4, drizzle 1. Mon/Tue now dry. Jan 1-3 drizzle 2 of 4, up to 0.15 in on Jan 3. Highs 42-54 F.
+- Scheduler dropped nws-watch and the watchdog again since 20:05; dispatched both. No new NWS products since the 1:31 PM AFD. No ChatGPT PRs.
+
 ## 2026-12-25 20:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~171k.
