@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T02:40:45.394082+00:00",
+ "generated_at": "2026-12-26T09:09:00.980574+00:00",
  "model": "claude-opus-5-5",
  "served_by": "claude-opus-5-5",
  "prompt_version": 3,
- "input_sha256": "a6a9077d1d987be416b4093475d8ed73364f6919e2f64d24612311fb7675b0dd",
+ "input_sha256": "47a7ca0cfd23aa9d2cb3f18862a6eb34c6564f4dbaa9e1e451fa479637a44ea7",
  "stats": {
   "reports_today": {
    "tornado": 0,
@@ -16,11 +16,13 @@
    "wind": 1,
    "hail": 0
   },
-  "warnings_now": {},
+  "warnings_now": {
+   "Flash Flood Warning": 1
+  },
   "states_under": {
    "tornado_watch": 0,
    "winter": 3,
-   "wind": 3,
+   "wind": 4,
    "fire": 0
   },
   "flagged_now": 0
@@ -84,24 +86,17 @@
     "time_ct": "Fri Dec 25 7:13 AM CT",
     "text": "Santa delivered a White Christmas to Buffalo! \ud83c\udf85\u2744\ufe0f Watch the lake-effect snow pile up with NY DOT webcams in WF. \ud83c\udf84\ud83c\udfa5",
     "url": "https://bsky.app/profile/wxfront.bsky.social/post/3n5iofs2jp22d"
-   },
-   {
-    "handle": "myradar.bsky.social",
-    "name": "MyRadar",
-    "time_ct": "Thu Dec 24 8:51 PM CT",
-    "text": "The corridor of greatest flood risk has now shifted into southeastern Massachusetts and Rhode Island as the low-level jet stream aims a firehouse of moisture at the region: myradar.com/layers/metno...",
-    "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5hlnky3y22o"
    }
   ],
   "unavailable": []
  },
- "headline": "East still waterlogged, West gets blasted, Southeast freezes ahead of a soaker",
+ "headline": "West gusts to 104 mph, the East keeps bailing water, and a coastal low gets ready",
  "situations": [
   {
    "kind": "flood",
    "status": "ongoing",
    "tone": "normal",
-   "title": "Flooding hangs on from the Carolinas to Maine",
+   "title": "Flooding keeps New England and the Mid-Atlantic soggy",
    "states": [
     "ME",
     "NH",
@@ -110,81 +105,76 @@
     "CT",
     "NY",
     "NJ",
-    "PA",
     "MD",
+    "PA",
     "VA",
     "NC",
-    "VT",
-    "WV",
-    "GA",
-    "SC"
+    "VT"
    ],
-   "summary": "The last 36 hours brought 145 flood reports and 61 flash flood reports. Maine led the flood reports with 50 and New Jersey followed with 34, while North Carolina logged 26 flash flood reports, one of them a hydroplaned car that ended up in a ditch. A berm collapse near Coventry, RI flooded a house and forced an evacuation, and tide gauges at New Haven and Marcus Hook reached moderate coastal flood stage. Per @myradar, southern New England got a widespread 3 to 7 inches of rain, which explains why the rivers are being so dramatic about it.",
-   "next": "Flood warnings are still up across much of the East, from GA to ME and inland to OH, IN and IL, as the rivers take their time draining."
+   "summary": "There have been 99 flood reports and 19 flash flood reports in the last 36 hours, and Maine leads with 50 flood reports and a long list of closed roads. A berm collapse in Coventry, RI flooded a house and forced an evacuation. The Raritan River at Manville, NJ went into flood stage, and Conococheague Creek in Maryland reached moderate flood stage. Flood warnings still stretch from the Carolinas to Maine, apparently because the rivers would like more time to show off.",
+   "next": "Flood warnings remain in effect across much of the East as the rivers slowly go down."
+  },
+  {
+   "kind": "wind",
+   "status": "ongoing",
+   "tone": "normal",
+   "title": "West gets mountain gusts over 100 mph and heavy Sierra snow",
+   "states": [
+    "CA",
+    "WY",
+    "MT",
+    "NV",
+    "CO",
+    "OR",
+    "WA",
+    "ID"
+   ],
+   "summary": "A gust of 104 mph was measured near Walker, CA, and another of 99 mph near Centennial, WY, where Wyoming filed 337 of the 610 non-thunderstorm wind gust reports. East Glacier Park, MT and Mount Rose Summit, NV each reached 88 mph. California also logged 10 wind damage reports and 5 landslide reports. High wind warnings cover parts of CA, MT, OR and WA, and winter storm warnings cover parts of CA, NV and OR.",
+   "next": "WPC expects locally heavy rain in the coastal ranges and heavy snow in the high elevations of the Cascades, Sierra Nevada and northern Intermountain region through the weekend."
+  },
+  {
+   "kind": "other",
+   "status": "forecast",
+   "tone": "normal",
+   "title": "Southeast freeze, then a coastal low that may strengthen explosively",
+   "states": [
+    "AL",
+    "GA",
+    "FL",
+    "NC",
+    "SC",
+    "VA",
+    "MD"
+   ],
+   "summary": "Freeze warnings cover southeast Alabama, southern Georgia and northern Florida this morning, with some Southeast lows 15 to 20 degrees below normal. WPC says a fast-moving low will bring showers and thunderstorms across the southern states this weekend. It could then strengthen explosively Sunday night near the Carolinas and Mid-Atlantic coast, with heavy rain and high winds near the coast and wintry precipitation in the higher elevations of the interior Northeast. SPC has a marginal severe risk for coastal North Carolina Sunday night.",
+   "next": "The low could strengthen quickly Sunday night off the Carolinas and Mid-Atlantic, bringing coastal rain and wind and interior Northeast wintry weather after that."
   },
   {
    "kind": "wind",
    "status": "aftermath",
    "tone": "normal",
-   "title": "Maine and New England sweep up after a windy Christmas Eve",
+   "title": "Maine cleans up after the Christmas Eve windstorm",
    "states": [
     "ME",
-    "NH",
-    "CT",
-    "NY",
-    "VT",
-    "MA"
+    "NH"
    ],
-   "summary": "There were 181 non-thunderstorm wind damage reports, and 107 of them came from Maine. Trees landed on cars, trucks and roofs, including a large tree that caused structural damage to a house near Milton, NH. Every damage report that mentions injuries says there were none. Mount Washington, NH recorded a 119 mph peak gust, and per @weathermatrix most of the nation's Christmas morning power outages were in Maine.",
-   "next": "WPC expects high pressure and a milder weekend across the Northeast, which should help the cleanup."
+   "summary": "Maine filed 105 of the 134 non-thunderstorm wind damage reports, mostly downed trees and roads blocked by debris around Bangor, Orono and Bath. Trees fell on cars and trucks near Liberty and Wiscasset with no injuries reported, and a large pine branch cracked a house roof near Bath. Per @weathermatrix, most of the Christmas morning power outages in the country were in Maine.",
+   "next": ""
   },
   {
    "kind": "winter",
-   "status": "ongoing",
+   "status": "aftermath",
    "tone": "normal",
-   "title": "West gets hurricane-force mountain gusts and Sierra snow",
-   "states": [
-    "CA",
-    "NV",
-    "OR",
-    "WA",
-    "WY",
-    "MT",
-    "CO",
-    "ID"
-   ],
-   "summary": "Wyoming alone filed 435 wind gust reports. The top gusts were 104 mph near Walker, CA, 99 mph near Centennial, WY, 90 mph near Livingston, MT and 88 mph at Mount Rose Summit, NV. California also had 5 landslide reports. High wind warnings cover parts of CA, OR and WA, and winter storm warnings cover parts of CA, NV and OR.",
-   "next": "WPC calls for locally heavy rain in the coastal ranges and heavy high-elevation snow in the Cascades, Sierra Nevada and northern Intermountain region through the weekend."
-  },
-  {
-   "kind": "winter",
-   "status": "ongoing",
-   "tone": "normal",
-   "title": "Two feet in northern Wisconsin, lake-effect snow winds down in NY",
+   "title": "Two feet up north as lake-effect snow winds down",
    "states": [
     "WI",
     "MN",
+    "WV",
     "NY",
     "MI"
    ],
-   "summary": "Snow totals topped out at 27.6 inches in Brule, WI and 23.8 inches near Washburn, WI. Northeast Minnesota reached 19.1 inches near Ely. A lake effect snow warning is still up in western New York, where per @myradar the Lake Erie snow belt near Buffalo got thundersnow on Christmas.",
-   "next": "WPC expects the western New York lake-effect snow to fade tonight, with a few more inches possible through early Saturday."
-  },
-  {
-   "kind": "cold",
-   "status": "forecast",
-   "tone": "normal",
-   "title": "Southeast freezes, then a coastal low brings heavy rain",
-   "states": [
-    "AL",
-    "GA",
-    "FL",
-    "SC",
-    "NC",
-    "VA"
-   ],
-   "summary": "Freeze warnings are in effect for southeast Alabama, southern Georgia and northern Florida for Saturday morning. Some lows across the Southeast could run 15 to 20 degrees below normal. A fast-moving low will also bring scattered showers and thunderstorms from the Plains to the Mid-South and Southeast over the weekend, though SPC expects no severe storms through Sunday.",
-   "next": "WPC expects a coastal low to form near the Southeast coast by Sunday night, with heavy rain spreading north into the Mid-Atlantic, much of which already has flood warnings."
+   "summary": "Brule, WI measured 27.6 inches and Oulu, WI reported 23 inches with some measurements up to 26 inches. Ely, MN reported up to 19.1 inches. One observation near Streby, WV reported 51 inches. New York filed 123 snow reports, and per @myradar thundersnow rumbled through the Lake Erie snow belt near Buffalo on Christmas.",
+   "next": "WPC says the lake-effect snow has mostly ended, and the northern Plains and Midwest turn milder over the weekend."
   },
   {
    "kind": "other",
@@ -194,13 +184,13 @@
    "states": [
     "PR"
    ],
-   "summary": "The 911 Call Center confirmed that five people, including adults and children, were swept away by rip currents near Playa Escondida in Fajardo. The report lists five injuries.",
+   "summary": "Puerto Rico's 911 Call Center confirmed that five people, including adults and children, were swept away by rip currents near Playa Escondida in Fajardo. The report lists five injuries. A flash flood warning is also in effect in Puerto Rico.",
    "next": ""
   }
  ],
- "quiet_note": "SPC expects no severe thunderstorms through Sunday, and there are no active tropical systems.",
+ "quiet_note": "",
  "digest": {
-  "built_at_ct": "Fri Dec 25 8:40 PM CT",
+  "built_at_ct": "Sat Dec 26 3:08 AM CT",
   "sources": {
    "spc_reports_today": {
     "convective_day": "today",
@@ -239,113 +229,86 @@
    "local_storm_reports_36h": {
     "counts_by_type": {
      "NON-TSTM WND GST": {
-      "total": 817,
+      "total": 610,
       "by_state": {
-       "WY": 435,
-       "MT": 84,
-       "MI": 54,
-       "ME": 39,
+       "WY": 337,
+       "MT": 61,
        "CA": 29,
-       "CO": 26,
+       "ME": 28,
+       "MI": 24,
        "NV": 24,
-       "NH": 20
+       "CO": 22,
+       "WV": 20
       }
      },
      "SNOW": {
-      "total": 684,
+      "total": 586,
       "by_state": {
-       "MN": 160,
        "NY": 123,
-       "MI": 83,
-       "WI": 72,
-       "WA": 54,
+       "MN": 93,
+       "MI": 92,
+       "WA": 53,
        "PA": 45,
-       "ID": 29,
-       "MD": 21
+       "WI": 42,
+       "ID": 31,
+       "WV": 23
       }
      },
      "RAIN": {
-      "total": 331,
+      "total": 150,
       "by_state": {
        "ME": 88,
-       "VA": 71,
-       "NJ": 51,
        "NH": 43,
-       "NC": 35,
-       "MD": 30,
-       "WV": 4,
-       "PA": 3
+       "MD": 7,
+       "NJ": 5,
+       "VA": 3,
+       "PA": 3,
+       "NY": 1
       }
      },
      "NON-TSTM WND DMG": {
-      "total": 181,
+      "total": 134,
       "by_state": {
-       "ME": 107,
-       "NH": 18,
-       "CT": 17,
-       "AN": 16,
-       "NY": 10,
-       "VA": 5,
-       "VT": 4,
-       "MA": 2
+       "ME": 105,
+       "AN": 17,
+       "CA": 10,
+       "NH": 2
       }
      },
      "FLOOD": {
-      "total": 145,
+      "total": 99,
       "by_state": {
        "ME": 50,
-       "NJ": 34,
-       "MD": 11,
-       "NH": 11,
-       "CT": 7,
+       "NJ": 11,
+       "MD": 8,
+       "NH": 8,
        "MA": 7,
-       "VA": 5,
-       "NY": 5
-      }
-     },
-     "FLASH FLOOD": {
-      "total": 61,
-      "by_state": {
-       "NC": 26,
-       "NY": 12,
-       "CT": 11,
-       "ME": 4,
-       "GA": 3,
-       "NJ": 2,
-       "VA": 1,
-       "NH": 1
-      }
-     },
-     "COASTAL FLOOD": {
-      "total": 29,
-      "by_state": {
-       "AN": 5,
-       "PA": 5,
-       "NJ": 5,
-       "MA": 3,
-       "ME": 3,
-       "NH": 2,
-       "DE": 2,
-       "MD": 1
+       "RI": 3,
+       "NY": 3,
+       "CT": 3
       }
      },
      "HIGH SUST WINDS": {
-      "total": 26,
+      "total": 22,
       "by_state": {
-       "WY": 16,
-       "MT": 4,
-       "NH": 2,
-       "CO": 1,
+       "WY": 15,
+       "MT": 3,
        "AN": 1,
+       "CO": 1,
        "LS": 1,
        "MI": 1
       }
      },
-     "TSTM WND GST": {
-      "total": 9,
+     "FLASH FLOOD": {
+      "total": 19,
       "by_state": {
-       "GM": 6,
-       "FL": 3
+       "NY": 7,
+       "ME": 4,
+       "CT": 3,
+       "NC": 2,
+       "CA": 1,
+       "NH": 1,
+       "GA": 1
       }
      },
      "LANDSLIDE": {
@@ -354,28 +317,23 @@
        "CA": 5
       }
      },
+     "TSTM WND GST": {
+      "total": 2,
+      "by_state": {
+       "GM": 2
+      }
+     },
+     "COASTAL FLOOD": {
+      "total": 2,
+      "by_state": {
+       "ME": 1,
+       "NJ": 1
+      }
+     },
      "RIP CURRENTS": {
       "total": 2,
       "by_state": {
        "PR": 2
-      }
-     },
-     "WATERSPOUT": {
-      "total": 1,
-      "by_state": {
-       "AM": 1
-      }
-     },
-     "SLEET": {
-      "total": 1,
-      "by_state": {
-       "SC": 1
-      }
-     },
-     "TSTM WND DMG": {
-      "total": 1,
-      "by_state": {
-       "NY": 1
       }
      },
      "MARINE TSTM WIND": {
@@ -389,73 +347,82 @@
       "by_state": {
        "MT": 1
       }
+     },
+     "SLEET": {
+      "total": 1,
+      "by_state": {
+       "SC": 1
+      }
      }
     },
     "top_snow_totals": [
      "SNOW 51.0 inch 3 W Streby, WV: Observation Site ID: DY025 Data Provider: DYACON.",
      "SNOW 27.6 inch Brule, WI: Observation Site ID: COCOWIDG64 Data Provider: CoCoRaHS",
      "SNOW 23.8 inch 6 W Washburn, WI: Observation Site ID: COCOWIBY56 Data Provider: CoCoRaHS",
-     "SNOW 23.0 inch 2 E Brule, WI: Average of several measurements on surfaces that were clear before snow started. Report from social media with photo.",
      "SNOW 23.0 inch 2 SE Oulu, WI: Still snowing at observation. Report is average of multiple measurements, the highest up to 26 inches.",
      "SNOW 19.9 inch 1 E Maple, WI: Observation Site ID: COCOWIDG48 Data Provider: CoCoRaHS",
      "SNOW 19.1 inch 6 NW Ely, MN: Observation Site ID: COCOMNSL382 Data Provider: CoCoRaHS",
      "SNOW 18.7 inch 6 S Ely, MN: Observation Site ID: COCOMNSL198 Data Provider: CoCoRaHS",
      "SNOW 18.6 inch 1 NW Ely, MN: &&",
-     "SNOW 17.1 inch 2 SW Ely, MN: Observation Site ID: COCOMNSL328 Data Provider: CoCoRaHS"
+     "SNOW 17.1 inch 2 SW Ely, MN: Observation Site ID: COCOMNSL328 Data Provider: CoCoRaHS",
+     "SNOW 17.0 inch 2 E Celina, MN: "
     ],
     "top_gusts": [
-     "NON-TSTM WND GST 119.0 mph Mount Washington, NH: Peak wind. Observation Site ID: KMWN Data Provider: Synoptic (ASOS/AWOS)",
      "NON-TSTM WND GST 104.0 mph 4 S Walker, CA: Observation Site ID: XMLC1 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 99.0 mph 13 NE Centennial, WY: Observation Site ID: WY26 Data Provider: Synoptic (WYDOT)",
-     "NON-TSTM WND GST 90.0 mph 1 S Livingston, MT: ",
      "NON-TSTM WND GST 88.0 mph 8 SE East Glacier Park, MT: Observation Site ID: DCRM8 Data Provider: Synoptic (RAWS)",
      "NON-TSTM WND GST 88.0 mph 1 E Mount Rose Summit, NV: Observation Site ID: SLIDE Data Provider: Synoptic (DRI)",
      "NON-TSTM WND GST 86.0 mph 5 NW Arlington, WY: Observation Site ID: WY21 Data Provider: Synoptic (WYDOT)",
      "NON-TSTM WND GST 86.0 mph Vedauwoo, WY: Observation Site ID: KVDW Data Provider: Synoptic (WYDOT)",
      "NON-TSTM WND GST 86.0 mph 4 SE Tolland, CO: Observation Site ID: KC99 Data Provider: Synoptic (ASOS/AWOS)",
-     "NON-TSTM WND GST 85.0 mph 2 W Buford, WY: Observation Site ID: UR535 Data Provider: Synoptic (UPR)"
+     "NON-TSTM WND GST 85.0 mph 2 W Buford, WY: Observation Site ID: UR535 Data Provider: Synoptic (UPR)",
+     "NON-TSTM WND GST 85.0 mph 2 W Centennial, WY: Observation Site ID: DVI017248 Data Provider: Synoptic (DAVIS)",
+     "NON-TSTM WND GST 85.0 mph 3 N Eldorado Springs, CO: NCAR Mesa Lab, estimated by Gill wind sensor."
     ],
     "flood_reports": [
      "FLOOD 1 NE Coventry, RI: 548 Tiogue Avenue - house flooding due to a berm collapse - home being evacuated.",
-     "COASTAL FLOOD 2 SE New Haven, AN: Long Island Sound at New Haven crested in moderate flood stage at 9.31 ft MLLW at 10:42 am.",
-     "FLASH FLOOD 2 S Portland, CT: Flooding over both lanes of Lee St on tributary of the Prout Brook in Middletown.",
-     "FLOOD Raritan, NJ: North Branch of the Raritan River at Raritan (RRTN4) reached flood stage.",
+     "FLASH FLOOD Selden, NY: Vehicle stuck in flood waters in a parking lot.",
+     "FLOOD 1 S Manville, NJ: The Raritan River at Manville (MNVN4) went into flood stage.",
+     "FLOOD 1 NW Bucksport, ME: Route 15 (River Road) is closed and flooded near the Paper Mill.",
+     "FLOOD Picatinny Arsenal, NJ: The Green Pond Brook gauge at Picatinny Arsenal reached minor flood stage.",
      "FLOOD 2 S Bethel, ME: Road underwater.",
-     "FLASH FLOOD 1 W Smith Creek, NC: Deep water across N Kerr Ave just south of Grathwol Drive.",
      "FLOOD 5 SE Lagrange, ME: Road closed due to live wires.",
+     "FLOOD 3 NW Huletts Landing, NY: NY Route 9 closed both in both directions between Carney Point Drive in Hague and Padanarum Rd in Bolton.",
      "FLOOD 2 W Warrenton, MD: Stream gauge on Conococheague Creek at Fairview reached moderate flood stage.",
-     "COASTAL FLOOD 1 S Marcus Hook, PA: The Marcus Hook (MRCP1) tidal gauge reached moderate flood stage.",
-     "FLASH FLOOD Smith Creek, NC: Deep water over the wide road at Kings Grant Rd and Kings Dr.",
+     "FLOOD 3 S Eastbrook, ME: Eastbrook Road Flooded near Georges Brook in Franklin.",
+     "FLASH FLOOD 1 NW McKinleyville, CA: FLOODING IN RDWY - APPROX 6 INCHES DEEP IN WATER.",
+     "FLOOD 2 NE Ramtown, NJ: The Manasquan River at Allenwood (ALLP1) went into flood stage.",
      "FLOOD 3 E Gilead, ME: North Rd closed due to flooding.",
-     "COASTAL FLOOD 3 SE Hampton, NH: Hampton PD reported areas of Ashworth Ave and Brown Ave flooded during high tide.",
-     "FLASH FLOOD 3 NE Broad Creek, NC: Public reported single vehicle hydroplaned due to water across 9 Mile Rd, with vehicle submerged in ditch. Time based on radar.",
-     "FLOOD 2 NE Princeton, NJ: Stony Brook at Princeton (PCTN4) went into flood stage.",
-     "FLOOD 1 S Highland Park, NJ: Weston Mills at Lawrence Brook (LABN4) went into flood stage."
+     "FLASH FLOOD 3 NE Mystic, CT: CT-234 closed in both directions at 1080 Pequot Trail for water over road.",
+     "FLOOD 3 E Dexter, ME: Road Flooded/ Road Closed."
     ],
     "damage_reports": [
      "NON-TSTM WND DMG 3 SE Liberty, ME: Tree on car, no injuries reported.",
      "NON-TSTM WND DMG 1 NW Orono, ME: Tree fell onto house roof.",
+     "NON-TSTM WND DMG Burlington, ME: Road Blocked by debris/ Road was closed.",
+     "NON-TSTM WND DMG 3 NE Glenburn, ME: Road blocked by the debris/ road was closed.",
      "NON-TSTM WND DMG 2 E Holden, ME: Road blocked by debris/road was closed.",
      "NON-TSTM WND DMG 2 N Hermon, ME: Road blocked by debris.",
      "NON-TSTM WND DMG 2 E Wiscasset, ME: Tree down on truck. No injuries reported.",
-     "NON-TSTM WND DMG 1 N Milton, NH: Large tree down on a house with structural damage. No injuries reported.",
      "NON-TSTM WND DMG 3 NW Bath, ME: Large pine branch around 8 inches in diameter and 25 feet long fell into a house and cracked the roof.",
-     "NON-TSTM WND DMG Burlington, ME: Road Blocked by debris/ Road was closed.",
-     "NON-TSTM WND DMG 3 NE Glenburn, ME: Road blocked by the debris/ road was closed.",
      "RIP CURRENTS 3 N Fajardo, PR: *** 4 INJ *** The 911 Call Center reported four individuals swept away by currents at Playa Escondida in Fajardo. According to preliminary law enforcement information, all four wer",
-     "NON-TSTM WND DMG 1 NE Wilbraham, MA: Tree downed on occupied vehicle, no injuries. Relayed via amateur radio.",
      "RIP CURRENTS 3 N Fajardo, PR: *** 5 INJ *** The 911 Call Center confirmed that five individuals, including adults and children, were swept away by rip currents near Playa Escondida in Fajardo. All five were res"
     ],
     "casualty_reports": [
      "NON-TSTM WND DMG 3 SE Liberty, ME: Tree on car, no injuries reported.",
      "NON-TSTM WND DMG 2 E Wiscasset, ME: Tree down on truck. No injuries reported.",
-     "NON-TSTM WND DMG 1 N Milton, NH: Large tree down on a house with structural damage. No injuries reported.",
-     "NON-TSTM WND DMG 1 NE Wilbraham, MA: Tree downed on occupied vehicle, no injuries. Relayed via amateur radio.",
      "RIP CURRENTS 3 N Fajardo, PR: *** 5 INJ *** The 911 Call Center confirmed that five individuals, including adults and children, were swept away by rip currents near Playa Escondida in Fajardo. All five were res"
     ]
    },
    "active_alerts": {
-    "storm_based_warning_counts": {},
+    "storm_based_warning_counts": {
+     "Flash Flood Warning": {
+      "total": 1,
+      "by_state": {
+       "PR": 1
+      }
+     }
+    },
     "area_alerts_states_covered": {
      "Flood Warning": [
       "AL",
@@ -482,11 +449,9 @@
      ],
      "High Wind Warning": [
       "CA",
+      "MT",
       "OR",
       "WA"
-     ],
-     "Lake Effect Snow Warning": [
-      "NY"
      ],
      "Winter Storm Warning": [
       "CA",
@@ -499,21 +464,23 @@
    "spc_day1": {
     "issued": null,
     "risk_lines": [],
-    "summary": "Severe thunderstorms are unlikely today and tonight."
+    "summary": "Severe thunderstorms are unlikely Saturday and Saturday night."
    },
    "spc_day2": {
     "issued": null,
-    "risk_lines": [],
-    "summary": "Severe thunderstorms are unlikely Saturday and Saturday night."
+    "risk_lines": [
+     "MARGINAL"
+    ],
+    "summary": "Some strong to locally severe storms could occur near coastal North Carolina Sunday night."
    },
    "spc_day3": {
     "issued": null,
     "risk_lines": [],
-    "summary": "Severe thunderstorms are not expected on Sunday."
+    "summary": "Severe thunderstorms are not expected on Monday."
    },
    "wpc_short_range": {
     "via": "wpc page",
-    "excerpt": "...Lake-effect snow to taper off tonight across western New York... ...Unsettled weather will bring locally heavy rain for the coastal ranges and high-elevation heavy snow for the Cascades, Sierra Nevada, and the Northern Intermountain Region this weekend... ...Fast-moving low pressure will advance from the Plains to the Mid-South and Southeast this weekend with scattered areas of showers and thunderstorms... ...Coastal cyclogenesis is expected near the Southeast U.S. coastline by Sunday night with heavy rainfall developing and spreading north into the Mid-Atlantic... Colder temperatures and areas of lake-effect snow impacting the Great Lakes region and the Northeast will transition into a somewhat milder weekend as high pressure builds over the region. The lake-effect snow especially across western New York should gradually subside later tonight, but a few more inches of snow will be possible through early Saturday. Colder than normal temperatures meanwhile across the interior of the Southeast will foster areas of subfreezing temperatures Saturday morning, and especially across areas of southeast Alabama, southern Georgia and northern Florida where Freeze Warnings are in effect. Some overnight lows across the Southeast will be as much as 15 to 20 degrees below normal. Generally drier and tranquil weather will be expected most of the weekend across the northern Plains and Midwest, with temperatures running well above normal given the presence of a largely Pacific airmass acro"
+    "excerpt": "...Unsettled weather will bring locally heavy rain for the coastal ranges and high-elevation heavy snow for the Cascades, Sierra Nevada, and the Northern Intermountain Region this weekend... ...Fast-moving low pressure system is forecast to bring a period of showers and thunderstorms for the southern tier states this weekend... ...The low pressure system could intensify explosively Sunday night near the Carolinas to the Mid-Atlantic coast with heavy rain and high winds near the coast and wintry precipitation for the interior higher elevations of the Northeast... As the core of the cold air associated with an upper-level trough slides away into eastern Canada, lake-effect snow has largely subsided early this morning across the Great Lakes. Meanwhile, the cold air mass plunging all the way through the southeastern U.S. will foster areas of subfreezing temperatures this morning across areas of southeast Alabama, southern Georgia and northern Florida where Freeze Warnings are in effect. Some overnight lows across the Southeast will be as much as 15 to 20 degrees below normal. Generally drier and tranquil weather will be expected most of the weekend across the northern Plains and Midwest, with temperatures running well above normal given the presence of a Pacific airmass across the region. Some areas will see high temperatures reaching over 20 degrees above normal. However, a little bit farther south, a new low pressure system is forecast to develop and move rapidly across the cen"
    },
    "nhc_active": []
   },
@@ -576,13 +543,6 @@
      "time_ct": "Fri Dec 25 7:13 AM CT",
      "text": "Santa delivered a White Christmas to Buffalo! \ud83c\udf85\u2744\ufe0f Watch the lake-effect snow pile up with NY DOT webcams in WF. \ud83c\udf84\ud83c\udfa5",
      "url": "https://bsky.app/profile/wxfront.bsky.social/post/3n5iofs2jp22d"
-    },
-    {
-     "handle": "myradar.bsky.social",
-     "name": "MyRadar",
-     "time_ct": "Thu Dec 24 8:51 PM CT",
-     "text": "The corridor of greatest flood risk has now shifted into southeastern Massachusetts and Rhode Island as the low-level jet stream aims a firehouse of moisture at the region: myradar.com/layers/metno...",
-     "url": "https://bsky.app/profile/myradar.bsky.social/post/3n5hlnky3y22o"
     }
    ],
    "unavailable": []
