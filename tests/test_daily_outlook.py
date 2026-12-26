@@ -76,6 +76,28 @@ class DailyOutlook(unittest.TestCase):
         self.assertEqual(out2["events"][0]["name"], "Bluebell")
         self.assertEqual(len(reg2["events"]), 1)
 
+    def test_holding_across_midnight_is_not_two_days(self):
+        two = ["GFS", "ECMWF"]
+        # 7:38 PM CT Dec 25 and 12:02 AM CT Dec 26: two Central dates, but under 5 hours apart.
+        caps = [capture("2026-12-26T01:38:00+00:00", heavy_models=two),
+                capture("2026-12-26T06:02:00+00:00", heavy_models=two)]
+        out, reg = do.build(caps, {}, {}, "2026-12-26")
+        ev = out["events"][0]
+        self.assertEqual(ev["streak_days"], 2)
+        self.assertLess(ev["streak_hours"], 24)
+        self.assertIsNone(ev["name"])
+        self.assertEqual(reg["events"], [])
+
+    def test_withdrawn_name_is_not_used_or_reused(self):
+        two = ["GFS", "ECMWF"]
+        reg = {"schema": 1, "events": [{"name": "Aster", "withdrawn": True, "start_date": "2026-12-26",
+                                        "end_date": "2026-12-26", "hazards": ["snow"]}]}
+        caps = [capture("2026-12-24T16:00:00+00:00", heavy_models=two),
+                capture("2026-12-25T16:00:00+00:00", heavy_models=two)]
+        out, reg2 = do.build(caps, {}, reg, "2026-12-25")
+        self.assertEqual(out["events"][0]["name"], "Bluebell")
+        self.assertEqual([r["name"] for r in reg2["events"]], ["Aster", "Bluebell"])
+
     def test_gap_day_breaks_the_streak(self):
         two = ["GFS", "ECMWF"]
         caps = [capture("2026-12-23T16:00:00+00:00", heavy_models=two),

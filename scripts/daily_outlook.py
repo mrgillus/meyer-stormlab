@@ -36,6 +36,7 @@ DAY_TOWN = "St. Louis"
 DAYS_AHEAD = 10
 MIN_MODELS = 2          # models that must cross a line for an event day
 NAME_STREAK_DAYS = 2    # consecutive forecast days an event must hold before it is named
+NAME_MIN_HOURS = 24     # ...and for at least this long (holding across midnight alone is not 2 days)
 MAX_RUNS = ed.MAX_RUNS
 
 # (key, dials field, label, test)
@@ -175,18 +176,28 @@ def present_in(capture, start, end, hazards):
 
 
 def streak(captures, start, end, hazards):
-    """Consecutive Central-time capture dates, ending at the latest capture's date, that showed the event."""
+    """(days, hours): consecutive Central-time capture dates, ending at the latest capture's date, that showed
+    the event; and hours from the earliest capture in that run that showed it to the latest capture."""
     if not captures:
-        return 0
+        return 0, 0.0
     by_date = {}
     for c in captures:
         by_date.setdefault(ct_date(c["retrieved_at"]), []).append(c)
     d = dt.date.fromisoformat(ct_date(captures[-1]["retrieved_at"]))
-    n = 0
-    while d.isoformat() in by_date and any(present_in(c, start, end, hazards) for c in by_date[d.isoformat()]):
+    n, first = 0, None
+    while d.isoformat() in by_date:
+        showing = [c for c in by_date[d.isoformat()] if present_in(c, start, end, hazards)]
+        if not showing:
+            break
         n += 1
+        first = showing[0]["retrieved_at"]
         d -= dt.timedelta(days=1)
-    return n
+    hours = (_ts(captures[-1]["retrieved_at"]) - _ts(first)).total_seconds() / 3600 if first else 0.0
+    return n, hours
+
+
+def _ts(stamp):
+    return dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
 
 
 def taken_names(index, registry):
@@ -232,11 +243,11 @@ def build(history, index, registry, today, now=None):
     events = []
     for n, (start, end, hazards) in enumerate(spans(met)):
         span = ed.window_days(start, end)
-        run_streak = streak(captures, start, end, hazards)
-        match = next((r for r in registry["events"]
+        run_streak, run_hours = streak(captures, start, end, hazards)
+        match = next((r for r in registry["events"] if not r.get("withdrawn")
                       if _near(r["start_date"], r["end_date"], start, end) and set(r["hazards"]) & set(hazards)), None)
         name = match["name"] if match else None
-        if not name and run_streak >= NAME_STREAK_DAYS:
+        if not name and run_streak >= NAME_STREAK_DAYS and run_hours >= NAME_MIN_HOURS:
             name = next_name(taken)
             taken.add(name)
             match = {"name": name, "first_named_at": now, "first_named_capture": latest["retrieved_at"]}
@@ -263,7 +274,7 @@ def build(history, index, registry, today, now=None):
             hits, have = hazard_day(latest, d)
             support[d] = {h: {"models": hits.get(h, []), "of": len(have)} for h in hazards}
         events.append({"id": eid, "name": name, "label": label, "start_date": start, "end_date": end,
-                       "hazards": hazards, "current": current, "streak_days": run_streak,
+                       "hazards": hazards, "current": current, "streak_days": run_streak, "streak_hours": round(run_hours, 1),
                        "support": support, "dial": dial})
     by_day = {d: e["id"] for e in events for d in ed.window_days(e["start_date"], e["end_date"])}
     rows = []
