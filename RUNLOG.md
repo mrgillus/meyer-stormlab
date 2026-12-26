@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-26 22:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~312k of a 380k window (near compaction). New cloud container this cycle; repo re-synced, nothing unpushed was lost.
+- No new capture since 19:38 (next collect 21:37, not yet fired). Homepage 0 events. Schedules ran 20:06-21:05, all success.
+- Dispatched nws-watch and the watchdog. No ChatGPT PRs.
+
 ## 2026-12-26 20:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate_limit_info not reported -> light cycle (checks only). Context ~302k.
