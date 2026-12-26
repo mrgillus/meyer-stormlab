@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-26 12:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~262k.
+- Collect ran twice (my 10:01 dispatch, then the late 09:37 scheduled one at 10:32); compile + analysis chains all success.
+- Jan 3 wind event dropped off at the 10:32 capture: ECMWF gusts fell to 31 mph (was 47); only GFS still 46 mph. Homepage now has 0 events; no name was ever kept (Cardinal stays withdrawn). Jan 4 rain up to 0.55 in at St. Louis (2 of 4 rain).
+- No new NWS products since the 2:15 AM AFD. No ChatGPT PRs.
+
 ## 2026-12-26 10:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate_limit_info not reported -> light cycle (checks only). Context ~250k.
