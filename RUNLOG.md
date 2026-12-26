@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-26 02:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~202k.
+- Collect 01:37 (scheduled) -> event-watch -> analysis ran. First homepage event under the new rules: unnamed "Strong wind" Sun Jan 3 (GFS 46 mph, ECMWF 47 mph gusts, worst town; ICON does not reach the day). Streak 1 day, so no name yet. GFS also shows 2.27 in rain (worst town; 1.32 in at St. Louis), the only model near the rain line.
+- Event analysis 01:39 wrote it up (homepage_event_id set; 35% in Claude's judgment). End-to-end path verified on live data.
+- Sat rain nearly gone: 1 of 4 models, 0.04 in max. Dispatched nws-watch and the watchdog (idle since 00:01). NWS AFD archived 00:02Z. No ChatGPT PRs.
+
 ## 2026-12-26 00:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~193k.
