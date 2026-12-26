@@ -60,7 +60,7 @@
   function eventPanel(ev) {
     const dial = window.StormDials ? window.StormDials.html(ev.dial, false) : "";
     const naming = ev.name ? "Named after holding in forecasts for "+ev.streak_days+" days in a row." :
-      "Unnamed: an event gets a name after it holds in forecasts 2 days in a row ("+ev.streak_days+" so far).";
+      "Unnamed: an event gets a name after it holds in forecasts for 2 days in a row, at least 24 hours.";
     return '<div class="day-event-panel"><p class="day-event-meta"><b>'+esc(eventTitle(ev))+'</b> · '+esc(span(ev))+'</p>'+
       '<p class="day-event-meta">'+esc(supportText(ev))+'. '+esc(naming)+'</p>'+writeUp(ev)+dial+'</div>';
   }
