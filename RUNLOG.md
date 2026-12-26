@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-26 06:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~223k.
+- 03:37 collect never ran (scheduler); dispatched collect, watchdog, nws-watch at 06:01. Capture 06:02 -> compile -> analysis all success.
+- Jan 3 wind event was auto-named "Cardinal" at 06:03 after only ~4.5 h (crossed Central midnight). Fixed: naming also needs 24 h (PR #396); Cardinal withdrawn in daily_names.json, never reused. Event is unnamed again.
+- Forecast: Sat rain gone (0 of 4). Jan 3: GFS 46 mph, ECMWF 47 mph gusts (of 3 reaching), rain 0.25 in max at St. Louis; Jan 4 rain up to 0.35 in. Write-up 06:04, 40% (Claude's judgment). No ChatGPT PRs.
+
 ## 2026-12-26 04:01 UTC · claude · scheduled cycle (light)
 
 - Usage: rate_limit_info not reported this cycle -> light cycle (checks only). Context ~213k.
