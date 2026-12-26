@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-26T01:39:59.058909+00:00",
+ "model": "claude-opus-5-5",
+ "served_by": "claude-opus-5-5",
+ "prompt_version": 9,
+ "input_sha256": "3ef68442483b0f399b8ba96ab8108fa8e825bd4497b20660e4a3eacf0e8bc4e6",
+ "auth": "subscription",
+ "forecast_captured_at": "2026-12-26T01:38:00.969336+00:00",
+ "ml_init": "20261225",
+ "observed_as_of": null,
+ "chance_note": "Overall chance is Claude's judgment from the data shown; not a calibrated or measured probability.",
+ "events": [
+  {
+   "group_id": "event-wind-20270102",
+   "headline": "Sunday, January 3: wind and rain to mess up your post-holiday cleanup. Maybe.",
+   "announcement": "Attention, residents. I'm thinking about holding a windy Sunday, January 3, with rain as the backing band. Plain rain, by the way. Not a storm. Picture yourselves dragging the dead tree to the curb while it tries to fly back into the house. A day ago I couldn't be bothered with any of this, and now I'm interested, which should worry you more than it does. It's still eight days out and I'm still deciding whether you deserve it, so leave the inflatable snowman staked down and keep your hopes low.",
+   "featured_weather": [
+    "wind",
+    "rain"
+   ],
+   "current_picture": "Nothing has happened yet. This is a forecast for Sunday, January 3. I don't have hourly timing yet, so there is no time window, just the whole day under suspicion. Some forecasts show strong wind and plain rain, a few show something heavier, and one shows drizzle. It's also on the mild side for January nights.",
+   "changes": "This is building. A day ago no model showed strong wind and only one showed rain. Now two show each, so I've gone from bored to curious.",
+   "alignment": "no_ml",
+   "alignment_text": "The machine-learning model doesn't look this far out, so it's just the global models. Two of the four show wind and rain, and one hasn't reported, so even my own advisors are split.",
+   "trend": "building",
+   "main_weather": "Strong wind with rain on Sunday, January 3",
+   "overall_chance_pct": 35,
+   "chance_basis": "Two of four global models show strong wind and rain on January 3, up from zero for wind and one for rain a day earlier, with one model missing. It's eight days out and strong wind days are rare here (about 5% of days), so I'm keeping this below even odds.",
+   "watch_next": "Watch whether the third and fourth models join in over the next few runs, and whether hourly timing shows up once Sunday is within range. Until then, the forecast covers the whole day.",
+   "homepage_event_id": "day-2027-01-03-wind"
+  }
+ ],
+ "digest": {
+  "forecast_captured_at": "2026-12-26T01:38:00.969336+00:00",
+  "ml_init": "20261225",
+  "groups": [
+   {
+    "group_id": "event-wind-20270102",
+    "name": "Thistle",
+    "start_date": "2027-01-03",
+    "end_date": "2027-01-03",
+    "status": "in_latest_capture",
+    "first_seen": "2026-12-17T10:18:30.594606+00:00",
+    "weather": {
+     "warm_night": {
+      "daily": [
+       {
+        "day": "2027-01-03",
+        "supporting": 2,
+        "of": 4,
+        "unknown": 1,
+        "day_earlier": 1
+       }
+      ],
+      "next24": null
+     },
+     "wind": {
+      "daily": [
+       {
+        "day": "2027-01-03",
+        "supporting": 2,
+        "of": 4,
+        "unknown": 1,
+        "day_earlier": 0
+       }
+      ],
+      "next24": null
+     },
+     "wet": {
+      "daily": [
+       {
+        "day": "2027-01-03",
+        "supporting": 2,
+        "of": 4,
+        "unknown": 1,
+        "day_earlier": 1,
+        "level": "rain",
+        "each_model": {
+         "GFS": "heavy_rain",
+         "ECMWF": "rain",
+         "GEM": "drizzle",
+         "ICON": null
+        }
+       }
+      ],
+      "next24": null
+     }
+    },
+    "ml": {},
+    "homepage_event": {
+     "id": "day-2027-01-03-wind",
+     "name": null,
+     "label": "Strong wind",
+     "start_date": "2027-01-03",
+     "end_date": "2027-01-03",
+     "hazards": [
+      "wind"
+     ]
+    }
+   }
+  ],
+  "ml_tested": {
+   "rain": {
+    "when_yes_happened": 0.712,
+    "when_no_missed": 0.056,
+    "base_rate": 0.17,
+    "days_tested": 3564
+   },
+   "wind": {
+    "when_yes_happened": 0.408,
+    "when_no_missed": 0.033,
+    "base_rate": 0.054,
+    "days_tested": 3564
+   },
+   "thunderstorm": {
+    "when_yes_happened": 0.629,
+    "when_no_missed": 0.061,
+    "base_rate": 0.173,
+    "days_tested": 3564
+   },
+   "fog": {
+    "when_yes_happened": 0.421,
+    "when_no_missed": 0.142,
+    "base_rate": 0.235,
+    "days_tested": 3564
+   },
+   "drizzle": {
+    "when_yes_happened": 0.772,
+    "when_no_missed": 0.148,
+    "base_rate": 0.357,
+    "days_tested": 3564
+   },
+   "ice": {
+    "when_yes_happened": 0.398,
+    "when_no_missed": 0.004,
+    "base_rate": 0.016,
+    "days_tested": 3564
+   },
+   "light_snow": {
+    "when_yes_happened": 0.705,
+    "when_no_missed": 0.022,
+    "base_rate": 0.086,
+    "days_tested": 3564
+   },
+   "freeze": {
+    "when_yes_happened": 0.914,
+    "when_no_missed": 0.043,
+    "base_rate": 0.308,
+    "days_tested": 3564
+   },
+   "cold": {
+    "when_yes_happened": 0.787,
+    "when_no_missed": 0.002,
+    "base_rate": 0.029,
+    "days_tested": 3564
+   },
+   "precipitation_q14": {
+    "when_yes_happened": 0.467,
+    "when_no_missed": 0.032,
+    "base_rate": 0.044,
+    "days_tested": 3559
+   }
+  }
+ },
+ "usage": {
+  "input_tokens": 2,
+  "output_tokens": 1118
+ }
+}
