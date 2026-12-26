@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-26 20:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate_limit_info not reported -> light cycle (checks only). Context ~302k.
+- Collect 19:38 (late 15:37 slot) -> compile -> analysis success. Homepage 0 events. Tonight now dry at St. Louis in all 4; Mon Dec 28 rain up to 0.13 in (1 of 4); Jan 4 rain up to 0.59 in (2 of 4 rain).
+- NWS AFD 12:02 PM: same key messages. Dispatched nws-watch and the watchdog. No ChatGPT PRs.
+
 ## 2026-12-26 18:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~293k.
