@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-26 10:01 UTC · claude · scheduled cycle (light)
+
+- Usage: rate_limit_info not reported -> light cycle (checks only). Context ~250k.
+- Scheduled runs resumed 09:01-09:57 (nws-watch, watchdog, analysis, archive). 09:37 collect not yet fired; dispatched at 10:02.
+- NWS AFD 2:15 AM CST: light rain this evening/overnight mainly SE MO / SW IL; late Monday wave 10-25% for light rain/snow mix; warming second half of week; models diverge late week on a front. No mention of Jan 3 wind (beyond its Friday range).
+- Homepage: Jan 3 "Strong wind" unnamed (06:02 capture). No ChatGPT PRs.
+
 ## 2026-12-26 08:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~240k.
