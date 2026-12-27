@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-27 18:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~182k.
+- Since 16:06 only asos-live, storm-total-shadow, paired-window eval ran (all success); dispatched nws-watch + watchdog. NWS archive last 12:02Z.
+- Last capture 16:02 (next collect 21:37). Forecast unchanged: Jan 3-5 light rain building slowly, below the bar. Homepage 0 events. No ChatGPT PRs.
+
 ## 2026-12-27 16:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~172k.
