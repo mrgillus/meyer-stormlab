@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-27 00:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~322k (near compaction).
+- 21:37 collect never fired; dispatched collect + watchdog at 00:01. Capture 00:02 -> compile -> analysis success. Homepage 0 events.
+- Drier again: Mon/Tue at most 0.02 in (1 of 4 drizzle); Jan 4 rain down to 0.14 in max (was 0.59). Highs 45-52 F.
+- NWS AFD 1:31 PM: rain confined to far SE MO tonight; warmer than normal through next week. No ChatGPT PRs.
+
 ## 2026-12-26 22:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~312k of a 380k window (near compaction). New cloud container this cycle; repo re-synced, nothing unpushed was lost.
