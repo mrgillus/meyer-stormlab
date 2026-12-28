@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-28 12:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~267k.
+- Since 10:06 only GEFS backfill 10:28 and regional inference 11:53 (success); dispatched watchdog + nws-watch.
+- Forecast unchanged from 10:02 capture: dry through Jan 2; Jan 3-4 rain up to ~0.4-0.6 in (1 of 4). Homepage 0 events. No ChatGPT PRs.
+
 ## 2026-12-28 10:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~257k.
