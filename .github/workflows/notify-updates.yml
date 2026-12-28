@@ -1,12 +1,8 @@
 name: Forecast update notifications
 # Sends one phone notification (ntfy) when a publishing run carries new model data.
 # Setup: add repository secret NTFY_TOPIC (your private ntfy topic name). Without it nothing is sent.
+# Owner turned ntfy pushes off 2026-12-28: no automatic trigger; manual dispatch only.
 on:
-  workflow_run:
-    workflows:
-      - Compile regional weather event intelligence
-      - Regional same-cycle fine-grid GEFS inference
-    types: [completed]
   workflow_dispatch:
     inputs:
       product:
