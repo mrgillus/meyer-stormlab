@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-28 18:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~296k.
+- Scheduled nws-watch 16:17, watchdog 16:32, ML 16:58, shadow/archive 17:48 all success; dispatched watchdog + nws-watch. Next collect slot 21:37.
+- Forecast unchanged (capture 16:02). Homepage 0 events. NWS archive last 12:02Z. No ChatGPT PRs.
+
 ## 2026-12-28 16:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~285k.
