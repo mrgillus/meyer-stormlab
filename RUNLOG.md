@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-28 00:01 UTC · claude · scheduled cycle
+
+- Usage: five_hour allowed, overage off; context ~210k.
+- 21:37 collect slot never fired; dispatched collect at 00:01. Capture 00:02 -> compile -> analysis success. Other schedules ran on their own.
+- Forecast: dry, mild through Jan 2. Jan 3: one of 4 models 1.28 in (just over the 1.25 in rain line), others drizzle -> not an event (needs 2 of 4). Jan 5 max 0.41 in. Homepage 0 events. No ChatGPT PRs.
+
 ## 2026-12-27 22:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~201k.
