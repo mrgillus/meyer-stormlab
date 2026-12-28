@@ -1,4 +1,4 @@
-name: NWS product watcher (archive + ntfy push)
+name: NWS product watcher (archive only; ntfy push off 2026-12-28)
 on:
   schedule:
     - cron: '7 * * * *'
@@ -34,7 +34,7 @@ jobs:
       - name: Watch and publish every 4 minutes for ~30 minutes
         env:
           NWS_DATA: nws-data
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # NTFY_TOPIC deliberately not passed: owner turned ntfy pushes off 2026-12-28.
         run: |
           for i in $(seq 1 8); do
             python scripts/nws_watch.py || true

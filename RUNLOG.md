@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-28 18:40 UTC · claude · owner request: ntfy off, quieter cycles
+
+- Owner (2026-12-28): "Let's remove the notifications for ntfy and reduce the interval from you unless we are entering/in an event".
+- nws-watch.yml no longer passes NTFY_TOPIC (archiving continues; nws_watch.py sends nothing without a topic). notify-updates.yml lost its workflow_run trigger (manual dispatch only). Secret left in place, untouched.
+- Claude cycle: every 12 h while the homepage shows no event; back to every 2 h while any homepage event exists (unnamed or named) or one is current. The cycle switches its own schedule.
+
 ## 2026-12-28 18:01 UTC · claude · scheduled cycle
 
 - Usage: five_hour allowed, overage off; context ~296k.
