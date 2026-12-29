@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-29 00:31 UTC · claude · scheduled cycle (light, QUIET mode)
+
+- First 12-hour cycle. Usage: rate_limit_info not reported -> light cycle (checks only). Context ~317k.
+- All runs since 18:13 success; collect dispatched 22:59 (watchdog) and scheduled 00:16 -> compile -> analysis. nws-watch now archive-only (no ntfy). Dispatched watchdog + nws-watch.
+- daily.json 00:18: 0 events -> stays QUIET. Jan 3 max 0.33 in; Jan 4 rain in 2 of 4, max 0.46 in (below the 1.25 in line). Dry and mild through Jan 2. No ChatGPT PRs.
+
 ## 2026-12-28 18:40 UTC · claude · owner request: ntfy off, quieter cycles
 
 - Owner (2026-12-28): "Let's remove the notifications for ntfy and reduce the interval from you unless we are entering/in an event".
