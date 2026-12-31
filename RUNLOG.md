@@ -3,6 +3,12 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2026-12-31 12:31 UTC · claude · scheduled cycle (light, QUIET mode)
+
+- Usage: rate_limit_info not reported -> light cycle. Context ~363k (at compaction threshold).
+- 00:35-12:31: all 28 runs success. Collect via watchdog 07:22 (03:37 slot) and scheduled 11:28 -> compile -> analysis 12:16. Dispatched watchdog + nws-watch.
+- daily.json 12:16: 0 events -> stays QUIET. Rain Jan 3 (3 of 4), Jan 4 (4 of 4), Jan 5 (1 of 4), max 0.38 / 0.68 / 0.47 in; below the 1.25 in line. Mild, ~60 by Jan 8. No ChatGPT PRs.
+
 ## 2026-12-31 00:31 UTC · claude · scheduled cycle (light, QUIET mode)
 
 - Usage: rate_limit_info not reported -> light cycle. Context ~354k (compaction imminent).
