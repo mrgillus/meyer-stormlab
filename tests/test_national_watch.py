@@ -107,6 +107,65 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(len(r["situations"]), 6)
         self.assertEqual(r["situations"][0]["states"], ["MS", "AL"])
 
+class HistoryTests(unittest.TestCase):
+    def test_parse_vtec(self):
+        v = nw.parse_vtec("/O.NEW.KREV.BZ.W.0003.270101T0600Z-270102T0000Z/")
+        self.assertEqual((v["office"], v["phen"], v["sig"], v["etn"], v["begin_year"]), ("REV", "BZ", "W", 3, 2027))
+        self.assertIsNone(nw.parse_vtec("/O.CON.KREV.BZ.W.0003.000000T0000Z-270102T0000Z/")["begin_year"])
+        self.assertIsNone(nw.parse_vtec("nonsense"))
+
+    def test_parse_max_etn_any_key(self):
+        t = nw.parse_max_etn({"count": 2, "table": [
+            {"wfo": "REV", "phenomena": "BZ", "significance": "W", "max_etn": 5},
+            {"wfo": "KSTO", "phenomena": "BZ", "significance": "W", "max_etn": 2}]})
+        self.assertEqual(t, {"REV.BZ.W": 5, "STO.BZ.W": 2})
+        with self.assertRaises(ValueError):
+            nw.parse_max_etn({"table": []})
+
+    def _feats(self):
+        return [{"properties": {"event": "Blizzard Warning", "senderName": "NWS Reno NV",
+                                "geocode": {"UGC": ["CAZ072", "NVZ002"]}, "onset": "2027-01-01T06:00:00Z",
+                                "parameters": {"VTEC": ["/O.CON.KREV.BZ.W.0002.000000T0000Z-270102T0000Z/"]}}},
+                {"properties": {"event": "Tornado Watch", "parameters": {"VTEC": ["/O.NEW.KWNS.TO.A.0001.270101T0000Z-270101T0600Z/"]}}}]
+
+    def test_warning_history_rows(self):
+        import datetime as dt
+        now = dt.datetime(2027, 1, 1, 12, tzinfo=dt.timezone.utc)
+        fake = {y: {"REV.BZ.W": c} for y, c in zip(range(2017, 2027), [4, 0, 6, 3, 9, 2, 5, 4, 1, 7])}
+        h = nw.warning_history(self._feats(), now, fetch=lambda y: fake[y])
+        self.assertEqual(len(h["rows"]), 1)
+        r = h["rows"][0]
+        self.assertEqual((r["office_name"], r["fewest"], r["most"], r["median_per_year"], r["years_with_any"]),
+                         ("NWS Reno NV", 0, 9, 4, 9))
+        self.assertEqual(r["this_year_event_number"], {"2027": 2})
+        self.assertEqual(r["states"], ["CA", "NV"])
+        self.assertEqual(r["years"], "2017-2026")
+
+    def test_history_needs_half_the_years(self):
+        import datetime as dt
+        now = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)
+        def fetch(y):
+            if y < 2023:
+                raise RuntimeError("down")
+            return {"REV.BZ.W": 1}
+        h = nw.warning_history(self._feats(), now, fetch=fetch)
+        self.assertEqual(h["rows"], [])
+        self.assertEqual(len(h["unavailable"]), 6)
+
+    def test_records_line_numbers_must_be_in_history(self):
+        import datetime as dt
+        now = dt.datetime(2027, 1, 1, 12, tzinfo=dt.timezone.utc)
+        fake = {y: {"REV.BZ.W": c} for y, c in zip(range(2017, 2027), [4, 0, 6, 3, 9, 2, 5, 4, 1, 7])}
+        rows = nw.warning_history(self._feats(), now, fetch=lambda y: fake[y])["rows"]
+        ok = "NWS Reno issued a median of 4 blizzard warnings a year in 2017-2026 (0 to 9); this is its 2nd of 2027."
+        bad = "NWS Reno issued a median of 12 blizzard warnings a year."
+        r = nw.clean({"situations": [{"states": ["CA"], "norm_records": ok}, {"states": ["CA"], "norm_records": bad}]}, rows)
+        self.assertEqual(r["situations"][0]["norm_records"], ok)
+        self.assertEqual(r["situations"][1]["norm_records"], "")
+        self.assertEqual(r["situations"][1]["norm_records_dropped"], bad)
+        r = nw.clean({"situations": [{"states": ["CA"], "norm_records": ok}]}, None)
+        self.assertEqual(r["situations"][0]["norm_records"], "")
+
 
 if __name__ == "__main__":
     unittest.main()
