@@ -32,7 +32,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "national_watch"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 4
+PROMPT_VERSION = 5
 CT = ZoneInfo("America/Chicago")
 UA = "StormLab weather research (automated; github actions)"
 
@@ -288,10 +288,13 @@ def warning_history(features, now, fetch=max_etn_year):
             row = current.setdefault(key, {"office": v["office"], "office_name": p.get("senderName") or v["office"],
                                            "warning": ev, "states": set(), "event_numbers": {}})
             row["states"].update(alert_states(p))
-            year = v["begin_year"]
-            if year is None:
+            # An event keeps the number (and year series) of the product that first issued it, so a warning
+            # still running from last year must not be counted as this year's. Only a NEW issuance dates the
+            # number for certain: its year is the year it was sent (UTC).
+            year = None
+            if v["action"] == "NEW":
                 try:
-                    year = dt.datetime.fromisoformat((p.get("onset") or p.get("sent") or "").replace("Z", "+00:00")).astimezone(dt.timezone.utc).year
+                    year = dt.datetime.fromisoformat((p.get("sent") or "").replace("Z", "+00:00")).astimezone(dt.timezone.utc).year
                 except ValueError:
                     year = None
             if year:
@@ -612,7 +615,9 @@ How unusual is it? Each situation gets two short plain lines, both in a neutral 
   fewest and most, and this_year_event_number (the current event's number this year). Compare this event with
   that record, naming the office, e.g. "NWS Reno issued a median of 4 blizzard warnings a year in 2016-2025
   (0 to 9); this is its 2nd of 2027." Quote only numbers that appear in warning_history, written as digits.
-  Use "" when no row fits the situation. Never use it for snow amounts, rainfall or anything else.
+  Counts are for the whole office's area, never one state of it. this_year_event_number appears only for
+  newly issued warnings; without it, say nothing about this year's count. Use "" when no row fits the
+  situation. Never use it for snow amounts, rainfall or anything else.
 - norm_judgment: one sentence on how this compares with what is normal for that place and season, from your
   general knowledge of U.S. climate (e.g. "Sierra blizzards happen most winters; a storm total over 10 feet
   is a big-year event."). Stay qualitative: no made-up statistics, record values, return periods or
