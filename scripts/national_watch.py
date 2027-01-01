@@ -241,7 +241,9 @@ def parse_max_etn(payload):
         key = f"{office}.{phen}.{sig}"
         out[key] = max(out.get(key, 0), int(etn))
     if not out:
-        raise ValueError("no max-ETN rows found")
+        keys = list(payload)[:6] if isinstance(payload, dict) else type(payload).__name__
+        first = json.dumps(rows[0])[:160] if rows else json.dumps(payload)[:160]
+        raise ValueError(f"no max-ETN rows found (keys {keys}; first {first})")
     return out
 
 
@@ -259,7 +261,7 @@ def max_etn_year(year):
                                            sort_keys=True))
             return table
         except Exception as e:  # noqa: BLE001
-            errors.append(f"{url.split('/')[-1].split('?')[0]}: {type(e).__name__}")
+            errors.append(f"{url.split('/')[-1].split('?')[0]}: {type(e).__name__} {str(e)[:220]}")
     raise RuntimeError("; ".join(errors))
 
 
@@ -296,7 +298,7 @@ def warning_history(features, now, fetch=max_etn_year):
         try:
             tables[y] = fetch(y)
         except Exception as e:  # noqa: BLE001 - a missing year is named, never filled in
-            missing.append(f"{y}: {str(e)[:120]}")
+            missing.append(f"{y}: {str(e)[:420]}")
     rows = []
     if len(tables) >= HISTORY_YEARS // 2:
         for key, r in sorted(current.items()):
@@ -512,7 +514,8 @@ def build_digest(now=None):
             h = warning_history(feats, now)
             d["sources"]["warning_history"] = h["rows"]
             if h["unavailable"]:
-                d["unavailable"].append("Warning history years: " + "; ".join(h["unavailable"])[:300])
+                d["unavailable"].append(f"Warning history: {len(h['unavailable'])} years unavailable; first: "
+                                        + h["unavailable"][0][:420])
         except Exception as e:  # noqa: BLE001
             d["unavailable"].append(f"Warning history: {type(e).__name__}")
 
