@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2027-01-01 12:31 UTC · claude · scheduled cycle (light, QUIET mode)
+
+- Usage: rate_limit_info not reported -> light cycle. Context ~164k.
+- 00:35-12:31: all 29 runs success. Collect dispatched 00:31, scheduled 02:03 and 11:44 -> compile -> analysis 11:46. Dispatched watchdog + nws-watch.
+- daily.json 11:46: 0 events -> stays QUIET. Rain Jan 3-5 (3/4/2 of 4 models, max 0.28/0.46/0.65 in). Jan 9: one model 1.62 in (over the 1.25 in line, 1 of 4, not an event); Jan 10 snow in 1 of 4. No ChatGPT PRs.
+- Owner asked (Dec 31) for "how events relate to historical norms" on the Beyond the Horizon board; options proposed, awaiting owner's pick before any build.
+
 ## 2027-01-01 00:31 UTC · claude · scheduled cycle (light, QUIET mode)
 
 - Usage: rate_limit_info not reported -> light cycle. Context compacted (~145k).
