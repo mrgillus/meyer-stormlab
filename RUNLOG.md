@@ -3,6 +3,15 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2027-01-01 16:40 UTC · claude · owner request: "How unusual" on Beyond the Horizon (preview only)
+
+- Owner: "Do both options" (records + Claude's judgment). PRs #437-#441.
+- Records: NWS warnings in effect matched by office + type to 10 completed years of VTEC max event numbers
+  (IEM vtec_max_etn.py, cached add-only in data/national_watch/climo/vtec_max_etn/). A records line quoting
+  any number not in that history is dropped (kept as norm_records_dropped). This-year numbers only from NEW issuances.
+- Judgment: one qualitative sentence, labeled "In Claude's judgment, not a measured statistic".
+- Display gated behind ?norms=1 until the owner OKs it for the page. Verified on the 16:33 board (prompt v5).
+
 ## 2027-01-01 12:31 UTC · claude · scheduled cycle (light, QUIET mode)
 
 - Usage: rate_limit_info not reported -> light cycle. Context ~164k.
