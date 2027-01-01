@@ -122,6 +122,16 @@ class HistoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             nw.parse_max_etn({"table": []})
 
+    def test_parse_max_etn_columns_and_table(self):
+        t = nw.parse_max_etn({"count": 2, "generated_at": "x",
+                              "columns": [{"name": "wfo", "type": "str"}, {"name": "phenomena", "type": "str"},
+                                          {"name": "significance", "type": "str"}, {"name": "max_etn", "type": "int"}],
+                              "table": [["REV", "BZ", "W", 5], ["STO", "BZ", "W", 2]]})
+        self.assertEqual(t, {"REV.BZ.W": 5, "STO.BZ.W": 2})
+        t = nw.parse_max_etn({"columns": [{"name": "wfo"}], "table": [{"wfo": "REV", "phenomena": "BZ",
+                                                                       "significance": "W", "max_etn": 3}]})
+        self.assertEqual(t, {"REV.BZ.W": 3})
+
     def _feats(self):
         return [{"properties": {"event": "Blizzard Warning", "senderName": "NWS Reno NV",
                                 "geocode": {"UGC": ["CAZ072", "NVZ002"]}, "onset": "2027-01-01T06:00:00Z",

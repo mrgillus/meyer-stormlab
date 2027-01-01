@@ -224,8 +224,14 @@ def parse_vtec(s):
 
 def parse_max_etn(payload):
     """Rows of {office, phen, sig, max_etn} from an IEM max-ETN answer, whatever its top-level key."""
-    rows = payload if isinstance(payload, list) else next(
-        (v for v in (payload or {}).values() if isinstance(v, list) and v and isinstance(v[0], dict)), [])
+    if isinstance(payload, dict) and isinstance(payload.get("table"), list):
+        rows = payload["table"]
+        names = [c.get("name") if isinstance(c, dict) else c for c in payload.get("columns") or []]
+        if rows and isinstance(rows[0], list) and names:   # IEM: columns [{name, type}] + table of lists
+            rows = [dict(zip(names, r)) for r in rows if isinstance(r, list)]
+    else:
+        rows = payload if isinstance(payload, list) else next(
+            (v for v in (payload or {}).values() if isinstance(v, list) and v and isinstance(v[0], dict)), [])
     out = {}
     for r in rows:
         if not isinstance(r, dict):
@@ -233,7 +239,7 @@ def parse_max_etn(payload):
         office = str(r.get("wfo") or r.get("office") or "").upper()
         phen = str(r.get("phenomena") or r.get("phen") or "").upper()
         sig = str(r.get("significance") or r.get("sig") or "").upper()
-        etn = r.get("max_etn", r.get("etn"))
+        etn = r.get("max_etn", r.get("maxetn", r.get("etn")))
         if len(office) == 4:
             office = office[1:]
         if len(office) != 3 or len(phen) != 2 or len(sig) != 1 or not isinstance(etn, (int, float)):
