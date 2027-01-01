@@ -137,8 +137,11 @@ class HistoryTests(unittest.TestCase):
 
     def _feats(self):
         return [{"properties": {"event": "Blizzard Warning", "senderName": "NWS Reno NV",
-                                "geocode": {"UGC": ["CAZ072", "NVZ002"]}, "onset": "2027-01-01T06:00:00Z",
-                                "parameters": {"VTEC": ["/O.CON.KREV.BZ.W.0002.000000T0000Z-270102T0000Z/"]}}},
+                                "geocode": {"UGC": ["CAZ072", "NVZ002"]}, "sent": "2027-01-01T06:00:00Z",
+                                "parameters": {"VTEC": ["/O.NEW.KREV.BZ.W.0002.270101T0600Z-270102T0000Z/"]}}},
+                {"properties": {"event": "Blizzard Warning", "senderName": "NWS Reno NV",
+                                "geocode": {"UGC": ["CAZ073"]}, "sent": "2027-01-01T07:00:00Z",
+                                "parameters": {"VTEC": ["/O.CON.KREV.BZ.W.0019.000000T0000Z-270102T0000Z/"]}}},
                 {"properties": {"event": "Tornado Watch", "parameters": {"VTEC": ["/O.NEW.KWNS.TO.A.0001.270101T0000Z-270101T0600Z/"]}}}]
 
     def test_warning_history_rows(self):
@@ -151,7 +154,7 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual((r["office_name"], r["fewest"], r["most"], r["median_per_year"], r["years_with_any"]),
                          ("NWS Reno NV", 0, 9, 4, 9))
         self.assertEqual(r["this_year_event_number"], {"2027": 2})
-        self.assertEqual(r["states"], ["CA", "NV"])
+        self.assertEqual(r["states"], ["CA", "NV"])  # the CON of last year's #19 adds a zone, not a number
         self.assertEqual(r["years"], "2017-2026")
 
     def test_history_needs_half_the_years(self):
