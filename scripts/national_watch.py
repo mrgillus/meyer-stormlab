@@ -239,7 +239,7 @@ def parse_max_etn(payload):
         office = str(r.get("wfo") or r.get("office") or "").upper()
         phen = str(r.get("phenomena") or r.get("phen") or "").upper()
         sig = str(r.get("significance") or r.get("sig") or "").upper()
-        etn = r.get("max_etn", r.get("maxetn", r.get("etn")))
+        etn = next((r[k] for k in ("max_eventid", "max_etn", "maxetn", "eventid", "etn") if k in r), None)
         if len(office) == 4:
             office = office[1:]
         if len(office) != 3 or len(phen) != 2 or len(sig) != 1 or not isinstance(etn, (int, float)):

@@ -131,6 +131,9 @@ class HistoryTests(unittest.TestCase):
         t = nw.parse_max_etn({"columns": [{"name": "wfo"}], "table": [{"wfo": "REV", "phenomena": "BZ",
                                                                        "significance": "W", "max_etn": 3}]})
         self.assertEqual(t, {"REV.BZ.W": 3})
+        t = nw.parse_max_etn({"columns": [], "table": [{"wfo": "REV", "phenomena": "BZ", "significance": "W",
+                                                         "max_eventid": 7, "url": "/vtec/?year=2017"}]})
+        self.assertEqual(t, {"REV.BZ.W": 7})
 
     def _feats(self):
         return [{"properties": {"event": "Blizzard Warning", "senderName": "NWS Reno NV",
