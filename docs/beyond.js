@@ -5,6 +5,15 @@
   const STATUS = {ongoing:"Happening now",aftermath:"Aftermath",forecast:"Coming up"};
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const $ = id => document.getElementById(id);
+  // "How unusual" lines: preview only (?norms=1) until the owner OKs them for the page.
+  const NORMS = new URLSearchParams(location.search).has("norms");
+  function norms(s){
+    if(!NORMS||(!s.norm_records&&!s.norm_judgment))return "";
+    let h=`<div class="beyond-norms"><span class="beyond-norms-head">How unusual</span>`;
+    if(s.norm_records) h+=`<p>${esc(s.norm_records)} <small>From NWS warning records (event numbers; approximate).</small></p>`;
+    if(s.norm_judgment) h+=`<p>${esc(s.norm_judgment)} <small>In Claude's judgment, not a measured statistic.</small></p>`;
+    return h+"</div>";
+  }
   function ago(iso){const m=Math.round((Date.now()-Date.parse(iso))/60000);if(!isFinite(m))return"";if(m<60)return m+" min ago";const h=Math.floor(m/60);return h<48?h+" h ago":Math.floor(h/24)+" days ago"}
   function stat(n,label,note,hot){return `<div class="beyond-stat${hot?" hot":""}"><strong>${n}</strong><span>${esc(label)}</span>${note?`<small>${esc(note)}</small>`:""}</div>`}
   function render(d){
@@ -26,7 +35,7 @@
     let body=`<div class="beyond-head">${esc(d.headline)}</div>`;
     body+= sits.length ? sits.map(s=>`<article class="beyond-card k-${esc(s.kind)}${s.tone==="sober"?" sober":""}">
       <div class="beyond-top"><span class="beyond-pill s-${esc(s.status)}">${esc(STATUS[s.status]||s.status)}</span><span class="beyond-pill">${esc(KIND[s.kind]||s.kind)}</span><span class="beyond-states">${esc((s.states||[]).join(" · "))}</span></div>
-      <h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p>${s.next?`<p class="next">Next: ${esc(s.next)}</p>`:""}</article>`).join("")
+      <h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p>${s.next?`<p class="next">Next: ${esc(s.next)}</p>`:""}${norms(s)}</article>`).join("")
       : `<div class="blank-state">${esc(d.quiet_note||"Nothing notable elsewhere right now.")}</div>`;
     const miss=(d.unavailable||[]).length?` · Unavailable this hour: ${esc(d.unavailable.join("; "))}`:"";
     body+=`<div class="beyond-age${stale?" stale":""}">Written ${esc(ago(d.generated_at))}${stale?" (older than usual; the next hourly update is due)":""}${miss}</div>`;
