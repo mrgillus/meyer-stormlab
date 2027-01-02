@@ -3,6 +3,13 @@
 Newest first. One short entry per agent run: who, when (UTC), what was done (PRs), what is next, and any
 risk flags (usage limits, failing workflows, blocked items).
 
+## 2027-01-02 00:31 UTC · claude · scheduled cycle (light, QUIET mode)
+
+- Usage: rate_limit_info not reported -> light cycle. Context ~237k.
+- 12:35-00:31: all 45 runs success (incl. 7 board runs from the norms work). Collect via watchdog 20:30 and scheduled 21:47 -> compile -> analysis 22:14. Dispatched watchdog + nws-watch.
+- daily.json 22:14: 0 events -> stays QUIET. Jan 3-4 rain lighter (max 0.20 / 0.39 in). Jan 9-10 wetter: rain in 2 of 4, one model 1.46 / 1.58 in (over the 1.25 in line, 1 of 4 each), snow in 1 of 4, high ~39 F on Jan 10. No ChatGPT PRs.
+- Awaiting owner OK to turn "How unusual" on for the page (preview ?norms=1).
+
 ## 2027-01-01 16:40 UTC · claude · owner request: "How unusual" on Beyond the Horizon (preview only)
 
 - Owner: "Do both options" (records + Claude's judgment). PRs #437-#441.
