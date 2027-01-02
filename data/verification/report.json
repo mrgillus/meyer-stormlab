@@ -1,17 +1,89 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T03:32:58.577567+00:00",
-  "source_latest_observation_capture": "2027-01-02T03:32:58.577567+00:00",
+  "generated_at": "2027-01-02T12:24:04.285882+00:00",
+  "source_latest_observation_capture": "2027-01-02T12:24:04.285882+00:00",
   "provider_status": "retrieved",
   "provider_error": null,
   "source": "RCC-ACIS daily station reports (snowfall and liquid precipitation)",
   "observed_station_count": 88,
-  "reported_station_days": 2778,
-  "cases_reviewed": 117,
+  "reported_station_days": 2784,
+  "cases_reviewed": 119,
   "cases_with_daily_reports": 30,
   "cases_scored": 17,
   "verification_policy": "daily errors fail closed; snow/precipitation events scored only as clock-independent event totals (event_totals.py)",
   "events": [
+    {
+      "event_id": "wind-20270102",
+      "kind": "wind",
+      "title": "Strong wind signal",
+      "forecast_dates": {
+        "start": "2027-01-03",
+        "end": "2027-01-03"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
+    {
+      "event_id": "rain-20270105",
+      "kind": "rain",
+      "title": "Rainfall",
+      "forecast_dates": {
+        "start": "2027-01-03",
+        "end": "2027-01-04"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
+    {
+      "event_id": "drizzle-20270104",
+      "kind": "drizzle",
+      "title": "Drizzle",
+      "forecast_dates": {
+        "start": "2027-01-03",
+        "end": "2027-01-06"
+      },
+      "observation_status": "measurement_type_not_connected",
+      "verification_status": "not_scored",
+      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "event_total_verification": null,
+      "actual_observed_storm_total_in": null,
+      "forecast_error_in": null,
+      "model_skill": null,
+      "station_daily_reports": [],
+      "station_count": 0,
+      "daily_report_count": 0,
+      "forecast_reference": {
+        "status": "unsupported_variable",
+        "daily_forecasts": []
+      },
+      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
+    },
     {
       "event_id": "warm_night-20270102",
       "kind": "warm_night",
@@ -61,30 +133,6 @@
       "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
     },
     {
-      "event_id": "drizzle-20270104",
-      "kind": "drizzle",
-      "title": "Drizzle",
-      "forecast_dates": {
-        "start": "2027-01-02",
-        "end": "2027-01-09"
-      },
-      "observation_status": "measurement_type_not_connected",
-      "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
-      "event_total_verification": null,
-      "actual_observed_storm_total_in": null,
-      "forecast_error_in": null,
-      "model_skill": null,
-      "station_daily_reports": [],
-      "station_count": 0,
-      "daily_report_count": 0,
-      "forecast_reference": {
-        "status": "unsupported_variable",
-        "daily_forecasts": []
-      },
-      "safety_note": "Stations report daily measurements, NOT an observed 48-hour storm total. Dates and locations may not align with model forecasts."
-    },
-    {
       "event_id": "rain-20270102",
       "kind": "rain",
       "title": "Rainfall",
@@ -94,7 +142,7 @@
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "verification_reason": "No supported daily station measurement for this signal type.",
       "event_total_verification": null,
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
@@ -116,10 +164,32 @@
         "start": "2027-01-01",
         "end": "2027-01-01"
       },
-      "observation_status": "event_window_not_complete",
+      "observation_status": "observations_available_timing_review_required",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; Daily station observation windows have not been verified against model calendar-day windows.",
-      "event_total_verification": null,
+      "verification_reason": "Daily station observation windows have not been verified against model calendar-day windows. Event-total check: adjacent_day_forecast_missing.",
+      "event_total_verification": {
+        "method": "clock_independent_event_total",
+        "method_version": 1,
+        "variable": "snow",
+        "catalog_dates": {
+          "start": "2027-01-01",
+          "end": "2027-01-01"
+        },
+        "verification_window": {
+          "start": "2027-01-01",
+          "end": "2027-01-01",
+          "observed_report_dates": {
+            "start": "2027-01-01",
+            "end": "2027-01-02"
+          }
+        },
+        "forecast_capture": {
+          "captured_at": "2026-12-22T04:25:19.812595+00:00",
+          "snapshot_path": "data/snapshots/2026-12/20261222T042519Z.json"
+        },
+        "status": "not_scored",
+        "reason": "adjacent_day_forecast_missing"
+      },
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
       "model_skill": null,
@@ -254,6 +324,17 @@
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:11375",
+          "station_name": "ST LOUIS SCIENCE CENTER",
+          "near_town": "St. Louis",
+          "distance_to_near_town_mi": 3.9,
+          "reported_date": "2027-01-01",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "10",
           "measurement_interval_verified": false
         },
         {
@@ -510,8 +591,8 @@
           "measurement_interval_verified": false
         }
       ],
-      "station_count": 35,
-      "daily_report_count": 35,
+      "station_count": 36,
+      "daily_report_count": 36,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-22T04:25:19.812595+00:00",
@@ -578,10 +659,32 @@
         "start": "2027-01-01",
         "end": "2027-01-01"
       },
-      "observation_status": "event_window_not_complete",
+      "observation_status": "observations_available_timing_review_required",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; Daily station observation windows have not been verified against model calendar-day windows.",
-      "event_total_verification": null,
+      "verification_reason": "Daily station observation windows have not been verified against model calendar-day windows. Event-total check: adjacent_day_forecast_missing.",
+      "event_total_verification": {
+        "method": "clock_independent_event_total",
+        "method_version": 1,
+        "variable": "snow",
+        "catalog_dates": {
+          "start": "2027-01-01",
+          "end": "2027-01-01"
+        },
+        "verification_window": {
+          "start": "2027-01-01",
+          "end": "2027-01-01",
+          "observed_report_dates": {
+            "start": "2027-01-01",
+            "end": "2027-01-02"
+          }
+        },
+        "forecast_capture": {
+          "captured_at": "2026-12-24T04:26:52.562172+00:00",
+          "snapshot_path": "data/snapshots/2026-12/20261224T042652Z.json"
+        },
+        "status": "not_scored",
+        "reason": "adjacent_day_forecast_missing"
+      },
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
       "model_skill": null,
@@ -716,6 +819,17 @@
           "value_in": 0.0,
           "quantity": "daily snowfall",
           "raw_observation_clock": "7",
+          "measurement_interval_verified": false
+        },
+        {
+          "station_id": "ACIS:11375",
+          "station_name": "ST LOUIS SCIENCE CENTER",
+          "near_town": "St. Louis",
+          "distance_to_near_town_mi": 3.9,
+          "reported_date": "2027-01-01",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "10",
           "measurement_interval_verified": false
         },
         {
@@ -972,8 +1086,8 @@
           "measurement_interval_verified": false
         }
       ],
-      "station_count": 35,
-      "daily_report_count": 35,
+      "station_count": 36,
+      "daily_report_count": 36,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-24T04:26:52.562172+00:00",
@@ -1138,7 +1252,7 @@
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "verification_reason": "No supported daily station measurement for this signal type.",
       "event_total_verification": null,
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
@@ -1162,7 +1276,7 @@
       },
       "observation_status": "measurement_type_not_connected",
       "verification_status": "not_scored",
-      "verification_reason": "Forecast window not yet over; No supported daily station measurement for this signal type.",
+      "verification_reason": "No supported daily station measurement for this signal type.",
       "event_total_verification": null,
       "actual_observed_storm_total_in": null,
       "forecast_error_in": null,
@@ -1714,6 +1828,17 @@
           "measurement_interval_verified": false
         },
         {
+          "station_id": "ACIS:11375",
+          "station_name": "ST LOUIS SCIENCE CENTER",
+          "near_town": "St. Louis",
+          "distance_to_near_town_mi": 3.9,
+          "reported_date": "2027-01-01",
+          "value_in": 0.0,
+          "quantity": "daily snowfall",
+          "raw_observation_clock": "10",
+          "measurement_interval_verified": false
+        },
+        {
           "station_id": "ACIS:83337",
           "station_name": "ST. PETERS 2.2 NE",
           "near_town": "St. Charles",
@@ -1745,21 +1870,10 @@
           "quantity": "daily snowfall",
           "raw_observation_clock": "0",
           "measurement_interval_verified": false
-        },
-        {
-          "station_id": "ACIS:83337",
-          "station_name": "ST. PETERS 2.2 NE",
-          "near_town": "St. Charles",
-          "distance_to_near_town_mi": 4.4,
-          "reported_date": "2027-01-01",
-          "value_in": 0.0,
-          "quantity": "daily snowfall",
-          "raw_observation_clock": "8",
-          "measurement_interval_verified": false
         }
       ],
       "station_count": 48,
-      "daily_report_count": 117,
+      "daily_report_count": 118,
       "forecast_reference": {
         "status": "pre_event_capture",
         "captured_at": "2026-12-21T10:26:23.335375+00:00",
